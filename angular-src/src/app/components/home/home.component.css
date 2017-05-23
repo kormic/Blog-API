@@ -1,0 +1,49 @@
+.jumbotron {
+    position: relative;
+    background-color: darkslategray;
+    color: white;
+    min-height: 500px;
+}
+
+.back {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+canvas {
+    display: block;
+    vertical-align: bottom;
+}
+
+
+/* ---- particles.js container ---- */
+
+#particles-js {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.category {
+    padding: 0.75rem;
+    border-right: 1px solid darkslategray;
+    background-color: #FFF;
+}
+
+li:hover {
+    cursor: pointer;
+}
+
+.category:last-child {
+    border-right: none;
+}
+
+.menu {
+    margin-top: -5rem;
+    text-align: center;
+}
