@@ -2,26 +2,26 @@
     <!-- Registration Form -->
     <div class="nb-register">
         <h3 class="center">Please fill out the form with your info</h3>
-        <form>
+        <form (submit)="onRegisterSubmit()">
             <!-- Name -->
             <div class="form-group">
-                <input type="name" class="form-control" placeholder="Enter Name">
+                <input [(ngModel)]="name" name="name" type="name" class="form-control" placeholder="Enter Name">
             </div>
             <!-- Email -->
             <div class="form-group">
-                <input type="email" class="form-control" placeholder="Enter Email">
+                <input [(ngModel)]="email" name="email" type="email" class="form-control" placeholder="Enter Email">
             </div>
             <!-- Password -->
             <div class="form-group">
-                <input type="password" class="form-control" placeholder="Enter Password">
+                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password">
             </div>
             <!-- Matter -->
             <div class="form-group">
-                <textarea class="form-control" rows="4" placeholder="Confirm Password"></textarea>
+                <textarea [(ngModel)]="confirm" name="confirm" class="form-control" rows="4" placeholder="Confirm Password"></textarea>
             </div>
             <div class="checkbox">
                 <label>
-      <input type="checkbox"> Accept Terms &amp; Conditions
+      <input [(ngModel)]="terms" name="terms" type="checkbox"> Accept Terms &amp; Conditions
     </label>
             </div>
             <!-- Button -->
