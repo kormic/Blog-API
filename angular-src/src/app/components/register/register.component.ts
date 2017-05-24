@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ValidateService } from '../../services/index';
+import { ValidateService, AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
 
 @Component({
@@ -14,7 +14,7 @@ export class RegisterComponent implements OnInit {
   email: string;
   password: String;
 
-  constructor(private validate: ValidateService, private fMessage: FlashMessagesService) {}
+  constructor(private validate: ValidateService, private authService: AuthService, private fMessage: FlashMessagesService) {}
 
   ngOnInit() {
   }
@@ -27,14 +27,17 @@ export class RegisterComponent implements OnInit {
       password: this.password
     }
     if (!this.validate.validateUserOnRegister(user)) {
-      this.fMessage.show("WHAAT???", { cssClass: 'alert-danger', timeout: 13000 });
+      this.fMessage.show("WHAAT???", { cssClass: 'alert-danger', timeout: 3000 });
       return false;
     }
     console.log(this.validate.validateEmail(user.email))
     if (!this.validate.validateEmail(user.email)) {
       this.fMessage.show("Not valid email", { cssClass: 'alert-danger', timeout: 3000 });
     } else {
-      this.fMessage.show("Ready to submit", { cssClass: 'alert-success', timeout: 3000 });
+      this.authService.registerUser(user).subscribe((response) => {
+        this.fMessage.show(response.success, { cssClass: 'alert-success', timeout: 3000 });
+      })
+      
     }
   }
 
