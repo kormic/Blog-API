@@ -1,0 +1,1 @@
+export { ValidateService } from './validate.service';

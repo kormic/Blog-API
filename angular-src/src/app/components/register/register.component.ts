@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ValidateService } from '../../services/index';
 
 @Component({
   selector: 'app-register',
@@ -12,14 +13,28 @@ export class RegisterComponent implements OnInit {
   email: string;
   password: String;
 
-
-  constructor() { }
+  constructor(public validate: ValidateService) { }
 
   ngOnInit() {
   }
 
   onRegisterSubmit() {
-    console.log("123");
+    const user = {
+      name: this.name,
+      username: this.username,
+      email: this.email,
+      password: this.password
+    }
+    if(!this.validate.validateUserOnRegister(user)) {
+      console.log("WHAAT???");
+      return false;
+    }
+    console.log(this.validate.validateEmail(user.email))
+    if (!this.validate.validateEmail(user.email)) {
+      console.log("Not valid email");
+    } else {
+      console.log("OK");
+    }
   }
 
 }
