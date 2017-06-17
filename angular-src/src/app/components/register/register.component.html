@@ -1,3 +1,48 @@
-<p>
-  register works!
-</p>
+<div class="col-md-12">
+    <!-- Registration Form -->
+    <div class="nb-register">
+        <h3 class="center">Please fill out the form with your info</h3>
+        <form (submit)="onRegisterSubmit()">
+            <!-- Name -->
+            <div class="form-group">
+                <input [(ngModel)]="name" name="name" type="name" class="form-control" placeholder="Enter Name">
+            </div>
+            <!-- Email -->
+            <div class="form-group">
+                <input [(ngModel)]="email" name="email" type="email" class="form-control" placeholder="Enter Email">
+            </div>
+            <!-- Password -->
+            <div class="form-group">
+                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password">
+            </div>
+            <!-- Matter -->
+            <div class="form-group">
+                <textarea [(ngModel)]="confirm" name="confirm" class="form-control" rows="4" placeholder="Confirm Password"></textarea>
+            </div>
+            <div class="checkbox">
+                <label>
+      <input [(ngModel)]="terms" name="terms" type="checkbox"> Accept Terms &amp; Conditions
+    </label>
+            </div>
+            <!-- Button -->
+            <button type="submit" class="btn btn-block">Sign Up</button>
+        </form>
+        <div class="center or">OR</div>
+        <h3 class="center">Sign Up Using</h3>
+        <!-- Social media -->
+        <div class="social">
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="#" class="facebook"><i class="fa fa-facebook"></i> &nbsp; Login with Facebook</a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="twitter"><i class="fa fa-twitter"></i> &nbsp; Login with Twitter</a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="google-plus"><i class="fa fa-google-plus"></i> &nbsp; Login with Google Plus</a>
+                </div>
+            </div>
+        </div>
+        <flash-messages></flash-messages>
+    </div>
+</div>
