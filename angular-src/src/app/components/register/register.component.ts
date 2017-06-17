@@ -31,17 +31,19 @@ export class RegisterComponent implements OnInit {
       this.fMessage.show("WHAAT???", { cssClass: 'alert-danger', timeout: 3000 });
       return false;
     }
-    console.log(this.validate.validateEmail(user.email))
+
     if (!this.validate.validateEmail(user.email)) {
       this.fMessage.show("Not valid email", { cssClass: 'alert-danger', timeout: 3000 });
     } else {
-      this.authService.registerUser(user).subscribe((response) => {
+      this.authService.registerUser(user).subscribe(response => {
         console.log(response);
         if (!response.success) {
           this.fMessage.show(response.msg, { cssClass: 'alert-success', timeout: 3000 });
         } else {
           this.router.navigate(['/']);
         }
+      },error => {
+        this.fMessage.show(error, {cssClass: 'alert-danger', timeout: 3000})
       })
 
     }
