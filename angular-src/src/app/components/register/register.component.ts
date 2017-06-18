@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ValidateService, AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
@@ -9,6 +9,8 @@ import { FlashMessagesService } from 'angular2-flash-messages';
   styleUrls: ['./register.component.css']
 })
 export class RegisterComponent implements OnInit {
+
+  @ViewChild('fMessageElement') fMessageElement;
 
   name: String;
   username: String;
@@ -21,6 +23,7 @@ export class RegisterComponent implements OnInit {
   }
 
   onRegisterSubmit() {
+
     const user = {
       name: this.name,
       username: this.name,
@@ -38,14 +41,15 @@ export class RegisterComponent implements OnInit {
       this.authService.registerUser(user).subscribe(response => {
         console.log(response);
         if (!response.success) {
-          this.fMessage.show(response.msg, { cssClass: 'alert-success', timeout: 3000 });
+          if(this.fMessageElement.messages.length === 0){
+            this.fMessage.show(response.msg, { cssClass: 'alert-success', timeout: 3000 });
+          }
         } else {
           this.router.navigate(['/']);
         }
-      },error => {
-        this.fMessage.show(error, {cssClass: 'alert-danger', timeout: 3000})
+      }, error => {
+        this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })
       })
-
     }
   }
 

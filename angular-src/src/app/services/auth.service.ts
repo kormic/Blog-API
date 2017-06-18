@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import 'rxjs/add/operator/map';
+import { tokenNotExpired } from 'angular2-jwt';
 
 @Injectable()
 export class AuthService {
@@ -52,8 +53,12 @@ export class AuthService {
   }
 
   loadToken() {
-    const storedToken = localStorage.getItem("Id_token");
+    const storedToken = localStorage.getItem("id_token");
     this.authToken = storedToken;
+  }
+
+  isLoggedIn(): boolean {
+    return tokenNotExpired("id_token");
   }
 
   logoutUser() {
