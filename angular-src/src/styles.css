@@ -30,19 +30,21 @@
 .nb-register form textarea {
     box-shadow: none !important;
     padding: 6px 5px;
-    color: #fff;
+    /*color: #fff;
     border: 0px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-    background: transparent;
+    background: transparent;*/
     border-radius: 0px;
 }
 
-.nb-register form input:focus,
+
+/*.nb-register form input:focus,
 .nb-register form textarea:focus {
     background: rgba(255, 255, 255, 0.05);
-}
+}*/
 
-.nb-register form ::-webkit-input-placeholder {
+
+/*.nb-register form ::-webkit-input-placeholder {
     color: rgba(255, 255, 255, 0.5);
 }
 
@@ -52,7 +54,7 @@
 
 .nb-register form :-ms-input-placeholder {
     color: rgba(255, 255, 255, 0.5);
-}
+}*/
 
 .nb-register form .btn {
     border: 0px;
@@ -74,6 +76,7 @@
 .nb-register form .btn:hover {
     background: #fff;
     color: #666;
+    cursor: pointer;
 }
 
 .nb-register .social a {

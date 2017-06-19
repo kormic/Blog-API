@@ -5,24 +5,27 @@
         <form (submit)="onRegisterSubmit()">
             <!-- Name -->
             <div class="form-group">
+                <label for="name">Name</label>
                 <input [(ngModel)]="name" name="name" type="name" class="form-control" placeholder="Enter Name">
             </div>
             <!-- Email -->
             <div class="form-group">
+                <label for="name">Email</label>
                 <input [(ngModel)]="email" name="email" type="email" class="form-control" placeholder="Enter Email">
             </div>
             <!-- Password -->
             <div class="form-group">
-                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password">
+                <label for="name">Password</label>
+                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password" />
             </div>
             <!-- Matter -->
             <div class="form-group">
-                <textarea [(ngModel)]="confirm" name="confirm" class="form-control" rows="4" placeholder="Confirm Password"></textarea>
+                <input [(ngModel)]="confirmPassword" name="confirm" type="password" class="form-control" rows="4" placeholder="Confirm Password" />
             </div>
             <div class="checkbox">
                 <label>
-      <input [(ngModel)]="terms" name="terms" type="checkbox"> Accept Terms &amp; Conditions
-    </label>
+                    <input [(ngModel)]="terms" name="terms" type="checkbox"> Accept Terms &amp; Conditions
+                </label>
             </div>
             <!-- Button -->
             <button type="submit" class="btn btn-block">Sign Up</button>

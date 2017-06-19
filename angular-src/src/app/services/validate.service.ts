@@ -17,4 +17,8 @@ export class ValidateService {
     return re.test(email);
   }
 
+  validateSamePassword(password, confirmPassword) {
+    return password === confirmPassword;
+  }
+
 }

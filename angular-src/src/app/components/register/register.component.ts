@@ -16,6 +16,7 @@ export class RegisterComponent implements OnInit {
   username: String;
   email: string;
   password: String;
+  confirmPassword: String;
 
   constructor(private router: Router, private validate: ValidateService, private authService: AuthService, private fMessage: FlashMessagesService) { }
 
@@ -31,12 +32,23 @@ export class RegisterComponent implements OnInit {
       password: this.password
     }
     if (!this.validate.validateUserOnRegister(user)) {
-      this.fMessage.show("WHAAT???", { cssClass: 'alert-danger', timeout: 3000 });
+      if (this.fMessageElement.messages.length === 0) {
+        this.fMessage.show("Make sure you have filled out your name, email and password", { cssClass: 'alert-danger', timeout: 3000 });
+      }
       return false;
     }
 
     if (!this.validate.validateEmail(user.email)) {
-      this.fMessage.show("Not valid email", { cssClass: 'alert-danger', timeout: 3000 });
+      if (this.fMessageElement.messages.length === 0) {
+        this.fMessage.show("Not valid email", { cssClass: 'alert-danger', timeout: 3000 });
+      }
+      return false;
+    }
+
+    if (!this.validate.validateSamePassword(user.password, this.confirmPassword)) {
+      if (this.fMessageElement.messages.length === 0) {
+        this.fMessage.show("Please confirm your password", { cssClass: 'alert-danger', timeout: 3000 });
+      }
     } else {
       this.authService.registerUser(user).subscribe(response => {
         console.log(response);
