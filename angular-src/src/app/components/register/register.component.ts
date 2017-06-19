@@ -40,12 +40,12 @@ export class RegisterComponent implements OnInit {
     } else {
       this.authService.registerUser(user).subscribe(response => {
         console.log(response);
-        if (!response.success) {
-          if(this.fMessageElement.messages.length === 0){
-            this.fMessage.show(response.msg, { cssClass: 'alert-success', timeout: 3000 });
-          }
-        } else {
+        if (response.success) {
           this.router.navigate(['/']);
+        } else {
+          if (this.fMessageElement.messages.length === 0) {
+            this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
+          }
         }
       }, error => {
         this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })

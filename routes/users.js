@@ -19,15 +19,25 @@ router.post('/register', (req, res, next) => {
             res.json({ sucess: false, msg: err });
         } else {
             if (user === null) {
-                User.addUser(newUser, (err, user) => {
+                User.getUserByEmail(newUser.email, (err, user) => {
                     if (err) {
-                        res.json({ success: false, msg: "Failed to register user" });
+                        res.json({ success: false, msg: err });
                     } else {
-                        res.json({ success: true, msg: "User registered" });
+                        if (user === null) {
+                            User.addUser(newUser, (err, user) => {
+                                if (err) {
+                                    res.json({ success: false, msg: "Failed to register user" });
+                                } else {
+                                    res.json({ success: true, msg: "User registered" });
+                                }
+                            })
+                        } else {
+                            res.json({ success: false, msg: "This email already exists" });
+                        }
                     }
                 })
-            }else {
-                res.json({success: false, msg: "This username already exists"});
+            } else {
+                res.json({ success: false, msg: "This username already exists" });
             }
         }
     })
@@ -55,7 +65,9 @@ router.post('/authenticate', (req, res, next) => {
                     expiresIn: 604800 //1 week
                 });
                 res.json({
-                    success: true, token: 'JWT ' + token, user: {
+                    success: true,
+                    token: 'JWT ' + token,
+                    user: {
                         id: user._id,
                         name: user.name,
                         username: user.username,
