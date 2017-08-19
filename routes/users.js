@@ -8,10 +8,16 @@ const config = require('../config/database');
 //Register
 router.post('/register', (req, res, next) => {
     let newUser = new User({
-        name: req.body.name,
+        first_name: req.body.first_name,
+        last_name: req.body.last_name,
         email: req.body.email,
         username: req.body.username,
-        password: req.body.password
+        password: req.body.password,
+        address: req.body.address,
+        mobile: req.body.mobile,
+        registration_date: Date.now(),
+        posts: [],
+        favourites: []
     })
 
     User.getUserByUsername(newUser.name, (err, user) => {
@@ -26,6 +32,7 @@ router.post('/register', (req, res, next) => {
                         if (user === null) {
                             User.addUser(newUser, (err, user) => {
                                 if (err) {
+                                    console.log(err);
                                     res.json({ success: false, msg: "Failed to register user" });
                                 } else {
                                     res.json({ success: true, msg: "User registered" });

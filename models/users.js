@@ -4,8 +4,13 @@ const config = require('../config/database');
 
 //User Schema
 const UserSchema = mongoose.Schema({
-    name: {
-        type: String
+    first_name: {
+        type: String,
+        required: true
+    },
+    last_name: {
+        type: String,
+        required: true
     },
     email: {
         type: String,
@@ -18,6 +23,21 @@ const UserSchema = mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    address: {
+        type: String
+    },
+    mobile: {
+        type: Number
+    },
+    registration_date: {
+        type: Date
+    },
+    posts: {
+        type: [Number]
+    },
+    favourites: {
+        type: [Number]
     }
 });
 
