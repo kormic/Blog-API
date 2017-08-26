@@ -21,3 +21,6 @@
 .DS_Store
 Thumbs.db
 .directory
+
+//NPM log
+npm-debug.log
