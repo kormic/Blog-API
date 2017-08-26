@@ -4,19 +4,20 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const passport = require('passport');
 const mongoose = require('mongoose');
-const config = require('./config/database');
+// const config = require('./config/database');
+const config = require('config');
 
 //Connect to database
-mongoose.connect(config.database);
+mongoose.connect(config.dbHost);
 
 //On Connection
 mongoose.connection.on('connected', () => {
-    console.log('Connected to database ' + config.database);
+    console.log('Connected to database ' + config.dbHost);
 });
 
 //On Error
 mongoose.connection.on('error', () => {
-    console.log('Database error' + config.database);
+    console.log('Database error' + config.dbHost);
 });
 
 const app = express();
@@ -48,5 +49,5 @@ app.get('/', (req,res) => {
 
 
 app.listen(port, () => {
-    console.log('Server started on port 0' + port);
+    console.log('Server started on port: ' + port);
 })
