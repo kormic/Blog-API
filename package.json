@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "NODE_ENV=dev && node app"
+    "start": "export NODE_ENV=dev && node app"
   },
   "dependencies": {
     "express": "*",
