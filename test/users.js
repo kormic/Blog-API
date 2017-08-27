@@ -14,28 +14,61 @@ chai.use(chaiHttp);
 
 describe('Users routes', () => {
     beforeEach((done) => { //Before each test we empty the database
-        User.remove({}, (err) => { 
-           done();         
-        });     
+        User.remove({}, (err) => {
+            done();
+        });
     });
-  describe('/register user', () => {
-      it('it should register a user', (done) => {
-        let user = {
-            "name": "test",
-            "email": "test@test.com",
-            "username": "test username",
-            "password": "test pass"    
-        }
-        chai.request(server)
-            .post('/users/register')
-            .send(user)
-            .end((err, res) => {
-                res.should.have.status(200);
-                res.body.should.be.a('object')
-                res.body.should.have.property('success', true)
-                res.body.should.have.property('msg','User registered')
-              done();
+    describe('/register user', () => {
+        it('it should register a user', (done) => {
+            let user = {
+                "name": "test1",
+                "email": "test1@test.com",
+                "username": "test1 username",
+                "password": "test1 pass"
+            }
+            chai.request(server)
+                .post('/users/register')
+                .send(user)
+                .end((err, res) => {
+                    res.should.have.status(200);
+                    res.body.should.be.a('object')
+                    res.body.should.have.property('success', true)
+                    res.body.should.have.property('msg', 'User registered')
+                    done();
+                });
+        });
+    });
+    describe('/authenticate user', () => {
+        it('it should authenticate a user', (done) => {
+
+            let testUser = new User({
+                name: "test2",
+                email: "test2@test.com",
+                username: "test2 username",
+                password: "pass"
+            })
+
+            User.addUser(testUser, (err, usr) => {
+                chai.request(server)
+                    .post('/users/authenticate')
+                    .set('Content-Type', 'application/json')
+                    .send({
+                        "username": "test2 username",
+                        "password": "pass"
+                    })
+                    .end((err, res) => {
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('token'); // <-- TODO test the token?
+                        res.body["user"].should.be.a('object')
+                        res.body["user"].should.have.property("id", usr.id);
+                        res.body["user"].should.have.property("name", "test2");
+                        res.body["user"].should.have.property("email", "test2@test.com");
+                        res.body["user"].should.have.property("username", "test2 username");
+                        done();
+                    });
             });
-      });
-  });
+        });
+    });
 });

@@ -1,26 +1,27 @@
 {
-  "name": "komicgr",
-  "version": "1.0.0",
-  "description": "TechWebsite",
-  "main": "app.js",
-  "scripts": {
-    "test": "mocha",
-    "start": "export NODE_ENV=dev && node app"
-  },
-  "dependencies": {
-    "express": "*",
-    "mongoose": "*",
-    "bcryptjs": "*",
-    "cors": "*",
-    "jsonwebtoken": "*",
-    "body-parser": "*",
-    "passport": "*",
-    "passport-jwt": "*"
-  },
-  "author": "komic",
-  "license": "ISC",
-  "devDependencies": {
-    "chai": "^4.1.1",
-    "chai-http": "^3.0.0"
-  }
+    "name": "komicgr",
+    "version": "1.0.0",
+    "description": "TechWebsite",
+    "main": "app.js",
+    "scripts": {
+        "test": "mocha",
+        "start": "export NODE_ENV=dev && node app"
+    },
+    "dependencies": {
+        "bcryptjs": "*",
+        "body-parser": "*",
+        "config": "^1.26.2",
+        "cors": "*",
+        "express": "*",
+        "jsonwebtoken": "*",
+        "mongoose": "*",
+        "passport": "*",
+        "passport-jwt": "*"
+    },
+    "author": "komic",
+    "license": "ISC",
+    "devDependencies": {
+        "chai": "^4.1.1",
+        "chai-http": "^3.0.0"
+    }
 }
