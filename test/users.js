@@ -12,6 +12,25 @@ let should = chai.should();
 
 chai.use(chaiHttp);
 
+createTestUser = function() {
+    return new User({
+        name: "test2",
+        email: "test2@test.com",
+        username: "test2 username",
+        password: "pass"
+    })
+}
+
+createTestUserObject = function() {
+    let testUser = {
+        "name": "test1",
+        "email": "test1@test.com",
+        "username": "test1 username",
+        "password": "test1 pass"
+    };
+    return testUser;
+}
+
 describe('Users routes', () => {
     beforeEach((done) => { //Before each test we empty the database
         User.remove({}, (err) => {
@@ -20,12 +39,7 @@ describe('Users routes', () => {
     });
     describe('/register user', () => {
         it('it should register a user', (done) => {
-            let user = {
-                "name": "test1",
-                "email": "test1@test.com",
-                "username": "test1 username",
-                "password": "test1 pass"
-            }
+            let user = createTestUserObject();
             chai.request(server)
                 .post('/users/register')
                 .send(user)
@@ -41,14 +55,9 @@ describe('Users routes', () => {
     describe('/authenticate user', () => {
         it('it should authenticate a user', (done) => {
 
-            let testUser = new User({
-                name: "test2",
-                email: "test2@test.com",
-                username: "test2 username",
-                password: "pass"
-            })
+            let user = createTestUser();
 
-            User.addUser(testUser, (err, usr) => {
+            User.addUser(user, (err, usr) => {
                 chai.request(server)
                     .post('/users/authenticate')
                     .set('Content-Type', 'application/json')
@@ -72,16 +81,11 @@ describe('Users routes', () => {
         });
     });
     describe('/profile user', () => {
-        it('it get the user\'s profile', (done) => {
+        it('should get the user\'s profile', (done) => {
 
-            let testUser = new User({
-                name: "test2",
-                email: "test2@test.com",
-                username: "test2 username",
-                password: "pass"
-            })
+            let user = createTestUser();
 
-            User.addUser(testUser, (err, usr) => {
+            User.addUser(user, (err, usr) => {
                 chai.request(server)
                     .post('/users/authenticate')
                     .set('Content-Type', 'application/json')
@@ -110,3 +114,6 @@ describe('Users routes', () => {
         });
     });
 });
+
+
+//TODO: Add more test cases
