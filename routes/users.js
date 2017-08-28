@@ -8,17 +8,44 @@ const config = require('config');
 //Register
 router.post('/register', (req, res, next) => {
     let newUser = new User({
-        name: req.body.name,
+        first_name: req.body.first_name,
+        last_name: req.body.last_name,
         email: req.body.email,
         username: req.body.username,
-        password: req.body.password
+        password: req.body.password,
+        address: req.body.address,
+        mobile: req.body.mobile,
+        registration_date: Date.now(),
+        posts: [],
+        favourites: []
     })
 
-    User.addUser(newUser, (err, user) => {
+    User.getUserByUsername(newUser.name, (err, user) => {
         if (err) {
-            res.json({ success: false, msg: "Failed to register user" });
+            res.json({ sucess: false, msg: err });
         } else {
-            res.json({ success: true, msg: "User registered" });
+            if (user === null) {
+                User.getUserByEmail(newUser.email, (err, user) => {
+                    if (err) {
+                        res.json({ success: false, msg: err });
+                    } else {
+                        if (user === null) {
+                            User.addUser(newUser, (err, user) => {
+                                if (err) {
+                                    console.log(err);
+                                    res.json({ success: false, msg: "Failed to register user" });
+                                } else {
+                                    res.json({ success: true, msg: "User registered" });
+                                }
+                            })
+                        } else {
+                            res.json({ success: false, msg: "This email already exists" });
+                        }
+                    }
+                })
+            } else {
+                res.json({ success: false, msg: "This username already exists" });
+            }
         }
     })
 });
