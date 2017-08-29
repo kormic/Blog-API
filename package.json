@@ -4,7 +4,7 @@
     "description": "TechWebsite",
     "main": "app.js",
     "scripts": {
-        "test": "mocha",
+        "test": "mocha --recursive",
         "start": "export NODE_ENV=dev && node app"
     },
     "dependencies": {
