@@ -14,7 +14,8 @@ chai.use(chaiHttp);
 
 createTestUser = function() {
     return new User({
-        name: "test2",
+        first_name: "test2",
+        last_name: "test2 last",
         email: "test2@test.com",
         username: "test2 username",
         password: "pass"
@@ -23,7 +24,8 @@ createTestUser = function() {
 
 createTestUserObject = function() {
     let testUser = {
-        "name": "test1",
+        "first_name": "test1",
+        "last_name": "test1 last",
         "email": "test1@test.com",
         "username": "test1 username",
         "password": "test1 pass"
@@ -66,15 +68,15 @@ describe('Users routes', () => {
                         "password": "pass"
                     })
                     .end((err, res) => {
+                        console.log(res.body["user"]);
                         res.should.have.status(200);
                         res.body.should.be.a('object');
                         res.body.should.have.property('success', true);
                         res.body.should.have.property('token'); // <-- TODO test the token?
                         res.body["user"].should.be.a('object')
                         res.body["user"].should.have.property("id", usr.id);
-                        res.body["user"].should.have.property("name", "test2");
-                        res.body["user"].should.have.property("email", "test2@test.com");
                         res.body["user"].should.have.property("username", "test2 username");
+                        res.body["user"].should.have.property("email", "test2@test.com");
                         done();
                     });
             });
@@ -103,7 +105,7 @@ describe('Users routes', () => {
                                 res.body.should.be.a('object');
                                 res.body["user"].should.be.a('object')
                                 res.body["user"].should.have.property("_id", usr.id);
-                                res.body["user"].should.have.property("name", "test2");
+                                res.body["user"].should.have.property("first_name", "test2");
                                 res.body["user"].should.have.property("email", "test2@test.com");
                                 res.body["user"].should.have.property("username", "test2 username");
                                 res.body["user"].should.have.property("password", usr.password);
