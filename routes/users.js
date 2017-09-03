@@ -18,7 +18,7 @@ router.post('/register', (req, res, next) => {
         registration_date: Date.now(),
         posts: [],
         favourites: []
-    })
+    });
 
     User.getUserByUsername(newUser.name, (err, user) => {
         if (err) {

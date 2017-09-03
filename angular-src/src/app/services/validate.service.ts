@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
+import { User } from "../model/user";
 
 @Injectable()
 export class ValidateService {
 
   constructor() { }
 
-  validateUserOnRegister(user) {
-    if (user.name == undefined || user.email == undefined || user.password == undefined) {
+  validateUserOnRegister(user: User) {
+    console.log(user.last_name === undefined)
+    if (user.first_name === undefined || user.last_name === undefined || user.email === undefined || user.password === undefined) {
       return false;
     }
     return true;

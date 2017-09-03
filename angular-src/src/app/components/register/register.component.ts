@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ValidateService, AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
+import { User } from '../../model/index';
 
 @Component({
   selector: 'app-register',
@@ -12,11 +13,11 @@ export class RegisterComponent implements OnInit {
 
   @ViewChild('fMessageElement') fMessageElement;
 
-  name: String;
-  username: String;
+  name: string;
+  username: string;
   email: string;
-  password: String;
-  confirmPassword: String;
+  password: string;
+  confirmPassword: string;
 
   constructor(private router: Router, private validate: ValidateService, private authService: AuthService, private fMessage: FlashMessagesService) { }
 
@@ -25,15 +26,18 @@ export class RegisterComponent implements OnInit {
 
   onRegisterSubmit() {
 
-    const user = {
-      name: this.name,
-      username: this.name,
-      email: this.email,
-      password: this.password
-    }
+    // const user = {
+    //   name: this.name,
+    //   username: this.name,
+    //   email: this.email,
+    //   password: this.password
+    // }
+
+    const user = new User(this.name,undefined,this.email,this.name,this.password,'',1);
+
     if (!this.validate.validateUserOnRegister(user)) {
       if (this.fMessageElement.messages.length === 0) {
-        this.fMessage.show("Make sure you have filled out your name, email and password", { cssClass: 'alert-danger', timeout: 3000 });
+        this.fMessage.show("Make sure you have filled out your name, lastname, email and password", { cssClass: 'alert-danger', timeout: 3000 });
       }
       return false;
     }
