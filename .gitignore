@@ -9,6 +9,7 @@
 *.launch
 .settings/
 *.sublime-workspace
+angular-src/.idea
 
 # IDE - VSCode
 .vscode/*
