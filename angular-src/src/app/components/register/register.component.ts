@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ValidateService, AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { User } from '../../model/index';
+import {NgForm} from "@angular/forms";
 
 @Component({
   selector: 'app-register',
@@ -27,8 +28,7 @@ export class RegisterComponent implements OnInit {
   ngOnInit() {
   }
 
-  onRegisterSubmit() {
-
+  onRegisterSubmit(form: NgForm) {
     const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.mobile);
 
     if (!this.validate.validateUserOnRegister(user)) {
