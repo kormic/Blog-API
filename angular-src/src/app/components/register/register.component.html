@@ -3,24 +3,44 @@
     <div class="nb-register">
         <h3 class="center">Please fill out the form with your info</h3>
         <form (submit)="onRegisterSubmit()">
-            <!-- Name -->
+            <!-- First Name -->
             <div class="form-group">
-                <label for="name">Name</label>
-                <input [(ngModel)]="name" name="name" type="name" class="form-control" placeholder="Enter Name">
+                <label for="firstNameInput">First Name</label>
+                <input [(ngModel)]="first_name" name="firstNameInput" type="text" class="form-control" placeholder="Enter Your First Name">
             </div>
+          <!-- Last Name -->
+          <div class="form-group">
+            <label for="lastNameInput">Last Name</label>
+            <input [(ngModel)]="last_name" name="lastNameInput" type="text" class="form-control" placeholder="Enter Your Last Name">
+          </div>
+          <!-- User Name -->
+          <div class="form-group">
+            <label for="usernameInput">User Name</label>
+            <input [(ngModel)]="username" name="usernameInput" type="text" class="form-control" placeholder="Enter a User Name">
+          </div>
             <!-- Email -->
             <div class="form-group">
-                <label for="name">Email</label>
-                <input [(ngModel)]="email" name="email" type="email" class="form-control" placeholder="Enter Email">
+                <label for="emailInput">Email</label>
+                <input [(ngModel)]="email" name="emailInput" type="email" class="form-control" placeholder="Enter Email">
             </div>
+          <!-- Address -->
+          <div class="form-group">
+            <label for="addressInput">Address</label>
+            <input [(ngModel)]="address" name="addressInput" type="text" class="form-control" placeholder="Enter an address">
+          </div>
+          <!-- Mobile Phone -->
+          <div class="form-group">
+            <label for="mobilePhoneInput">Mobile Phone</label>
+            <input [(ngModel)]="mobilePhone" name="mobilePhoneInput" type="tel" class="form-control" placeholder="Enter a mobile phone number">
+          </div>
             <!-- Password -->
             <div class="form-group">
-                <label for="name">Password</label>
-                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password" />
+                <label for="passwordInput">Password</label>
+                <input [(ngModel)]="password" name="passwordInput" type="password" class="form-control" placeholder="Enter Password" />
             </div>
             <!-- Matter -->
             <div class="form-group">
-                <input [(ngModel)]="confirmPassword" name="confirm" type="password" class="form-control" rows="4" placeholder="Confirm Password" />
+                <input [(ngModel)]="confirmPassword" name="confirmInput" type="password" class="form-control" rows="4" placeholder="Confirm Password" />
             </div>
             <div class="checkbox">
                 <label>

@@ -13,9 +13,12 @@ export class RegisterComponent implements OnInit {
 
   @ViewChild('fMessageElement') fMessageElement;
 
-  name: string;
+  first_name: string;
+  last_name: string;
   username: string;
   email: string;
+  address: string;
+  mobile: number;
   password: string;
   confirmPassword: string;
 
@@ -26,14 +29,7 @@ export class RegisterComponent implements OnInit {
 
   onRegisterSubmit() {
 
-    // const user = {
-    //   name: this.name,
-    //   username: this.name,
-    //   email: this.email,
-    //   password: this.password
-    // }
-
-    const user = new User(this.name,undefined,this.email,this.name,this.password,'',1);
+    const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.mobile);
 
     if (!this.validate.validateUserOnRegister(user)) {
       if (this.fMessageElement.messages.length === 0) {
