@@ -7,7 +7,6 @@ export class ValidateService {
   constructor() { }
 
   validateUserOnRegister(user: User) {
-    console.log(user.last_name === undefined)
     if (user.first_name === undefined || user.last_name === undefined || user.email === undefined || user.password === undefined) {
       return false;
     }
