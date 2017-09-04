@@ -2,33 +2,53 @@
     <!-- Registration Form -->
     <div class="nb-register">
         <h3 class="center">Please fill out the form with your info</h3>
-        <form (submit)="onRegisterSubmit()">
-            <!-- Name -->
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input [(ngModel)]="name" name="name" type="name" class="form-control" placeholder="Enter Name">
+        <form #registerForm="ngForm" (ngSubmit)="onRegisterSubmit(registerForm)">
+            <!-- First Name -->
+            <div class="form-group" [ngClass]="{'has-danger':!fNameModel.valid && fNameModel.touched,'has-success':fNameModel.valid}">
+                <label for="firstNameInput">First Name</label>
+                <input #fNameModel="ngModel" [(ngModel)]="first_name" name="firstNameInput" type="text" class="form-control" placeholder="Enter Your First Name" required>
             </div>
+          <!-- Last Name -->
+          <div class="form-group" [ngClass]="{'has-danger':!lNameModel.valid && lNameModel.touched,'has-success':lNameModel.valid}">
+            <label for="lastNameInput">Last Name</label>
+            <input #lNameModel="ngModel" [(ngModel)]="last_name" name="lastNameInput" type="text" class="form-control" placeholder="Enter Your Last Name" required>
+          </div>
+          <!-- User Name -->
+          <div class="form-group" [ngClass]="{'has-danger':!usernameModel.valid && usernameModel.touched,'has-success':usernameModel.valid}">
+            <label for="usernameInput">User Name</label>
+            <input #usernameModel="ngModel" [(ngModel)]="username" name="usernameInput" type="text" class="form-control" placeholder="Enter a User Name" required>
+          </div>
             <!-- Email -->
-            <div class="form-group">
-                <label for="name">Email</label>
-                <input [(ngModel)]="email" name="email" type="email" class="form-control" placeholder="Enter Email">
+            <div class="form-group" [ngClass]="{'has-danger':!emailModel.valid && emailModel.touched,'has-success':emailModel.valid}">
+                <label for="emailInput">Email</label>
+                <input #emailModel="ngModel" [(ngModel)]="email" name="emailInput" type="email" class="form-control" placeholder="Enter Email" email>
             </div>
+          <!-- Address -->
+          <div class="form-group" [ngClass]="{'has-warning':(address === undefined || address === '') && addressModel.touched,'has-success': address !== undefined || address !== ''}">
+            <label for="addressInput">Address</label>
+            <input #addressModel="ngModel" [(ngModel)]="address" name="addressInput" type="text" class="form-control" placeholder="Enter an address">
+          </div>
+          <!-- Mobile Phone -->
+          <div class="form-group" [ngClass]="{'has-warning':(mobilePhone === undefined || mobilePhone === '') && mobileModel.touched, 'has-success': mobilePhone !== '' || mobilePhone !== undefined}">
+            <label for="mobilePhoneInput">Mobile Phone</label>
+            <input #mobileModel="ngModel" [(ngModel)]="mobilePhone" name="mobilePhoneInput" type="tel" class="form-control" placeholder="Enter a mobile phone number">
+          </div>
             <!-- Password -->
-            <div class="form-group">
-                <label for="name">Password</label>
-                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password" />
+            <div class="form-group" [ngClass]="{'has-danger':!passwordModel.valid && passwordModel.touched, 'has-success': passwordModel.valid}">
+                <label for="passwordInput">Password</label>
+                <input #passwordModel="ngModel" [(ngModel)]="password" name="passwordInput" type="password" class="form-control" placeholder="Enter Password" required minlength="8"/>
             </div>
             <!-- Matter -->
-            <div class="form-group">
-                <input [(ngModel)]="confirmPassword" name="confirm" type="password" class="form-control" rows="4" placeholder="Confirm Password" />
+            <div class="form-group" [ngClass]="{'has-danger':(!confirmPasswordModel.valid || (password !== confirmPassword)) && confirmPasswordModel.touched,'has-success': (confirmPasswordModel.valid && (password === confirmPassword))}">
+                <input #confirmPasswordModel="ngModel" [(ngModel)]="confirmPassword" name="confirmInput" type="password" class="form-control" rows="4" placeholder="Confirm Password" required/>
             </div>
-            <div class="checkbox">
-                <label>
-                    <input [(ngModel)]="terms" name="terms" type="checkbox"> Accept Terms &amp; Conditions
+            <div class="form-check text-center" [ngClass]="{'has-danger':!termsModel.valid, 'has-success': termsModel.valid}">
+                <label class="form-check-label">
+                    <input #termsModel="ngModel" class="form-check-input" [(ngModel)]="terms" name="terms" type="checkbox" required> Accept Terms &amp; Conditions
                 </label>
             </div>
             <!-- Button -->
-            <button type="submit" class="btn btn-block">Sign Up</button>
+            <button type="submit" class="btn btn-block" [disabled]="!registerForm.valid">Sign Up</button>
         </form>
         <div class="center or">OR</div>
         <h3 class="center">Sign Up Using</h3>
