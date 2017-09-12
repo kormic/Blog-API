@@ -68,7 +68,6 @@ describe('Users routes', () => {
                         "password": "pass"
                     })
                     .end((err, res) => {
-                        console.log(res.body["user"]);
                         res.should.have.status(200);
                         res.body.should.be.a('object');
                         res.body.should.have.property('success', true);
