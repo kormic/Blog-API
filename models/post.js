@@ -42,3 +42,7 @@ module.exports.addPost = function(newPost, callback) {
 module.exports.getPosts = function(callback) {
     Post.find({}, callback);
 }
+
+module.exports.getPostsByUserId = function(userId, callback) {
+    Post.find({user_id:userId}, callback);
+}
