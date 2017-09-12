@@ -1,7 +1,6 @@
 //During the test the env variable is set to test
 process.env.NODE_ENV = 'test';
 
-let mongoose = require("mongoose");
 let User = require("../../models/users");
 let expect = require('chai').expect;
 
@@ -27,14 +26,14 @@ describe('Model User', () => {
     it('should get user by id', (done) => {
         let user = createTestUser();
 
-        user.save(user, (err, storedUser) => {
-            User.getUserById(storedUser._id, (err, retrievedUser) => {
-                expect(storedUser._id).to.deep.equal(retrievedUser._id);
+        User.addUser(user, (err, storedUser) => {
+            User.getUserById(storedUser.id, (err, retrievedUser) => {
+                expect(storedUser.id).to.equal(retrievedUser.id);
                 done();
             });
-        })
-    })
-})
+        });
+    });
+});
 
 // module.exports.getUserByUsername = function(username, callback){
 //     const query = {username: username};
