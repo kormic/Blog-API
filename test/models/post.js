@@ -82,4 +82,12 @@ describe('Model Post', () => {
             })
         });
     })
+
+    it('should get a post by its id', () => {
+        let testPost = createTestPost();
+
+        Post.getPostById(testPost.id, (err, storedPost) => {
+            expect(storedPost.id).to.equal(testPost.id);
+        })
+    })
 });

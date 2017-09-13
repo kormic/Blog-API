@@ -46,3 +46,7 @@ module.exports.getPosts = function(callback) {
 module.exports.getPostsByUserId = function(userId, callback) {
     Post.find({user_id:userId}, callback);
 }
+
+module.exports.getPostById = function(postId, callback) {
+    Post.find({id:postId},callback);
+}
