@@ -14,6 +14,7 @@ chai.use(chaiHttp);
 
 createTestUser = function() {
     return new User({
+        role: 'human',
         first_name: "test2",
         last_name: "test2 last",
         email: "test2@test.com",
@@ -24,6 +25,7 @@ createTestUser = function() {
 
 createTestUserObject = function() {
     let testUser = {
+        role: 'human',
         "first_name": "test1",
         "last_name": "test1 last",
         "email": "test1@test.com",

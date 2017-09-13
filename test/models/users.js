@@ -6,6 +6,7 @@ let expect = require('chai').expect;
 
 createTestUser = function() {
         return new User({
+            role:'human',
             name: "test2",
             email: "test2@test.com",
             username: "test2 username",
@@ -29,6 +30,7 @@ describe('Model User', () => {
         User.addUser(user, (err, storedUser) => {
             User.getUserById(storedUser.id, (err, retrievedUser) => {
                 expect(storedUser.id).to.equal(retrievedUser.id);
+                expect(storedUser.role).to.equal('human');
                 done();
             });
         });

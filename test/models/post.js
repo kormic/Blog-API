@@ -35,6 +35,7 @@ createAnotherTestPost = function() {
 
 createTestUser = function() {
     return new User({
+        role: 'human',
         name: "test2",
         email: "test2@test.com",
         username: "test2 username",
