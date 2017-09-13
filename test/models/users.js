@@ -33,6 +33,17 @@ describe('Model User', () => {
             });
         });
     });
+
+    it('should get user by username', (done) => {
+        let user = createTestUser();
+
+        User.addUser(user, (err, storedUser) => {
+            User.getUserByUsername(storedUser.username, (err, retrievedUser) => {
+                expect(storedUser.id).to.equal(retrievedUser.id);
+                done();
+            });
+        });
+    });
 });
 
 // module.exports.getUserByUsername = function(username, callback){
