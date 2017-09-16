@@ -4,6 +4,10 @@ const config = require('config');
 
 //User Schema
 const UserSchema = mongoose.Schema({
+    role: {
+        type: String,
+        required: true
+    },
     first_name: {
         type: String,
         required: true

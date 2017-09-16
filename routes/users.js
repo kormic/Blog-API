@@ -8,6 +8,7 @@ const config = require('config');
 //Register
 router.post('/register', (req, res, next) => {
     let newUser = new User({
+        role: 'human',
         first_name: req.body.first_name,
         last_name: req.body.last_name,
         email: req.body.email,
