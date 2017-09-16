@@ -20,8 +20,8 @@ mongoose.connection.on('error', () => {
 });
 
 const app = express();
-const users = require('./routes/users');
-const posts = require('./routes/posts');
+const users = require('./src/routes/users');
+const posts = require('./src/routes/posts');
 
 const port = 3000;
 
