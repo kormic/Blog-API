@@ -2,7 +2,7 @@
   "name": "komicgr",
   "version": "1.0.0",
   "description": "TechWebsite",
-  "main": "dist/app.js",
+  "main": "app.js",
   "scripts": {
     "test": "mocha  src/test --recursive",
     "start": "export NODE_ENV=dev && node app"
