@@ -1,3 +1,4 @@
+import { passportStrategy } from './config/passport';
 import * as express from 'express';
 import * as path from 'path';
 import * as bodyParser from 'body-parser';
@@ -44,6 +45,7 @@ class App {
         this.app.use(bodyParser.json());
         this.app.use(passport.initialize());
         this.app.use(passport.session());
+        passportStrategy(passport);
         this.app.use('/users', Users);
         this.app.use('/posts', Posts);
     }
