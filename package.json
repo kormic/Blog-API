@@ -22,10 +22,11 @@
     "author": "komic",
     "license": "ISC",
     "devDependencies": {
-        "@types/mongoose": "^4.7.21",
-        "@types/node": "^8.0.28",
         "@types/chai": "^4.0.4",
         "@types/chai-http": "^3.0.3",
+        "@types/mongoose": "^4.7.21",
+        "@types/node": "^8.0.28",
+        "@types/passport-jwt": "^2.0.24",
         "chai": "^4.1.1",
         "chai-http": "^3.0.0"
     }
