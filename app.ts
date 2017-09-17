@@ -62,4 +62,4 @@ class App {
     }
 }
 
-export default new App().app;
+export = new App().app;
