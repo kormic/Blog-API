@@ -1,19 +1,23 @@
 //During the test the env variable is set to test
 process.env.NODE_ENV = 'test';
 
-let mongoose = require("mongoose");
-let User = require("../../models/users");
+import * as mongoose from 'mongoose';
+import { UserModel, UserClass, IUser } from "../../models/users";
 
 //Require the dev-dependencies
-let chai = require('chai');
-let chaiHttp = require('chai-http');
-let server = require('../../../app');
+import * as chai from "chai";
+import chaiHttp = require("chai-http");
+
+// let server = require('../../../app');
+import App = require("../../../app");
 let should = chai.should();
+
+let server = App.default.app;
 
 chai.use(chaiHttp);
 
-createTestUser = function() {
-    return new User({
+function createTestUser(): IUser {
+    return new UserModel({
         role: 'human',
         first_name: "test2",
         last_name: "test2 last",
@@ -23,7 +27,7 @@ createTestUser = function() {
     })
 }
 
-createTestUserObject = function() {
+function createTestUserObject() {
     let testUser = {
         role: 'human',
         "first_name": "test1",
@@ -37,7 +41,7 @@ createTestUserObject = function() {
 
 describe('Users routes', () => {
     beforeEach((done) => { //Before each test we empty the database
-        User.remove({}, (err) => {
+        UserModel.remove({}, (err) => {
             done();
         });
     });
@@ -59,15 +63,18 @@ describe('Users routes', () => {
     describe('/authenticate user', () => {
         it('it should authenticate a user', (done) => {
 
-            let user = createTestUser();
+            let testUser = createTestUser();
+            let unsalted_pass = testUser.password;
 
-            User.addUser(user, (err, usr) => {
+            //When adding the testUser in the DB, his/her password is being salted
+
+            UserClass.addUser(testUser, (err, storedUser) => {
                 chai.request(server)
                     .post('/users/authenticate')
                     .set('Content-Type', 'application/json')
                     .send({
-                        "username": "test2 username",
-                        "password": "pass"
+                        "username": testUser.username,
+                        "password": unsalted_pass
                     })
                     .end((err, res) => {
                         res.should.have.status(200);
@@ -75,9 +82,9 @@ describe('Users routes', () => {
                         res.body.should.have.property('success', true);
                         res.body.should.have.property('token'); // <-- TODO test the token?
                         res.body["user"].should.be.a('object')
-                        res.body["user"].should.have.property("id", usr.id);
-                        res.body["user"].should.have.property("username", "test2 username");
-                        res.body["user"].should.have.property("email", "test2@test.com");
+                        res.body["user"].should.have.property("id", testUser.id);
+                        res.body["user"].should.have.property("username", testUser.username);
+                        res.body["user"].should.have.property("email", testUser.email);
                         done();
                     });
             });
@@ -86,15 +93,18 @@ describe('Users routes', () => {
     describe('/profile user', () => {
         it('should get the user\'s profile', (done) => {
 
-            let user = createTestUser();
+            let testUser = createTestUser();
+            let unsalted_pass = testUser.password;
+            
+            //When adding the testUser in the DB, his/her password is being salted
 
-            User.addUser(user, (err, usr) => {
+            UserClass.addUser(testUser, (err, usr) => {
                 chai.request(server)
                     .post('/users/authenticate')
                     .set('Content-Type', 'application/json')
                     .send({
-                        "username": "test2 username",
-                        "password": "pass"
+                        "username": testUser.username,
+                        "password": unsalted_pass
                     })
                     .end((err, res) => {
                         chai.request(server)
@@ -106,10 +116,10 @@ describe('Users routes', () => {
                                 res.body.should.be.a('object');
                                 res.body["user"].should.be.a('object')
                                 res.body["user"].should.have.property("_id", usr.id);
-                                res.body["user"].should.have.property("first_name", "test2");
-                                res.body["user"].should.have.property("email", "test2@test.com");
-                                res.body["user"].should.have.property("username", "test2 username");
-                                res.body["user"].should.have.property("password", usr.password);
+                                res.body["user"].should.have.property("first_name", testUser.first_name);
+                                res.body["user"].should.have.property("email", testUser.email);
+                                res.body["user"].should.have.property("username", testUser.username);
+                                res.body["user"].should.have.property("password", testUser.password);
                                 done();
                             });
                     });
@@ -117,6 +127,3 @@ describe('Users routes', () => {
         });
     });
 });
-
-
-//TODO: Add more test cases

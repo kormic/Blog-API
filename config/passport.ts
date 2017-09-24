@@ -1,16 +1,17 @@
 import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-jwt';
 import { UserClass } from '../src/models/users';
-import * as config from 'config';
+import config = require('config');
 
-export function passportStrategy(passport){
+function passportStrategy(passport){
     let extractJwt = ExtractJwt;
     let options: StrategyOptions = {
-        jwtFromRequest: extractJwt.fromAuthHeaderAsBearerToken(),
+        jwtFromRequest: extractJwt.fromAuthHeaderWithScheme('jwt'),
         secretOrKey: config.secret
     };
     
     passport.use(new JwtStrategy(options, (jwt_payload, done) => {
-        UserClass.getUserById(jwt_payload._doc._id, (err,user) => {
+        UserClass.getUserById(jwt_payload._id, (err,user) => {
+            
             if(err){
                 return done(err, false);
             }
@@ -22,3 +23,5 @@ export function passportStrategy(passport){
         });
     }));
 }
+
+export = passportStrategy;

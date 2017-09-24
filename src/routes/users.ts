@@ -2,7 +2,7 @@ import * as express from 'express';
 import { UserModel, UserClass } from '../models/users';
 import * as passport from 'passport';
 import * as jwt from 'jsonwebtoken';
-import * as config from 'config';
+import config = require('config');
 
 let router = express.Router();
 
@@ -34,7 +34,6 @@ router.post('/register', (req, res, next) => {
                         if (user === null) {
                             UserClass.addUser(newUser, (err, user) => {
                                 if (err) {
-                                    console.log(err);
                                     res.json({ success: false, msg: "Failed to register user" });
                                 } else {
                                     res.json({ success: true, msg: "User registered" });
@@ -69,7 +68,7 @@ router.post('/authenticate', (req, res, next) => {
                 throw err;
             }
             if (isMatch) {
-                const token = jwt.sign(user, config.secret, {
+                const token = jwt.sign(user.toObject(), config.secret, {
                     expiresIn: 604800 //1 week
                 });
                 res.json({

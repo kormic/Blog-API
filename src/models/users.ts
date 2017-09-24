@@ -44,7 +44,7 @@ const UserSchema:Schema = new Schema({
     }
 });
 
-interface IUser extends Document {
+export interface IUser extends Document {
     role: string,
     first_name: string,
     last_name: string,

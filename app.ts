@@ -1,4 +1,4 @@
-import { passportStrategy } from './config/passport';
+import passportStrategy = require('./config/passport');
 import * as express from 'express';
 import * as path from 'path';
 import * as bodyParser from 'body-parser';
@@ -54,7 +54,6 @@ class App {
     private routes(): void {
 
         this.app.get('/', (req, res) => {
-            console.log('HERE1');
             res.send('Invalid Endpoint');
         });
 
@@ -64,4 +63,4 @@ class App {
     }
 }
 
-export default new App().app;
+export default new App();
