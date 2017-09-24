@@ -4,7 +4,7 @@
     "description": "TechWebsite",
     "main": "app.js",
     "scripts": {
-        "test": "mocha  src/test --recursive",
+        "test": "tsc src/test/**/*.ts && mocha src/test --recursive",
         "start": "export NODE_ENV=dev && tsc && node app"
     },
     "dependencies": {
@@ -24,6 +24,7 @@
     "devDependencies": {
         "@types/chai": "^4.0.4",
         "@types/chai-http": "^3.0.3",
+        "@types/mocha": "^2.2.43",
         "@types/mongoose": "^4.7.21",
         "@types/node": "^8.0.28",
         "@types/passport-jwt": "^2.0.24",
