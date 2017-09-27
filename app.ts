@@ -27,7 +27,10 @@ class App {
     //Connect to DB
     connect() {
 
-        mongoose.connect(config.dbHost);
+        mongoose.connect(config.dbHost, {
+            useMongoClient: true,
+            promiseLibrary: global.Promise
+        });
 
         mongoose.connection.on('connected', () => {
             console.log("Connected to Database " + config.dbHost);
