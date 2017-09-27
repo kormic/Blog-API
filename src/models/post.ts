@@ -34,7 +34,7 @@ const PostSchema:Schema = new Schema({
     }
 });
 
-interface IPost extends Document {
+export interface IPost extends Document {
     user_id: Schema.Types.ObjectId,
     date: Date,
     title: string,
@@ -47,19 +47,22 @@ interface IPost extends Document {
 
 export const PostModel:Model<IPost> = model<IPost>('Post', PostSchema);
 
+export class PostClass {
 
-export function addPost(newPost, callback) {
-    newPost.save(callback);
-};
+    static addPost(newPost, callback) {
+        newPost.save(callback);
+    };
+    
+    static getPosts(callback) {
+        PostModel.find({}, callback);
+    };
+    
+    static getPostsByUserId(userId, callback) {
+        PostModel.find({user_id:userId}, callback);
+    };
+    
+    static getPostById(postId, callback) {
+        PostModel.find({id:postId},callback);
+    };
 
-export function getPosts(callback) {
-    PostModel.find({}, callback);
-};
-
-export function getPostsByUserId(userId, callback) {
-    PostModel.find({user_id:userId}, callback);
-};
-
-export function getPostById(postId, callback) {
-    PostModel.find({id:postId},callback);
-};
+}

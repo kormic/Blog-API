@@ -1,5 +1,5 @@
 import * as express from 'express';
-import {addPost, getPosts, PostModel} from '../models/post';
+import { PostModel, PostClass } from '../models/post';
 import { ObjectId } from 'mongodb';
 
 let router = express.Router();
@@ -17,7 +17,7 @@ router.post('/add', (req, res, next) => {
         category: []
     });
 
-    addPost(newPost, (err, posts) => {
+    PostClass.addPost(newPost, (err, posts) => {
         if (err) {
             console.log(err);
             res.json({ success: false, msg: "Failed to add post" });
@@ -28,7 +28,7 @@ router.post('/add', (req, res, next) => {
 })
 
 router.get('/', (req, res, next) => {
-    getPosts((err, posts) => {
+    PostClass.getPosts((err, posts) => {
         res.json({posts: posts});
     })
 })
