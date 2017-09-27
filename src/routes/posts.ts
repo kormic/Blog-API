@@ -1,12 +1,13 @@
-const express = require('express');
-const router = express.Router();
-const Post = require('../models/post');
-const {ObjectId} = require('mongodb');
+import * as express from 'express';
+import { PostModel, PostClass } from '../models/post';
+import { ObjectId } from 'mongodb';
+
+let router = express.Router();
 
 router.post('/add', (req, res, next) => {
 
-    const newPost = new Post({
-        user_id: ObjectId("59ad7615a1c3832c3a15fae9"),
+    const newPost = new PostModel({
+        user_id: new ObjectId("59ad7615a1c3832c3a15fae9"),
         date: new Date(),
         title: 'Demo Title',
         short_body: 'A short...',
@@ -16,7 +17,7 @@ router.post('/add', (req, res, next) => {
         category: []
     });
 
-    Post.addPost(newPost, (err, posts) => {
+    PostClass.addPost(newPost, (err, posts) => {
         if (err) {
             console.log(err);
             res.json({ success: false, msg: "Failed to add post" });
@@ -27,9 +28,9 @@ router.post('/add', (req, res, next) => {
 })
 
 router.get('/', (req, res, next) => {
-    Post.find({}, (err, posts) => {
+    PostClass.getPosts((err, posts) => {
         res.json({posts: posts});
     })
 })
 
-module.exports = router;
+export = router;

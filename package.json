@@ -4,23 +4,30 @@
     "description": "TechWebsite",
     "main": "app.js",
     "scripts": {
-        "test": "mocha  src/test --recursive",
-        "start": "export NODE_ENV=dev && node app"
+        "test": "tsc src/test/**/*.ts && mocha src/test --recursive",
+        "start": "export NODE_ENV=dev && tsc && node app"
     },
     "dependencies": {
-        "bcryptjs": "*",
-        "body-parser": "*",
+        "bcryptjs": "2.4.3",
+        "body-parser": "1.18.1",
         "config": "^1.26.2",
-        "cors": "*",
-        "express": "*",
-        "jsonwebtoken": "*",
-        "mongoose": "*",
-        "passport": "*",
-        "passport-jwt": "*"
+        "cors": "2.8.4",
+        "express": "4.15.4",
+        "jsonwebtoken": "8.0.1",
+        "mongodb": "^2.2.31",
+        "mongoose": "4.11.11",
+        "passport": "0.4.0",
+        "passport-jwt": "3.0.0"
     },
     "author": "komic",
     "license": "ISC",
     "devDependencies": {
+        "@types/chai": "^4.0.4",
+        "@types/chai-http": "^3.0.3",
+        "@types/mocha": "^2.2.43",
+        "@types/mongoose": "^4.7.21",
+        "@types/node": "^8.0.28",
+        "@types/passport-jwt": "^2.0.24",
         "chai": "^4.1.1",
         "chai-http": "^3.0.0"
     }

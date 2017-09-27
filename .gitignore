@@ -1,6 +1,12 @@
 # dependencies
 /node_modules
 
+# Generated JS
+**/*.js
+**/*.map
+/src/**/*.js
+/src/**/*.map
+
 # IDEs and editors
 /.idea
 .project

@@ -1,13 +1,14 @@
-const express = require('express');
-const router = express.Router();
-const User = require('../models/users');
-const passport = require('passport');
-const jwt = require('jsonwebtoken');
-const config = require('config');
+import * as express from 'express';
+import { UserModel, UserClass } from '../models/users';
+import * as passport from 'passport';
+import * as jwt from 'jsonwebtoken';
+import config = require('config');
+
+let router = express.Router();
 
 //Register
 router.post('/register', (req, res, next) => {
-    let newUser = new User({
+    let newUser = new UserModel({
         role: 'human',
         first_name: req.body.first_name,
         last_name: req.body.last_name,
@@ -21,19 +22,18 @@ router.post('/register', (req, res, next) => {
         favourites: []
     });
 
-    User.getUserByUsername(newUser.name, (err, user) => {
+    UserClass.getUserByUsername(newUser.first_name, (err, user) => {
         if (err) {
             res.json({ sucess: false, msg: err });
         } else {
             if (user === null) {
-                User.getUserByEmail(newUser.email, (err, user) => {
+                UserClass.getUserByEmail(newUser.email, (err, user) => {
                     if (err) {
                         res.json({ success: false, msg: err });
                     } else {
                         if (user === null) {
-                            User.addUser(newUser, (err, user) => {
+                            UserClass.addUser(newUser, (err, user) => {
                                 if (err) {
-                                    console.log(err);
                                     res.json({ success: false, msg: "Failed to register user" });
                                 } else {
                                     res.json({ success: true, msg: "User registered" });
@@ -56,19 +56,19 @@ router.post('/authenticate', (req, res, next) => {
     const username = req.body.username;
     const password = req.body.password;
 
-    User.getUserByUsername(username, (err, user) => {
+    UserClass.getUserByUsername(username, (err, user) => {
         if (err) {
             throw err;
         }
         if (!user) {
             return res.json({ success: false, msg: 'User not found' });
         }
-        User.comparePassword(password, user.password, (err, isMatch) => {
+        UserClass.comparePassword(password, user.password, (err, isMatch) => {
             if (err) {
                 throw err;
             }
             if (isMatch) {
-                const token = jwt.sign(user, config.secret, {
+                const token = jwt.sign(user.toObject(), config.secret, {
                     expiresIn: 604800 //1 week
                 });
                 res.json({
@@ -93,4 +93,4 @@ router.get('/profile', passport.authenticate('jwt', { session: false }), (req, r
     res.json({ user: req.user });
 });
 
-module.exports = router;
+export = router;
