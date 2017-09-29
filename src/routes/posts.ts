@@ -19,7 +19,6 @@ router.post('/add', (req, res, next) => {
 
     PostClass.addPost(newPost, (err, posts) => {
         if (err) {
-            console.log(err);
             res.json({ success: false, msg: "Failed to add post" });
         } else {
             res.json({ success: true, msg: "Post added" });

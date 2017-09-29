@@ -70,7 +70,6 @@ describe('Model Post', () => {
         let user = createTestUser();
 
         UserClass.addUser(user, (err, storedUser) => {
-            console.log(err);
             post1.user_id = storedUser.id;
             post2.user_id = storedUser.id;
 
