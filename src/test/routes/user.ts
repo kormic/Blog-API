@@ -27,7 +27,7 @@ function createTestUser(): IUser {
     })
 }
 
-function createTestUserObject() {
+function createTestUserObject(): Object {
     let testUser = {
         role: 'human',
         "first_name": "test1",
