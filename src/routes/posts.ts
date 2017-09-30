@@ -1,5 +1,5 @@
 import * as express from 'express';
-import { PostModel, PostClass } from '../models/post';
+import { IPost, PostClass, PostModel } from '../models/post';
 import { ObjectId } from 'mongodb';
 
 let router = express.Router();
@@ -7,21 +7,21 @@ let router = express.Router();
 router.post('/add', (req, res, next) => {
 
     const newPost = new PostModel({
-        user_id: new ObjectId("59ad7615a1c3832c3a15fae9"),
-        date: new Date(),
-        title: 'Demo Title',
-        short_body: 'A short...',
-        body: 'A short description of the body',
+        user_id: req.body['user_id'],
+        date: new Date(req.body['date']),
+        title: req.body['title'],
+        short_body: req.body['short_body'],
+        body: req.body['body'],
         likes: 0,
         tags: [],
         category: []
     });
 
-    PostClass.addPost(newPost, (err, posts) => {
+    PostClass.addPost(newPost, (err, post:IPost) => {
         if (err) {
             res.json({ success: false, msg: "Failed to add post" });
         } else {
-            res.json({ success: true, msg: "Post added" });
+            res.json({ success: true, postID: post._id, msg: "Post added" });
         }
     })
 })
