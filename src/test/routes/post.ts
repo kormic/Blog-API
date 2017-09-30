@@ -41,13 +41,15 @@ function createAnotherTestPost(): IPost {
 }
 
 function createTestPostObject(): Object {
+
+    let dummyUserID = new ObjectId("59ad7615a1c3832c3a15fae1")
+
     let testPost = {
-        role: 'human',
-        "first_name": "test1",
-        "last_name": "test1 last",
-        "email": "test1@test.com",
-        "username": "test1 username",
-        "password": "test1 pass"
+        user_id: dummyUserID,
+        date: new Date(),
+        title: "Test Post Title",
+        short_body: "Test Short Body",
+        body: "Test Body"
     };
     return testPost;
 }
@@ -61,6 +63,7 @@ describe('Post routes', () => {
 
     it('should add a demo post', (done) => {
         let testPostObject = createTestPostObject();
+        
         chai.request(server)
             .post('/posts/add')
             .send(testPostObject)
@@ -68,10 +71,22 @@ describe('Post routes', () => {
                 res.should.have.status(200);
                 res.body.should.be.a('object');
                 res.body.should.have.property('success', true);
-                res.body.should.have.property('msg', 'Post added')
-                done();
-            })
-    })
+                res.body.should.have.property('msg', 'Post added');
+                PostClass.getPosts((err, posts:IPost[]) => {
+                    posts.should.have.lengthOf(1);
+                    posts[0].user_id.toString().should.equal(testPostObject['user_id'].toString());
+                    posts[0].title.should.equal(testPostObject['title']);
+                    posts[0].body.should.equal(testPostObject['body']);
+                    posts[0].short_body.should.equal(testPostObject['short_body']);
+                    new Date(posts[0].date).should.deep.equal(new Date(testPostObject['date']));
+                    res.body.should.have.property('postID', posts[0]._id.toString());
+                    posts[0].should.have.property('likes', 0);
+                    posts[0].should.have.property('tags').and.deep.equal([]);
+                    posts[0].should.have.property('category').and.deep.equal([]);
+                    done();
+                });
+            });
+    });
 
     it('should get all posts', (done) => {
         let testPost = createTestPost();
