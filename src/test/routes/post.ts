@@ -54,6 +54,19 @@ function createTestPostObject(): Object {
     return testPost;
 }
 
+function createTestPostObjectWithMissingField(): Object {
+    
+        let dummyUserID = new ObjectId("59ad7615a1c3832c3a15fa11")
+    
+        let testPost = {
+            user_id: dummyUserID,
+            date: new Date(),
+            short_body: "Test Short Body",
+            body: "Test Body"
+        };
+        return testPost;
+    }
+
 describe('Post routes', () => {
     beforeEach((done) => {
         PostModel.remove({}, () => {
@@ -85,6 +98,21 @@ describe('Post routes', () => {
                     posts[0].should.have.property('category').and.deep.equal([]);
                     done();
                 });
+            });
+    });
+
+    it('should return success false if a required field is missing', (done) => {
+        let testObjectWithMissingFields = createTestPostObjectWithMissingField();
+        
+        chai.request(server)
+            .post('/posts/add')
+            .send(testObjectWithMissingFields)
+            .end((err, res) => {
+                res.should.have.status(200);
+                res.body.should.be.a('object');
+                res.body.should.have.property('success', false);
+                res.body.should.have.property('msg', 'Failed to add post');
+                done();
             });
     });
 
