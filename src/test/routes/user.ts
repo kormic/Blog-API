@@ -30,7 +30,6 @@ function createTestUser(): IUser {
 
 function createTestUserObject(): Object {
     let testUser = {
-        role: Role.Human,
         "first_name": "test1",
         "last_name": "test1 last",
         "email": "test1@test.com",
