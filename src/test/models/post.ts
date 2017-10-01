@@ -1,11 +1,12 @@
 // //During the test the env variable is set to test
+import { Role } from '../../shared/Role';
 process.env.NODE_ENV = 'test';
 
 // const {ObjectId} = require('mongodb');
 import { ObjectId } from 'mongodb';
 import { UserModel, UserClass, IUser } from "../../models/users";
 import { PostModel, PostClass, IPost } from '../../models/post';
-import * as chai from "chai";
+import * as chai from 'chai';
 let expect = chai.expect;
 
 function createTestPost(): IPost {
@@ -36,7 +37,7 @@ function createAnotherTestPost() {
 
 function createTestUser(): IUser {
     return new UserModel({
-        role: 'human',
+        role: Role.Human,
         first_name: "test2 first",
         last_name: "test2 last",
         email: "test2@test.com",
@@ -70,6 +71,7 @@ describe('Model Post', () => {
         let user = createTestUser();
 
         UserClass.addUser(user, (err, storedUser) => {
+
             post1.user_id = storedUser.id;
             post2.user_id = storedUser.id;
 
