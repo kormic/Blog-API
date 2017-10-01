@@ -1,3 +1,4 @@
+import { Role } from '../shared/Role';
 import { Document, model, Model, Schema } from 'mongoose';
 const bcrypt = require('bcryptjs');
 
@@ -5,6 +6,7 @@ const bcrypt = require('bcryptjs');
 const UserSchema:Schema = new Schema({
     role: {
         type: String,
+        enum:[Role.Human, Role.SuperHuman, Role.God],
         required: true
     },
     first_name: {
@@ -45,7 +47,7 @@ const UserSchema:Schema = new Schema({
 });
 
 export interface IUser extends Document {
-    role: string,
+    role: Role,
     first_name: string,
     last_name: string,
     email: string,
@@ -68,17 +70,17 @@ export class UserClass {
         UserModel.findById(id, callback);
     };
 
-    static getUserByUsername = function(username, callback) {
+    static getUserByUsername = function(username: string, callback) {
         const query = { username: username };
         UserModel.findOne(query, callback);
     };
 
-    static getUserByEmail = function(email, callback) {
+    static getUserByEmail = function(email: string, callback) {
         const query = { email: email };
         UserModel.findOne(query, callback);
     };
 
-    static addUser = function(newUser, callback) {
+    static addUser = function(newUser: IUser, callback) {
         bcrypt.genSalt(10, (err, salt) => {
             bcrypt.hash(newUser.password, salt, (err, hash) => {
                 if (err) throw err;
@@ -88,7 +90,7 @@ export class UserClass {
         });
     };
 
-    static comparePassword = function(candidatePassword, hash, callback) {
+    static comparePassword = function(candidatePassword: string, hash: string, callback) {
         bcrypt.compare(candidatePassword, hash, (err, isMatch) => {
             if (err) {
                 throw err;

@@ -1,15 +1,14 @@
 // //During the test the env variable is set to test
 process.env.NODE_ENV = 'test';
 
-// let User = require("../../models/users");
+import { Role } from '../../shared/Role';
 import { UserModel, UserClass, IUser }  from "../../models/users";
-// let expect = require('chai').expect;
 import * as chai from "chai";
 let expect = chai.expect;
 
 function createTestUser(): IUser {
         return new UserModel({
-            role:'human',
+            role: Role.Human,
             first_name: "test2 first",
             last_name: "test2 last",
             email: "test2@test.com",
@@ -28,9 +27,9 @@ describe('Model User GET', () => {
     it('should get user by id', (done) => {
         let user = createTestUser();
         UserClass.addUser(user, (err, storedUser) => {
-            UserClass.getUserById(storedUser.id, (err, retrievedUser) => {
+            UserClass.getUserById(storedUser.id, (err, retrievedUser:IUser) => {
                 expect(storedUser.id).to.equal(retrievedUser.id);
-                expect(storedUser.role).to.equal('human');
+                expect(storedUser.role).to.equal(retrievedUser.role);
                 done();
             });
         });

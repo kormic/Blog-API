@@ -1,15 +1,16 @@
 //During the test the env variable is set to test
+import { Role } from '../../shared/Role';
 process.env.NODE_ENV = 'test';
 
 import * as mongoose from 'mongoose';
 import { UserModel, UserClass, IUser } from "../../models/users";
 
 //Require the dev-dependencies
-import * as chai from "chai";
-import chaiHttp = require("chai-http");
+import * as chai from 'chai';
+import chaiHttp = require('chai-http');
 
 // let server = require('../../../app');
-import App = require("../../../app");
+import App = require('../../../app');
 let should = chai.should();
 
 let server = App.default.app;
@@ -18,7 +19,7 @@ chai.use(chaiHttp);
 
 function createTestUser(): IUser {
     return new UserModel({
-        role: 'human',
+        role: Role.Human,
         first_name: "test2",
         last_name: "test2 last",
         email: "test2@test.com",
@@ -29,7 +30,7 @@ function createTestUser(): IUser {
 
 function createTestUserObject(): Object {
     let testUser = {
-        role: 'human',
+        role: Role.Human,
         "first_name": "test1",
         "last_name": "test1 last",
         "email": "test1@test.com",
