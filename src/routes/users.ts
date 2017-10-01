@@ -1,3 +1,4 @@
+import { Role } from '../shared/Role';
 import * as express from 'express';
 import { UserModel, UserClass } from '../models/users';
 import * as passport from 'passport';
@@ -9,7 +10,7 @@ let router = express.Router();
 //Register
 router.post('/register', (req, res, next) => {
     let newUser = new UserModel({
-        role: req.body.role,
+        role: Role.Human,
         first_name: req.body.first_name,
         last_name: req.body.last_name,
         email: req.body.email,
