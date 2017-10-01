@@ -16,7 +16,7 @@ router.post('/add', (req, res, next) => {
         tags: [],
         category: []
     });
-
+    
     PostClass.addPost(newPost, (err, post:IPost) => {
         if (err) {
             res.json({ success: false, msg: "Failed to add post" });
