@@ -2,6 +2,10 @@ nav {
     background-color: rgba(47, 79, 79, 0.95);
 }
 
+.nav-link {
+    font-weight: bold;
+}
+
 .nav-link:hover {
     color: #FFF!important;
     cursor: pointer;
@@ -9,4 +13,36 @@ nav {
 
 ul>li.active>a {
     color: white;
+    border-bottom: 2px solid rgb(66, 67, 66);
+}
+
+.jumbotron {
+    position: relative;
+    background-color: darkslategray;
+    color: white;
+    min-height: 400px;
+}
+
+.back {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+canvas {
+    display: block;
+    vertical-align: bottom;
+}
+
+
+/* ---- particles.js container ---- */
+
+#particles-js {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
 }
