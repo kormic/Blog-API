@@ -164,3 +164,7 @@ a:active,
 a:focus {
     outline: 0;
 }
+
+.jumbotron {
+    margin-bottom: 0!important;
+}
