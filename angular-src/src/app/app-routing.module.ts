@@ -1,7 +1,6 @@
-import { ProfileComponent } from './components/profile/profile.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { HomeComponent, RegisterComponent, NavbarComponent, LoginComponent } from './components/index';
+import { HomeComponent, RegisterComponent, NavbarComponent, LoginComponent, ProfileComponent } from './components/index';
 
 const routes: Routes = [
   {
