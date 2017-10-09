@@ -1,3 +1,4 @@
+import { User } from '../model';
 import { Injectable } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import 'rxjs/add/operator/map';
@@ -7,12 +8,15 @@ import { tokenNotExpired } from 'angular2-jwt';
 export class AuthService {
 
   authToken: any;
-  user: any;
+  user: User;
   headers: Headers;
 
   constructor(private http: Http) {
     this.headers = new Headers();
     this.headers.append('Content-Type', 'application/json');
+    if(this.isLoggedIn && localStorage.getItem('user')) {
+      this.user = User.toModel(JSON.parse(localStorage.getItem('user')));
+    }
   }
 
   registerUser(user) {
@@ -31,40 +35,23 @@ export class AuthService {
       .map(res => res.json());
   }
 
-  getProfile(credentials) {
-    let headers = new Headers();
-
-    this.loadToken();
-    headers.append("Authorization", this.authToken);
-    let body = {
-      username: credentials.username,
-      password: credentials.password
-    }
-
-    return this.http.get("http://localhost:3000/users/profile", { headers: headers })
-      .map(res => res.json());
-  }
-
   storeToken(token: string, user: {}) {
     localStorage.setItem("id_token", token);
     this.authToken = token;
-    localStorage.setItem("user", JSON.stringify(user));
-    this.user = user;
+    localStorage.setItem('user', JSON.stringify(user));
+    this.user = User.toModel(user);
   }
 
-  loadToken() {
-    const storedToken = localStorage.getItem("id_token");
-    this.authToken = storedToken;
-  }
 
   isLoggedIn(): boolean {
-    return tokenNotExpired("id_token");
+    return tokenNotExpired('id_token');
   }
 
   logoutUser() {
     this.authToken = null;
     this.user = null;
-    localStorage.clear();
+    localStorage.removeItem('user');
+    localStorage.removeItem('id_token');
   }
 
 }
