@@ -1,0 +1,43 @@
+<div *ngIf="profile" class="row justify-content-center marginTopMinus160px">
+    <div class="col-8 ml-auto mr-auto col-md-8 profile-card">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
+                    <img src="assets/images/profile.jpg" alt="Profile Photo">
+                    <div class="col-12">
+                        <button class="btn btn-block btn-info custom-btn-info"><i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
+                    </div>
+                </div>
+                <div class="col-10 ml-auto mr-auto col-md-9">
+                    <div class="row">
+                        <div class="col-12 username-profession-wrapper">
+                            I'm <span class="username">{{profile.username}}</span>
+                            <div class="profession">SOFTWARE DEVELOPER</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="row details">
+                                <div class="col-12 col-md-3 label">Name</div>
+                                <div class="col-12 col-md-9 info">{{profile.first_name}} {{profile.last_name}}</div>
+
+                                <div class="col-12 col-md-3 label">Address</div>
+                                <div class="col-12 col-md-9 info">{{profile.address}}</div>
+
+                                <div class="col-12 col-md-3 label">Phone</div>
+                                <div class="col-12 col-md-9 info">{{profile.mobile}}</div>
+
+                                <div class="col-12 col-md-3 label">Email</div>
+                                <div class="col-12 col-md-9 info">{{profile.email}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 profile-card-socials">
+            <i class="fa fa-facebook-square"></i>
+            <i class="fa fa-twitter-square"></i>
+            <i class="fa fa-linkedin-square"></i>
+            <i class="fa fa-github-square"></i>
+        </div>
+    </div>
+</div>

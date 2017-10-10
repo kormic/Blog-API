@@ -13,7 +13,9 @@ import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
 
 import { ValidateService } from './services//validate.service';
+import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/auth.service';
+import { ProfileComponent } from './components/profile/profile.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +23,8 @@ import { AuthService } from './services/auth.service';
     NavbarComponent,
     HomeComponent,
     RegisterComponent,
-    LoginComponent
+    LoginComponent,
+    ProfileComponent
   ],
   imports: [
     BrowserModule,
@@ -31,7 +34,7 @@ import { AuthService } from './services/auth.service';
     BrowserAnimationsModule,
     FlashMessagesModule
   ],
-  providers: [ValidateService, AuthService],
+  providers: [ValidateService, HttpParentService, AuthService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

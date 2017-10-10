@@ -1,10 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
-.navbar-light .navbar-brand, .navbar-light .navbar-nav .nav-link {
-  color: darkgray;
+
+.navbar-light .navbar-brand,
+.navbar-light .navbar-nav .nav-link {
+    color: darkgray;
 }
 
 .navbar-light .navbar-brand:hover {
-  color: #FFFFFF;
+    color: #FFFFFF;
 }
 
 * {
@@ -18,7 +20,7 @@
     padding: 20px 25px;
     border-radius: 2px;
     box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.05);
-    border:1px solid darkgray;
+    border: 1px solid darkgray;
     font-size: 1.3rem;
 }
 
@@ -148,6 +150,21 @@
 
 /**********/
 
+
 /*input.ng-invalid.ng-touched {*/
-  /*border: 1px solid darkred;*/
+
+
+/*border: 1px solid darkred;*/
+
+
 /*}*/
+
+a:hover,
+a:active,
+a:focus {
+    outline: 0;
+}
+
+.jumbotron {
+    margin-bottom: 0!important;
+}

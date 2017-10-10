@@ -24,9 +24,9 @@ export class HomeComponent implements OnInit {
   states: string[] = ['normal','normal','normal','normal'];
 
   constructor() {
-    particlesJS.load('particles-js', '../assets/particles.json', () => {
-      console.log("Particles loaded!");
-    })
+    // particlesJS.load('particles-js', '../assets/particles.json', () => {
+    //   console.log("Particles loaded!");
+    // })
   }
 
   ngOnInit() {

@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,900');
+.marginTopMinus160px {
+    margin-top: -160px;
+}
+
+.profile-card {
+    background-color: #FFF;
+    padding: 40px 0px 0px 0px;
+    position: relative;
+    box-shadow: 0px 0px 45px 0px;
+}
+
+.username-profession-wrapper {
+    text-align: right;
+}
+
+.username {
+    text-transform: capitalize;
+    font-family: 'Roboto', 'sans-serif';
+    font-weight: bold;
+    font-size: 1.7rem;
+}
+
+.profession {
+    display: block;
+    font-size: 0.65rem;
+    font-style: italic;
+    border-bottom: 1px solid black;
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 30px;
+}
+
+.profile-header-wrapper {
+    position: relative;
+    height: 250px;
+}
+
+.details {
+    margin-top: 10px;
+}
+
+.details>.label {
+    text-transform: uppercase;
+    font-family: 'Roboto', 'sans-serif';
+    font-weight: bold;
+}
+
+.details>.info {
+    font-family: 'Roboto', 'sans-serif';
+    font-weight: lighter;
+}
+
+.profile-img-wrapper {}
+
+.profile-img-wrapper img {
+    width: 100%;
+    border-radius: 50%;
+    border: 1px solid rgb(66, 67, 66);
+    margin-bottom: 15px;
+}
+
+.custom-btn-info {
+    padding: 5px;
+    font-family: 'Roboto', 'sans-serif';
+    font-weight: lighter;
+}
+
+.custom-btn-info:hover {
+    cursor: pointer;
+}
+
+.profile-card-socials {
+    margin-top: 15px;
+    height: 40px;
+    background-color: rgb(66, 67, 66);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-card-socials>i {
+    color: whitesmoke;
+    font-size: 1.4rem;
+    margin-right: 5px;
+}
+
+.profile-card-socials>i:last-child {
+    margin-right: 0px;
+}
+
+.profile-card-socials>i:hover {
+    cursor: pointer
+}
+
+@media only screen and (max-width: 768px) {
+    .username-profession-wrapper {
+        text-align: center;
+    }
+    .profile-img-wrapper {
+        margin-bottom: 10px;
+    }
+}

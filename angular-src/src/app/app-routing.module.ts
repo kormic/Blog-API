@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { HomeComponent, RegisterComponent, NavbarComponent, LoginComponent } from './components/index';
+import { HomeComponent, RegisterComponent, NavbarComponent, LoginComponent, ProfileComponent } from './components/index';
 
 const routes: Routes = [
   {
@@ -16,6 +16,11 @@ const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
+    children: []
+  },
+  {
+    path: 'profile',
+    component: ProfileComponent,
     children: []
   }
 ];
