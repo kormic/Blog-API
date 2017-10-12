@@ -15,7 +15,7 @@ footer {
 
 .display-flex {
     display: flex;
-    align-content: space-between;
+    align-content: space-evenly;
     align-items: center;
 }
 
@@ -41,6 +41,24 @@ footer {
     margin-right: 5px;
 }
 
+.display-flex-center {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Roboto', 'sans-serif';
+    font-weight: lighter;
+    color: whitesmoke;   
+    font-size: 1.2rem; 
+}
+
+.footer-social-links {
+    font-size: 1.4rem;
+}
+
+.footer-social-links>i:last-child {
+    margin-right: 5px;
+}
+
 .poweredBy {
     font-family: 'Roboto', 'sans-serif';
     font-weight: bold;
@@ -51,4 +69,8 @@ footer {
 .framework-logo-wrapper img {
     max-height: 3rem;
     padding: 3px;
+}
+
+.footer-link:hover {
+    cursor: pointer;
 }
