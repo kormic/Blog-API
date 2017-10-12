@@ -18,6 +18,7 @@ export class RegisterComponent implements OnInit {
   last_name: string;
   username: string;
   email: string;
+  job_desc: string;
   address: string;
   mobile: number;
   password: string;
@@ -29,7 +30,7 @@ export class RegisterComponent implements OnInit {
   }
 
   onRegisterSubmit(form: NgForm) {
-    const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.mobile);
+    const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile);
 
     if (!this.validate.validateUserOnRegister(user)) {
       if (this.fMessageElement.messages.length === 0) {
