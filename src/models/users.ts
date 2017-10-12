@@ -29,6 +29,9 @@ const UserSchema:Schema = new Schema({
         type: String,
         required: true
     },
+    job_desc: {
+        type: String
+    },
     address: {
         type: String
     },
@@ -53,6 +56,7 @@ export interface IUser extends Document {
     email: string,
     username: string,
     password: string,
+    job_desc: string,
     address: string,
     mobile: number,
     registration_date: Date,
