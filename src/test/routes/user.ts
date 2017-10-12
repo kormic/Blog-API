@@ -39,6 +39,18 @@ function createTestUserObject(): Object {
     return testUser;
 }
 
+function createTestUserObjectWithJobDescription(): Object {
+    let testUser = {
+        "first_name": "test1",
+        "last_name": "test1 last",
+        "email": "test1@test.com",
+        "username": "test1 username",
+        "password": "test1 pass",
+        "job_desc": "Software Developer"
+    };
+    return testUser;
+}
+
 describe('Users routes', () => {
     beforeEach((done) => { //Before each test we empty the database
         UserModel.remove({}, (err) => {
@@ -57,6 +69,18 @@ describe('Users routes', () => {
                     res.body.should.have.property('success', true)
                     res.body.should.have.property('msg', 'User registered')
                     done();
+                });
+        });
+        it('it should register a user and set job description if a job description was sent', (done) => {
+            let user = createTestUserObjectWithJobDescription();
+            chai.request(server)
+                .post('/users/register')
+                .send(user)
+                .end((err, res) => {
+                    UserModel.find({username: user['username']},(error, retrievedUsers) => {
+                        retrievedUsers[0].job_desc.should.equal(user["job_desc"]);
+                        done()
+                    })
                 });
         });
     });

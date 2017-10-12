@@ -16,6 +16,7 @@ router.post('/register', (req, res, next) => {
         email: req.body.email,
         username: req.body.username,
         password: req.body.password,
+        job_desc: req.body.job_desc,
         address: req.body.address,
         mobile: req.body.mobile,
         registration_date: Date.now(),
