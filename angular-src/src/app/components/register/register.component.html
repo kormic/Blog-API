@@ -23,6 +23,11 @@
                 <label for="emailInput">Email</label>
                 <input #emailModel="ngModel" [(ngModel)]="email" name="emailInput" type="email" class="form-control" placeholder="Enter Email" email>
             </div>
+            <!-- Job Description -->
+            <div class="form-group" [ngClass]="{'has-warning':!jobdescModel.valid && jobdescModel.touched,'has-success':jobdescModel.valid}">
+                <label for="jobDescInput">Job Description</label>
+                <input #jobdescModel="ngModel" [(ngModel)]="job_desc" name="jobDescInput" type="text" class="form-control" placeholder="Enter Job Description">
+            </div>
             <!-- Address -->
             <div class="form-group" [ngClass]="{'has-warning':(address === undefined || address === '') && addressModel.touched,'has-success': address !== undefined || address !== ''}">
                 <label for="addressInput">Address</label>
