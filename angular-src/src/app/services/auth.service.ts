@@ -1,3 +1,4 @@
+import { ServerInfo } from '../shared/serverInfo';
 import { User } from '../model';
 import { Injectable } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
@@ -20,7 +21,7 @@ export class AuthService {
   }
 
   registerUser(user) {
-    return this.http.post("http://localhost:3000/users/register", user, { headers: this.headers })
+    return this.http.post(ServerInfo.url + "users/register", user, { headers: this.headers })
       .map(res => res.json());
   }
 
@@ -31,7 +32,7 @@ export class AuthService {
       password: credentials.password
     }
 
-    return this.http.post("http://localhost:3000/users/authenticate", body, { headers: this.headers })
+    return this.http.post(ServerInfo.url +"users/authenticate", body, { headers: this.headers })
       .map(res => res.json());
   }
 

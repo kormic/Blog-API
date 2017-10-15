@@ -27,7 +27,7 @@ export class ProfileHttpService {
         password: this.authService.user.password
       }
   
-      return this.httpParent.getRequest("http://localhost:3000/users/profile", headers ).map(res => res.json());
+      return this.httpParent.getRequest("users/profile", headers ).map(res => res.json());
     }else {
       return new BehaviorSubject(null);
     }
