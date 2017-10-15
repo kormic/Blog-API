@@ -34,7 +34,7 @@
                 <input #addressModel="ngModel" [(ngModel)]="address" name="addressInput" type="text" class="form-control" placeholder="Enter an address">
             </div>
             <!-- Mobile Phone -->
-            <div class="form-group" [ngClass]="{'has-warning':(mobilePhone === undefined || mobilePhone === '') && mobileModel.touched, 'has-success': mobilePhone !== '' || mobilePhone !== undefined}">
+            <div class="form-group" [ngClass]="{'has-warning':(mobile === undefined) && mobileModel.touched, 'has-success': mobile !== undefined}">
                 <label for="mobilePhoneInput">Mobile Phone</label>
                 <input #mobileModel="ngModel" [(ngModel)]="mobile" name="mobilePhoneInput" type="tel" class="form-control" placeholder="Enter a mobile phone number">
             </div>
@@ -49,7 +49,7 @@
             </div>
             <div class="form-check text-center" [ngClass]="{'has-danger':!termsModel.valid, 'has-success': termsModel.valid}">
                 <label class="form-check-label">
-                    <input #termsModel="ngModel" class="form-check-input" [(ngModel)]="terms" name="terms" type="checkbox" required> Accept Terms &amp; Conditions
+                    <input #termsModel="ngModel" class="form-check-input" [(ngModel)]="terms" name="termsInput" type="checkbox" required> Accept Terms &amp; Conditions
                 </label>
             </div>
             <!-- Button -->

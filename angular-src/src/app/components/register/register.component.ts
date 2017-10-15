@@ -23,7 +23,8 @@ export class RegisterComponent implements OnInit {
   mobile: number;
   password: string;
   confirmPassword: string;
-
+  terms: boolean;
+  
   constructor(private router: Router, private validate: ValidateService, private authService: AuthService, private fMessage: FlashMessagesService) { }
 
   ngOnInit() {
@@ -52,7 +53,6 @@ export class RegisterComponent implements OnInit {
       }
     } else {
       this.authService.registerUser(user).subscribe(response => {
-        console.log(response);
         if (response.success) {
           this.router.navigate(['/']);
         } else {
