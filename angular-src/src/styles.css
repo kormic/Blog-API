@@ -159,8 +159,16 @@
 
 /*}*/
 
-bodu {
+nav {
+    font-size: 18px;
+}
+
+body {
     font-size: 20px;
+}
+
+footer {
+    font-size: 14px;
 }
 
 a:hover,
@@ -171,4 +179,13 @@ a:focus {
 
 .jumbotron {
     margin-bottom: 0!important;
+}
+
+@media only screen and (max-width: 796px) {
+    nav {
+        font-size: 16px;
+    }
+    body {
+        font-size: 16px;
+    }
 }
