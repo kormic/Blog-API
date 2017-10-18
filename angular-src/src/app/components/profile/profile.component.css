@@ -18,7 +18,7 @@
     text-transform: capitalize;
     font-family: 'Roboto', 'sans-serif';
     font-weight: bold;
-    font-size: 1.7rem;
+    font-size: 1.6rem;
 }
 
 .profession {
@@ -39,6 +39,7 @@
 
 .details {
     margin-top: 10px;
+    font-size: 1.1rem;
 }
 
 .details>.label {

@@ -20,7 +20,18 @@ ul>li.active>a {
     position: relative;
     background-color: darkslategray;
     color: white;
-    min-height: 400px;
+    min-height: 370px;
+}
+
+.jumbotron-main-text {
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.jumbotron-lead-text {
+    font-size: 1.15rem;
+    font-weight: 300;
 }
 
 .back {
@@ -45,4 +56,16 @@ canvas {
     bottom: 0;
     left: 0;
     right: 0;
+}
+
+@media only screen and (max-width: 796px) {
+    .jumbotron {
+        min-height: 280px;
+    }
+    .jumbotron-main-text {
+        font-size: 3rem;
+    }
+    .jumbotron-lead {
+        font-size: 0.9rem;
+    }
 }
