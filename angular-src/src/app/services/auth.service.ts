@@ -21,7 +21,7 @@ export class AuthService {
   }
 
   registerUser(user) {
-    if(isDevMode){
+    if(isDevMode()){
       return this.http.post("http://localhost:3000/users/register", user, { headers: this.headers })
       .map(res => res.json());
     } else {
@@ -37,7 +37,7 @@ export class AuthService {
       password: credentials.password
     }
 
-    if(isDevMode){
+    if(isDevMode()){
       return this.http.post("http://localhost:3000/users/authenticate", body, { headers: this.headers })
       .map(res => res.json());
     } else {
