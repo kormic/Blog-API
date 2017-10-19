@@ -9,7 +9,7 @@ export class HttpParentService {
   constructor(private http: Http) { }
 
   getRequest(url: string, headers?: Headers) {
-    if(isDevMode){
+    if(isDevMode()){
       return this.http.get("http://localhost:3000/" + url, { headers: headers });      
     } else {
       return this.http.get(ServerInfo.url + url, { headers: headers });      
