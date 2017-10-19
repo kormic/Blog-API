@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, isDevMode } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import 'rxjs/add/operator/map';
 import { ServerInfo } from '../../shared/serverInfo';
@@ -9,7 +9,11 @@ export class HttpParentService {
   constructor(private http: Http) { }
 
   getRequest(url: string, headers?: Headers) {
-    return this.http.get(ServerInfo.url + url, { headers: headers });
+    if(isDevMode){
+      return this.http.get("http://localhost:3000/" + url, { headers: headers });      
+    } else {
+      return this.http.get(ServerInfo.url + url, { headers: headers });      
+    }
   }
 
   getToken(): string | null {

@@ -1,6 +1,6 @@
 import { ServerInfo } from '../shared/serverInfo';
 import { User } from '../model';
-import { Injectable } from '@angular/core';
+import { Injectable, isDevMode } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import 'rxjs/add/operator/map';
 import { tokenNotExpired } from 'angular2-jwt';
@@ -21,8 +21,13 @@ export class AuthService {
   }
 
   registerUser(user) {
-    return this.http.post(ServerInfo.url + "users/register", user, { headers: this.headers })
+    if(isDevMode){
+      return this.http.post("http://localhost:3000/users/register", user, { headers: this.headers })
       .map(res => res.json());
+    } else {
+      return this.http.post(ServerInfo.url + "users/register", user, { headers: this.headers })
+      .map(res => res.json());
+    }
   }
 
   loginUser(credentials) {
@@ -32,8 +37,13 @@ export class AuthService {
       password: credentials.password
     }
 
-    return this.http.post(ServerInfo.url +"users/authenticate", body, { headers: this.headers })
+    if(isDevMode){
+      return this.http.post("http://localhost:3000/users/authenticate", body, { headers: this.headers })
       .map(res => res.json());
+    } else {
+      return this.http.post(ServerInfo.url +"users/authenticate", body, { headers: this.headers })
+      .map(res => res.json());
+    }
   }
 
   storeToken(token: string, user: {}) {
