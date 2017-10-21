@@ -23,6 +23,68 @@ export class HomeComponent implements OnInit {
 
   states: string[] = ['normal','normal','normal','normal'];
 
+  posts = [{
+    user_id: [1],
+    date: "22/10/2018",
+    title: "Node JS with Typescript",
+    short_body: "Dummy post body",
+    body: "This is the body of the dummy post.",
+    likes: 10,
+    tags: [1,2],
+    category: [1]
+  },
+  {
+    user_id: [1],
+    date: "22/10/2018",
+    title: "Angular Login Page",
+    short_body: "Dummy post body",
+    body: "This is the body of the dummy post.",
+    likes: 10,
+    tags: [1,2],
+    category: [1]
+  },
+  {
+    user_id: [1],
+    date: "22/10/2018",
+    title: "NGINX Config",
+    short_body: "Dummy post body",
+    body: "This is the body of the dummy post.",
+    likes: 10,
+    tags: [1,2],
+    category: [1]
+  },
+  {
+    user_id: [1],
+    date: "22/10/2018",
+    title: "Node JS with Typescript",
+    short_body: "Dummy post body",
+    body: "This is the body of the dummy post.",
+    likes: 10,
+    tags: [1,2],
+    category: [1]
+  },
+  {
+    user_id: [1],
+    date: "22/10/2018",
+    title: "Angular Login Page",
+    short_body: "Dummy post body",
+    body: "This is the body of the dummy post.",
+    likes: 10,
+    tags: [1,2],
+    category: [1]
+  },
+  {
+    user_id: [1],
+    date: "22/10/2018",
+    title: "NGINX Config",
+    short_body: "Dummy post body",
+    body: "This is the body of the dummy post.",
+    likes: 10,
+    tags: [1,2],
+    category: [1]
+  }
+]
+
   constructor() {
     // particlesJS.load('particles-js', '../assets/particles.json', () => {
     //   console.log("Particles loaded!");

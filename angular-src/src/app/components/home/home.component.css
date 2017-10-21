@@ -16,3 +16,29 @@ li:hover {
     margin-top: -3rem;
     text-align: center;
 }
+
+.posts-wrapper {
+    min-height: 401px;
+}
+
+.post {
+    padding: 0 5px;
+    margin-bottom: 10px;
+}
+
+.post-title {
+    font-family: 'Roboto', 'sans-serif';
+    font-weight: bolder;
+    font-size: 1.6rem;
+    white-space: nowrap;
+}
+
+.post-img>img {
+    width: 100%;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    .post-title {
+        font-size: 1.1rem;
+    }
+}
