@@ -95,11 +95,22 @@
     cursor: pointer
 }
 
+.profile-buttons-wrapper {
+    margin: 60px 0px;
+}
+
+.profile-buttons-wrapper button {
+    height: 50px;
+}
+
 @media only screen and (max-width: 768px) {
     .username-profession-wrapper {
         text-align: center;
     }
     .profile-img-wrapper {
         margin-bottom: 10px;
+    }
+    .profile-buttons-wrapper button {
+        height: 60px;
     }
 }
