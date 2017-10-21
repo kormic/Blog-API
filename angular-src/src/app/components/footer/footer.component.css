@@ -1,9 +1,10 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300,400,900');
 footer {
-    position: absolute;
+    /* position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 0; */
+    min-height: 60px;
     background-color: rgb(66, 67, 66);
 }
 
