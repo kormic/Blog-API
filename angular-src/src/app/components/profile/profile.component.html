@@ -1,17 +1,19 @@
 <div *ngIf="profile" class="row justify-content-center marginTopMinus160px">
-    <div class="col-10 ml-auto mr-auto col-md-8 profile-card">
+    <div class="col-10 col-md-8 profile-card">
         <div class="col-12">
             <div class="row">
                 <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
                     <img src="assets/images/profile.jpg" alt="Profile Photo">
                     <div class="col-12">
-                        <button class="btn btn-block btn-info custom-btn-info"><i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
+                        <button class="btn btn-block btn-info custom-btn-info">
+                            <i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
                     </div>
                 </div>
                 <div class="col-10 ml-auto mr-auto col-md-9">
                     <div class="row">
                         <div class="col-12 username-profession-wrapper">
-                            I'm <span class="username">{{profile.username}}</span>
+                            I'm
+                            <span class="username">{{profile.username}}</span>
                             <div class="profession">SOFTWARE DEVELOPER</div>
                         </div>
                         <div class="col-12">
@@ -40,12 +42,28 @@
             <i class="fa fa-github-square"></i>
         </div>
     </div>
-    <div class="col-10 mlauto mrauto col-md-6 profile-buttons-wrapper">
+    <!-- <div class="col-10 col-md-6 profile-buttons-wrapper">
         <button class="btn btn-primary btn-block">
-            Download Resume
+            <i class="fa fa-download"></i> Download Resume
         </button>
         <button class="btn btn-success btn-block">
-            Send Friend Request
+            <i class="fa fa-send"></i> Send Friend Request
         </button>
+    </div> -->
+    <div class="col-12 profile-user-info-wraper">
+        <div class="row text-center">
+            <div class="col-3 col-md-2 ml-auto user-info">
+                <div class="top"><i class="fa fa-newspaper-o"></i>Posts</div>
+                <div class="bottom"><i class="fa fa-hashtag"></i> 10</div>
+            </div>
+            <div class="col-3 col-md-2 user-info">
+                <div class="top"><i class="fa fa-users"></i>Friends</div>
+                <div class="bottom"><i class="fa fa-hashtag"></i> 105</div>
+            </div>
+            <div class="col-3 col-md-2 mr-auto user-info">
+                <div class="top"><i class="fa fa-id-badge"></i>Role</div>
+                <div class="bottom"><i class="fa fa-superpowers"></i>God</div>
+            </div>
+        </div>
     </div>
 </div>
