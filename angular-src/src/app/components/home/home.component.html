@@ -7,20 +7,24 @@
             <li [@higlight]='this.states[3]' (mouseenter)="highlightMe(3)" (mouseleave)="normalizeMe(3)" class="category col-3">Gaming</li>
         </div>
     </ul>
+    <hr class="col-6 ml-auto mr-auto">
     <div class="row posts-wrapper">
         <div *ngFor="let post of posts" class="col-10 ml-auto mr-auto col-md-4 post">
             <div class="post-title">
                 {{post.title}}
             </div>
             <div class="post-img">
-                <img src="http://placehold.it/350x150" alt="">
+                <img src="{{post.imageUrl}}" alt="">
+                <div class="post-date-wrapper"><span class="post-date">{{post.date}}</span></div>
             </div>
-            <div class="post-body">
+            <!-- <div class="post-body">
                 {{post.short_body}}
-            </div>
+            </div> -->
             <div class="post-footer">
-                Footer
+                <span><i class="fa fa-thumbs-o-up"></i> {{post.likes}}</span>
+                <i class="fa fa-heart-o"></i>
             </div>
         </div>
     </div>
+    <hr class="col-6 ml-auto mr-auto">
 </div>
