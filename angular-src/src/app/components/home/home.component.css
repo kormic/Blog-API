@@ -31,6 +31,11 @@ hr {
     margin-bottom: 10px;
 }
 
+.post:hover {
+    cursor: pointer;
+    opacity: 0.6;
+}
+
 .post-title {
     font-family: 'Roboto', 'sans-serif';
     font-weight: bolder;
