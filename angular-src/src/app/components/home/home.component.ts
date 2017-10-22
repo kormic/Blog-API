@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
+import { posts } from "../../mockData/mockPosts";
 
 declare var particlesJS: any;
 
@@ -23,73 +24,7 @@ export class HomeComponent implements OnInit {
 
   states: string[] = ['normal','normal','normal','normal'];
 
-  posts = [{
-    user_id: [1],
-    date: "22/10/2018",
-    title: "Node JS with Typescript",
-    imageUrl: "assets/images/nodets.jpg",
-    short_body: "Dummy post body",
-    body: "This is the body of the dummy post.",
-    likes: 10,
-    tags: [1,2],
-    category: [1]
-  },
-  {
-    user_id: [1],
-    date: "22/10/2018",
-    title: "Angular Login Page",
-    imageUrl: "assets/images/angular4.jpg",
-    short_body: "Dummy post body",
-    body: "This is the body of the dummy post.",
-    likes: 10,
-    tags: [1,2],
-    category: [1]
-  },
-  {
-    user_id: [1],
-    date: "22/10/2018",
-    title: "NGINX Config",
-    imageUrl: "assets/images/nginx.jpg",
-    short_body: "Dummy post body",
-    body: "This is the body of the dummy post.",
-    likes: 10,
-    tags: [1,2],
-    category: [1]
-  },
-  {
-    user_id: [1],
-    date: "22/10/2018",
-    title: "Node JS with Typescript",
-    imageUrl: "assets/images/nodets.jpg",
-    short_body: "Dummy post body",
-    body: "This is the body of the dummy post.",
-    likes: 10,
-    tags: [1,2],
-    category: [1]
-  },
-  {
-    user_id: [1],
-    date: "22/10/2018",
-    title: "Angular Login Page",
-    imageUrl: "assets/images/angular4.jpg",
-    short_body: "Dummy post body",
-    body: "This is the body of the dummy post.",
-    likes: 10,
-    tags: [1,2],
-    category: [1]
-  },
-  {
-    user_id: [1],
-    date: "22/10/2018",
-    title: "NGINX Config",
-    imageUrl: "assets/images/nginx.jpg",
-    short_body: "Dummy post body",
-    body: "This is the body of the dummy post.",
-    likes: 10,
-    tags: [1,2],
-    category: [1]
-  }
-]
+  posts = posts;
 
   constructor() {
     // particlesJS.load('particles-js', '../assets/particles.json', () => {
