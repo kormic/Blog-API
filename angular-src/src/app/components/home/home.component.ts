@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
+import { posts } from "../../mockData/mockPosts";
 
 declare var particlesJS: any;
 
@@ -22,6 +23,8 @@ declare var particlesJS: any;
 export class HomeComponent implements OnInit {
 
   states: string[] = ['normal','normal','normal','normal'];
+
+  posts = posts;
 
   constructor() {
     // particlesJS.load('particles-js', '../assets/particles.json', () => {
