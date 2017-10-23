@@ -109,6 +109,7 @@ describe('Users routes', () => {
                         res.body["user"].should.have.property("id", testUser.id);
                         res.body["user"].should.have.property("username", testUser.username);
                         res.body["user"].should.have.property("email", testUser.email);
+                        res.body["user"].should.have.property("role", testUser.role);                        
                         done();
                     });
             });
