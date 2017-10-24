@@ -1,3 +1,4 @@
+import { Role } from '../../mockData/roles';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ValidateService, AuthService } from '../../services/index';
@@ -31,7 +32,7 @@ export class RegisterComponent implements OnInit {
   }
 
   onRegisterSubmit(form: NgForm) {
-    const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile);
+    const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile, Role.Human);
 
     if (!this.validate.validateUserOnRegister(user)) {
       if (this.fMessageElement.messages.length === 0) {
