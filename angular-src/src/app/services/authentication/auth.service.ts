@@ -20,16 +20,6 @@ export class AuthService {
     }
   }
 
-  registerUser(user) {
-    if (isDevMode()) {
-      return this.http.post("http://localhost:3000/users/register", user, { headers: this.headers })
-        .map(res => res.json());
-    } else {
-      return this.http.post(ServerInfo.url + "users/register", user, { headers: this.headers })
-        .map(res => res.json());
-    }
-  }
-
   loginUser(credentials) {
 
     let body = {
