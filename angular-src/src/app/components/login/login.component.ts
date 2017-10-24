@@ -1,3 +1,4 @@
+import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/index';
@@ -14,7 +15,10 @@ export class LoginComponent implements OnInit {
   email: string;
   password: String;
 
-  constructor(private router: Router, private authService: AuthService, private fMessage: FlashMessagesService) { }
+  constructor(private router: Router,
+    private authService: AuthService,
+    private userService: UserService,
+    private fMessage: FlashMessagesService) { }
 
   ngOnInit() {
   }
@@ -24,16 +28,15 @@ export class LoginComponent implements OnInit {
       username: this.username,
       password: this.password
     }
-
     this.authService.loginUser(body).subscribe((response) => {
-        if (response.success) {
-          this.authService.storeToken(response.token, response.user)
-          // this.fMessage.show(response.msg, { cssClass: 'alert-success', timeout: 3000 });
-          this.router.navigate(['/']);
-        } else {
-          this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
-        }
-    })
+      if (response.success) {
+        this.authService.storeToken(response.token);
+        this.userService.storeUser(response.user);
+        this.router.navigate(['/']);
+      } else {
+        this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
+      }
+    });
   }
 
 }

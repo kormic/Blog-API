@@ -1,3 +1,4 @@
+import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/index';
@@ -10,8 +11,15 @@ import { FlashMessagesService } from 'angular2-flash-messages';
 })
 export class NavbarComponent implements OnInit {
 
-  constructor(private router: Router, public authService: AuthService, private fMessage: FlashMessagesService) {
-    console.log(this.authService.user);
+  constructor(
+    private router: Router,
+    public authService: AuthService,
+    private userService: UserService,
+    private fMessage: FlashMessagesService
+  ) {
+    if (this.authService.isLoggedIn && localStorage.getItem('user')) {
+      this.userService.restoreUserFromLocalStorage();
+    }
   }
 
   ngOnInit() {
@@ -19,7 +27,6 @@ export class NavbarComponent implements OnInit {
 
   onLogoutClick() {
     this.authService.logoutUser();
-    // this.fMessage.show("You are logged out", { cssClass: 'alert-danger', timeout: 3000 });
     this.router.navigate(["/"]);
   }
 

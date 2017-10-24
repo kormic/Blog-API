@@ -12,25 +12,4 @@ export class ProfileHttpService {
     private httpParent: HttpParentService,
     private authService: AuthService
   ) { }
-
-  getProfile(): Observable<Object | null> {
-    
-    let headers: Headers = new Headers();
-    let authToken = this.httpParent.getToken();
-
-    headers.append("Authorization", authToken);
-
-    if(this.authService.isLoggedIn() && this.authService.user){
-      
-      let body = {
-        username: this.authService.user.username,
-        password: this.authService.user.password
-      }
-  
-      return this.httpParent.getRequest("users/profile", headers ).map(res => res.json());
-    }else {
-      return new BehaviorSubject(null);
-    }
-    
-  }
 }
