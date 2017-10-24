@@ -1,13 +1,11 @@
 import { AuthService } from '../../services/authentication/auth.service';
 import { UserService } from '../../services/user-service/user-service';
-import { ProfileHttpService } from './services/profile-http.service';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.css'],
-  providers: [ProfileHttpService]
+  styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent implements OnInit {
 
