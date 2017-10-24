@@ -15,18 +15,18 @@ export class AuthService {
   constructor(private http: Http) {
     this.headers = new Headers();
     this.headers.append('Content-Type', 'application/json');
-    if(this.isLoggedIn && localStorage.getItem('user')) {
+    if (this.isLoggedIn && localStorage.getItem('user')) {
       this.user = User.toModel(JSON.parse(localStorage.getItem('user')));
     }
   }
 
   registerUser(user) {
-    if(isDevMode()){
+    if (isDevMode()) {
       return this.http.post("http://localhost:3000/users/register", user, { headers: this.headers })
-      .map(res => res.json());
+        .map(res => res.json());
     } else {
       return this.http.post(ServerInfo.url + "users/register", user, { headers: this.headers })
-      .map(res => res.json());
+        .map(res => res.json());
     }
   }
 
@@ -37,12 +37,15 @@ export class AuthService {
       password: credentials.password
     }
 
-    if(isDevMode()){
+    if (isDevMode()) {
       return this.http.post("http://localhost:3000/users/authenticate", body, { headers: this.headers })
-      .map(res => res.json());
+        .map(res => {
+          console.log(res.json());
+          return res.json()
+        });
     } else {
-      return this.http.post(ServerInfo.url +"users/authenticate", body, { headers: this.headers })
-      .map(res => res.json());
+      return this.http.post(ServerInfo.url + "users/authenticate", body, { headers: this.headers })
+        .map(res => res.json());
     }
   }
 
