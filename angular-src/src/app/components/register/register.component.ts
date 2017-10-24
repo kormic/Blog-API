@@ -1,7 +1,7 @@
 import { Role } from '../../mockData/roles';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { ValidateService, AuthService } from '../../services/index';
+import { ValidateService, UserService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { User } from '../../model/index';
 import {NgForm} from "@angular/forms";
@@ -26,7 +26,7 @@ export class RegisterComponent implements OnInit {
   confirmPassword: string;
   terms: boolean;
   
-  constructor(private router: Router, private validate: ValidateService, private authService: AuthService, private fMessage: FlashMessagesService) { }
+  constructor(private router: Router, private validate: ValidateService, private userService: UserService, private fMessage: FlashMessagesService) { }
 
   ngOnInit() {
   }
@@ -53,7 +53,7 @@ export class RegisterComponent implements OnInit {
         this.fMessage.show("Please confirm your password", { cssClass: 'alert-danger', timeout: 3000 });
       }
     } else {
-      this.authService.registerUser(user).subscribe(response => {
+      this.userService.registerUser(user).subscribe(response => {
         if (response.success) {
           this.router.navigate(['/']);
         } else {
