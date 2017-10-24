@@ -1,4 +1,4 @@
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../services/authentication/auth.service';
 import { HttpParentService } from '../../../services/http-parent/http-parent.service';
 import { Headers } from '@angular/http';
 import { Injectable } from '@angular/core';

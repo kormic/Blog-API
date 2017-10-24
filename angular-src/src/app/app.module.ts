@@ -12,9 +12,9 @@ import { HomeComponent } from './components/home/home.component';
 import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
 
-import { ValidateService } from './services//validate.service';
+import { ValidateService } from './services/validation/validate.service';
 import { HttpParentService } from './services/http-parent/http-parent.service';
-import { AuthService } from './services/auth.service';
+import { AuthService } from './services/authentication/auth.service';
 import { ProfileComponent } from './components/profile/profile.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PostManagerComponent } from './components/post-manager/post-manager.component';

@@ -1,2 +1,2 @@
-export { ValidateService } from './validate.service';
-export { AuthService } from './auth.service';
+export { ValidateService } from './validation/validate.service';
+export { AuthService } from './authentication/auth.service';

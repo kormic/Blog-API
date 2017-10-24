@@ -1,5 +1,5 @@
-import { ServerInfo } from '../shared/serverInfo';
-import { User } from '../model';
+import { ServerInfo } from '../../shared/serverInfo';
+import { User } from '../../model';
 import { Injectable, isDevMode } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import 'rxjs/add/operator/map';
