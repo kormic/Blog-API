@@ -11,6 +11,7 @@ import { FlashMessagesService } from 'angular2-flash-messages';
 export class NavbarComponent implements OnInit {
 
   constructor(private router: Router, public authService: AuthService, private fMessage: FlashMessagesService) {
+    console.log(this.authService.user);
   }
 
   ngOnInit() {

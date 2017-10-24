@@ -17,6 +17,7 @@ import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/auth.service';
 import { ProfileComponent } from './components/profile/profile.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { PostManagerComponent } from './components/post-manager/post-manager.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { FooterComponent } from './components/footer/footer.component';
     RegisterComponent,
     LoginComponent,
     ProfileComponent,
-    FooterComponent
+    FooterComponent,
+    PostManagerComponent
   ],
   imports: [
     BrowserModule,
