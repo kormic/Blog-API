@@ -3,7 +3,7 @@ import { HttpParentService } from '../../services/http-parent/http-parent.servic
 import { Headers } from '@angular/http';
 import 'rxjs/add/operator/map';
 import { ServerInfo } from '../../shared/serverInfo';
-import { User } from '../../model/user';
+import { User } from '../../model/index';
 import { Observable } from 'rxjs/Observable';
 
 @Injectable()
