@@ -104,12 +104,7 @@ describe('Users routes', () => {
                         res.should.have.status(200);
                         res.body.should.be.a('object');
                         res.body.should.have.property('success', true);
-                        res.body.should.have.property('token'); // <-- TODO test the token?
-                        res.body["user"].should.be.a('object')
-                        res.body["user"].should.have.property("id", testUser.id);
-                        res.body["user"].should.have.property("username", testUser.username);
-                        res.body["user"].should.have.property("email", testUser.email);
-                        res.body["user"].should.have.property("role", testUser.role);                        
+                        res.body.should.have.property('token'); // <-- TODO test the token?               
                         done();
                     });
             });
