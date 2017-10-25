@@ -1,3 +1,5 @@
+import { Role } from '../../mockData/roles';
+import { User } from '../../model/index';
 import { AuthService } from '../../services/authentication/auth.service';
 import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
@@ -9,13 +11,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ProfileComponent implements OnInit {
 
-  objectKeys = Object.keys;
-  profile: {};
+  Role = Role
+  user: User;
 
   constructor(private authService: AuthService, private userService: UserService) {
-    this.userService.getProfile().subscribe(profile => {
-      return this.profile = profile['user']
-    });
+    this.user = this.userService.user;
   }
 
   ngOnInit() {

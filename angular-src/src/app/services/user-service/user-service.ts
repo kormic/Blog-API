@@ -3,7 +3,7 @@ import { HttpParentService } from '../../services/http-parent/http-parent.servic
 import { Headers } from '@angular/http';
 import 'rxjs/add/operator/map';
 import { ServerInfo } from '../../shared/serverInfo';
-import { User } from '../../model/user';
+import { User } from '../../model/index';
 import { Observable } from 'rxjs/Observable';
 
 @Injectable()
@@ -40,7 +40,7 @@ export class UserService {
     }
   }
 
-  getProfile(): Observable<Object> {
+  getUserProfile(credentials: Credentials): Observable<Response> {
 
     let headers: Headers = new Headers();
     let authToken = this.httpParent.getToken();
@@ -48,11 +48,17 @@ export class UserService {
     headers.append("Authorization", authToken);
 
     let body = {
-      username: this.user.username,
-      password: this.user.password
+      username: credentials.username,
+      password: credentials.password
     }
     
     return this.httpParent.getRequest("users/profile", headers).map(res => res.json());
   }
 
+}
+
+
+interface Credentials {
+  username: String,
+  password: String
 }
