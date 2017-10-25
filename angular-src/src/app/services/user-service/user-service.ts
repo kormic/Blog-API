@@ -20,10 +20,10 @@ export class UserService {
 
   registerUser(user) {
     if (isDevMode()) {
-      return this.httpParent.postRequest("http://localhost:3000/users/register", user, this.headers)
+      return this.httpParent.postRequest("users/register", user, this.headers)
         .map(res => res.json());
     } else {
-      return this.httpParent.postRequest(ServerInfo.url + "users/register", user, this.headers)
+      return this.httpParent.postRequest("users/register", user, this.headers)
         .map(res => res.json());
     }
   }
