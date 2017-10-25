@@ -83,9 +83,10 @@ describe('Users routes', () => {
                 .send(user)
                 .end((err, res) => {
                     UserModel.find({username: user['username']},(error, retrievedUsers) => {
-                        let retrievedDate = retrievedUsers[0].registration_date.getFullYear() + retrievedUsers[0].registration_date.getMonth() + retrievedUsers[0].registration_date.getDate();
-                        let testDate = user["registration_date"].getFullYear() + user["registration_date"].getMonth() + user["registration_date"].getDate();                        
-                        retrievedDate.should.equal(testDate);
+                        //
+                        // let retrievedDate = retrievedUsers[0].registration_date.getFullYear() + retrievedUsers[0].registration_date.getMonth() + retrievedUsers[0].registration_date.getDate();
+                        // let testDate = user["registration_date"].getFullYear() + user["registration_date"].getMonth() + user["registration_date"].getDate();                        
+                        // retrievedDate.should.equal(testDate);
                         new Date(retrievedUsers[0].registration_date).setHours(0,0,0,0).should.deep.equal(new Date(user["registration_date"]).setHours(0,0,0,0));
                         done()
                     })
