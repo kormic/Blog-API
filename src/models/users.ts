@@ -46,6 +46,9 @@ const UserSchema:Schema = new Schema({
     },
     favourites: {
         type: [Schema.Types.ObjectId]
+    },
+    friends: {
+        type: [Schema.Types.ObjectId]
     }
 });
 
@@ -61,7 +64,8 @@ export interface IUser extends Document {
     mobile: number,
     registration_date: Date,
     posts: Schema.Types.ObjectId[],
-    favourites: Schema.Types.ObjectId[]
+    favourites: Schema.Types.ObjectId[],
+    friends: Schema.Types.ObjectId[]
 };
 
 export const UserModel:Model<IUser> = model<IUser>('User', UserSchema);

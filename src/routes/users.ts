@@ -19,9 +19,10 @@ router.post('/register', (req, res, next) => {
         job_desc: req.body.job_desc,
         address: req.body.address,
         mobile: req.body.mobile,
-        registration_date: Date.now(),
+        registration_date: new Date(),
         posts: [],
-        favourites: []
+        favourites: [],
+        friends: []
     });
 
     UserClass.getUserByUsername(newUser.first_name, (err, user) => {
