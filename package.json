@@ -30,7 +30,6 @@
         "@types/mocha": "^2.2.43",
         "@types/mongoose": "^4.7.21",
         "@types/node": "^8.0.28",
-        "@types/passport-jwt": "^2.0.24",
         "chai": "^4.1.1",
         "chai-http": "^3.0.0"
     }
