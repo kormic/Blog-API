@@ -7,3 +7,5 @@ interface IUnitOfWork {
 
     complete();
 }
+
+export default IUnitOfWork;
