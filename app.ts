@@ -44,7 +44,7 @@ class App {
         this.app.use((req, res, next) => {
             function release() {
                 if(req.uow) {
-                    req.uow.conection.release();
+                    req.uow.connection.release();
                 }
             }
             res.on("finish", release);
