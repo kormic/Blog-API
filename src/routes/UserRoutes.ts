@@ -4,6 +4,7 @@ import { UserModel, UserClass } from '../models/users';
 import * as passport from 'passport';
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
+import UserService from '../services/UserService';
 
 let router = express.Router();
 
@@ -89,5 +90,22 @@ router.post('/authenticate', (req, res, next) => {
 router.get('/profile', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     res.json({ user: req.user });
 });
+
+router.get('/', (req, res, next) => {
+    try {
+        let userService = new UserService(req.uow);
+        
+        userService.getAll()
+        .then(users => {
+            res.json(users);
+        })
+        .catch(err => {
+            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+        });
+    }
+    catch(err) {
+        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+    }
+})
 
 export = router;
