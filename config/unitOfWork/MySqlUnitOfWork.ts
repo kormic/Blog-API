@@ -1,3 +1,5 @@
+import IUnitOfWork from './IUnitOfWork'
+
 class MySqlUnitOfWork implements IUnitOfWork {
     private connection: any;
 

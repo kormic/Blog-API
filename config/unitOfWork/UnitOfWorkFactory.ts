@@ -1,5 +1,6 @@
 import * as mysql from 'promise-mysql';
 import MySqlUnitOfWork from './MySqlUnitOfWork';
+
 var pool: any;
 
 pool = mysql.createPool({
