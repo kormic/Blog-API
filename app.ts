@@ -5,8 +5,8 @@ import * as cors from 'cors';
 import * as passport from 'passport';
 import passportStrategy = require('./config/passport');
 import * as config from 'config';
-import * as Users from './src/routes/users';
-import * as Posts from './src/routes/posts';
+import * as UserRoutes from './src/routes/UserRoutes';
+import * as PostRoutes from './src/routes/PostRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 
 // Creates and configures an ExpressJS web server.
@@ -61,8 +61,8 @@ class App {
                 });
         });
 
-        this.app.use('/users', Users);
-        this.app.use('/posts', Posts);
+        this.app.use('/users', UserRoutes);
+        this.app.use('/posts', PostRoutes);
 
         this.app.get('/', (req, res) => {
             res.send('Invalid Endpoint');
