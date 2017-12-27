@@ -1,5 +1,5 @@
 import * as express from 'express';
-import { IPost, PostClass, PostModel } from '../models/post';
+import { IPost, PostClass, PostModel } from '../models/domain/post';
 import { ObjectId } from 'mongodb';
 
 let router = express.Router();

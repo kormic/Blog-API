@@ -1,6 +1,6 @@
-import { Role } from '../shared/Role';
+import { Role } from '../models/domain/Role';
 import * as express from 'express';
-import { UserModel, UserClass } from '../models/users';
+import { UserModel, UserClass } from '../models/domain/users';
 import * as passport from 'passport';
 import * as jwt from 'jsonwebtoken';
 import config = require('config');

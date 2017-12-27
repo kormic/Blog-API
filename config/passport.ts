@@ -1,5 +1,5 @@
 import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-jwt';
-import { UserClass } from '../src/models/users';
+import { UserClass } from '../src/models/domain/users';
 import config = require('config');
 
 function passportStrategy(passport){
