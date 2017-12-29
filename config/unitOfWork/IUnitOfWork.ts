@@ -6,6 +6,8 @@ interface IUnitOfWork {
     rollback();
 
     complete();
+
+    escape(input);
 }
 
 export default IUnitOfWork;

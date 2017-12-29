@@ -1,7 +1,10 @@
 import * as mysql from 'mysql';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
+import IUserRepository from '../interfaces/IUserRepository';
+import User from '../models/domain/user';
+import RegisterUserDTO from '../models/dto/RegisterUserDTO';
 
-class UserRepository {
+class UserRepository implements IUserRepository {
     private uow: IUnitOfWork;
 
     constructor(uow: IUnitOfWork) {
@@ -16,6 +19,41 @@ class UserRepository {
         return this.uow.query(sql).then(result => {
             return result;
         });
+    }
+
+    getById(id: number): Promise<any> {
+        let sql = `SELECT * FROM users WHERE id=?`;
+        var inserts = [id];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql).then(result => {
+            return result;
+        });
+    }
+
+    getByUsername(username: string): Promise<any> {
+        let sql = `SELECT * FROM users WHERE username=? limit 1`;
+        var inserts = [username];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql).then(result => {
+            return result;
+        }).catch(err => {
+            throw err;
+        });
+    }
+
+    insertUser(user: RegisterUserDTO): Promise<any> {
+        let sql = `INSERT INTO users (first_name, last_name, email, username, password, job_desc, address, mobile, registration_date)
+         values(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+         let inserts = [user.first_name, user.last_name, user.email, user.username, user.password, user.job_desc, user.address, user.mobile, new Date()];
+         sql = mysql.format(sql, inserts);
+        return this.uow.query(sql)
+            .then(result => {
+                return result;
+            }).catch(err => {
+                throw err;
+            });
     }
 }
 

@@ -21,7 +21,11 @@ class MySqlUnitOfWork implements IUnitOfWork {
 
 	complete() {
         this.connection.commit();
-	}
+    }
+    
+    escape(input) {
+        return this.connection.escape(input);
+    }
 }
 
 export default MySqlUnitOfWork;

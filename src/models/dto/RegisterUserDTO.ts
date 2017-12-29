@@ -1,8 +1,6 @@
 import Role from '../domain/Role';
 
-interface UserDTO {
-    id: number,
-    role: Role,
+interface RegisterUserDTO {
     first_name: string,
     last_name: string,
     email: string,
@@ -13,4 +11,4 @@ interface UserDTO {
     mobile: number
 }
 
-export default UserDTO;
+export default RegisterUserDTO;
