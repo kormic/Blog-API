@@ -14,9 +14,9 @@ function passportStrategy(passport){
     
     passport.use(new JwtStrategy(options, (req, jwt_payload, done) => {
             let userRepository: IUserRepository = new UserRepository(req.uow);
-            userRepository.getById(jwt_payload.id).then(user => {
-                if(user.length > 0){
-                    return done(null, user[0]);
+            userRepository.getById(jwt_payload.id).then((user: User) => {
+                if(user){
+                    return done(null, User.toProfileResponse(user));
                 }else {
                     return done(new Error("User not found"), null);
                 }

@@ -21,13 +21,13 @@ class UserRepository implements IUserRepository {
         });
     }
 
-    getById(id: number): Promise<any> {
-        let sql = `SELECT * FROM users WHERE id=?`;
+    getById(id: number): Promise<User> {
+        let sql = `SELECT * FROM users WHERE id=? limit 1`;
         var inserts = [id];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
-            return result;
+            return <User>result[0];
         });
     }
 

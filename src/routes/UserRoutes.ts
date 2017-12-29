@@ -7,6 +7,7 @@ import IUserService from '../interfaces/IUserService';
 import UserService from '../services/UserService';
 import User from '../models/domain/user';
 import RegisterUserDTO from '../models/dto/RegisterUserDTO';
+import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 
 let router = express.Router();
 
@@ -141,7 +142,7 @@ router.post('/authenticate', (req, res, next) => {
 
 //Profile
 router.get('/profile', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-    res.json({"user": req.user});
+    res.json({"user": <ProfileUserResponseDTO>req.user});
 });
 
 router.get('/', (req, res, next) => {
