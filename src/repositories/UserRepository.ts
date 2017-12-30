@@ -31,7 +31,7 @@ class UserRepository implements IUserRepository {
         });
     }
 
-    getByUsername(username: string): Promise<any> {
+    getByUsername(username: string): Promise<User> {
         let sql = `SELECT * FROM users WHERE username=? limit 1`;
         var inserts = [username];
         sql = mysql.format(sql, inserts);
@@ -43,7 +43,7 @@ class UserRepository implements IUserRepository {
         });
     }
 
-    getByEmail(email: string): Promise<any> {
+    getByEmail(email: string): Promise<User> {
         let sql = `SELECT * FROM users WHERE email=? limit 1`;
         var inserts = [email];
         sql = mysql.format(sql, inserts);
