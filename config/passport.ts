@@ -23,17 +23,6 @@ function passportStrategy(passport){
             }).catch(err => {
                 return done(err, null);
             });
-            // UserClass.getUserById(jwt_payload._id, (err,user) => {
-                
-            //     if(err){
-            //         return done(err, false);
-            //     }
-            //     if(user) {
-            //         return done(null, user);
-            //     }else {
-            //         return done(null, false);
-            //     }
-            // });
     }));
 }
 
