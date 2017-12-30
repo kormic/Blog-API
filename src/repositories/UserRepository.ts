@@ -11,13 +11,13 @@ class UserRepository implements IUserRepository {
         this.uow = uow;
     }
 
-    getAll(): Promise<any> {
+    getAll(): Promise<User[]> {
         let sql = "SELECT * FROM users";
         var inserts = [];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
-            return result;
+            return <User[]>result;
         });
     }
 
@@ -37,7 +37,19 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
-            return result;
+            return <User>result[0];
+        }).catch(err => {
+            throw err;
+        });
+    }
+
+    getByEmail(email: string): Promise<any> {
+        let sql = `SELECT * FROM users WHERE email=? limit 1`;
+        var inserts = [email];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql).then(result => {
+            return <User>result[0];
         }).catch(err => {
             throw err;
         });

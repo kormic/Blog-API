@@ -5,6 +5,7 @@ interface IUserRepository {
     getAll(): Promise<any>;
     getById(id: number): Promise<any>;
     getByUsername(username: string): Promise<any>;
+    getByEmail(email: string): Promise<any>;
     insertUser(user: RegisterUserDTO): Promise<any>;
 }
 

@@ -6,6 +6,7 @@ interface IUserService {
     getAll(): Promise<any>;
     getById(id: number): Promise<any>;
     getByUsername(username: string): Promise<any>;
+    getByEmail(email: string): Promise<any>;
     insertUser(user: RegisterUserDTO): Promise<any>;
     // insertUserCallback(user: User, callback: Function);
     comparePassword(candidatePassword: string, hash: string): Promise<any>;

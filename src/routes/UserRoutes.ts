@@ -15,7 +15,7 @@ let router = express.Router();
 router.post('/register', (req, res, next) => {
 
     let newUser = <RegisterUserDTO>req.body;
-
+    
     try {
         let userService: IUserService = new UserService(req.uow);
         
@@ -25,19 +25,25 @@ router.post('/register', (req, res, next) => {
 
         userService.getByUsername(newUser.username)
             .then((user:User) => {
+                
                 if(!user) {
-
-                    userService.insertUser(newUser)
-                        .then((result) => {
-                            res.json({
-                                        success: true, 
-                                        msg: "User registered",
-                                        userId: result.insertId 
-                                    });
-                        })
-                        .catch(err => {
-                            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-                        });
+                    userService.getByEmail(newUser.email).then(user => {
+                        if(!user) {
+                            userService.insertUser(newUser)
+                                .then((result) => {
+                                    res.json({
+                                                success: true, 
+                                                msg: "User registered",
+                                                userId: result.insertId 
+                                            });
+                                })
+                                .catch(err => {
+                                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+                                });
+                        }else {
+                            res.json({ success: false, msg: "This email already exists" });
+                        }
+                    });
                 }else {
                     res.json({ success: false, msg: "This username already exists" });
                 }
@@ -143,7 +149,7 @@ router.get('/profile', passport.authenticate('jwt', { session: false }), (req, r
     res.json({"user": <ProfileUserResponseDTO>req.user});
 });
 
-router.get('/', (req, res, next) => {
+router.get('/', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     try {
         let userService: IUserService = new UserService(req.uow);
         

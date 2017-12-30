@@ -25,6 +25,10 @@ class UserService implements IUserService {
         return this.userRepository.getByUsername(username);
     }
 
+    public getByEmail(email: string): Promise<User> {
+        return this.userRepository.getByEmail(email);
+    }
+
     public insertUser(user: RegisterUserDTO): Promise<any> {
         return bcrypt.genSalt(10)
             .then(salt => {
