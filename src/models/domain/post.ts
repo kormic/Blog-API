@@ -20,6 +20,17 @@ class Post {
             likes: post.likes
         }
     }
+
+    static toPostArrayResponse(posts: Post[]): PostResponseDTO[] {
+
+        let postResponsesArray: PostResponseDTO[] = [];
+
+        for (let post of posts) {
+            postResponsesArray.push(Post.toPostResponse(post));
+        }
+
+        return postResponsesArray;
+    }
 }
 
 export default Post;
