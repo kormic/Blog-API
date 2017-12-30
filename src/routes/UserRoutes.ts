@@ -13,38 +13,36 @@ let router = express.Router();
 
 //Register
 router.post('/register', (req, res, next) => {
-    // let newUser = new User(
-    //     req.body.first_name,
-    //     req.body.last_name,
-    //     req.body.email,
-    //     req.body.username,
-    //     req.body.password,
-    //     req.body.job_desc,
-    //     req.body.address,
-    //     req.body.mobile,
-    // );
 
     let newUser = <RegisterUserDTO>req.body;
 
     try {
         let userService: IUserService = new UserService(req.uow);
         
-
         // userService.insertUserCallback(newUser, (result) => {
         //     res.json({ success: true, msg: "User registered" });
         // });
 
-        userService.insertUser(newUser)
-            .then((result) => {
-                res.json({
-                            success: true, 
-                            msg: "User registered",
-                            userId: result.insertId 
+        userService.getByUsername(newUser.username)
+            .then((user:User) => {
+                if(!user) {
+
+                    userService.insertUser(newUser)
+                        .then((result) => {
+                            res.json({
+                                        success: true, 
+                                        msg: "User registered",
+                                        userId: result.insertId 
+                                    });
+                        })
+                        .catch(err => {
+                            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
                         });
+                }else {
+                    res.json({ success: false, msg: "This username already exists" });
+                }
             })
-            .catch(err => {
-                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-            });
+        
     }
     catch(err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
@@ -162,7 +160,7 @@ router.get('/', (req, res, next) => {
     }
 })
 
-router.get('/:id', (req, res, next) => {
+router.get('/:id', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     try {
         let userService: IUserService = new UserService(req.uow);
         
