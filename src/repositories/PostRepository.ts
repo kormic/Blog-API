@@ -2,6 +2,7 @@ import IUnitOfWork from "../../config/unitOfWork/IUnitOfWork";
 import IPostRepository from "../interfaces/IPostRepository";
 import * as mysql from 'mysql';
 import Post from '../models/domain/post';
+import AddPostDTO from "../models/dto/AddPostDTO";
 
 class PostRepository implements IPostRepository {
 
@@ -17,7 +18,16 @@ class PostRepository implements IPostRepository {
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
             return <Post[]>result;
-        })
+        });
+    }
+
+    addPost(newPost: AddPostDTO): Promise<any> {
+        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values (?,?,?,?,?)";
+        let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id];
+        sql = mysql.format(sql, inserts);
+        return this.uow.query(sql).then(result => {
+            return result;
+        });
     }
 }
 
