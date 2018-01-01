@@ -12,7 +12,16 @@ class User {
         public address: string,
         public mobile: number,
         public registration_date: Date
-    ) { }
+    ) { 
+        if (!username)
+            throw new Error("Username cannot be empty");
+
+        if (!password)
+            throw new Error("Password cannot be empty");
+
+        if (!email)
+            throw new Error("Email cannot be empty");
+    }
 
     static toProfileResponse(user: User): ProfileUserResponseDTO {
         return {
