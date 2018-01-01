@@ -19,16 +19,7 @@ router.post('/add', passport.authenticate('jwt', { session: false }), (req, res,
     } catch (err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
-    
-    
-    // PostClass.addPost(newPost, (err, post:IPost) => {
-    //     if (err) {
-    //         res.json({ success: false, msg: "Failed to add post" });
-    //     } else {
-    //         res.json({ success: true, postID: post._id, msg: "Post added" });
-    //     }
-    // })
-})
+});
 
 router.get('/:userId', passport.authenticate('jwt', { session: false }), (req, res, next) => {
 
@@ -40,12 +31,6 @@ router.get('/:userId', passport.authenticate('jwt', { session: false }), (req, r
     } catch (err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
-})
-
-// router.get('/', (req, res, next) => {
-//     PostClass.getPosts((err, posts) => {
-//         res.json({posts: posts});
-//     })
-// })
+});
 
 export = router;
