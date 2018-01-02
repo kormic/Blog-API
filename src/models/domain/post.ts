@@ -9,7 +9,22 @@ class Post {
         public body: string,
         public likes: number,
         public user_id: number,
-    ) { }
+    ) {
+        if(!title)
+            throw new Error("A post should have a title");
+
+        if(!user_id)
+            throw new Error("A post should have a user id");
+
+        if(!body)
+            throw new Error("A post should have a body text");
+
+        if(!likes)
+            this.likes = 0;
+
+        if(!short_body)
+            this.short_body = this.body.substring(0,20); 
+     }
 
     static toPostResponse(post: Post): PostResponseDTO {
         return {
