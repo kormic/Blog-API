@@ -9,6 +9,7 @@ let expect = chai.expect;
 
 function createTestUser(): User {
         return new User(
+            1,
             "Test User First Name",
             "Test User Last Name",
             "test@test.com",
@@ -23,6 +24,7 @@ function createTestUser(): User {
 
 function createTestUserWithNoUsername(): User {
     return new User(
+        2,
         "Test User First Name",
         "Test User Last Name",
         "test@test.com",
@@ -37,6 +39,7 @@ function createTestUserWithNoUsername(): User {
 
 function createTestUserWithNoPassword(): User {
     return new User(
+        3,
         "Test User First Name",
         "Test User Last Name",
         "test@test.com",
@@ -51,6 +54,7 @@ function createTestUserWithNoPassword(): User {
 
 function createTestUserWithNoEmail(): User {
     return new User(
+        4,
         "Test User First Name",
         "Test User Last Name",
         null,
