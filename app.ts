@@ -8,6 +8,7 @@ import * as config from 'config';
 import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
+import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
 // Creates and configures an ExpressJS web server.
 class App {
@@ -55,7 +56,7 @@ class App {
         // uow per-request
         this.app.use((req, res, next) => {
             UnitOfWorkFactory.create()
-                .then(uow => {
+                .then((uow: IUnitOfWork) => {
                     req.uow = uow;
                     next();
                 });

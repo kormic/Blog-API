@@ -1,5 +1,6 @@
 import * as mysql from 'promise-mysql';
 import MySqlUnitOfWork from './MySqlUnitOfWork';
+import IUnitOfWork from './IUnitOfWork';
 
 var pool: any;
 
@@ -12,7 +13,7 @@ pool = mysql.createPool({
 }); 
 		
 class UnitOfWorkFactory {
-	static create() {
+	static create(): Promise<IUnitOfWork> {
         return pool.getConnection()
             .then(connection => {
                 return new MySqlUnitOfWork(connection);
