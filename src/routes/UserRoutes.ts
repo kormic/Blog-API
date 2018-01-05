@@ -8,16 +8,19 @@ import UserService from '../services/UserService';
 import User from '../models/domain/user';
 import RegisterUserDTO from '../models/dto/RegisterUserDTO';
 import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
+import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
+import UserRepository from '../repositories/UserRepository';
 
 let router = express.Router();
 
 //Register
 router.post('/register', (req, res, next) => {
 
-    let newUser = <RegisterUserDTO>req.body;
-    
     try {
-        let userService: IUserService = new UserService(req.uow);
+        let newUser = <RegisterUserDTO>req.body;
+        let uow = <IUnitOfWork>req.uow;
+        let userRepository = new UserRepository(uow);
+        let userService: IUserService = new UserService(userRepository);
         
         // userService.insertUserCallback(newUser, (result) => {
         //     res.json({ success: true, msg: "User registered" });
@@ -62,13 +65,15 @@ router.post('/authenticate', (req, res, next) => {
 
 
     try {
-        let userService: IUserService = new UserService(req.uow);
+        let uow = <IUnitOfWork>req.uow;
+        let userRepository = new UserRepository(uow);
+        let userService: IUserService = new UserService(userRepository);
         
-        userService.getByUsername(username).then((result: any[]) => {
-            if(result.length === 1) {
-                userService.comparePassword(password, result[0].password).then(isMatch => {
+        userService.getByUsername(username).then((result: User) => {
+            if(result) {
+                userService.comparePassword(password, result.password).then(isMatch => {
                     if(isMatch) {
-                        const token = jwt.sign( {"id":result[0].Id}, config.secret, {
+                        const token = jwt.sign( {"Id":result.Id}, config.secret, {
                             expiresIn: 604800 //1 week
                         });
                         res.json({
@@ -99,7 +104,9 @@ router.get('/profile', passport.authenticate('jwt', { session: false }), (req, r
 
 router.get('/', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     try {
-        let userService: IUserService = new UserService(req.uow);
+        let uow = <IUnitOfWork>req.uow;
+        let userRepository = new UserRepository(uow);
+        let userService: IUserService = new UserService(userRepository);
         
         userService.getAll()
         .then(users => {
@@ -116,7 +123,9 @@ router.get('/', passport.authenticate('jwt', { session: false }), (req, res, nex
 
 router.get('/:id', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     try {
-        let userService: IUserService = new UserService(req.uow);
+        let uow = <IUnitOfWork>req.uow;
+        let userRepository = new UserRepository(uow);
+        let userService: IUserService = new UserService(userRepository);
         
         userService.getById(req.params.id)
         .then(users => {
