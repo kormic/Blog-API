@@ -17,7 +17,7 @@ import UserRepository from '../../repositories/UserRepository';
 import User from "../../models/domain/user";
 
 // import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
-// import { Connection } from 'mysql';
+import { MysqlError } from 'mysql';
 
 var pool: any;
 var connection: any;
@@ -39,7 +39,10 @@ describe("User Service", () => {
                     connection.query(mysql.format("DELETE FROM users", [])).then(result => {
                     done();
                 });
-            });
+            }).catch((err:MysqlError) => {
+                console.log("Failed connecting to the database. Have you started the mariadb service? Fatal: ", err.fatal);
+                done();
+            })
     });
 
     it("should return a Promise<User[]> correctly when calling getAll", (done) => {
