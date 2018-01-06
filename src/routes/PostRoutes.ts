@@ -4,6 +4,8 @@ import * as jwt from 'jsonwebtoken';
 import PostService from '../services/PostService';
 import Post from '../models/domain/post';
 import AddPostDTO from '../models/dto/AddPostDTO';
+import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
+import PostRepository from '../repositories/PostRepository';
 
 let router = express.Router();
 
@@ -12,7 +14,9 @@ router.post('/add', passport.authenticate('jwt', { session: false }), (req, res,
     const newPost = <AddPostDTO>req.body;
 
     try {
-        let postService = new PostService(req.uow);
+        let uow = <IUnitOfWork>req.uow;
+        let postRepository = new PostRepository(uow);
+        let postService = new PostService(postRepository);
         postService.addPost(newPost).then(result => {
             res.json({ success: true, postID: result.insertId, msg: "Post added" });
         })
@@ -24,7 +28,9 @@ router.post('/add', passport.authenticate('jwt', { session: false }), (req, res,
 router.get('/:userId', passport.authenticate('jwt', { session: false }), (req, res, next) => {
 
     try {
-        let postService = new PostService(req.uow);
+        let uow = <IUnitOfWork>req.uow;
+        let postRepository = new PostRepository(uow);
+        let postService = new PostService(postRepository);
         postService.getPostsByUserId(req.params.userId).then((posts: Post[]) => {
             res.json({posts: Post.toPostArrayResponse(posts)});
         })

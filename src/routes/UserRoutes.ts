@@ -63,7 +63,6 @@ router.post('/authenticate', (req, res, next) => {
     const username = req.body.username;
     const password = req.body.password;
 
-
     try {
         let uow = <IUnitOfWork>req.uow;
         let userRepository = new UserRepository(uow);
@@ -86,6 +85,8 @@ router.post('/authenticate', (req, res, next) => {
                 }).catch(err => {
                     res.json({ errorMessage: err.message, errorStackTrace: err.stack });
                 });
+            }else {
+                res.json({ success: false, msg: "User doesn't exist" });
             }
         }).catch(err => {
             res.json({ errorMessage: err.message, errorStackTrace: err.stack });

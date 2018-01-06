@@ -9,8 +9,12 @@ class PostService implements IPostService {
 
     private postRepository: IPostRepository;
   
-    constructor(uow: IUnitOfWork) {
-        this.postRepository = new PostRepository(uow);
+    // constructor(uow: IUnitOfWork) {
+    //     this.postRepository = new PostRepository(uow);
+    // }
+
+    constructor(postRepository: IPostRepository) {
+        this.postRepository = postRepository;
     }
 
     getPostsByUserId(userId: number): Promise<Post[]> {
