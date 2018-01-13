@@ -10,53 +10,13 @@ import RegisterUserDTO from '../models/dto/RegisterUserDTO';
 import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
+import IUserRepository from '../interfaces/IUserRepository';
+import { handleRegister } from '../Controllers/UserController'
 
 let router = express.Router();
 
 //Register
-router.post('/register', (req, res, next) => {
-
-    try {
-        let newUser = <RegisterUserDTO>req.body;
-        let uow = <IUnitOfWork>req.uow;
-        let userRepository = new UserRepository(uow);
-        let userService: IUserService = new UserService(userRepository);
-        
-        // userService.insertUserCallback(newUser, (result) => {
-        //     res.json({ success: true, msg: "User registered" });
-        // });
-
-        userService.getByUsername(newUser.username)
-            .then((user:User) => {
-                
-                if(!user) {
-                    userService.getByEmail(newUser.email).then(user => {
-                        if(!user) {
-                            userService.insertUser(newUser)
-                                .then((result) => {
-                                    res.json({
-                                                success: true, 
-                                                msg: "User registered",
-                                                userId: result.insertId 
-                                            });
-                                })
-                                .catch(err => {
-                                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-                                });
-                        }else {
-                            res.json({ success: false, msg: "This email already exists" });
-                        }
-                    });
-                }else {
-                    res.json({ success: false, msg: "This username already exists" });
-                }
-            })
-        
-    }
-    catch(err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
-});
+router.post('/register',handleRegister);
 
 //Authenticate
 router.post('/authenticate', (req, res, next) => {
@@ -67,25 +27,25 @@ router.post('/authenticate', (req, res, next) => {
         let uow = <IUnitOfWork>req.uow;
         let userRepository = new UserRepository(uow);
         let userService: IUserService = new UserService(userRepository);
-        
+
         userService.getByUsername(username).then((result: User) => {
-            if(result) {
+            if (result) {
                 userService.comparePassword(password, result.password).then(isMatch => {
-                    if(isMatch) {
-                        const token = jwt.sign( {"Id":result.Id}, config.secret, {
+                    if (isMatch) {
+                        const token = jwt.sign({ "Id": result.Id }, config.secret, {
                             expiresIn: 604800 //1 week
                         });
                         res.json({
                             success: true,
                             token: 'JWT ' + token
                         });
-                    }else {
+                    } else {
                         return res.json({ success: false, msg: "Wrong Password" });
                     }
                 }).catch(err => {
                     res.json({ errorMessage: err.message, errorStackTrace: err.stack });
                 });
-            }else {
+            } else {
                 res.json({ success: false, msg: "User doesn't exist" });
             }
         }).catch(err => {
@@ -93,14 +53,14 @@ router.post('/authenticate', (req, res, next) => {
         });
 
     }
-    catch(err) {
+    catch (err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
 });
 
 //Profile
 router.get('/profile', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-    res.json({"user": <ProfileUserResponseDTO>req.user});
+    res.json({ "user": <ProfileUserResponseDTO>req.user });
 });
 
 router.get('/', passport.authenticate('jwt', { session: false }), (req, res, next) => {
@@ -108,16 +68,16 @@ router.get('/', passport.authenticate('jwt', { session: false }), (req, res, nex
         let uow = <IUnitOfWork>req.uow;
         let userRepository = new UserRepository(uow);
         let userService: IUserService = new UserService(userRepository);
-        
+
         userService.getAll()
-        .then(users => {
-            res.json(users);
-        })
-        .catch(err => {
-            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-        });
+            .then(users => {
+                res.json(users);
+            })
+            .catch(err => {
+                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            });
     }
-    catch(err) {
+    catch (err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
 })
@@ -127,16 +87,16 @@ router.get('/:id', passport.authenticate('jwt', { session: false }), (req, res, 
         let uow = <IUnitOfWork>req.uow;
         let userRepository = new UserRepository(uow);
         let userService: IUserService = new UserService(userRepository);
-        
+
         userService.getById(req.params.id)
-        .then(users => {
-            res.json(users);
-        })
-        .catch(err => {
-            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-        });
+            .then(users => {
+                res.json(users);
+            })
+            .catch(err => {
+                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            });
     }
-    catch(err) {
+    catch (err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
 })

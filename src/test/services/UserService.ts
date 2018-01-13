@@ -3,11 +3,6 @@ import * as TypeMoq from "typemoq";
 import * as chai from "chai";
 let expect = chai.expect;
 
-//Unit Of Work
-import UnitOfWorkFactory from '../../../config/unitOfWork/UnitOfWorkFactory';
-import IUnitOfWork from "../../../config/unitOfWork/IUnitOfWork";
-import MySqlUnitOfWork from "../../../config/unitOfWork/MySqlUnitOfWork";
-
 //Promisifying
 import * as Promise from 'bluebird';
 import * as mysql from 'promise-mysql';
@@ -24,36 +19,34 @@ var connection: any;
 var userService: UserService;
 
 describe("User Service", () => {
-    beforeEach((done) => {
-        pool = mysql.createPool({
-            connectionLimit: 10,
-            host: 'localhost',
-            user: 'komic',
-            password: 'komic@komicgr',
-            database: 'komicgr_test'
-        });
+    // beforeEach((done) => {
+        // pool = mysql.createPool({
+        //     connectionLimit: 10,
+        //     host: 'localhost',
+        //     user: 'komic',
+        //     password: 'komic@komicgr',
+        //     database: 'komicgr_test'
+        // });
 
-        pool.getConnection()
-            .then(connection => {
-                    connection = connection;
-                    connection.query(mysql.format("DELETE FROM users", [])).then(result => {
-                    done();
-                });
-            }).catch((err:MysqlError) => {
-                console.log("Failed connecting to the database. Have you started the mariadb service? Fatal: ", err.fatal);
-                done();
-            })
-    });
+        // pool.getConnection()
+        //     .then(connection => {
+        //             connection = connection;
+        //             connection.query(mysql.format("DELETE FROM users", [])).then(result => {
+        //             done();
+        //         });
+        //     }).catch((err:MysqlError) => {
+        //         console.log("Failed connecting to the database. Have you started the mariadb service? Fatal: ", err.fatal);
+        //         done();
+        //     })
+    // });
 
-    it("should return a Promise<User[]> correctly when calling getAll", (done) => {
-        let uow: IUnitOfWork = new MySqlUnitOfWork(connection)
-        
+    it("should return a Promise<User[]> correctly when calling getAll", (done) => {   
         let testUserId1 = 1;
         let testUserId2 = 2;
         let user1 = createTestUserWithId(testUserId1);
         let user2 = createTestUserWithId(testUserId2);
 
-        let userRepository = new UserRepository(uow);
+        // let userRepository = new UserRepository(uow.object);
         let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
         //Take a more thorough look at this
         userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve([user1, user2]));
@@ -110,12 +103,9 @@ describe("User Service", () => {
     });
 
     it("should return a Promise<User> correctly when calling getById", (done) => {
-        let uow: IUnitOfWork = new MySqlUnitOfWork(connection)
-
         let testUserId1 = 1;
         let user1 = createTestUserWithId(testUserId1);
 
-        let userRepository = new UserRepository(uow);
         let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
         
         userRepositoryMock.setup(uRMock => uRMock.getById(testUserId1)).returns(() => Promise.resolve(user1));
@@ -129,9 +119,6 @@ describe("User Service", () => {
     });
 
     it("should return a Promise<User> correctly when calling getByUsername", (done) => {
-        let uow: IUnitOfWork = new MySqlUnitOfWork(connection)
-        let userRepository = new UserRepository(uow);
-
         let testUserId1 = 1;
         let user1 = createTestUserWithId(testUserId1);
 
@@ -148,9 +135,6 @@ describe("User Service", () => {
     });
 
     it("should return a Promise<User> correctly when calling getByEmail", (done) => {
-        let uow: IUnitOfWork = new MySqlUnitOfWork(connection)
-        let userRepository = new UserRepository(uow);
-
         let testUserId1 = 1;
         let user1 = createTestUserWithId(testUserId1);
 

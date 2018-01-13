@@ -3,11 +3,6 @@ import * as TypeMoq from "typemoq";
 import * as chai from "chai";
 let expect = chai.expect;
 
-//Unit Of Work
-import UnitOfWorkFactory from '../../../config/unitOfWork/UnitOfWorkFactory';
-import IUnitOfWork from "../../../config/unitOfWork/IUnitOfWork";
-import MySqlUnitOfWork from "../../../config/unitOfWork/MySqlUnitOfWork";
-
 //Promisifying
 import * as Promise from 'bluebird';
 import * as mysql from 'promise-mysql';
@@ -26,31 +21,7 @@ var connection: any;
 var postService: PostService;
 
 describe("User Service", () => {
-    beforeEach((done) => {
-        pool = mysql.createPool({
-            connectionLimit: 10,
-            host: 'localhost',
-            user: 'komic',
-            password: 'komic@komicgr',
-            database: 'komicgr_test'
-        });
-
-        pool.getConnection()
-            .then(connection => {
-                    connection = connection;
-                    connection.query(mysql.format("DELETE FROM posts", [])).then(result => {
-                    done();
-                });
-            }).catch((err:MysqlError) => {
-                console.log("Failed connecting to the database. Have you started the mariadb service? Fatal: ", err.fatal);
-                done();
-            })
-    });
-
     it("should return a Promise<Post[]> correctly when calling getPostsByUserId", (done) => {
-        let uow: IUnitOfWork = new MySqlUnitOfWork(connection)
-        
-
         let testPostId1 = 1;
         let testPostId2 = 2;
 
@@ -59,7 +30,7 @@ describe("User Service", () => {
         let post1 = createTestPost(testPostId1, testUserId1);
         let post2 = createTestPost(testPostId2, testUserId1);
 
-        let postRepository = new PostRepository(uow);
+        // let postRepository = new PostRepository(uow);
         let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
         //Take a more thorough look at this
         postRepositoryMock.setup(pRMock => pRMock.getPostsByUserId(1)).returns(() => Promise.resolve([post1, post2]));
@@ -79,8 +50,6 @@ describe("User Service", () => {
     });
 
     it("should return a Promise<any> correctly when calling addPost", (done) => {
-        let uow: IUnitOfWork = new MySqlUnitOfWork(connection)
-
         let testPostId = 1;
 
         let testUserId1 = 1;
@@ -96,7 +65,7 @@ describe("User Service", () => {
             result: "success"
         }
 
-        let postRepository = new PostRepository(uow);
+        // let postRepository = new PostRepository(uow);
         let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
         
         postRepositoryMock.setup(pRMock => pRMock.addPost(testAddPostDTO)).returns(() => Promise.resolve(resultFromPromise));

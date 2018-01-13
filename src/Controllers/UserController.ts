@@ -1,0 +1,50 @@
+import IUserRepository from "../interfaces/IUserRepository";
+import RegisterUserDTO from "../models/dto/RegisterUserDTO";
+import User from "../models/domain/user";
+import IUnitOfWork from "../../config/unitOfWork/IUnitOfWork";
+import UserRepository from "../repositories/UserRepository";
+import IUserService from "../interfaces/IUserService";
+import UserService from "../services/UserService";
+
+export const createRepository = (req, res, next) => {
+    req.repo = new UserRepository(<IUnitOfWork>req.uow);
+}
+
+export const createService = (req, res) => {
+    return new UserService(<UserRepository>req.repo);
+}
+
+export const handleRegister = (req, res) => {
+    try {
+        let newUser = <RegisterUserDTO>req.body;
+        let userService: IUserService = <UserService>req.service;
+
+        userService.getByUsername(newUser.username)
+            .then((user: User) => {
+                if (!user) {
+                    userService.getByEmail(newUser.email).then(user => {
+                        if (!user) {
+                            userService.insertUser(newUser)
+                                .then((result) => {
+                                    res.json({
+                                        success: true,
+                                        msg: "User registered",
+                                        userId: result.insertId
+                                    });
+                                })
+                                .catch(err => {
+                                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+                                });
+                        } else {
+                            res.json({ success: false, msg: "This email already exists" });
+                        }
+                    });
+                } else {
+                    res.json({ success: false, msg: "This username already exists" });
+                }
+            });
+    }
+    catch (err) {
+        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+    }
+}

@@ -7,10 +7,10 @@ import * as chai from 'chai';
 import chaiHttp = require('chai-http');
 
 // let server = require('../../../app');
-import App = require('../../../app');
+// import App = require('../../../app');
 let should = chai.should();
 
-let server = App.default.app;
+// let server = App.default.app;
 
 chai.use(chaiHttp);
 
