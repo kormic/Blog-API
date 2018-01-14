@@ -106,75 +106,138 @@ describe('Users routes', () => {
         serverTest.closeServer();
       });
 
-    describe('/register user', () => {
-        it('it should return an response with false and username exists', (done) => {
-            let registerUserDTO = createRegisterUserDTO();
-            let stub = sinon.stub(mockService, "getByUsername").callsFake((user) => {
-                return Promise.resolve(createTestUser())
+    describe('/register route error messages', () => {
+        describe('error cases', () => {
+            it('should return a response with success property false and msg Username must have at least 3 characters', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                registerUserDTO.username = "te";
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', false);
+                        res.body.should.have.property('msg', 'Username must have at least 3 characters.');
+                        done();
+                    });
             });
-            chai.request(server)
-                .post('/users/register')
-                .send(registerUserDTO)
-                .end((err, res) => {
-                    stub.calledOnce.should.be.true;
-                    stub.restore();
-                    res.should.have.status(200);
-                    res.body.should.be.a('object');
-                    res.body.should.have.property('success', false);
-                    res.body.should.have.property('msg', 'This username already exists');
-                    done();
+            it('should return a response with success property false and msg password must have have at least 8 characters', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                registerUserDTO.password = "";
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', false);
+                        res.body.should.have.property('msg', 'Password must have at least 8 characters.');
+                        done();
+                    });
+            });
+            it('it should return a response with success property false and msg property username exists', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                let stub = sinon.stub(mockService, "getByUsername").callsFake((user) => {
+                    return Promise.resolve(createTestUser());
                 });
-        });
-        it('it should return an response with false and email exists', (done) => {
-            let registerUserDTO = createRegisterUserDTO();
-            let stubUsername = sinon.stub(mockService, "getByUsername").callsFake((user) => {
-                return Promise.resolve(null)
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        stub.calledOnce.should.be.true;
+                        stub.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', false);
+                        res.body.should.have.property('msg', 'This username already exists');
+                        done();
+                    });
             });
-            let stubEmail = sinon.stub(mockService, "getByEmail").callsFake((user) => {
-                return Promise.resolve(createTestUser())
-            });
-            chai.request(server)
-                .post('/users/register')
-                .send(registerUserDTO)
-                .end((err, res) => {
-                    stubEmail.restore();
-                    stubUsername.restore();
-                    res.should.have.status(200);
-                    res.body.should.be.a('object');
-                    res.body.should.have.property('success', false);
-                    res.body.should.have.property('msg', 'This email already exists');
-                    done();
+            it('it should return a response with success property false and msg property email exists', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                let stubUsername = sinon.stub(mockService, "getByUsername").callsFake((user) => {
+                    return Promise.resolve(null);
                 });
+                let stubEmail = sinon.stub(mockService, "getByEmail").callsFake((user) => {
+                    return Promise.resolve(createTestUser());
+                });
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        stubEmail.restore();
+                        stubUsername.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', false);
+                        res.body.should.have.property('msg', 'This email already exists');
+                        done();
+                    });
+            });
         });
-        // it('it should register a user and set the registration date correctly', (done) => {
-        //     let user = createTestUserObject();
-        //     chai.request(server)
-        //         .post('/users/register')
-        //         .send(user)
-        //         .end((err, res) => {
-        //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
-        //                 //
-        //                 // let retrievedDate = retrievedUsers[0].registration_date.getFullYear() + retrievedUsers[0].registration_date.getMonth() + retrievedUsers[0].registration_date.getDate();
-        //                 // let testDate = user["registration_date"].getFullYear() + user["registration_date"].getMonth() + user["registration_date"].getDate();                        
-        //                 // retrievedDate.should.equal(testDate);
-        //                 new Date(retrievedUsers[0].registration_date).setHours(0,0,0,0).should.deep.equal(new Date(user["registration_date"]).setHours(0,0,0,0));
-        //                 done()
-        //             })
-        //         });
-        // });
-        // it('it should register a user and set job description if a job description was sent', (done) => {
-        //     let user = createTestUserObjectWithJobDescription();
-        //     chai.request(server)
-        //         .post('/users/register')
-        //         .send(user)
-        //         .end((err, res) => {
-        //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
-        //                 retrievedUsers[0].job_desc.should.equal(user["job_desc"]);
-        //                 done()
-        //             })
-        //         });
-        // });
+        describe('success cases', () => {
+            it('should return a response with success property true, msg "User registered" and the insertId as userId', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                let result = {
+                    insertId: 1
+                }
+                let stubUsername = sinon.stub(mockService, "getByUsername").callsFake(() => {
+                    return Promise.resolve(null);
+                });
+                let stubEmail = sinon.stub(mockService, "getByEmail").callsFake(() => {
+                    return Promise.resolve(null);
+                });
+                let stubInsertUserId = sinon.stub(mockService, "insertUser").callsFake(() => {
+                    return Promise.resolve(result);
+                });
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        stubEmail.restore();
+                        stubUsername.restore();
+                        stubInsertUserId.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('msg', "User registered");
+                        res.body.should.have.property('userId', result.insertId);
+                        done();
+                    });
+            });
+        });
     });
+});
+
+// it('it should register a user and set the registration date correctly', (done) => {
+    //     let user = createTestUserObject();
+    //     chai.request(server)
+    //         .post('/users/register')
+    //         .send(user)
+    //         .end((err, res) => {
+    //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
+    //                 //
+    //                 // let retrievedDate = retrievedUsers[0].registration_date.getFullYear() + retrievedUsers[0].registration_date.getMonth() + retrievedUsers[0].registration_date.getDate();
+    //                 // let testDate = user["registration_date"].getFullYear() + user["registration_date"].getMonth() + user["registration_date"].getDate();                        
+    //                 // retrievedDate.should.equal(testDate);
+    //                 new Date(retrievedUsers[0].registration_date).setHours(0,0,0,0).should.deep.equal(new Date(user["registration_date"]).setHours(0,0,0,0));
+    //                 done()
+    //             })
+    //         });
+    // });
+    // it('it should register a user and set job description if a job description was sent', (done) => {
+    //     let user = createTestUserObjectWithJobDescription();
+    //     chai.request(server)
+    //         .post('/users/register')
+    //         .send(user)
+    //         .end((err, res) => {
+    //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
+    //                 retrievedUsers[0].job_desc.should.equal(user["job_desc"]);
+    //                 done()
+    //             })
+    //         });
+    // });
     // describe('/authenticate user', () => {
     //     it('it should authenticate a user', (done) => {
     //         let userServiceStub = sinon.stub(UserService, <any>"getByUsername", () => {
@@ -249,4 +312,3 @@ describe('Users routes', () => {
     //         });
     //     });
     // });
-});

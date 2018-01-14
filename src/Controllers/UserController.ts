@@ -17,6 +17,15 @@ export const createService = (req, res) => {
 export const handleRegister = (req, res) => {
     try {
         let newUser = <RegisterUserDTO>req.body;
+        
+        if (newUser.username.length < 3) {
+            res.json({ success: false, msg: "Username must have at least 3 characters." });
+        }
+
+        if (newUser.password.length < 8) {
+            res.json({ success: false, msg: "Password must have at least 8 characters." });
+        }
+
         let userService: IUserService = <UserService>req.service;
 
         userService.getByUsername(newUser.username)
