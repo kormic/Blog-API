@@ -24,9 +24,7 @@ router.post('/authenticate', (req, res, next) => {
     const password = req.body.password;
 
     try {
-        let uow = <IUnitOfWork>req.uow;
-        let userRepository = new UserRepository(uow);
-        let userService: IUserService = new UserService(userRepository);
+        let userService: IUserService = <UserService>req.service;
 
         userService.getByUsername(username).then((result: User) => {
             if (result) {

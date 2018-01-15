@@ -177,7 +177,7 @@ describe('Users routes', () => {
             });
         });
         describe('success cases', () => {
-            it('should return a response with success property true, msg "User registered" and the insertId as userId', (done) => {
+            it('should return a response with success property true and msg "User registered" and the insertId as userId', (done) => {
                 let registerUserDTO = createRegisterUserDTO();
                 let result = {
                     insertId: 1
@@ -209,7 +209,34 @@ describe('Users routes', () => {
         });
     });
 });
+describe('/authenticate user route', () => {
+    describe('error cases', () => {
+        it("it should return a response with success property false and msg User doesn't exist if the credentials are wrong", (done) => {
+            let testCredentials = {
+                username: 'test username',
+                password: 'test password'
+            };
 
+            let stubUsername = sinon.stub(mockService, "getByUsername").callsFake(() => {
+                return Promise.resolve(null);
+            });
+
+            chai.request(server)
+                .post('/users/authenticate')
+                .set('Content-Type', 'Application/json')
+                .send({
+                    "username": testCredentials.username,
+                    "password": testCredentials.password
+                })
+                .end((err, res) => {
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property("msg","User doesn't exist");
+                    done();
+                });
+        });
+    });
+});
 // it('it should register a user and set the registration date correctly', (done) => {
     //     let user = createTestUserObject();
     //     chai.request(server)
@@ -237,38 +264,6 @@ describe('Users routes', () => {
     //                 done()
     //             })
     //         });
-    // });
-    // describe('/authenticate user', () => {
-    //     it('it should authenticate a user', (done) => {
-    //         let userServiceStub = sinon.stub(UserService, <any>"getByUsername", () => {
-    //             return Promise.resolve(null);
-    //         });
-
-    //         var sandbox = sinon.createSandbox({});
-
-    //         sandbox.stub(UserService, <any>'getByUsername').value(Promise.resolve(null));
-    //         let testUser = createTestUser();
-    //         let unsalted_pass = testUser.password;
-    //         //When adding the testUser in the DB, his/her password is being salted
-
-    //         UserClass.addUser(testUser, (err, storedUser) => {
-    //             chai.request(server)
-    //                 .post('/users/authenticate')
-    //                 .set('Content-Type', 'ServerTestlication/json')
-    //                 .send({
-    //                     "username": testUser.username,
-    //                     "password": unsalted_pass
-    //                 })
-    //                 .end((err, res) => {
-    //                     // res.should.have.status(200);
-    //                     res.body.should.be.a('object');
-    //                     res.body.should.have.property('success', false);
-    //                     // res.body.should.have.property('token'); // <-- TODO test the token?
-    //                     sandbox.restore();     
-    //                     done();
-    //                 });
-    //         });
-    //     });
     // });
     // describe('/profile user', () => {
     //     it('should get the user\'s profile', (done) => {
