@@ -42,7 +42,7 @@ class ServerTest extends ServerCore {
         this.app.get('/', (req, res) => {
             res.send('Invalid Endpoint');
         });
-        console.log(this.port);
+
         this.server = this.app.listen(this.port, () => {
             console.log('Server started on port: ' + this.port);
         })

@@ -10,6 +10,8 @@ import { UserController } from './src/Controllers/UserController/UserController'
 import IUserService from './src/interfaces/IUserService';
 import UserService from './src/services/UserService';
 import ServerCore from './server-core';
+import { getRoute } from './src/infrastructure/index';
+import RouteUrl from './src/models/domain/RouteUrl';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {
@@ -52,7 +54,15 @@ class AppServer extends ServerCore {
 
         // repo
         this.app.use((req, res, next) => {
-            UserController.attachUserRepository(req, res, next);
+            switch (getRoute(<string>req.url)) {
+                case RouteUrl.Users:
+                    UserController.attachUserRepository(req, res, next);
+                    break;
+                case RouteUrl.Posts:
+                    console.log("PostService");
+                default:
+                    break;
+            }            
             next();
         });
 
