@@ -6,7 +6,7 @@ import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
-import UserController from './src/Controllers/UserController'
+import { UserController } from './src/Controllers/UserController/UserController'
 import IUserService from './src/interfaces/IUserService';
 import UserService from './src/services/UserService';
 import ServerCore from './server-core';
