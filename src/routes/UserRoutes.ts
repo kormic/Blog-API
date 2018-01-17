@@ -11,38 +11,14 @@ import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
 import IUserRepository from '../interfaces/IUserRepository';
-import { UserController, handleRegisterRequest, handleAuthenticateRequest, handleProfileRequest, handleGetAllUsersRequest } from '../Controllers/UserController/index';
+import { UserController, handleRegisterRequest, handleAuthenticateRequest, handleProfileRequest, handleGetAllUsersRequest, handleGetUserById } from '../Controllers/UserController/index';
 
 let router = express.Router();
 
-//Register
 router.post('/register',handleRegisterRequest);
-
-//Authenticate
 router.post('/authenticate', handleAuthenticateRequest);
-
-//Profile
 router.get('/profile', passport.authenticate('jwt', { session: false }), handleProfileRequest);
-
 router.get('/', passport.authenticate('jwt', { session: false }), handleGetAllUsersRequest)
-
-router.get('/:id', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-    try {
-        let uow = <IUnitOfWork>req.uow;
-        let userRepository = new UserRepository(uow);
-        let userService: IUserService = new UserService(userRepository);
-
-        userService.getById(req.params.id)
-            .then(users => {
-                res.json(users);
-            })
-            .catch(err => {
-                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-            });
-    }
-    catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
-})
+router.get('/:id', passport.authenticate('jwt', { session: false }), handleGetUserById)
 
 export = router;
