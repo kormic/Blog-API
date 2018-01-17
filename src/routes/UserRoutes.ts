@@ -11,7 +11,7 @@ import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
 import IUserRepository from '../interfaces/IUserRepository';
-import { UserController, handleRegisterRequest, handleAuthenticateRequest, handleProfileRequest } from '../Controllers/UserController/index';
+import { UserController, handleRegisterRequest, handleAuthenticateRequest, handleProfileRequest, handleGetAllUsersRequest } from '../Controllers/UserController/index';
 
 let router = express.Router();
 
@@ -24,22 +24,7 @@ router.post('/authenticate', handleAuthenticateRequest);
 //Profile
 router.get('/profile', passport.authenticate('jwt', { session: false }), handleProfileRequest);
 
-router.get('/', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-    try {
-        let userService: IUserService = <UserService>req.service;
-
-        userService.getAll()
-            .then(users => {
-                res.json(users);
-            })
-            .catch(err => {
-                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-            });
-    }
-    catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
-})
+router.get('/', passport.authenticate('jwt', { session: false }), handleGetAllUsersRequest)
 
 router.get('/:id', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     try {
