@@ -37,6 +37,14 @@ class User {
             registration_date: user.registration_date
         }
     }
+
+    static toProfileResponseArray(users: User[]): ProfileUserResponseDTO[] {
+        let profiles: ProfileUserResponseDTO[] = [];
+        for(let user of users) {
+            profiles.push(User.toProfileResponse(user));
+        }
+        return profiles;
+    }
 }
 
 export default User;
