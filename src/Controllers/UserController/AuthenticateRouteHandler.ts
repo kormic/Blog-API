@@ -1,0 +1,42 @@
+import IUserService from "../../interfaces/IUserService";
+import UserService from "../../services/UserService";
+import User from "../../models/domain/user";
+import * as jwt from 'jsonwebtoken';
+import config = require('config');
+
+export function handleAuthenticateRequest(req, res, next) {
+    const username = req.body.username;
+    const password = req.body.password;
+
+    try {
+        let userService: IUserService = <UserService>req.service;
+
+        userService.getByUsername(username).then((result: User) => {
+            if (result) {
+                userService.comparePassword(password, result.password).then(isMatch => {
+                    if (isMatch) {
+                        const token = jwt.sign({ "Id": result.Id }, config.secret, {
+                            expiresIn: 604800 //1 week
+                        });
+                        res.json({
+                            success: true,
+                            token: 'JWT ' + token
+                        });
+                    } else {
+                        return res.json({ success: false, msg: "Wrong Credentials" });
+                    }
+                }).catch(err => {
+                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+                });
+            } else {
+                res.json({ success: false, msg: "User doesn't exist" });
+            }
+        }).catch(err => {
+            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+        });
+
+    }
+    catch (err) {
+        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+    }
+}

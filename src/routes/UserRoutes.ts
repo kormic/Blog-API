@@ -11,7 +11,7 @@ import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
 import IUserRepository from '../interfaces/IUserRepository';
-import { UserController, handleRegisterRequest } from '../Controllers/UserController/index';
+import { UserController, handleRegisterRequest, handleAuthenticateRequest } from '../Controllers/UserController/index';
 
 let router = express.Router();
 
@@ -19,42 +19,7 @@ let router = express.Router();
 router.post('/register',handleRegisterRequest);
 
 //Authenticate
-router.post('/authenticate', (req, res, next) => {
-    const username = req.body.username;
-    const password = req.body.password;
-
-    try {
-        let userService: IUserService = <UserService>req.service;
-
-        userService.getByUsername(username).then((result: User) => {
-            if (result) {
-                userService.comparePassword(password, result.password).then(isMatch => {
-                    if (isMatch) {
-                        const token = jwt.sign({ "Id": result.Id }, config.secret, {
-                            expiresIn: 604800 //1 week
-                        });
-                        res.json({
-                            success: true,
-                            token: 'JWT ' + token
-                        });
-                    } else {
-                        return res.json({ success: false, msg: "Wrong Credentials" });
-                    }
-                }).catch(err => {
-                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-                });
-            } else {
-                res.json({ success: false, msg: "User doesn't exist" });
-            }
-        }).catch(err => {
-            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-        });
-
-    }
-    catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
-});
+router.post('/authenticate', handleAuthenticateRequest);
 
 //Profile
 router.get('/profile', passport.authenticate('jwt', { session: false }), (req, res, next) => {
