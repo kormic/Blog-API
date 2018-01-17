@@ -9,7 +9,7 @@ import * as mysql from 'promise-mysql';
 
 import PostService from '../../services/PostService';
 import PostRepository from '../../repositories/PostRepository';
-import Post from "../../models/domain/post";
+import Post from "../../models/domain/Post";
 import User from "../../models/domain/User";
 
 // import RegisterUserDTO from "../../models/dto/RegisterUserDTO";

@@ -2,7 +2,7 @@ import IPostService from '../interfaces/IPostService';
 import IPostRepository from '../interfaces/IPostRepository';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import PostRepository from '../repositories/PostRepository';
-import Post from '../models/domain/post';
+import Post from '../models/domain/Post';
 import AddPostDTO from '../models/dto/AddPostDTO';
 
 class PostService implements IPostService {
