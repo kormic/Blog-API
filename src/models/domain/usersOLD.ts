@@ -1,4 +1,4 @@
-import { Role } from '../shared/Role';
+import Role from './Role';
 import { Document, model, Model, Schema } from 'mongoose';
 const bcrypt = require('bcryptjs');
 

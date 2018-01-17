@@ -9,6 +9,7 @@
     },
     "dependencies": {
         "bcryptjs": "2.4.3",
+        "bluebird": "^3.5.1",
         "body-parser": "1.18.1",
         "config": "^1.26.2",
         "cors": "2.8.4",
@@ -16,8 +17,10 @@
         "jsonwebtoken": "8.0.1",
         "mongodb": "^2.2.31",
         "mongoose": "4.11.11",
+        "mysql": "^2.15.0",
         "passport": "0.4.0",
-        "passport-jwt": "3.0.0"
+        "passport-jwt": "3.0.0",
+        "promise-mysql": "^3.1.3"
     },
     "author": "komic",
     "license": "ISC",
@@ -27,8 +30,10 @@
         "@types/mocha": "^2.2.43",
         "@types/mongoose": "^4.7.21",
         "@types/node": "^8.0.28",
-        "@types/passport-jwt": "^2.0.24",
+        "@types/sinon": "^4.1.2",
         "chai": "^4.1.1",
-        "chai-http": "^3.0.0"
+        "chai-http": "^3.0.0",
+        "sinon": "^4.1.3",
+        "typemoq": "^2.1.0"
     }
 }

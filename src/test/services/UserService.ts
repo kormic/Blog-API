@@ -1,0 +1,167 @@
+//Test helpers
+import * as TypeMoq from "typemoq";
+import * as chai from "chai";
+let expect = chai.expect;
+
+//Promisifying
+import * as Promise from 'bluebird';
+import * as mysql from 'promise-mysql';
+
+import UserService from '../../services/UserService';
+import UserRepository from '../../repositories/UserRepository';
+import User from "../../models/domain/User";
+
+// import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
+import { MysqlError } from 'mysql';
+
+var pool: any;
+var connection: any;
+var userService: UserService;
+
+describe("User Service", () => {
+    // beforeEach((done) => {
+        // pool = mysql.createPool({
+        //     connectionLimit: 10,
+        //     host: 'localhost',
+        //     user: 'komic',
+        //     password: 'komic@komicgr',
+        //     database: 'komicgr_test'
+        // });
+
+        // pool.getConnection()
+        //     .then(connection => {
+        //             connection = connection;
+        //             connection.query(mysql.format("DELETE FROM users", [])).then(result => {
+        //             done();
+        //         });
+        //     }).catch((err:MysqlError) => {
+        //         console.log("Failed connecting to the database. Have you started the mariadb service? Fatal: ", err.fatal);
+        //         done();
+        //     })
+    // });
+
+    it("should return a Promise<User[]> correctly when calling getAll", (done) => {   
+        let testUserId1 = 1;
+        let testUserId2 = 2;
+        let user1 = createTestUserWithId(testUserId1);
+        let user2 = createTestUserWithId(testUserId2);
+
+        // let userRepository = new UserRepository(uow.object);
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+        //Take a more thorough look at this
+        userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve([user1, user2]));
+        // userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve( Promise.resolve( [createTestUser(1), createTestUser(2)]) ));
+
+        userService = new UserService(userRepositoryMock.object);
+
+        userService.getAll().then((users: User[]) => {
+            userRepositoryMock.verify(uRMock => uRMock.getAll(), TypeMoq.Times.once());
+            expect(users.length).to.equal(2);
+            expect(users[0]).to.be.instanceOf(User);
+            expect(users[1]).to.be.instanceOf(User);
+            expect(users[0]).to.deep.equal(user1);
+            expect(users[1]).to.deep.equal(user2);
+            done();
+        });
+        /*
+            OLD ATTEMPTS
+            LEAVE THEM HERE FOR A WHILE
+        */
+
+        // pool.getConnection()
+        //     .then(connection => {
+        // let queries = [];
+        // for(let i = 0; i < 5; i++) {
+        //     let testUser: RegisterUserDTO = createTestUser(i);
+
+        //     let sql = `INSERT INTO users (first_name, last_name, email, username, password, job_desc, address, mobile, registration_date) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+
+        //     let inserts = [testUser.first_name, testUser.last_name, testUser.email, testUser.username, testUser.password, testUser.job_desc, testUser.address, testUser.mobile, new Date()];
+
+        //     sql = mysql.format(sql, inserts);
+
+        //     queries.push(connection.query(sql));
+        // }
+
+        // Promise.all(queries).then(result => {
+        //     userService.getAll().then(userArray => {
+        //         expect(userArray.length).to.equal(5);
+        //         done();
+        //     });
+        // });
+        // let promise = userService.getAll();
+        // expect(promise).to.be.a('object');
+        // expect(promise.then).to.be.a('function');     
+        // });
+        // pool = mysql.createPool({
+        //     connectionLimit: 10,
+        //     host: 'localhost',
+        //     user: 'komic',
+        //     password: 'komic@komicgr',
+        //     database: 'komicgr_test'
+        // });
+    });
+
+    it("should return a Promise<User> correctly when calling getById", (done) => {
+        let testUserId1 = 1;
+        let user1 = createTestUserWithId(testUserId1);
+
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+        
+        userRepositoryMock.setup(uRMock => uRMock.getById(testUserId1)).returns(() => Promise.resolve(user1));
+        userService = new UserService(userRepositoryMock.object);
+
+        userService.getById(testUserId1).then((user: User) => {
+            userRepositoryMock.verify(urMock => urMock.getById(TypeMoq.It.isValue(testUserId1)), TypeMoq.Times.once());
+            expect(user).to.deep.equal(user1);
+            done();
+        });
+    });
+
+    it("should return a Promise<User> correctly when calling getByUsername", (done) => {
+        let testUserId1 = 1;
+        let user1 = createTestUserWithId(testUserId1);
+
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+
+        userRepositoryMock.setup(uRMock => uRMock.getByUsername(user1.username)).returns(() => Promise.resolve(user1));
+        userService = new UserService(userRepositoryMock.object);
+
+        userService.getByUsername(user1.username).then((user: User) => {
+            userRepositoryMock.verify(urMock => urMock.getByUsername(TypeMoq.It.isValue(user1.username)), TypeMoq.Times.once());
+            expect(user).to.deep.equal(user1);
+            done();
+        });
+    });
+
+    it("should return a Promise<User> correctly when calling getByEmail", (done) => {
+        let testUserId1 = 1;
+        let user1 = createTestUserWithId(testUserId1);
+
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+
+        userRepositoryMock.setup(uRMock => uRMock.getByEmail(user1.email)).returns(() => Promise.resolve(user1));
+        userService = new UserService(userRepositoryMock.object);
+
+        userService.getByEmail(user1.email).then((user: User) => {
+            userRepositoryMock.verify(urMock => urMock.getByEmail(TypeMoq.It.isValue(user1.email)), TypeMoq.Times.once());
+            expect(user).to.deep.equal(user1);
+            done();
+        });
+    });
+});
+
+function createTestUserWithId(id: number): User {
+    return new User(
+        id,
+        "Test First Name",
+        "Test Last Name",
+        "test" + id + "@test.com",
+        "test_username_" + id,
+        "test_pass",
+        "test job_desc",
+        "test address",
+        11111111,
+        new Date()
+    )
+}
