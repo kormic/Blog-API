@@ -1,7 +1,7 @@
 import * as mysql from 'mysql';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import IUserRepository from '../interfaces/IUserRepository';
-import User from '../models/domain/user';
+import User from '../models/domain/User';
 import RegisterUserDTO from '../models/dto/RegisterUserDTO';
 
 class UserRepository implements IUserRepository {

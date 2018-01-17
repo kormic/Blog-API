@@ -4,7 +4,7 @@
 
 // const {ObjectId} = require('mongodb');
 // import { ObjectId } from 'mongodb';
-import User from "../../models/domain/user";
+import User from "../../models/domain/User";
 import Post from '../../models/domain/post';
 import * as chai from 'chai';
 let expect = chai.expect;

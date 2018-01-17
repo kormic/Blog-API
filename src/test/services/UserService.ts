@@ -9,7 +9,7 @@ import * as mysql from 'promise-mysql';
 
 import UserService from '../../services/UserService';
 import UserRepository from '../../repositories/UserRepository';
-import User from "../../models/domain/user";
+import User from "../../models/domain/User";
 
 // import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
 import { MysqlError } from 'mysql';

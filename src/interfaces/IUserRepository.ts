@@ -1,4 +1,4 @@
-import User from "../models/domain/user";
+import User from "../models/domain/User";
 import RegisterUserDTO from "../models/dto/RegisterUserDTO";
 
 interface IUserRepository {

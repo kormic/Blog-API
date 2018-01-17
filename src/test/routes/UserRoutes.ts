@@ -17,7 +17,7 @@ import chaiHttp = require('chai-http');
 import ServerTest from '../server-test';
 import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
 
-import User from '../../models/domain/user';
+import User from '../../models/domain/User';
 import UserService from '../../services/UserService';
 import { SinonSpy } from 'sinon';
 import IUserService from '../../interfaces/IUserService';

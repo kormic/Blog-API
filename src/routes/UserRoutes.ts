@@ -5,7 +5,7 @@ import * as jwt from 'jsonwebtoken';
 import config = require('config');
 import IUserService from '../interfaces/IUserService';
 import UserService from '../services/UserService';
-import User from '../models/domain/user';
+import User from '../models/domain/User';
 import RegisterUserDTO from '../models/dto/RegisterUserDTO';
 import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';

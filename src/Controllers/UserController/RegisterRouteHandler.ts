@@ -1,7 +1,7 @@
 import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
-import User from "../../models/domain/user";
+import User from "../../models/domain/User";
 
 export function handleRegisterRequest(req, res) {
     try {
