@@ -73,22 +73,27 @@ let server: express.Application
 
 class mock implements IUserService {
     getAll(): Promise<any> {
-
+        return null;
     }
 
     getById(id: number): Promise<any> {
+        return null;
     }
 
     getByUsername(username: string): Promise<any> {
+        return null;
     }
 
     getByEmail(email: string): Promise<any> {
+        return null;
     }
 
     insertUser(user: RegisterUserDTO): Promise<any> {
+        return null;
     }
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> {
+        return null;
     }
 }
 
@@ -210,7 +215,7 @@ describe('Users routes', () => {
 });
 describe('/authenticate user route', () => {
     describe('error cases', () => {
-        it("it should return a response with success property false and msg User doesn't exist if the credentials are wrong", (done) => {
+        it("it should return a response with success property false and msg User doesn't exist if the username is wrong", (done) => {
             let testCredentials = {
                 username: 'test username',
                 password: 'test password'
@@ -228,9 +233,43 @@ describe('/authenticate user route', () => {
                     "password": testCredentials.password
                 })
                 .end((err, res) => {
+                    stubUsername.calledWith(testCredentials.username).should.be.true;
+                    stubUsername.restore();
                     res.body.should.be.a('object');
                     res.body.should.have.property('success', false);
                     res.body.should.have.property("msg","User doesn't exist");
+                    done();
+                });
+        });
+        it("it should return a response with success property false and msg Wrong Credentials if the password is wrong", (done) => {
+            let testCredentials = {
+                username: 'test username',
+                password: 'test password'
+            };
+
+            let testuser: User = createTestUser();
+            testuser.password = "storedHash"
+            let stubUsername = sinon.stub(mockService, "getByUsername").callsFake(() => {
+                return Promise.resolve(testuser);
+            });
+
+            let stubComparePassword = sinon.stub(mockService, "comparePassword").callsFake(() => Promise.resolve(false));
+            
+
+            chai.request(server)
+                .post('/users/authenticate')
+                .set('Content-Type', 'Application/json')
+                .send({
+                    "username": testCredentials.username,
+                    "password": testCredentials.password
+                })
+                .end((err, res) => {
+                    stubComparePassword.calledWith(testCredentials.password,testuser.password).should.be.true;
+                    stubUsername.restore();
+                    stubComparePassword.restore();
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property("msg","Wrong Credentials");
                     done();
                 });
         });

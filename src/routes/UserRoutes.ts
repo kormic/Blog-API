@@ -38,7 +38,7 @@ router.post('/authenticate', (req, res, next) => {
                             token: 'JWT ' + token
                         });
                     } else {
-                        return res.json({ success: false, msg: "Wrong Password" });
+                        return res.json({ success: false, msg: "Wrong Credentials" });
                     }
                 }).catch(err => {
                     res.json({ errorMessage: err.message, errorStackTrace: err.stack });
