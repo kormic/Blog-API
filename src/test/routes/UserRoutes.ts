@@ -19,7 +19,6 @@ import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
 
 import User from '../../models/domain/user';
 import UserService from '../../services/UserService';
-import { createRepository, createService, handleRegister } from '../../Controllers/UserController'
 import { SinonSpy } from 'sinon';
 import IUserService from '../../interfaces/IUserService';
 

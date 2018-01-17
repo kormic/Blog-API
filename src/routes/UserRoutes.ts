@@ -11,12 +11,12 @@ import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
 import IUserRepository from '../interfaces/IUserRepository';
-import { handleRegister } from '../Controllers/UserController'
+import UserController from '../Controllers/UserController'
 
 let router = express.Router();
 
 //Register
-router.post('/register',handleRegister);
+router.post('/register',UserController.handleRegisterRequest);
 
 //Authenticate
 router.post('/authenticate', (req, res, next) => {

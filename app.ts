@@ -6,7 +6,7 @@ import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
-import { createRepository, createService, handleRegister } from './src/Controllers/UserController'
+import UserController from './src/Controllers/UserController'
 import IUserService from './src/interfaces/IUserService';
 import UserService from './src/services/UserService';
 import ServerCore from './server-core';
@@ -52,13 +52,13 @@ class AppServer extends ServerCore {
 
         // repo
         this.app.use((req, res, next) => {
-            createRepository(req, res, next);
+            UserController.attachUserRepository(req, res, next);
             next();
         });
 
         // service
         this.app.use((req, res, next) => {
-            req.service = createService(req, res);
+            UserController.attachUserService(req, res);
             next();
         });
     }

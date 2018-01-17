@@ -10,7 +10,6 @@ import * as UserRoutes from '../../src/routes/UserRoutes';
 import * as PostRoutes from '../../src/routes/PostRoutes';
 import UnitOfWorkFactory from '../../config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
-import { createRepository, createService, handleRegister } from '../../src/Controllers/UserController'
 import IUserService from '../../src/interfaces/IUserService';
 import UserService from '../../src/services/UserService';
 
