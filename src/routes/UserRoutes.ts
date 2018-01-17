@@ -11,7 +11,7 @@ import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
 import IUserRepository from '../interfaces/IUserRepository';
-import { UserController, handleRegisterRequest, handleAuthenticateRequest } from '../Controllers/UserController/index';
+import { UserController, handleRegisterRequest, handleAuthenticateRequest, handleProfileRequest } from '../Controllers/UserController/index';
 
 let router = express.Router();
 
@@ -22,15 +22,11 @@ router.post('/register',handleRegisterRequest);
 router.post('/authenticate', handleAuthenticateRequest);
 
 //Profile
-router.get('/profile', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-    res.json({ "user": <ProfileUserResponseDTO>req.user });
-});
+router.get('/profile', passport.authenticate('jwt', { session: false }), handleProfileRequest);
 
 router.get('/', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     try {
-        let uow = <IUnitOfWork>req.uow;
-        let userRepository = new UserRepository(uow);
-        let userService: IUserService = new UserService(userRepository);
+        let userService: IUserService = <UserService>req.service;
 
         userService.getAll()
             .then(users => {

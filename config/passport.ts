@@ -13,8 +13,8 @@ function passportStrategy(passport){
     };
     
     passport.use(new JwtStrategy(options, (req, jwt_payload, done) => {
-            let userRepository: IUserRepository = new UserRepository(req.uow);
-            userRepository.getById(jwt_payload.id).then((user: User) => {
+            let userRepository: IUserRepository = <UserRepository>req.repo;
+            userRepository.getById(jwt_payload.Id).then((user: User) => {
                 if(user){
                     return done(null, User.toProfileResponse(user));
                 }else {
