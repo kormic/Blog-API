@@ -7,6 +7,6 @@ export class UserController {
         req.repo = new UserRepository(<IUnitOfWork>req.uow);
     }
     static  attachUserService(req, res) {
-        req.service = new UserService(<UserRepository>req.repo);
+        req.userService = new UserService(<UserRepository>req.repo);
     }
 }

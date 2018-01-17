@@ -4,7 +4,7 @@ import User from "../../models/domain/User";
 
 export function handleGetAllUsersRequest(req, res, next) {
     try {
-        let userService: IUserService = <UserService>req.service;
+        let userService: IUserService = <UserService>req.userService;
 
         userService.getAll()
             .then((users: User[]) => {

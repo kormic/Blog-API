@@ -15,7 +15,7 @@ export function handleRegisterRequest(req, res) {
             res.json({ success: false, msg: "Password must have at least 8 characters." });
         }
 
-        let userService: IUserService = <UserService>req.service;
+        let userService: IUserService = <UserService>req.userService;
 
         userService.getByUsername(newUser.username)
             .then((user: User) => {

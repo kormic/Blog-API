@@ -32,7 +32,7 @@ class ServerTest extends ServerCore {
 
         // service
         this.app.use((req, res, next) => {
-            req.service = <IUserService>this.userServiceMock
+            req.userService = <IUserService>this.userServiceMock
             next();
         });
 
