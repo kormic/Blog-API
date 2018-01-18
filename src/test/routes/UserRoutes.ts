@@ -85,7 +85,7 @@ describe('Users routes', () => {
         serverTest.closeServer();
     });
 
-    describe('/register route error messages', () => {
+    describe('/register route', () => {
         describe('error cases', () => {
             it('should return a response with success property false and msg Username must have at least 3 characters', (done) => {
                 let registerUserDTO = createRegisterUserDTO();
@@ -250,6 +250,8 @@ describe('/authenticate user route', () => {
         });
     });
 });
+
+
 // it('it should register a user and set the registration date correctly', (done) => {
     //     let user = createTestUserObject();
     //     chai.request(server)
