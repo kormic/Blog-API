@@ -3,8 +3,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ValidateService, UserService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
-import { User } from '../../model/index';
-import {NgForm} from "@angular/forms";
+import { RegisterUserDTO } from '../../model/index';
+import { NgForm } from "@angular/forms";
 
 @Component({
   selector: 'app-register',
@@ -32,7 +32,17 @@ export class RegisterComponent implements OnInit {
   }
 
   onRegisterSubmit(form: NgForm) {
-    const user = new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile, Role.Human, [], [], []);
+    const user: RegisterUserDTO = {
+      first_name: this.first_name,
+      last_name: this.last_name,
+      email: this.email,
+      username: this.username,
+      password: this.password,
+      job_desc: this.job_desc,
+      address: this.address,
+      mobile: this.mobile
+    }
+    // new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile, Role.Human, [], [], []);
 
     if (!this.validate.validateUserOnRegister(user)) {
       if (this.fMessageElement.messages.length === 0) {
