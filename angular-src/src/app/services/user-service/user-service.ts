@@ -28,15 +28,15 @@ export class UserService {
     }
   }
 
-  storeUser(user: {}) {
+  storeUser(user: User) {
     localStorage.setItem('user', JSON.stringify(user));
-    this.user = User.toModel(user);
+    this.user = <User>user;
   }
 
   restoreUserFromLocalStorage() {
     let storedUser = JSON.parse(localStorage.getItem('user'));
     if(storedUser) {
-      this.user = User.toModel(storedUser);
+      this.user = <User>storedUser;
     }
   }
 
