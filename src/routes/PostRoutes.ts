@@ -9,14 +9,12 @@ import PostRepository from '../repositories/PostRepository';
 
 let router = express.Router();
 
-router.post('/add', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-
+router.post('/add', passport.authenticate('jwt', { session: false }), (req, res) => {
     const newPost = <AddPostDTO>req.body;
 
     try {
-        let uow = <IUnitOfWork>req.uow;
-        let postRepository = new PostRepository(uow);
-        let postService = new PostService(postRepository);
+        let postService = <PostService>req.service
+        
         postService.addPost(newPost).then(result => {
             res.json({ success: true, postID: result.insertId, msg: "Post added" });
         })
