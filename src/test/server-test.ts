@@ -4,7 +4,7 @@ import * as path from 'path';
 import * as bodyParser from 'body-parser';
 import * as cors from 'cors';
 import * as passport from 'passport';
-import passportStrategy = require('../../config/passport');
+import passportStrategyDouble from '../test/passportDouble';
 import * as config from 'config';
 import * as UserRoutes from '../../src/routes/UserRoutes';
 import * as PostRoutes from '../../src/routes/PostRoutes';
@@ -27,7 +27,14 @@ class ServerTest extends ServerCore {
         super()
         this.serviceType = serviceType;
         this.serviceMock = mockService;
+        this.passportMiddlewareDouble();
         this.routes();
+    }
+
+    private passportMiddlewareDouble() {
+        this.app.use(passport.initialize());
+        this.app.use(passport.session());
+        passportStrategyDouble(passport);
     }
 
     // Configure API endpoints.
@@ -37,29 +44,26 @@ class ServerTest extends ServerCore {
         this.app.use((req, res, next) => {
             switch (this.serviceType) {
                 case 'UserService': 
-                    req.userService = <IUserService>this.serviceMock
+                    req.service = <IUserService>this.serviceMock
                     break;
                 case 'PostService':
-                    req.userService = <IPostService>this.serviceMock
+                    req.service = <IPostService>this.serviceMock
                     break;
                 default:
                     console.log("Uknown service type");
     
             }
-            
             next();
         });
 
         this.app.use('/users', UserRoutes);
-        // this.app.use('/posts', PostRoutes);
+        this.app.use('/posts', PostRoutes);
 
         this.app.get('/', (req, res) => {
             res.send('Invalid Endpoint');
         });
 
-        this.server = this.app.listen(this.port, () => {
-            console.log('Server started on port: ' + this.port);
-        })
+        this.server = this.app.listen(this.port, () => {})
     }
 
     public closeServer() {
