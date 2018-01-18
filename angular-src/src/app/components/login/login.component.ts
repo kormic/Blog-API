@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
+import { User } from 'app/model/domain/user/User';
 
 @Component({
   selector: 'app-login',
@@ -33,7 +34,7 @@ export class LoginComponent implements OnInit {
         this.authService.storeToken(response.token);
         this.userService.getUserProfile(body).subscribe(response => {
           console.log(response);
-          this.userService.storeUser(response['user']);
+          this.userService.storeUser(<User>response['user']);
           this.router.navigate(['/']);
         });
       } else {
