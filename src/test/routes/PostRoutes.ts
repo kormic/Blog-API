@@ -1,17 +1,26 @@
+//During the test the env variable is set to test
+// process.env.NODE_ENV = 'test';
 import * as express from 'express';
-// import { IPost, PostClass, PostModel } from '../../models/post';
-import { ObjectId } from 'mongodb';
+
+//Promisifying
+import * as Promise from 'bluebird';
+import * as mysql from 'promise-mysql';
+import * as sinon from 'sinon';
+import { SinonSpy } from 'sinon';
+import * as TypeMoq from "typemoq";
 
 //Require the dev-dependencies
 import * as chai from 'chai';
 import chaiHttp = require('chai-http');
+import ServerTest from '../server-test';
+import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
 
-// let server = require('../../../app');
-// import App = require('../../../app');
+import { MysqlError } from 'mysql';
+import IPostService from '../../interfaces/IPostService';
+import AddPostDTO from '../../models/dto/AddPostDTO';
+import Post from '../../models/domain/Post';
+
 let should = chai.should();
-
-// let server = App.default.app;
-
 chai.use(chaiHttp);
 
 // function createTestPost(): IPost {
@@ -67,12 +76,25 @@ chai.use(chaiHttp);
 //         return testPost;
 //     }
 
+class postServiceDouble implements IPostService {
+    getPostsByUserId(userId: number): Promise<Post[]> { return null }
+    addPost(newPost: AddPostDTO): Promise<any> { return null }
+}
+
+let serverTest: ServerTest;
+let server: express.Application
+let mockPostService: IPostService = new postServiceDouble();
+
 describe('Post routes', () => {
-    // beforeEach((done) => {
-    //     PostModel.remove({}, () => {
-    //         done();
-    //     })
-    })
+    
+    beforeEach(() => {
+        serverTest = new ServerTest(mockPostService, 'PostService');
+        server = serverTest.app;
+    });
+
+    afterEach(() => {
+        serverTest.closeServer();
+    });
 
     it('should add a demo post', (done) => {
         // let testPostObject = createTestPostObject();
@@ -162,5 +184,5 @@ describe('Post routes', () => {
     //         });
 
     //     });
-    // });
+    });
 });

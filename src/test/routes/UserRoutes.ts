@@ -59,25 +59,15 @@ class userServiceDouble implements IUserService {
         return null;
     }
 
-    getById(id: number): Promise<any> {
-        return null;
-    }
+    getById(id: number): Promise<any> { return null; }
 
-    getByUsername(username: string): Promise<any> {
-        return null;
-    }
+    getByUsername(username: string): Promise<any> { return null; }
 
-    getByEmail(email: string): Promise<any> {
-        return null;
-    }
+    getByEmail(email: string): Promise<any> { return null; }
 
-    insertUser(user: RegisterUserDTO): Promise<any> {
-        return null;
-    }
+    insertUser(user: RegisterUserDTO): Promise<any> { return null; }
 
-    comparePassword(candidatePassword: string, hash: string): Promise<any> {
-        return null;
-    }
+    comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 }
 
 let serverTest: ServerTest;
@@ -87,13 +77,13 @@ let mockUserService: IUserService = new userServiceDouble();
 describe('Users routes', () => {
     
     beforeEach(() => {
-        serverTest = new ServerTest(mockUserService);
+        serverTest = new ServerTest(mockUserService, 'UserService');
         server = serverTest.app;
     });
 
     afterEach(() => {
         serverTest.closeServer();
-      });
+    });
 
     describe('/register route error messages', () => {
         describe('error cases', () => {

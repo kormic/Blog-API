@@ -12,18 +12,21 @@ import UnitOfWorkFactory from '../../config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import IUserService from '../../src/interfaces/IUserService';
 import UserService from '../../src/services/UserService';
+import IPostService from '../../src/services/PostService';
+import PostService from '../../src/services/PostService';
 
 // Creates and configures an ExpressJS web server.
 class ServerTest extends ServerCore {
 
     // ref to Express instance
     private server: express.Application;
-    public userServiceMock: IUserService;
-
+    public serviceMock: any;
+    private serviceType: string;
     //Run configuration methods on the Express instance.
-    constructor(mock: IUserService) {
+    constructor(mockService: any, serviceType: string) {
         super()
-        this.userServiceMock = mock;
+        this.serviceType = serviceType;
+        this.serviceMock = mockService;
         this.routes();
     }
 
@@ -32,7 +35,18 @@ class ServerTest extends ServerCore {
 
         // service
         this.app.use((req, res, next) => {
-            req.userService = <IUserService>this.userServiceMock
+            switch (this.serviceType) {
+                case 'UserService': 
+                    req.userService = <IUserService>this.serviceMock
+                    break;
+                case 'PostService':
+                    req.userService = <IPostService>this.serviceMock
+                    break;
+                default:
+                    console.log("Uknown service type");
+    
+            }
+            
             next();
         });
 
