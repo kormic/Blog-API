@@ -2,14 +2,12 @@
 // process.env.NODE_ENV = 'test';
 import * as express from 'express';
 
-import * as TypeMoq from "typemoq";
-
 //Promisifying
 import * as Promise from 'bluebird';
 import * as mysql from 'promise-mysql';
 import * as sinon from 'sinon';
-
-import { MysqlError } from 'mysql';
+import { SinonSpy } from 'sinon';
+import * as TypeMoq from "typemoq";
 
 //Require the dev-dependencies
 import * as chai from 'chai';
@@ -17,10 +15,13 @@ import chaiHttp = require('chai-http');
 import ServerTest from '../server-test';
 import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
 
+import { MysqlError } from 'mysql';
 import User from '../../models/domain/User';
 import UserService from '../../services/UserService';
-import { SinonSpy } from 'sinon';
 import IUserService from '../../interfaces/IUserService';
+
+let should = chai.should();
+chai.use(chaiHttp);
 
 function createTestUser(): User {
     
@@ -52,26 +53,8 @@ function createRegisterUserDTO(): RegisterUserDTO {
     return registerUserDTO;
 }
 
-// function createTestUserObjectWithJobDescription(): Object {
-//     let testUser = {
-//         "first_name": "test1",
-//         "last_name": "test1 last",
-//         "email": "test1@test.com",
-//         "username": "test1 username",
-//         "password": "test1 pass",
-//         "job_desc": "Software Developer"
-//     };
-//     return testUser;
-// }
 
-let should = chai.should();
-chai.use(chaiHttp);
-
-let serverTest: ServerTest;
-let server: express.Application
-
-
-class mock implements IUserService {
+class userServiceDouble implements IUserService {
     getAll(): Promise<any> {
         return null;
     }
@@ -97,12 +80,14 @@ class mock implements IUserService {
     }
 }
 
-let mockService: IUserService = new mock();
+let serverTest: ServerTest;
+let server: express.Application
+let mockUserService: IUserService = new userServiceDouble();
 
 describe('Users routes', () => {
     
     beforeEach(() => {
-        serverTest = new ServerTest(mockService);
+        serverTest = new ServerTest(mockUserService);
         server = serverTest.app;
     });
 
@@ -142,7 +127,7 @@ describe('Users routes', () => {
             });
             it('it should return a response with success property false and msg property username exists', (done) => {
                 let registerUserDTO = createRegisterUserDTO();
-                let stub = sinon.stub(mockService, "getByUsername").callsFake((user) => {
+                let stub = sinon.stub(mockUserService, "getByUsername").callsFake((user) => {
                     return Promise.resolve(createTestUser());
                 });
                 chai.request(server)
@@ -160,10 +145,10 @@ describe('Users routes', () => {
             });
             it('it should return a response with success property false and msg property email exists', (done) => {
                 let registerUserDTO = createRegisterUserDTO();
-                let stubUsername = sinon.stub(mockService, "getByUsername").callsFake((user) => {
+                let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake((user) => {
                     return Promise.resolve(null);
                 });
-                let stubEmail = sinon.stub(mockService, "getByEmail").callsFake((user) => {
+                let stubEmail = sinon.stub(mockUserService, "getByEmail").callsFake((user) => {
                     return Promise.resolve(createTestUser());
                 });
                 chai.request(server)
@@ -186,13 +171,13 @@ describe('Users routes', () => {
                 let result = {
                     insertId: 1
                 }
-                let stubUsername = sinon.stub(mockService, "getByUsername").callsFake(() => {
+                let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                     return Promise.resolve(null);
                 });
-                let stubEmail = sinon.stub(mockService, "getByEmail").callsFake(() => {
+                let stubEmail = sinon.stub(mockUserService, "getByEmail").callsFake(() => {
                     return Promise.resolve(null);
                 });
-                let stubInsertUserId = sinon.stub(mockService, "insertUser").callsFake(() => {
+                let stubInsertUserId = sinon.stub(mockUserService, "insertUser").callsFake(() => {
                     return Promise.resolve(result);
                 });
                 chai.request(server)
@@ -221,7 +206,7 @@ describe('/authenticate user route', () => {
                 password: 'test password'
             };
 
-            let stubUsername = sinon.stub(mockService, "getByUsername").callsFake(() => {
+            let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                 return Promise.resolve(null);
             });
 
@@ -249,11 +234,11 @@ describe('/authenticate user route', () => {
 
             let testuser: User = createTestUser();
             testuser.password = "storedHash"
-            let stubUsername = sinon.stub(mockService, "getByUsername").callsFake(() => {
+            let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                 return Promise.resolve(testuser);
             });
 
-            let stubComparePassword = sinon.stub(mockService, "comparePassword").callsFake(() => Promise.resolve(false));
+            let stubComparePassword = sinon.stub(mockUserService, "comparePassword").callsFake(() => Promise.resolve(false));
             
 
             chai.request(server)
