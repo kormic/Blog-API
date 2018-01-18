@@ -8,14 +8,14 @@ export function handleRegisterRequest(req, res) {
         let newUser = <RegisterUserDTO>req.body;
         
         if (newUser.username.length < 3) {
-            res.json({ success: false, msg: "Username must have at least 3 characters." });
+            return res.json({ success: false, msg: "Username must have at least 3 characters." });
         }
 
         if (newUser.password.length < 8) {
-            res.json({ success: false, msg: "Password must have at least 8 characters." });
+            return res.json({ success: false, msg: "Password must have at least 8 characters." });
         }
 
-        let userService: IUserService = <UserService>req.userService;
+        let userService: IUserService = <UserService>req.service;
 
         userService.getByUsername(newUser.username)
             .then((user: User) => {
@@ -24,25 +24,25 @@ export function handleRegisterRequest(req, res) {
                         if (!user) {
                             userService.insertUser(newUser)
                                 .then((result) => {
-                                    res.json({
+                                    return res.json({
                                         success: true,
                                         msg: "User registered",
                                         userId: result.insertId
                                     });
                                 })
                                 .catch(err => {
-                                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+                                    return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
                                 });
                         } else {
-                            res.json({ success: false, msg: "This email already exists" });
+                            return res.json({ success: false, msg: "This email already exists" });
                         }
                     });
                 } else {
-                    res.json({ success: false, msg: "This username already exists" });
+                    return res.json({ success: false, msg: "This username already exists" });
                 }
             });
     }
     catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+        return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
 }

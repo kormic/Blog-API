@@ -9,7 +9,7 @@ export function handleAuthenticateRequest(req, res, next) {
     const password = req.body.password;
 
     try {
-        let userService: IUserService = <UserService>req.userService;
+        let userService: IUserService = <UserService>req.service;
 
         userService.getByUsername(username).then((result: User) => {
             if (result) {
