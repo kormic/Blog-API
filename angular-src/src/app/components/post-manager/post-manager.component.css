@@ -1,0 +1,37 @@
+.post-manager { 
+    padding: 10px; 
+} 
+ 
+.posts-wrapper>.row { 
+    display: flex; 
+    align-items: center; 
+} 
+ 
+.post { 
+    text-align: center; 
+    padding: 10px; 
+    margin-bottom: 5px; 
+    border: 1px solid darkslategray; 
+    background-color: rgba(66, 67, 66, 0.9); 
+    color: #FFF; 
+} 
+ 
+.post:hover { 
+    background-color: darkslategray; 
+    border: 1px solid rgba(66, 67, 66, 0.9); 
+    cursor: pointer; 
+} 
+ 
+.delete-button-wrapper { 
+    text-align: center; 
+    padding: 10px; 
+    margin-bottom: 5px; 
+} 
+ 
+.filters { 
+    padding: 10px; 
+} 
+ 
+.filter-type>input { 
+    width: 100%; 
+}
