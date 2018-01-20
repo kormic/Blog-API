@@ -1,3 +1,4 @@
+<flash-messages></flash-messages>
 <div *ngIf="user" class="row justify-content-center marginTopMinus160px">
     <div class="col-10 col-md-8 profile-card">
         <div class="col-12">
@@ -50,20 +51,20 @@
             <i class="fa fa-send"></i> Send Friend Request
         </button>
     </div> -->
-    <!-- <div class="col-12 profile-user-info-wraper">
+    <div class="col-12 profile-user-info-wraper">
         <div class="row text-center">
             <div class="col-3 col-md-2 ml-auto user-info">
                 <div class="top"><i class="fa fa-newspaper-o"></i>Posts</div>
-                <div class="bottom"><i class="fa fa-hashtag"></i> {{user.posts.length}}</div>
+                <div class="bottom"><i class="fa fa-hashtag"></i>{{this.user.posts?.length}}</div>
             </div>
             <div class="col-3 col-md-2 user-info">
                 <div class="top"><i class="fa fa-users"></i>Friends</div>
-                <div class="bottom"><i class="fa fa-hashtag"></i> {{user.friends.length}}</div>
+                <div class="bottom"><i class="fa fa-hashtag"></i> {{user.friends?.length || 0}}</div>
             </div>
             <div class="col-3 col-md-2 mr-auto user-info">
                 <div class="top"><i class="fa fa-id-badge"></i>Role</div>
                 <div class="bottom"><i class="fa fa-superpowers"></i>{{Role[user.role]}}</div>
             </div>
         </div>
-    </div> -->
+    </div>
 </div>

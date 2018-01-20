@@ -3,6 +3,9 @@ import { User } from '../../model/index';
 import { AuthService } from '../../services/authentication/auth.service';
 import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
+import { PostService } from 'app/services/post-service/post-service';
+import { FlashMessagesService } from 'angular2-flash-messages';
+import { Post } from 'app/model/domain/post/Post';
 
 @Component({
   selector: 'app-profile',
@@ -14,8 +17,13 @@ export class ProfileComponent implements OnInit {
   Role = Role
   user: User;
 
-  constructor(private authService: AuthService, private userService: UserService) {
+  constructor(private authService: AuthService, private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService) {
     this.user = this.userService.user;
+    this.postService.getPostsByUserId(this.user.id).subscribe((posts: Post[]) => {
+      this.user.posts = posts;
+    }, (error: Response) => {
+      this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 })
+    });
   }
 
   ngOnInit() {
