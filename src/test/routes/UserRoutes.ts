@@ -77,7 +77,7 @@ let mockUserService: IUserService = new userServiceDouble();
 describe('Users routes', () => {
     
     beforeEach(() => {
-        serverTest = new ServerTest(mockUserService, 'UserService');
+        serverTest = new ServerTest(mockUserService);
         server = serverTest.app;
     });
 

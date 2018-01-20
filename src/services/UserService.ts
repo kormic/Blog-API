@@ -7,11 +7,8 @@ import * as bcrypt from 'bcryptjs';
 import RegisterUserDTO from '../models/dto/RegisterUserDTO';
 
 class UserService implements IUserService {
+    
     private userRepository: IUserRepository;
-  
-    // constructor(uow: IUnitOfWork) {
-    //     this.userRepository = new UserRepository(uow);
-    // }
 
     constructor(userRepository: IUserRepository) {
         this.userRepository = userRepository;
