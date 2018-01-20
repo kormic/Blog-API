@@ -18,7 +18,7 @@ export function handleAuthenticateRequest(req, res, next) {
                         const token = jwt.sign({ "Id": result.Id }, config.secret, {
                             expiresIn: 604800 //1 week
                         });
-                        res.json({
+                        return res.json({
                             success: true,
                             token: 'JWT ' + token
                         });
@@ -26,17 +26,17 @@ export function handleAuthenticateRequest(req, res, next) {
                         return res.json({ success: false, msg: "Wrong Credentials" });
                     }
                 }).catch(err => {
-                    res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+                    return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
                 });
             } else {
-                res.json({ success: false, msg: "User doesn't exist" });
+                return res.json({ success: false, msg: "User doesn't exist" });
             }
         }).catch(err => {
-            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
         });
 
     }
     catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+        return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
 }
