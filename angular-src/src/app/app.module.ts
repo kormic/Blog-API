@@ -16,6 +16,7 @@ import { ValidateService } from './services/validation/validate.service';
 import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/authentication/auth.service';
 import { UserService } from './services/user-service/user-service';
+import { PostService } from './services/post-service/post-service';
 import { ProfileComponent } from './components/profile/profile.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PostManagerComponent } from './components/post-manager/post-manager.component';
@@ -39,7 +40,7 @@ import { PostManagerComponent } from './components/post-manager/post-manager.com
     BrowserAnimationsModule,
     FlashMessagesModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

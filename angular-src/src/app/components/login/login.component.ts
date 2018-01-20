@@ -33,7 +33,6 @@ export class LoginComponent implements OnInit {
       if (response.success) {
         this.authService.storeToken(response.token);
         this.userService.getUserProfile(body).subscribe(response => {
-          console.log(response);
           this.userService.storeUser(<User>response['user']);
           this.router.navigate(['/']);
         });
