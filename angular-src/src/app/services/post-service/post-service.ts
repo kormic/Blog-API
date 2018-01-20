@@ -17,6 +17,11 @@ export class PostService {
     }
 
     getPostsByUserId(userId: number): Observable<Post[]> {
-      return this.httpParent.getRequest(`posts/${userId}`).map(res => res.json());
+      let authToken = this.httpParent.getToken();
+      let headers = new Headers();
+      headers.append("Authorization", authToken);
+      return this.httpParent.getRequest(`posts/${userId}`, headers).map((res) => {
+        return <Post[]>res.json().posts
+      });
     }
 }
