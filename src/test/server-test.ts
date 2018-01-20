@@ -11,22 +11,22 @@ import * as PostRoutes from '../../src/routes/PostRoutes';
 import UnitOfWorkFactory from '../../config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import IUserService from '../../src/interfaces/IUserService';
-import UserService from '../../src/services/UserService';
-import IPostService from '../../src/services/PostService';
-import PostService from '../../src/services/PostService';
+import IPostService from '../../src/interfaces/IPostService';
 
 // Creates and configures an ExpressJS web server.
 class ServerTest extends ServerCore {
 
     // ref to Express instance
     private server: express.Application;
-    public serviceMock: any;
-    private serviceType: string;
+    public userServiceMock: IUserService;
+    public postServiceMock: IPostService;
+
     //Run configuration methods on the Express instance.
-    constructor(mockService: any, serviceType: string) {
+    constructor(mockUserService: IUserService, mockPostService?: IPostService) {
         super()
-        this.serviceType = serviceType;
-        this.serviceMock = mockService;
+        this.userServiceMock = mockUserService;
+        if(mockPostService)
+            this.postServiceMock = mockPostService;
         this.passportMiddlewareDouble();
         this.routes();
     }
@@ -42,17 +42,8 @@ class ServerTest extends ServerCore {
 
         // service
         this.app.use((req, res, next) => {
-            switch (this.serviceType) {
-                case 'UserService': 
-                    req.service = <IUserService>this.serviceMock
-                    break;
-                case 'PostService':
-                    req.service = <IPostService>this.serviceMock
-                    break;
-                default:
-                    console.log("Uknown service type");
-    
-            }
+            req.userService = <IUserService>this.userServiceMock;
+            req.postService = <IPostService>this.postServiceMock;
             next();
         });
 
