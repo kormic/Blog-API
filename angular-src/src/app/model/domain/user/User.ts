@@ -1,4 +1,5 @@
 import { Role } from '../../../mockData/roles';
+import { Post } from 'app/model/domain/post/Post';
 
 export class User {
   id: number;
@@ -10,4 +11,5 @@ export class User {
   address: string;
   mobile: number;
   registration_date: Date;
+  posts: Post[];
 }
