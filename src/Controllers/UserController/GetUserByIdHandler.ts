@@ -4,7 +4,7 @@ import User from "../../models/domain/User";
 
 export function handleGetUserById(req, res, next) {
     try {
-        let userService: IUserService = new UserService(req.userService);
+        let userService: IUserService = <UserService>req.service;
 
         userService.getById(req.params.id)
             .then((user: User) => {

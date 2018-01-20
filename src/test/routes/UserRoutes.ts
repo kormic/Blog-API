@@ -59,25 +59,15 @@ class userServiceDouble implements IUserService {
         return null;
     }
 
-    getById(id: number): Promise<any> {
-        return null;
-    }
+    getById(id: number): Promise<any> { return null; }
 
-    getByUsername(username: string): Promise<any> {
-        return null;
-    }
+    getByUsername(username: string): Promise<any> { return null; }
 
-    getByEmail(email: string): Promise<any> {
-        return null;
-    }
+    getByEmail(email: string): Promise<any> { return null; }
 
-    insertUser(user: RegisterUserDTO): Promise<any> {
-        return null;
-    }
+    insertUser(user: RegisterUserDTO): Promise<any> { return null; }
 
-    comparePassword(candidatePassword: string, hash: string): Promise<any> {
-        return null;
-    }
+    comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 }
 
 let serverTest: ServerTest;
@@ -93,9 +83,9 @@ describe('Users routes', () => {
 
     afterEach(() => {
         serverTest.closeServer();
-      });
+    });
 
-    describe('/register route error messages', () => {
+    describe('/register route', () => {
         describe('error cases', () => {
             it('should return a response with success property false and msg Username must have at least 3 characters', (done) => {
                 let registerUserDTO = createRegisterUserDTO();
@@ -260,6 +250,8 @@ describe('/authenticate user route', () => {
         });
     });
 });
+
+
 // it('it should register a user and set the registration date correctly', (done) => {
     //     let user = createTestUserObject();
     //     chai.request(server)

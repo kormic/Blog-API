@@ -8,13 +8,13 @@ export function handleGetAllUsersRequest(req, res, next) {
 
         userService.getAll()
             .then((users: User[]) => {
-                res.json(User.toProfileResponseArray(users));
+                return res.json(User.toProfileResponseArray(users));
             })
             .catch(err => {
-                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+                return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
             });
     }
     catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+        return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
 }

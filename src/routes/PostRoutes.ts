@@ -6,24 +6,11 @@ import Post from '../models/domain/Post';
 import AddPostDTO from '../models/dto/AddPostDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import PostRepository from '../repositories/PostRepository';
+import { handleAddPost } from '../Controllers/PostsController/AddPostRequestHandler';
 
 let router = express.Router();
 
-router.post('/add', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-
-    const newPost = <AddPostDTO>req.body;
-
-    try {
-        let uow = <IUnitOfWork>req.uow;
-        let postRepository = new PostRepository(uow);
-        let postService = new PostService(postRepository);
-        postService.addPost(newPost).then(result => {
-            res.json({ success: true, postID: result.insertId, msg: "Post added" });
-        })
-    } catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
-});
+router.post('/add', passport.authenticate('jwt', { session: false }), handleAddPost);
 
 router.get('/:userId', passport.authenticate('jwt', { session: false }), (req, res, next) => {
 

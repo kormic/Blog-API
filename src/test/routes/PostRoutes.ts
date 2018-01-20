@@ -1,31 +1,48 @@
+//During the test the env variable is set to test
+// process.env.NODE_ENV = 'test';
 import * as express from 'express';
-// import { IPost, PostClass, PostModel } from '../../models/post';
-import { ObjectId } from 'mongodb';
+
+//Promisifying
+import * as Promise from 'bluebird';
+import * as mysql from 'promise-mysql';
+import * as sinon from 'sinon';
+import { SinonSpy } from 'sinon';
+import * as TypeMoq from "typemoq";
 
 //Require the dev-dependencies
 import * as chai from 'chai';
 import chaiHttp = require('chai-http');
+import ServerTest from '../server-test';
+import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
 
-// let server = require('../../../app');
-// import App = require('../../../app');
+import { MysqlError } from 'mysql';
+import AddPostDTO from '../../models/dto/AddPostDTO';
+import Post from '../../models/domain/Post';
+import IUserService from '../../interfaces/IUserService';
+import IPostService from '../../interfaces/IPostService';
+
 let should = chai.should();
-
-// let server = App.default.app;
-
 chai.use(chaiHttp);
 
-// function createTestPost(): IPost {
-//     return new PostModel({
-//         user_id: new ObjectId('59ad7615a1c3832c3a15fae8'),
-//         date: new Date(),
-//         title: 'test post title',
-//         short_body: "short body test",
-//         body: 'full body test',
-//         likes: 5,
-//         tags: [],
-//         category: []
-//     })
-// }
+function createTestAddPostDTO(): AddPostDTO {
+    return {
+        user_id: 1,
+        title: 'test post title',
+        short_body: 'short body test',
+        body: 'full body test',
+    }
+}
+
+function createTestPost(): Post {
+    return new Post(
+        1,
+        'test post title',
+        'short body test',
+        'full body test',
+        0,
+        1
+    )
+}
 
 // function createAnotherTestPost(): IPost {
 //     return new PostModel({
@@ -66,42 +83,83 @@ chai.use(chaiHttp);
 //         };
 //         return testPost;
 //     }
+class userServiceDouble implements IUserService {
+    getAll(): Promise<any> {
+        return null;
+    }
+
+    getById(id: number): Promise<any> { return null; }
+
+    getByUsername(username: string): Promise<any> { return null; }
+
+    getByEmail(email: string): Promise<any> { return null; }
+
+    insertUser(user: RegisterUserDTO): Promise<any> { return null; }
+
+    comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
+}
+class postServiceDouble implements IPostService {
+    getPostsByUserId(userId: number): Promise<Post[]> { return null }
+    addPost(newPost: AddPostDTO): Promise<any> { return null }
+}
+
+let serverTest: ServerTest;
+let server: express.Application
+let mockUserService: IUserService = new userServiceDouble();
+let mockPostService: IPostService = new postServiceDouble();
+let demoJWT = 'jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MSwiaWF0IjoxNTE2MjExMzc2LCJleHAiOjE1MTY4MTYxNzZ9.cQOi03MAw8Y3M0EXW-XDvGte6fGgpMkwRhdHEYqHQ4c'
 
 describe('Post routes', () => {
-    // beforeEach((done) => {
-    //     PostModel.remove({}, () => {
-    //         done();
-    //     })
-    })
-
-    it('should add a demo post', (done) => {
-        // let testPostObject = createTestPostObject();
-        
-        // chai.request(server)
-        //     .post('/posts/add')
-        //     .send(testPostObject)
-        //     .end((err, res) => {
-        //         res.should.have.status(200);
-        //         res.body.should.be.a('object');
-        //         res.body.should.have.property('success', true);
-        //         res.body.should.have.property('msg', 'Post added');
-        //         PostClass.getPosts((err, posts:IPost[]) => {
-        //             posts.should.have.lengthOf(1);
-        //             posts[0].user_id.toString().should.equal(testPostObject['user_id'].toString());
-        //             posts[0].title.should.equal(testPostObject['title']);
-        //             posts[0].body.should.equal(testPostObject['body']);
-        //             posts[0].short_body.should.equal(testPostObject['short_body']);
-        //             new Date(posts[0].date).should.deep.equal(new Date(testPostObject['date']));
-        //             res.body.should.have.property('postID', posts[0]._id.toString());
-        //             posts[0].should.have.property('likes', 0);
-        //             posts[0].should.have.property('tags').and.deep.equal([]);
-        //             posts[0].should.have.property('category').and.deep.equal([]);
-                    done();
-        //         });
-        //     });
+    
+    beforeEach(() => {
+        serverTest = new ServerTest(mockUserService, mockPostService);
+        server = serverTest.app;
     });
 
-    it('should return success false if a required field is missing', (done) => {
+    afterEach(() => {
+        serverTest.closeServer();
+    });
+
+    describe('success cases', () => {
+        it('should add a demo post', (done) => {
+            let testAddPostDTO = createTestAddPostDTO();
+            let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
+                return Promise.resolve(createTestPost());
+            });
+            chai.request(server)
+                .post('/posts/add')
+                .set('authorization', demoJWT)
+                .send(testAddPostDTO)
+                .end((err, res) => {
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.property('msg', 'Post added');
+                    done();
+            });
+        });
+    });
+    describe('error cases', () => {
+        it('should return a response with success property false and msg Required fields are missing', (done) => {
+            let testAddPostDTO = createTestAddPostDTO();
+            testAddPostDTO.user_id = null;
+
+            chai.request(server)
+                .post('/posts/add')
+                .set('authorization', demoJWT)
+                .send(testAddPostDTO)
+                .end((err, res) => {
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property('msg', 'Required fields are missing');
+                    done();
+            });
+        });
+    });
+});
+
+    // it('should return success false if a required field is missing', (done) => {
         // let testObjectWithMissingFields = createTestPostObjectWithMissingField();
         
         // chai.request(server)
@@ -112,11 +170,11 @@ describe('Post routes', () => {
         //         res.body.should.be.a('object');
         //         res.body.should.have.property('success', false);
         //         res.body.should.have.property('msg', 'Failed to add post');
-                done();
+                // done();
         //     });
-    });
+    // });
 
-    it('should get all posts', (done) => {
+    // it('should get all posts', (done) => {
     //     let testPost = createTestPost();
     //     let anotherTest = createAnotherTestPost();
 
@@ -156,11 +214,11 @@ describe('Post routes', () => {
     //                     })
     //                 });                    
     //                 // posts.should.have.members([storedTestPost]);
-                    done();                        
+                    // done();                        
     //             });
 
     //         });
 
     //     });
     // });
-});
+// });

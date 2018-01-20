@@ -6,7 +6,8 @@ import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
-import { UserController } from './src/Controllers/UserController/UserController'
+import { UserController } from './src/Controllers/UserController/UserController';
+import { PostsController } from './src/Controllers/PostsController/PostsController'
 import IUserService from './src/interfaces/IUserService';
 import UserService from './src/services/UserService';
 import ServerCore from './server-core';
@@ -54,12 +55,15 @@ class AppServer extends ServerCore {
 
         // repo
         this.app.use((req, res, next) => {
+            UserController.attachUserRepository(req, res, next);
             switch (getRoute(<string>req.url)) {
-                case RouteUrl.Users:
-                    UserController.attachUserRepository(req, res, next);
-                    break;
+                // case RouteUrl.Users:
+                //     UserController.attachUserRepository(req, res, next);
+                //     console.log("User Repo");
+                //     break;
                 case RouteUrl.Posts:
-                    console.log("PostService");
+                    PostsController.attachPostRepository(req, res, next);
+                    break;
                 default:
                     break;
             }            
@@ -69,6 +73,17 @@ class AppServer extends ServerCore {
         // service
         this.app.use((req, res, next) => {
             UserController.attachUserService(req, res);
+            switch (getRoute(<string>req.url)) {
+                // case RouteUrl.Users:
+                //     UserController.attachUserService(req, res);
+                //     console.log("User Service");
+                //     break;
+                case RouteUrl.Posts:
+                    PostsController.attachPostService(req, res);
+                    break;
+                default:
+                    break;
+            }            
             next();
         });
     }
