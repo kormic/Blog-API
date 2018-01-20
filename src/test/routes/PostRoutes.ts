@@ -138,6 +138,25 @@ describe('Post routes', () => {
                     done();
             });
         });
+        it('should get a user\'s posts by user\'s id', (done) => {
+            let userPosts = [createTestPost()];
+            let userId = userPosts[0].user_id;
+            let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
+
+            chai.request(server)
+                .get('/posts/' + userId.toString())
+                .set('authorization', demoJWT)
+                .end((err, res) => {
+                    stubPostGetById.calledWith(userId.toString()).should.be.true;
+                    stubPostGetById.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('posts');
+                    res.body.posts.length.should.equal(userPosts.length);
+                    res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
+                    done();
+                });
+        });
     });
     describe('error cases', () => {
         it('should return a response with success property false and msg Required fields are missing', (done) => {
@@ -158,67 +177,3 @@ describe('Post routes', () => {
         });
     });
 });
-
-    // it('should return success false if a required field is missing', (done) => {
-        // let testObjectWithMissingFields = createTestPostObjectWithMissingField();
-        
-        // chai.request(server)
-        //     .post('/posts/add')
-        //     .send(testObjectWithMissingFields)
-        //     .end((err, res) => {
-        //         res.should.have.status(200);
-        //         res.body.should.be.a('object');
-        //         res.body.should.have.property('success', false);
-        //         res.body.should.have.property('msg', 'Failed to add post');
-                // done();
-        //     });
-    // });
-
-    // it('should get all posts', (done) => {
-    //     let testPost = createTestPost();
-    //     let anotherTest = createAnotherTestPost();
-
-    //     let allTestPosts = [testPost, anotherTest];
-
-    //     PostClass.addPost(testPost, (err, storedTestPost) => {
-    //         PostClass.addPost(anotherTest, (err, storedAnotherTestPost) => {
-
-    //             chai.request(server)
-    //             .get('/posts/')
-    //             .end((err, res) => {
-    //                 res.should.have.status(200);
-    //                 res.body.should.be.a('object');
-    //                 res.body.posts.should.be.an('array');
-    //                 res.body.posts.should.have.lengthOf(2);
-    //                 let posts = res.body.posts;
-
-    //                 posts.forEach(post => {
-    //                     allTestPosts.forEach((testPost) => {
-    //                         if(post._id == testPost._id){
-    //                             post.should.have.property('_id');
-    //                             post._id.should.deep.equal(testPost._id.toString());                                
-    //                             post.should.have.property('user_id');
-    //                             post.user_id.should.deep.equal(testPost.user_id.toString());
-    //                             post.should.have.property('date');
-    //                             new Date(post.date).should.deep.equal(new Date(testPost.date));                                
-    //                             post.should.have.property('title', testPost.title);
-    //                             post.should.have.property('short_body', testPost.short_body);
-    //                             post.should.have.property('body', testPost.body);
-    //                             post.should.have.property('likes', testPost.likes);
-    //                             post.should.have.property('category');
-    //                             post.category.should.deep.equal(testPost.category);
-    //                             post.should.have.property('tags');
-    //                             post.tags.should.deep.equal(testPost.tags);
-                                
-    //                         }
-    //                     })
-    //                 });                    
-    //                 // posts.should.have.members([storedTestPost]);
-                    // done();                        
-    //             });
-
-    //         });
-
-    //     });
-    // });
-// });
