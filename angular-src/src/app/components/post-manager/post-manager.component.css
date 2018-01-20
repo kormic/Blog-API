@@ -1,5 +1,6 @@
 .post-manager { 
-    padding: 10px; 
+    padding: 10px;
+    min-height: 29.05rem;
 } 
  
 .posts-wrapper>.row { 
@@ -29,9 +30,13 @@
 } 
  
 .filters { 
-    padding: 10px; 
+    padding:10px 0px; 
 } 
  
 .filter-type>input { 
     width: 100%; 
+}
+
+.add-post-button:hover {
+    cursor: pointer;
 }
