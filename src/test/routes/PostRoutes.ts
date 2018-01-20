@@ -16,9 +16,10 @@ import ServerTest from '../server-test';
 import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
 
 import { MysqlError } from 'mysql';
-import IPostService from '../../interfaces/IPostService';
 import AddPostDTO from '../../models/dto/AddPostDTO';
 import Post from '../../models/domain/Post';
+import IUserService from '../../interfaces/IUserService';
+import IPostService from '../../interfaces/IPostService';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -82,7 +83,21 @@ function createTestPost(): Post {
 //         };
 //         return testPost;
 //     }
+class userServiceDouble implements IUserService {
+    getAll(): Promise<any> {
+        return null;
+    }
 
+    getById(id: number): Promise<any> { return null; }
+
+    getByUsername(username: string): Promise<any> { return null; }
+
+    getByEmail(email: string): Promise<any> { return null; }
+
+    insertUser(user: RegisterUserDTO): Promise<any> { return null; }
+
+    comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
+}
 class postServiceDouble implements IPostService {
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
     addPost(newPost: AddPostDTO): Promise<any> { return null }
@@ -90,12 +105,14 @@ class postServiceDouble implements IPostService {
 
 let serverTest: ServerTest;
 let server: express.Application
+let mockUserService: IUserService = new userServiceDouble();
 let mockPostService: IPostService = new postServiceDouble();
+let demoJWT = 'jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MSwiaWF0IjoxNTE2MjExMzc2LCJleHAiOjE1MTY4MTYxNzZ9.cQOi03MAw8Y3M0EXW-XDvGte6fGgpMkwRhdHEYqHQ4c'
 
 describe('Post routes', () => {
     
     beforeEach(() => {
-        serverTest = new ServerTest(mockPostService, 'PostService');
+        serverTest = new ServerTest(mockUserService, mockPostService);
         server = serverTest.app;
     });
 
@@ -103,24 +120,44 @@ describe('Post routes', () => {
         serverTest.closeServer();
     });
 
-    it('should add a demo post', (done) => {
-        let testAddPostDTO = createTestAddPostDTO();
-        let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
-            return Promise.resolve(createTestPost());
-        });
-        chai.request(server)
-            .post('/posts/add')
-            .set('authorization', 'jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MSwiaWF0IjoxNTE2MjExMzc2LCJleHAiOjE1MTY4MTYxNzZ9.cQOi03MAw8Y3M0EXW-XDvGte6fGgpMkwRhdHEYqHQ4c')
-            .send(testAddPostDTO)
-            .end((err, res) => {
-                res.should.have.status(200);
-                res.body.should.be.a('object');
-                res.body.should.have.property('success', true);
-                res.body.should.have.property('msg', 'Post added');
-                done();
+    describe('success cases', () => {
+        it('should add a demo post', (done) => {
+            let testAddPostDTO = createTestAddPostDTO();
+            let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
+                return Promise.resolve(createTestPost());
+            });
+            chai.request(server)
+                .post('/posts/add')
+                .set('authorization', demoJWT)
+                .send(testAddPostDTO)
+                .end((err, res) => {
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.property('msg', 'Post added');
+                    done();
             });
         });
     });
+    describe('error cases', () => {
+        it('should return a response with success property false and msg Required fields are missing', (done) => {
+            let testAddPostDTO = createTestAddPostDTO();
+            testAddPostDTO.user_id = null;
+
+            chai.request(server)
+                .post('/posts/add')
+                .set('authorization', demoJWT)
+                .send(testAddPostDTO)
+                .end((err, res) => {
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property('msg', 'Required fields are missing');
+                    done();
+            });
+        });
+    });
+});
 
     // it('should return success false if a required field is missing', (done) => {
         // let testObjectWithMissingFields = createTestPostObjectWithMissingField();

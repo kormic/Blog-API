@@ -4,9 +4,9 @@ import UserService from "../../services/UserService";
 
 export class UserController {
     static attachUserRepository(req, res, next) {
-        req.repo = new UserRepository(<IUnitOfWork>req.uow);
+        req.userRepo = new UserRepository(<IUnitOfWork>req.uow);
     }
     static  attachUserService(req, res) {
-        req.service = new UserService(<UserRepository>req.repo);
+        req.userService = new UserService(<UserRepository>req.userRepo);
     }
 }
