@@ -12,7 +12,7 @@ export class UserService {
   user: User;
   headers: Headers;
 
-  constructor(private httpParent: HttpParentService, ) {
+  constructor(private httpParent: HttpParentService) {
     this.headers = new Headers();
     this.headers.append('Content-Type', 'application/json');
     this.restoreUserFromLocalStorage();
