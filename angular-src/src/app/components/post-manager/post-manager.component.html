@@ -17,7 +17,7 @@
                 </div>
         </div>
         <div class="col-12">
-            <button class="btn btn-block btn-primary add-post-button"><span class="fa fa-plus-circle"></span> Add a new Post</button>
+            <button class="btn btn-block btn-primary add-post-button" (click)="addPostClicked()"><span class="fa fa-plus-circle"></span> Add a new Post</button>
         </div>
     </div>
     </div> 
@@ -34,5 +34,12 @@
                 <button class="btn btn-danger">Delete</button> 
             </div> 
         </div> 
-    </div> 
+    </div>
+    <div class="col-12">
+        <p-accordion [activeIndex]="index" (onClose)="onTabClose($event)">
+            <p-accordionTab header="New Post">
+                <p-editor [(ngModel)]="text" [style]="{'height':'750px'}"></p-editor>
+            </p-accordionTab>
+        </p-accordion>
+    </div>
 </div>

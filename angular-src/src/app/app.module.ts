@@ -5,7 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlashMessagesModule } from 'angular2-flash-messages';
-import { EditorModule } from 'primeng/primeng';
+import { AccordionModule, EditorModule } from 'primeng/primeng';
 
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
@@ -40,6 +40,7 @@ import { PostManagerComponent } from './components/post-manager/post-manager.com
     AppRoutingModule,
     BrowserAnimationsModule,
     FlashMessagesModule,
+    AccordionModule,
     EditorModule
   ],
   providers: [ValidateService, HttpParentService, AuthService, UserService, PostService],

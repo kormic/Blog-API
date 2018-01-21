@@ -13,12 +13,13 @@ import { Post } from 'app/model/domain/post/Post';
 })
 export class PostManagerComponent implements OnInit {
 
+  index = -1;
   user: User;
+  text1: string = '<div>Hello World!</div><div>PrimeNG <b>Editor</b> Rocks</div><div><br></div>';
 
   constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService) { 
     this.user = this.userService.user;
     this.postService.getPostsByUserId(this.user.id).subscribe((posts: Post[]) => {
-      console.log(posts);
       this.user.posts = posts;
     }, (error: Response) => {
       this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 })
@@ -28,4 +29,14 @@ export class PostManagerComponent implements OnInit {
   ngOnInit() {
   }
 
+  addPostClicked() {
+    this.index = 0;
+    setTimeout(() => {
+      window.scrollTo(0,700);
+    },250)
+  }
+
+  onTabClose(event) {
+    this.index = -1;
+  }
 }
