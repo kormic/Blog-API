@@ -1,4 +1,7 @@
-<div class="row  post-manager"> 
+<div class="row  post-manager">
+    <div class="col-12">
+            <flash-messages></flash-messages>
+    </div>
     <div class="col-3">
         <div class="row"> 
         <div class="col-12">
@@ -38,7 +41,7 @@
     <div class="col-12">
         <p-accordion [activeIndex]="index" (onClose)="onTabClose($event)">
             <p-accordionTab header="New Post">
-                <p-editor [(ngModel)]="text" [style]="{'height':'750px'}"></p-editor>
+                <p-editor [(ngModel)]="postHtml" [style]="{'height':'750px'}"></p-editor>
             </p-accordionTab>
         </p-accordion>
     </div>
