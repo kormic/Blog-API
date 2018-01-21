@@ -1,30 +1,29 @@
 import { Injectable, isDevMode } from '@angular/core';
 import { HttpParentService } from '../../services/http-parent/http-parent.service';
-import { Headers } from '@angular/http';
 import 'rxjs/add/operator/map';
 import { ServerInfo } from '../../shared/serverInfo';
 import { User } from '../../model/index';
 import { Observable } from 'rxjs/Observable';
+import { HttpHeaders } from '@angular/common/http';
+import { ProfileResponseDTO } from '../../model/dto/ProfileResponseDTO';
+import { RegisterResponseDTO } from '../../model/dto/RegisterResponseDTO';
 
 @Injectable()
 export class UserService {
 
   user: User;
-  headers: Headers;
+  headers: HttpHeaders;
 
   constructor(private httpParent: HttpParentService) {
-    this.headers = new Headers();
-    this.headers.append('Content-Type', 'application/json');
+    this.headers = new HttpHeaders({'Content-Type':'application/json'});
     this.restoreUserFromLocalStorage();
   }
 
-  registerUser(user) {
+  registerUser(user): Observable<RegisterResponseDTO> {
     if (isDevMode()) {
-      return this.httpParent.postRequest("users/register", user, this.headers)
-        .map(res => res.json());
+      return this.httpParent.postRequest("users/register", user, this.headers).map(res => <RegisterResponseDTO>res);
     } else {
-      return this.httpParent.postRequest("users/register", user, this.headers)
-        .map(res => res.json());
+      return this.httpParent.postRequest("users/register", user, this.headers).map(res => <RegisterResponseDTO>res);
     }
   }
 
@@ -40,19 +39,17 @@ export class UserService {
     }
   }
 
-  getUserProfile(credentials: Credentials): Observable<Response> {
+  getUserProfile(credentials: Credentials): Observable<User> {
 
-    let headers: Headers = new Headers();
     let authToken = this.httpParent.getToken();
-
-    headers.append("Authorization", authToken);
+    let headers: HttpHeaders = new HttpHeaders({'Authorization': authToken});
 
     let body = {
       username: credentials.username,
       password: credentials.password
     }
     
-    return this.httpParent.getRequest("users/profile", headers).map(res => res.json());
+    return this.httpParent.getRequest("users/profile", headers).map(res => (<ProfileResponseDTO>res).user);
   }
 
 }

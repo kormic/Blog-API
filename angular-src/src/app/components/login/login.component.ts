@@ -32,12 +32,12 @@ export class LoginComponent implements OnInit {
     this.authService.loginUser(body).subscribe((response) => {
       if (response.success) {
         this.authService.storeToken(response.token);
-        this.userService.getUserProfile(body).subscribe(response => {
-          this.userService.storeUser(<User>response['user']);
+        this.userService.getUserProfile(body).subscribe(user => {
+          this.userService.storeUser(<User>user);
           this.router.navigate(['/']);
         });
       } else {
-        this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
+        this.fMessage.show(response['msg'], { cssClass: 'alert-danger', timeout: 3000 });
       }
     });
   }

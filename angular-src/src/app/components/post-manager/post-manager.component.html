@@ -1,3 +1,48 @@
-<p>
-  add-post works!
-</p>
+<div class="row  post-manager">
+    <div class="col-12">
+            <flash-messages></flash-messages>
+    </div>
+    <div class="col-3">
+        <div class="row"> 
+        <div class="col-12">
+                <!-- <h4>Filters</h4>  -->
+                <div class="filters"> 
+                    <div class="filter-type"> 
+                        <label for="">By Title</label> 
+                        <input type="text" placeholder="Search by title"> 
+                    </div> 
+                    <div class="filter-type"> 
+                        From <input type="date" placeholder="Search from date"> 
+                    </div> 
+                    <div class="filter-type"> 
+                        To <input type="date" placeholder="Search to date"> 
+                    </div> 
+                </div>
+        </div>
+        <div class="col-12">
+            <button class="btn btn-block btn-primary add-post-button" (click)="addPostClicked()"><span class="fa fa-plus-circle"></span> Add a new Post</button>
+        </div>
+    </div>
+    </div> 
+    <div class="col-9 posts-wrapper"> 
+      <div *ngIf="this.user.posts?.length === 0" class="row">
+        <p class="col-12">You haven't added any <strong>posts</strong> yet.</p>
+        <p class="col-12"><strong>Spread</strong> the knowledge by sharing your experiences!</p>
+      </div>
+        <div *ngFor="let post of this.user.posts" class="row"> 
+            <div class="post col-11"> 
+                {{post.title}} 
+            </div> 
+            <div class="col-1 delete-button-wrapper"> 
+                <button class="btn btn-danger">Delete</button> 
+            </div> 
+        </div> 
+    </div>
+    <div class="col-12">
+        <p-accordion [activeIndex]="index" (onClose)="onTabClose($event)">
+            <p-accordionTab header="New Post">
+                <p-editor [(ngModel)]="postHtml" [style]="{'height':'750px'}"></p-editor>
+            </p-accordionTab>
+        </p-accordion>
+    </div>
+</div>
