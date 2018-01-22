@@ -1,0 +1,10 @@
+<p-dialog [showHeader]="false" [(visible)]="modalVisible" modal="modal" width="700px" [responsive]="true">
+      <span class="ui-float-label">
+          <input id="float-input" type="text" style="width: 100%; margin: 5px 0px;" pInputText [(ngModel)]="postTitle"> 
+          <label for="float-input">Enter the title of your post</label>
+      </span>
+    <p-editor appendTo="body" [(ngModel)]="postHtml" [style]="{'height':'750px', 'width':'700px'}"></p-editor>
+    <p-footer>
+        <button type="button" pButton class="btn btn-block btn-primary add-post-button" icon="fa-upload-circle" (click)="uploadPost()" label="Yes">Upload</button>
+    </p-footer>
+</p-dialog>

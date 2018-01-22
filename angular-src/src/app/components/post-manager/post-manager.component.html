@@ -39,10 +39,6 @@
         </div> 
     </div>
     <div class="col-12">
-        <p-accordion [activeIndex]="index" (onClose)="onTabClose($event)">
-            <p-accordionTab header="New Post">
-                <p-editor [(ngModel)]="postHtml" [style]="{'height':'750px'}"></p-editor>
-            </p-accordionTab>
-        </p-accordion>
+        <app-add-post-modal [modalVisible]="showAddPostModal" (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>
     </div>
 </div>
