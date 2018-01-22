@@ -5,7 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlashMessagesModule } from 'angular2-flash-messages';
-import { AccordionModule, EditorModule } from 'primeng/primeng';
+import { EditorModule, DialogModule, InputTextModule } from 'primeng/primeng';
 
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
@@ -21,6 +21,7 @@ import { PostService } from './services/post-service/post-service';
 import { ProfileComponent } from './components/profile/profile.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PostManagerComponent } from './components/post-manager/post-manager.component';
+import { AddPostModalComponent } from './components/post-manager/add-post-modal/add-post-modal.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,8 @@ import { PostManagerComponent } from './components/post-manager/post-manager.com
     LoginComponent,
     ProfileComponent,
     FooterComponent,
-    PostManagerComponent
+    PostManagerComponent,
+    AddPostModalComponent
   ],
   imports: [
     BrowserModule,
@@ -40,8 +42,9 @@ import { PostManagerComponent } from './components/post-manager/post-manager.com
     AppRoutingModule,
     BrowserAnimationsModule,
     FlashMessagesModule,
-    AccordionModule,
-    EditorModule
+    DialogModule,
+    EditorModule,
+    InputTextModule
   ],
   providers: [ValidateService, HttpParentService, AuthService, UserService, PostService],
   bootstrap: [AppComponent]
