@@ -99,6 +99,7 @@ class userServiceDouble implements IUserService {
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 }
 class postServiceDouble implements IPostService {
+    getPostByPostId(postId: number): Promise<Post> { return null }
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
     addPost(newPost: AddPostDTO): Promise<any> { return null }
 }
@@ -144,7 +145,7 @@ describe('Post routes', () => {
             let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
 
             chai.request(server)
-                .get('/posts/' + userId.toString())
+                .get('/posts/user/' + userId.toString())
                 .set('authorization', demoJWT)
                 .end((err, res) => {
                     stubPostGetById.calledWith(userId.toString()).should.be.true;
@@ -154,6 +155,22 @@ describe('Post routes', () => {
                     res.body.should.have.property('posts');
                     res.body.posts.length.should.equal(userPosts.length);
                     res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
+                    done();
+                });
+        });
+        it('should get a post by its id', (done) => {
+            let testPost = createTestPost();
+            let stubPostGetById = sinon.stub(mockPostService, "getPostByPostId").resolves(Promise.resolve(testPost));
+
+            chai.request(server)
+                .get('/posts/' + testPost.id)
+                .end((err, res) => {
+                    stubPostGetById.calledWith(testPost.id.toString()).should.be.true;
+                    stubPostGetById.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('posts');
+                    res.body.posts.should.deep.equal(Post.toPostResponse(testPost));
                     done();
                 });
         });

@@ -12,6 +12,15 @@ class PostRepository implements IPostRepository {
         this.uow = uow;
     }
 
+    getPostByPostId(postId: number): Promise<Post> {
+        let sql = "SELECT * FROM posts WHERE id=? limit 1";
+        let inserts = [postId];
+        sql = mysql.format(sql, inserts);
+        return this.uow.query(sql).then(result => {
+            return <Post>result[0];
+        });
+    }
+
     getPostsByUserId(userId: number): Promise<Post[]> {
         let sql = "SELECT * FROM posts WHERE user_id=?";
         let inserts = [userId];

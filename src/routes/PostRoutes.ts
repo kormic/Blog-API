@@ -6,13 +6,15 @@ import Post from '../models/domain/Post';
 import AddPostDTO from '../models/dto/AddPostDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import PostRepository from '../repositories/PostRepository';
-import { handleAddPost, handleGetPostsByUserId } from '../Controllers/PostsController/index';
+import { handleAddPost, handleGetPostsByUserId, handleGetPostByPostId } from '../Controllers/PostsController/index';
 import IPostService from '../interfaces/IPostService';
 
 let router = express.Router();
 
 router.post('/add', passport.authenticate('jwt', { session: false }), handleAddPost);
 
-router.get('/:userId', passport.authenticate('jwt', { session: false }), handleGetPostsByUserId);
+router.get('/user/:userId', passport.authenticate('jwt', { session: false }), handleGetPostsByUserId);
+
+router.get('/:postId', handleGetPostByPostId);
 
 export = router;

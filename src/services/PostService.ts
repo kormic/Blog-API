@@ -13,6 +13,10 @@ class PostService implements IPostService {
         this.postRepository = postRepository;
     }
 
+    getPostByPostId(postId: number): Promise<Post> {
+        return this.postRepository.getPostByPostId(postId);
+    }
+
     getPostsByUserId(userId: number): Promise<Post[]> {
         return this.postRepository.getPostsByUserId(userId);
     }
