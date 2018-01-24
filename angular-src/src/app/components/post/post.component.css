@@ -1,0 +1,5 @@
+:host ::ng-deep .ql-syntax {
+    background-color: #282b2e;
+    color: #a9b7c6;
+    padding: 10px;
+}

@@ -6,6 +6,7 @@ import { PostService } from '../../services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { AddPostDTO } from '../../model/dto/AddPostDTO';
 import { Post } from '../../model/domain/post/Post';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-post-manager',
@@ -17,7 +18,7 @@ export class PostManagerComponent implements OnInit {
   showAddPostModal = false;
   user: User;
 
-  constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService) {
+  constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService, private router: Router) {
     this.user = this.userService.user;
   }
 

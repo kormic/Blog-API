@@ -22,6 +22,7 @@ import { ProfileComponent } from './components/profile/profile.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PostManagerComponent } from './components/post-manager/post-manager.component';
 import { AddPostModalComponent } from './components/post-manager/add-post-modal/add-post-modal.component';
+import { PostComponent } from './components/post/post.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +34,8 @@ import { AddPostModalComponent } from './components/post-manager/add-post-modal/
     ProfileComponent,
     FooterComponent,
     PostManagerComponent,
-    AddPostModalComponent
+    AddPostModalComponent,
+    PostComponent
   ],
   imports: [
     BrowserModule,

@@ -13,15 +13,21 @@ export class PostService {
     
     posts: Post[] = [];
     headers: HttpHeaders;
-
+    
     constructor(private httpParent: HttpParentService) {
       this.headers = new HttpHeaders({"Content-Type": "application/json"});
+    }
+
+    getPostByPostId(postId): Observable<Post> {
+      return this.httpParent.getRequest(`posts/${postId}`).map(res => {
+        console.log(res);
+        return <Post>res['posts']});
     }
 
     getPostsByUserId(userId: number): Observable<Post[]> {
       let authToken = this.httpParent.getToken();
       let headers = new HttpHeaders({"Authorization": authToken});
-      return this.httpParent.getRequest(`posts/${userId}`, headers).map(res => <Post[]>(<PostResponseDTO>res).posts);
+      return this.httpParent.getRequest(`posts/user/${userId}`, headers).map(res => <Post[]>(<PostResponseDTO>res).posts);
     }
 
     addPost(post: AddPostDTO): Observable<AddPostResponseDTO> {

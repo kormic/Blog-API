@@ -30,7 +30,7 @@
         <p class="col-12"><strong>Spread</strong> the knowledge by sharing your experiences!</p>
       </div>
         <div *ngFor="let post of this.user.posts" class="row"> 
-            <div class="post col-11"> 
+            <div class="post col-11" [routerLink]="['/post/',post.id]"> 
                 {{post.title}} 
             </div> 
             <div class="col-1 delete-button-wrapper"> 
