@@ -4,9 +4,10 @@ import { HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
 
 import { Post } from '../../model/domain/post/Post';
-import { PostResponseDTO } from '../../model/dto/PostResponseDTO';
+import { PostsResponseDTO } from '../../model/dto/PostsResponseDTO';
 import { AddPostResponseDTO } from '../../model/dto/AddPostResponseDTO';
 import { AddPostDTO } from '../../model/dto/AddPostDTO';
+import { PostResponseDTO } from '../../model/dto/PostResponseDTO';
 
 @Injectable()
 export class PostService {
@@ -19,15 +20,13 @@ export class PostService {
     }
 
     getPostByPostId(postId): Observable<Post> {
-      return this.httpParent.getRequest(`posts/${postId}`).map(res => {
-        console.log(res);
-        return <Post>res['posts']});
+      return this.httpParent.getRequest(`posts/${postId}`).map(res => <Post>(<PostResponseDTO>res).post);
     }
 
     getPostsByUserId(userId: number): Observable<Post[]> {
       let authToken = this.httpParent.getToken();
       let headers = new HttpHeaders({"Authorization": authToken});
-      return this.httpParent.getRequest(`posts/user/${userId}`, headers).map(res => <Post[]>(<PostResponseDTO>res).posts);
+      return this.httpParent.getRequest(`posts/user/${userId}`, headers).map(res => <Post[]>(<PostsResponseDTO>res).posts);
     }
 
     addPost(post: AddPostDTO): Observable<AddPostResponseDTO> {
