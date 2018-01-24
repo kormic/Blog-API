@@ -13,6 +13,7 @@ import { HomeComponent } from './components/home/home.component';
 import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
 
+import { JumbotronService } from './services/jumbotron/jumbotron.service';
 import { ValidateService } from './services/validation/validate.service';
 import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/authentication/auth.service';
@@ -48,7 +49,7 @@ import { PostComponent } from './components/post/post.component';
     EditorModule,
     InputTextModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, JumbotronService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
