@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
 import { PostService } from 'app/services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { Post } from 'app/model/domain/post/Post';
+import { JumbotronService } from '../../services/jumbotron/jumbotron.service';
 
 @Component({
   selector: 'app-profile',
@@ -17,7 +18,13 @@ export class ProfileComponent implements OnInit {
   Role = Role
   user: User;
 
-  constructor(private authService: AuthService, private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService) {
+  constructor(
+    private authService: AuthService, 
+    private userService: UserService, 
+    private postService: PostService,
+    private jubotronService: JumbotronService,
+    private fMessage: FlashMessagesService
+  ) {
     this.user = this.userService.user;
     this.postService.getPostsByUserId(this.user.id).subscribe((posts: Post[]) => {
       this.user.posts = posts;
@@ -27,6 +34,10 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.jubotronService.$showJumbotron.next(true);
   }
 
+  ngOnDestroy() {
+    this.jubotronService.$showJumbotron.next(false);
+  }
 }

@@ -27,7 +27,7 @@
         </ul>
     </div>
 </nav>
-<div class="jumbotron jumbotron-fluid">
+<div *ngIf="this.jumbotronService.$showJumbotron | async" class="jumbotron jumbotron-fluid">
     <div class="container text-center">
         <h1 class="jumbotron-main-text">Let's code</h1>
         <p class="jumbotron-lead">Tech news, tutorials and not only...</p>
