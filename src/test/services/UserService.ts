@@ -13,6 +13,7 @@ import User from "../../models/domain/User";
 
 // import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
 import { MysqlError } from 'mysql';
+import Role from "../../models/domain/Role";
 
 var pool: any;
 var connection: any;
@@ -154,6 +155,7 @@ describe("User Service", () => {
 function createTestUserWithId(id: number): User {
     return new User(
         id,
+        Role.Human,
         "Test First Name",
         "Test Last Name",
         "test" + id + "@test.com",

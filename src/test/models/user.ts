@@ -5,11 +5,13 @@
 import User from "../../models/domain/User";
 import ProfileUserResponseDTO from '../../models/dto/ProfileUserResponseDTO';
 import * as chai from "chai";
+import Role from "../../models/domain/Role";
 let expect = chai.expect;
 
 function createTestUser(): User {
         return new User(
             1,
+            Role.Human,
             "Test User First Name",
             "Test User Last Name",
             "test@test.com",
@@ -25,6 +27,7 @@ function createTestUser(): User {
 function createTestUserWithNoUsername(): User {
     return new User(
         2,
+        Role.Human,
         "Test User First Name",
         "Test User Last Name",
         "test@test.com",
@@ -40,6 +43,7 @@ function createTestUserWithNoUsername(): User {
 function createTestUserWithNoPassword(): User {
     return new User(
         3,
+        Role.Human,
         "Test User First Name",
         "Test User Last Name",
         "test@test.com",
@@ -55,6 +59,7 @@ function createTestUserWithNoPassword(): User {
 function createTestUserWithNoEmail(): User {
     return new User(
         4,
+        Role.Human,
         "Test User First Name",
         "Test User Last Name",
         null,
@@ -89,6 +94,7 @@ describe('User Model', () => {
         let profile: ProfileUserResponseDTO = User.toProfileResponse(user);
         expect(profile.first_name).to.equal(user.first_name);
         expect(profile.last_name).to.equal(user.last_name);
+        expect(profile.role).to.equal(user.role);
         expect(profile.username).to.equal(user.username);
         expect(profile.address).to.equal(user.address);
         expect(profile.email).to.equal(user.email);

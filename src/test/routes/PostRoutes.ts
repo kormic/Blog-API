@@ -1,6 +1,8 @@
 //During the test the env variable is set to test
 // process.env.NODE_ENV = 'test';
 import * as express from 'express';
+import * as jwt from 'jsonwebtoken';
+import config = require('config');
 
 //Promisifying
 import * as Promise from 'bluebird';
@@ -108,7 +110,7 @@ let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
 let mockPostService: IPostService = new postServiceDouble();
-let demoJWT = 'jwt eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MSwiaWF0IjoxNTE2MjExMzc2LCJleHAiOjE1MTY4MTYxNzZ9.cQOi03MAw8Y3M0EXW-XDvGte6fGgpMkwRhdHEYqHQ4c'
+const demoJWT = jwt.sign({"Id": 1}, config.secret, { expiresIn: 604800 });
 
 describe('Post routes', () => {
     
@@ -129,7 +131,7 @@ describe('Post routes', () => {
             });
             chai.request(server)
                 .post('/posts/add')
-                .set('authorization', demoJWT)
+                .set('Authorization', "JWT " + demoJWT)
                 .send(testAddPostDTO)
                 .end((err, res) => {
                     res.should.have.status(200);
@@ -146,7 +148,7 @@ describe('Post routes', () => {
 
             chai.request(server)
                 .get('/posts/user/' + userId.toString())
-                .set('authorization', demoJWT)
+                .set('Authorization', "JWT " + demoJWT)
                 .end((err, res) => {
                     stubPostGetById.calledWith(userId.toString()).should.be.true;
                     stubPostGetById.restore();
@@ -169,8 +171,8 @@ describe('Post routes', () => {
                     stubPostGetById.restore();
                     res.should.have.status(200);
                     res.body.should.be.a('object');
-                    res.body.should.have.property('posts');
-                    res.body.posts.should.deep.equal(Post.toPostResponse(testPost));
+                    res.body.should.have.property('post');
+                    res.body.post.should.deep.equal(Post.toPostResponse(testPost));
                     done();
                 });
         });
@@ -182,7 +184,7 @@ describe('Post routes', () => {
 
             chai.request(server)
                 .post('/posts/add')
-                .set('authorization', demoJWT)
+                .set('authorization', "JWT " + demoJWT)
                 .send(testAddPostDTO)
                 .end((err, res) => {
                     res.should.have.status(200);

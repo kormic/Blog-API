@@ -5,6 +5,7 @@ export class User {
   id: number;
   first_name: string;
   last_name: string;
+  role: Role;
   email: string;
   username: string;
   job_desc: string;
