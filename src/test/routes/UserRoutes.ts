@@ -1,6 +1,8 @@
 //During the test the env variable is set to test
 // process.env.NODE_ENV = 'test';
 import * as express from 'express';
+import * as jwt from 'jsonwebtoken';
+import config = require('config');
 
 //Promisifying
 import * as Promise from 'bluebird';
@@ -75,6 +77,7 @@ class userServiceDouble implements IUserService {
 let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
+const demoJWT = jwt.sign({"Id": 1}, config.secret, { expiresIn: 604800 });
 
 describe('Users routes', () => {
     
@@ -251,8 +254,54 @@ describe('/authenticate user route', () => {
                 });
         });
     });
+    describe('success cases', () => {
+        it("it should return a response with success property true and a token property with the token", (done) => {
+            let testCredentials = {
+                username: 'test username',
+                password: 'test password'
+            };
+    
+            let testUser = createTestUser();
+    
+            let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
+                return Promise.resolve(testUser);
+            });
+    
+            let stubComparePassword = sinon.stub(mockUserService, "comparePassword").callsFake(() => Promise.resolve(true));
+    
+            chai.request(server)
+                .post('/users/authenticate')
+                .set('Content-Type', 'Application/json')
+                .send({
+                    "username": testCredentials.username,
+                    "password": testCredentials.password
+                })
+                .end((err, res) => {
+                    stubUsername.calledWith(testCredentials.username).should.be.true;
+                    stubUsername.restore();
+                    stubComparePassword.restore()
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.property("token");
+                    done();
+                });
+        });
+    });
 });
 
+describe('/profile user route', () => {
+    it("it should return a response with success property false and msg User doesn't exist if the username is wrong", (done) => {
+        chai.request(server)
+            .get('/users/profile')
+            .set('Authorization', "JWT " + demoJWT)
+            .end((err, res) => {
+                res.body.user.should.be.a('object');
+                res.status.should.equal(200);
+                res.body.user.should.have.property('Id', 1)
+                done();
+            });
+    });
+});
 
 // it('it should register a user and set the registration date correctly', (done) => {
     //     let user = createTestUserObject();
