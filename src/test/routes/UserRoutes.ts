@@ -19,6 +19,7 @@ import { MysqlError } from 'mysql';
 import User from '../../models/domain/User';
 import UserService from '../../services/UserService';
 import IUserService from '../../interfaces/IUserService';
+import Role from '../../models/domain/Role';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -27,6 +28,7 @@ function createTestUser(): User {
     
     return new User(
         1,
+        Role.Human,
         "first_name",
         "last_name",
         "test@test.com",

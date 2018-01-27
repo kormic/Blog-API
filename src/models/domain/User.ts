@@ -1,9 +1,11 @@
 import ProfileUserResponseDTO from "../dto/ProfileUserResponseDTO";
+import Role from "./Role";
 
 class User {
 
     constructor(
         public Id: number,
+        public role: Role,
         public first_name: string,
         public last_name: string,
         public email: string,
@@ -27,6 +29,7 @@ class User {
     static toProfileResponse(user: User): ProfileUserResponseDTO {
         return {
             id: user.Id,
+            role: user.role,
             first_name: user.first_name,
             last_name: user.last_name,
             email: user.email,
