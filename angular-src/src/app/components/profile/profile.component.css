@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300,400,900');
-.marginTopMinus160px {
-    margin-top: -160px;
+
+.profile-card-wrapper {
+    margin-top: 4rem;
 }
 
 .profile-card {
@@ -108,7 +109,7 @@
 }
 
 .profile-user-info-wraper {
-    margin: 117px 0px;
+    margin: 115px 0px;
     color: #FFF;
 }
 
