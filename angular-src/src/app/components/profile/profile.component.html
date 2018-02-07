@@ -1,10 +1,14 @@
 <flash-messages></flash-messages>
 <div *ngIf="user" class="row profile-card-wrapper justify-content-center">
+    <div class="col-10 col-md-8">
+        <h1 class="profile-title">
+            <i class="fa fa-id-card-o" aria-hidden="true"></i> Profile</h1>
+    </div>
     <div class="col-10 col-md-8 profile-card">
         <div class="col-12">
             <div class="row">
                 <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
-                    <img src="assets/images/profile.jpg" alt="Profile Photo">
+                    <img src="{{user.profile-url ? user.profile-url : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
                     <div class="col-12">
                         <button class="btn btn-block btn-info custom-btn-info">
                             <i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
@@ -54,16 +58,22 @@
     <div class="col-12 profile-user-info-wraper">
         <div class="row text-center">
             <div class="col-3 col-md-2 ml-auto user-info">
-                <div class="top"><i class="fa fa-newspaper-o"></i>Posts</div>
-                <div class="bottom"><i class="fa fa-hashtag"></i>{{this.user.posts?.length}}</div>
+                <div class="top">
+                    <i class="fa fa-newspaper-o"></i>Posts</div>
+                <div class="bottom">
+                    <i class="fa fa-hashtag"></i>{{this.user.posts?.length}}</div>
             </div>
             <div class="col-3 col-md-2 user-info">
-                <div class="top"><i class="fa fa-users"></i>Friends</div>
-                <div class="bottom"><i class="fa fa-hashtag"></i> {{user.friends?.length || 0}}</div>
+                <div class="top">
+                    <i class="fa fa-users"></i>Friends</div>
+                <div class="bottom">
+                    <i class="fa fa-hashtag"></i> {{user.friends?.length || 0}}</div>
             </div>
             <div class="col-3 col-md-2 mr-auto user-info">
-                <div class="top"><i class="fa fa-id-badge"></i>Role</div>
-                <div class="bottom"><i class="fa fa-superpowers"></i>{{Role[Role[user.role]]}}</div>
+                <div class="top">
+                    <i class="fa fa-id-badge"></i>Role</div>
+                <div class="bottom">
+                    <i class="fa fa-superpowers"></i>{{Role[Role[user.role]]}}</div>
             </div>
         </div>
     </div>

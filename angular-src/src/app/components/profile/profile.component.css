@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300,400,900');
 
+.profile-title {
+    color: rgba(47, 79, 79, 0.95);
+    margin-bottom: 1rem;
+}
+
 .profile-card-wrapper {
     margin-top: 4rem;
 }
@@ -8,7 +13,7 @@
     background-color: #FFF;
     padding: 40px 0px 0px 0px;
     position: relative;
-    box-shadow: 0px 0px 45px 0px;
+    box-shadow: 0px 0px 10px 0px;
 }
 
 .username-profession-wrapper {
@@ -58,9 +63,10 @@
 
 .profile-img-wrapper img {
     width: 100%;
-    border-radius: 50%;
+    border-radius: 20%;
     border: 1px solid rgb(66, 67, 66);
     margin-bottom: 15px;
+    padding: 10px;
 }
 
 .custom-btn-info {
