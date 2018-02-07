@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
 import { posts } from "../../mockData/mockPosts";
-import { JumbotronService } from 'app/services/jumbotron/jumbotron.service';
+import { TopSectionService } from 'app/services/topSection/topSection.service';
 
 declare var particlesJS: any;
 
@@ -27,18 +27,18 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   posts = posts;
 
-  constructor(private jubotronService: JumbotronService) {
+  constructor(private topSectionService: TopSectionService) {
     // particlesJS.load('particles-js', '../assets/particles.json', () => {
     //   console.log("Particles loaded!");
     // })
   }
 
   ngOnInit() {
-    this.jubotronService.$showJumbotron.next(true);
+    this.topSectionService.modifyTopSection(true, false)
   }
 
   ngOnDestroy() {
-    this.jubotronService.$showJumbotron.next(false);
+    this.topSectionService.modifyTopSection(false, true);
   }
 
   highlightMe(index: number) {

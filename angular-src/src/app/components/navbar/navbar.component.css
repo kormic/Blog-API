@@ -1,20 +1,33 @@
-nav {
-    background-color: rgba(47, 79, 79, 0.95);
+
+.nav-background-darkslategreen {
+    border-bottom: 1px solid rgba(47, 79, 79, 0.95);
+}
+
+.navbar-brand {
+    color: rgba(47, 79, 79, 0.95);
+}
+
+.navbar-brand:hover {
+    color: #000;
 }
 
 .nav-link {
+    color: rgba(47, 79, 79, 0.95);
     font-weight: bold;
 }
 
 .nav-link:hover {
-    color: #FFF!important;
+    color: black;
+    /* color: #FFF!important; */
     cursor: pointer;
 }
 
 ul>li.active>a {
-    color: white;
+    color: #000;
     border-bottom: 2px solid rgb(66, 67, 66);
 }
+
+/* JUMBOTRON */
 
 .jumbotron {
     position: relative;
@@ -50,13 +63,13 @@ canvas {
 
 /* ---- particles.js container ---- */
 
-#particles-js {
+/* #particles-js {
     position: absolute;
     top: 0;
     bottom: 0;
     left: 0;
     right: 0;
-}
+} */
 
 @media only screen and (max-width: 796px) {
     .jumbotron {

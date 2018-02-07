@@ -17,7 +17,9 @@ export class PostManagerComponent implements OnInit {
 
   showAddPostModal = false;
   user: User;
-
+  start: number = 0;
+  end: number = 5;
+  standarRows = 5;
   constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService, private router: Router) {
     this.user = this.userService.user;
   }
@@ -50,5 +52,13 @@ export class PostManagerComponent implements OnInit {
     }, (error: Response) => {
       this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 })
     });
+  }
+
+  paginate(event) {
+    this.start = event.first
+    this.end = this.start + event.rows;
+    //event.rows = Number of rows to display in new page
+    //event.page = Index of the new page
+    //event.pageCount = Total number of pages
   }
 }

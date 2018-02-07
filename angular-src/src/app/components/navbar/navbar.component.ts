@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
-import { JumbotronService } from 'app/services/jumbotron/jumbotron.service';
+import { TopSectionService } from '../../services/topSection/topSection.service';
 
 @Component({
   selector: 'app-navbar',
@@ -16,7 +16,7 @@ export class NavbarComponent implements OnInit {
     private router: Router,
     public authService: AuthService,
     private userService: UserService,
-    private jumbotronService: JumbotronService,
+    private topSectionService: TopSectionService,
     private fMessage: FlashMessagesService
   ) {
     if (this.authService.isLoggedIn && localStorage.getItem('user')) {

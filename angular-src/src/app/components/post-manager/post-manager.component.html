@@ -1,42 +1,64 @@
 <div class="row  post-manager">
     <div class="col-12">
-            <flash-messages></flash-messages>
+        <flash-messages></flash-messages>
     </div>
     <div class="col-3">
-        <div class="row"> 
-        <div class="col-12">
-                <!-- <h4>Filters</h4>  -->
-                <div class="filters"> 
-                    <div class="filter-type"> 
-                        <label for="">By Title</label> 
-                        <input type="text" placeholder="Search by title"> 
-                    </div> 
-                    <div class="filter-type"> 
-                        From <input type="date" placeholder="Search from date"> 
-                    </div> 
-                    <div class="filter-type"> 
-                        To <input type="date" placeholder="Search to date"> 
-                    </div> 
+        <div class="row">
+            <div class="col-12">
+                <div class="filters">
+                    <h1 class="filters-title"><i class="fa fa-filter" aria-hidden="true"></i> Filters</h1>
+                    <div class="filter-type input-group">
+                        <span id="search-icon-title">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                        </span>
+                        <input id="search-by-title-input" type="text" class="form-control" placeholder="Title" aria-describedby="search-icon-title">
+                    </div>
+                    <div class="filter-type input-group">
+                        <span id="search-icon-category">
+                            <i class="fa fa-arrow-circle-o-down" aria-hidden="true"></i>
+                        </span>
+                        <input id="search-by-category-input" type="text" class="form-control" placeholder="Category" aria-describedby="search-icon-category">
+                    </div>
                 </div>
-        </div>
-        <div class="col-12">
-            <button class="btn btn-block btn-primary add-post-button" (click)="addPostClicked()"><span class="fa fa-plus-circle"></span> Add a new Post</button>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-block btn-primary add-post-button" (click)="addPostClicked()">
+                    <span class="fa fa-plus-circle"></span> Add a new Post</button>
+            </div>
         </div>
     </div>
-    </div> 
-    <div class="col-9 posts-wrapper"> 
-      <div *ngIf="this.user.posts?.length === 0" class="row">
-        <p class="col-12">You haven't added any <strong>posts</strong> yet.</p>
-        <p class="col-12"><strong>Spread</strong> the knowledge by sharing your experiences!</p>
-      </div>
-        <div *ngFor="let post of this.user.posts" class="row"> 
-            <div class="post col-11" [routerLink]="['/post/',post.id]"> 
-                {{post.title}} 
-            </div> 
-            <div class="col-1 delete-button-wrapper"> 
-                <button class="btn btn-danger">Delete</button> 
-            </div> 
-        </div> 
+    <div class="col-9 posts-wrapper">
+        <h1 class="posts-title">
+            <i class="fa fa-pencil-square-o" aria-hidden="true"></i> Posts</h1>
+        <div *ngIf="this.user.posts?.length === 0" class="row">
+            <p class="col-12">You haven't added any
+                <strong>posts</strong> yet.</p>
+            <p class="col-12">
+                <strong>Spread</strong> the knowledge by sharing your experiences!</p>
+        </div>
+        <div *ngFor="let post of this.user.posts | slice:start:end" class="post" [routerLink]="['/post/',post.id]">
+            <div class="post-image-wrapper col-2">
+                <img src="{{post.post-image-url ? post.post-image-url : 'assets/images/post-default.png'}}" alt="default post image">
+            </div>
+            <div class="post-body-wrapper col-9">
+                <h3 class="col-12">{{post.title}}</h3>
+                <p class="col-12 short-body" [innerHtml]="post.short_body"></p>
+            </div>
+            <div class="socials col-1">
+                <div class="social">
+                    <i class="fa fa-thumbs-up"></i>
+                    <span>{{post.likes}}</span>
+                </div>
+                <div class="social">
+                    <i class="fa fa-comments"></i>
+                    <span>{{post.likes}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <p-paginator rows="5" [totalRecords]="this.user.posts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]"
+            (onPageChange)="paginate($event)"></p-paginator>
     </div>
     <div class="col-12">
         <app-add-post-modal [modalVisible]="showAddPostModal" (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>

@@ -16,6 +16,7 @@ export class AddPostModalComponent implements OnInit {
   onUploadClicked: EventEmitter<AddPostDTO> = new EventEmitter();
 
   postTitle: string = '';
+  postShortBody: string = '';
   postHtml: string = '';
 
   constructor(private userService: UserService) { }
@@ -24,11 +25,11 @@ export class AddPostModalComponent implements OnInit {
   }
 
   uploadPost(addPostDTO: AddPostDTO) {
-    if (this.postHtml != '' && this.postTitle != '') {
+    if (this.postHtml != '' && this.postShortBody !='' && this.postTitle != '') {
       let post: AddPostDTO = {
         title: this.postTitle,
         body: this.postHtml,
-        short_body: this.postHtml.substring(0, 20),
+        short_body: this.postShortBody,
         user_id: this.userService.user.id
       }
       this.onUploadClicked.emit(post);

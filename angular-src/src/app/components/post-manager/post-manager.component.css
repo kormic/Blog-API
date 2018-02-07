@@ -1,42 +1,80 @@
-.post-manager { 
+.post-manager {
+    margin-top: 10px;
     padding: 10px;
     min-height: 29.05rem;
 } 
  
 .posts-wrapper>.row { 
-    display: flex; 
-    align-items: center; 
+    /* display: flex; 
+    align-items: center;  */
+    margin-bottom: 3rem;
 } 
  
 .post { 
-    text-align: center; 
-    padding: 10px; 
-    margin-bottom: 5px; 
-    border: 1px solid darkslategray; 
-    background-color: rgba(66, 67, 66, 0.9); 
-    color: #FFF; 
+    display: flex;
+    background-color: #fff;
+    margin-bottom: 10px;
+    box-shadow: -3px 2px 5px 0px;
 } 
  
 .post:hover { 
-    background-color: darkslategray; 
-    border: 1px solid rgba(66, 67, 66, 0.9); 
+    /* background-color: darkslategray; 
+    border: 1px solid rgba(66, 67, 66, 0.9);  */
     cursor: pointer; 
 } 
+
+.posts-title,
+.filters-title {
+    color: rgba(47, 79, 79, 0.95);
+    margin-bottom: 2rem;
+}
+
+.post-image-wrapper {
+    padding: 3px;
+    background-color: darkslategrey;
+}
  
-.delete-button-wrapper { 
-    text-align: center; 
-    padding: 10px; 
-    margin-bottom: 5px; 
-} 
- 
-.filters { 
-    padding:10px 0px; 
-} 
- 
-.filter-type>input { 
-    width: 100%; 
+.post-image-wrapper>img {
+    width: 100%;
+}
+
+.post-body-wrapper,
+.socials {
+    padding: 10px 0;
+}
+
+.short-body {
+    font-size: 1rem;
+}
+
+.filter-type {
+    margin-bottom: 20px;
+}
+
+.filter-type>input {
+    width: 100%;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(47, 79, 79, 0.95);
+    background-color: whitesmoke;
+}
+
+.filter-type>input:focus {
+    outline-color: transparent;
 }
 
 .add-post-button:hover {
     cursor: pointer;
+}
+
+.socials {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.social {
+    color: darkslategray;
 }

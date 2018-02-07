@@ -1,5 +1,12 @@
 <app-navbar></app-navbar>
-<div class="container site-content">
-    <router-outlet></router-outlet>
+<div id="global-background"></div>
+<div class="container-fluid site-content">
+    <div class="row">
+        <div class="col-12 col-lg-2"></div>
+        <div class="col-12 col-lg-8">
+            <router-outlet></router-outlet>
+        </div>
+        <div class="col-12 col-lg-2"></div>
+    </div>
 </div>
 <app-footer></app-footer>
