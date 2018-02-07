@@ -1,0 +1,12 @@
+.post-title {
+    margin-top: 20px;
+}
+
+.post-description {
+    margin-top: 15px;
+}
+
+.post-description>textarea,
+.post-title>input {
+    width: 100%;
+}
