@@ -1,6 +1,25 @@
-<div class="row">
-    <div class="col-8 ml-auto mr-auto">
-        <h2><strong>{{selectedPost?.title}}</strong></h2>
+<div class="row post-page-wrapper">
+    <div class="col-4">
+        <div class="row author-wrapper">
+            <div class="col-3 author-img-wrapper">
+                <img src="{{user.profile-url ? user.profile-url : 'assets/images/profile-default.ico'}}" alt="user profile picture">
+            </div>
+            <div class="col-9">
+                <h5>Komic</h5>
+                <div class="small"><em>Software Developer</em></div>
+            </div>
+            <div class="col-12 profile-card-socials">
+                <i class="fa fa-facebook-square"></i>
+                <i class="fa fa-twitter-square"></i>
+                <i class="fa fa-linkedin-square"></i>
+                <i class="fa fa-github-square"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-7 post-wrapper">
+        <h2>
+            <strong>{{selectedPost?.title}}</strong>
+        </h2>
         <div [innerHtml]=selectedPost?.body></div>
         <p>Likes {{selectedPost?.likes}}</p>
     </div>

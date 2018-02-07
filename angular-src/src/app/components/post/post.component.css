@@ -3,3 +3,52 @@
     color: #a9b7c6;
     padding: 10px;
 }
+
+:host ::ng-deep .ql-align-center {
+    text-align: center;
+}
+
+.post-page-wrapper {
+    justify-content: space-evenly;
+}
+
+.author-wrapper,
+.post-wrapper {
+    background-color: #FFF;
+    margin-top: 20px;
+    padding: 20px;
+
+}
+
+.author-wrapper h5 {
+    margin-bottom: 0;
+}
+
+.author-img-wrapper>img {
+    width: 100%;
+    border-radius: 20%;
+    border: 1px solid rgb(66, 67, 66);
+    padding: 5px;
+}
+
+.profile-card-socials {
+    margin-top: 5px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-card-socials>i {
+    color: rgba(47, 79, 79, 0.95);
+    font-size: 1.4rem;
+    margin-right: 5px;
+}
+
+.profile-card-socials>i:last-child {
+    margin-right: 0px;
+}
+
+.profile-card-socials>i:hover {
+    cursor: pointer
+}
