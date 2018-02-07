@@ -5,7 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlashMessagesModule } from 'angular2-flash-messages';
-import { EditorModule, DialogModule, InputTextModule } from 'primeng/primeng';
+import { EditorModule, DialogModule, InputTextModule, InputTextareaModule, PaginatorModule, DropdownModule } from 'primeng/primeng';
 
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
@@ -13,7 +13,7 @@ import { HomeComponent } from './components/home/home.component';
 import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
 
-import { JumbotronService } from './services/jumbotron/jumbotron.service';
+import { TopSectionService } from './services/topSection/topSection.service';
 import { ValidateService } from './services/validation/validate.service';
 import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/authentication/auth.service';
@@ -47,9 +47,12 @@ import { PostComponent } from './components/post/post.component';
     FlashMessagesModule,
     DialogModule,
     EditorModule,
-    InputTextModule
+    InputTextModule,
+    InputTextareaModule,
+    PaginatorModule,
+    DropdownModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, JumbotronService],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

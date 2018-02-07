@@ -1,7 +1,7 @@
 .category {
     padding: 0.75rem;
     border-right: 1px solid darkslategray;
-    background-color: #FFF;
+    background-color: whitesmoke;
 }
 
 li:hover {
@@ -20,6 +20,7 @@ li:hover {
 hr {
     margin-top: 2.2rem;
     margin-bottom: 2.2rem;
+    background-color: darkslategrey;
 }
 
 .posts-wrapper {
