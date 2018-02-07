@@ -1,36 +1,51 @@
-<nav class="navbar navbar-expand-md navbar-light bg-faded">
-    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-    <a class="navbar-brand" [routerLink]="['/']">KomicGR</a>
+<nav 
+    class="navbar navbar-expand-md bg-faded"
+    [class.nav-background-darkslategreen]="this.topSectionService.$colorNavIsDarkSlateGreen | async"
+>
+    <div class="container">
 
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="nav navbar-nav ml-auto">
-            <li *ngIf="!this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
-                <a class="nav-link" [routerLink]="['register']">Register <span class="sr-only">(current)</span></a>
-            </li>
-            <li *ngIf="!this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
-                <a class="nav-link" [routerLink]="['/login']">login</a>
-            </li>
-            <li *ngIf="this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
-                <a class="nav-link" [routerLink]="['/']">Home <span class="sr-only">(current)</span></a>
-            </li>
-            <li *ngIf="this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
-                <a class="nav-link" [routerLink]="['/posts']">Your Posts <span class="sr-only">(current)</span></a>
-            </li>
-            <li *ngIf="this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
-                <a class="nav-link" [routerLink]="['/profile']">Profile <span class="sr-only">(current)</span></a>
-            </li>
-            <li *ngIf="this.authService.isLoggedIn()" class="nav-item">
-                <a class="nav-link" (click)="onLogoutClick()">logout</a>
-            </li>
-        </ul>
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand" [routerLink]="['/']">KomicGR</a>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="nav navbar-nav ml-auto">
+                <li *ngIf="!this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
+                    <a class="nav-link" [routerLink]="['register']"><i class="fa fa-registered" aria-hidden="true"></i> Register
+                        <span class="sr-only">(current)</span>
+                    </a>
+                </li>
+                <li *ngIf="!this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
+                    <a class="nav-link" [routerLink]="['/login']"><i class="fa fa-sign-in" aria-hidden="true"></i> login</a>
+                </li>
+                <li *ngIf="this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
+                    <a class="nav-link" [routerLink]="['/']"><i class="fa fa-home" aria-hidden="true"></i> Home
+                        <span class="sr-only">(current)</span>
+                    </a>
+                </li>
+                <li *ngIf="this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
+                    <a class="nav-link" [routerLink]="['/posts']"><i class="fa fa-book" aria-hidden="true"></i> My Posts
+                        <span class="sr-only">(current)</span>
+                    </a>
+                </li>
+                <li *ngIf="this.authService.isLoggedIn()" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact:true}">
+                    <a class="nav-link" [routerLink]="['/profile']"><i class="fa fa-user" aria-hidden="true"></i> Profile
+                        <span class="sr-only">(current)</span>
+                    </a>
+                </li>
+                <li *ngIf="this.authService.isLoggedIn()" class="nav-item">
+                    <a class="nav-link" routerLink="" (click)="onLogoutClick()"><i class="fa fa-sign-out" aria-hidden="true"></i> logout</a>
+                </li>
+            </ul>
+        </div>
     </div>
 </nav>
-<div *ngIf="this.jumbotronService.$showJumbotron | async" class="jumbotron jumbotron-fluid">
+<div *ngIf="this.topSectionService.$showJumbotron | async" class="jumbotron jumbotron-fluid">
     <div class="container text-center">
-        <h1 class="jumbotron-main-text">Let's code</h1>
-        <p class="jumbotron-lead">Tech news, tutorials and not only...</p>
+        <h1 class="jumbotron-main-text">Angular's awesome</h1>
+        <p class="jumbotron-lead"><em>I am a fanboy, can you tell?</em></p>
     </div>
     <div class="back">
         <div id="particles-js"></div>
