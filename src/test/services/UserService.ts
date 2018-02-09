@@ -164,6 +164,7 @@ function createTestUserWithId(id: number): User {
         "test job_desc",
         "test address",
         11111111,
+        "http://www.someurl.com",
         new Date()
     )
 }

@@ -39,6 +39,7 @@ function createTestUser(): User {
         "test job_desc",
         "test address",
         111111111,
+        "http://www.someurl.com",
         new Date()
     )
 }

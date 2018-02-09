@@ -14,6 +14,7 @@ class User {
         public job_desc: string,
         public address: string,
         public mobile: number,
+        public profileImageUrl: string,
         public registration_date: Date
     ) { 
         if (!username)
@@ -37,6 +38,7 @@ class User {
             job_desc: user.job_desc,
             address: user.address,
             mobile: user.mobile,
+            profileImageUrl: user.profileImageUrl,
             registration_date: user.registration_date
         }
     }
