@@ -11,6 +11,7 @@ export class User {
   job_desc: string;
   address: string;
   mobile: number;
+  profileImageUrl: string;
   registration_date: Date;
   posts: Post[];
 }

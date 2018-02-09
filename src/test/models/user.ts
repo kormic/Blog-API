@@ -20,6 +20,7 @@ function createTestUser(): User {
             "Test Job description",
             "Test address",
             1234567890,
+            "http://www.someurl.com",
             new Date()
         )
 }
@@ -36,6 +37,7 @@ function createTestUserWithNoUsername(): User {
         "Test Job description",
         "Test address",
         1234567890,
+        "http://www.someurl.com",
         new Date()
     )
 }
@@ -52,6 +54,7 @@ function createTestUserWithNoPassword(): User {
         "Test Job description",
         "Test address",
         1234567890,
+        "http://www.someurl.com",
         new Date()
     )
 }
@@ -68,6 +71,7 @@ function createTestUserWithNoEmail(): User {
         "Test Job description",
         "Test address",
         1234567890,
+        "http://www.someurl.com",
         new Date()
     )
 }
@@ -101,6 +105,7 @@ describe('User Model', () => {
         expect(profile.job_desc).to.equal(user.job_desc);
         expect(profile.registration_date).to.equal(user.registration_date);
         expect(profile.mobile).to.equal(user.mobile);
+        expect(profile.profileImageUrl).to.equal(user.profileImageUrl);
         expect(profile).should.not.have.property('password');
     })
 });
