@@ -70,7 +70,7 @@ class UserRepository implements IUserRepository {
     }
 
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
-        let sql = `UPDATE users SET profileImageUrl = ? WHERE Id = ? limit 1`;
+        let sql = `UPDATE users SET profileImageUrl=?  WHERE Id=?;`;
         var inserts = [profileImageUrl,userId];
         sql = mysql.format(sql, inserts);
 
