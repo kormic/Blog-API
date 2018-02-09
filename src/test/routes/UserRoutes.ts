@@ -193,6 +193,24 @@ describe('Users routes', () => {
             });
         });
     });
+    describe('/uploadProfileImageUrl route', () => {
+        it('should set the user\'s profile image url succesfully', (done) => {
+            let profileImageUrl = "http://www.someurl.com";
+            let user = createTestUser();
+
+                chai.request(server)
+                    .post('/users/uploadProfileImageUrl')
+                    .set('Authorization', "JWT " + demoJWT)
+                    .send(profileImageUrl)
+                    .end((err, res) => {
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('msg', 'Profile Image Url added succesfully');
+                        done();
+                    });
+        });
+    });
 });
 describe('/authenticate user route', () => {
     describe('error cases', () => {
