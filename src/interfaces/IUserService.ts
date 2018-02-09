@@ -8,6 +8,7 @@ interface IUserService {
     getByUsername(username: string): Promise<any>;
     getByEmail(email: string): Promise<any>;
     insertUser(user: RegisterUserDTO): Promise<any>;
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean>;
     // insertUserCallback(user: User, callback: Function);
     comparePassword(candidatePassword: string, hash: string): Promise<any>;
 }

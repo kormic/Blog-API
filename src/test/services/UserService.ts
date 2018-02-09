@@ -150,6 +150,23 @@ describe("User Service", () => {
             done();
         });
     });
+
+    it("should return a Promise<boolean> correctly when calling setImageUrl", (done) => {
+        let testUserId1 = 1;
+        let user1 = createTestUserWithId(testUserId1);
+        let profileImageUrl = "http://www.someurl.com";
+
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+
+        userRepositoryMock.setup(uRMock => uRMock.setProfileImageUrl(user1.Id, profileImageUrl)).returns(() => Promise.resolve(true));
+        userService = new UserService(userRepositoryMock.object);
+
+        userService.setProfileImageUrl(user1.Id, profileImageUrl).then((updated: boolean) => {
+            userRepositoryMock.verify(urMock => urMock.setProfileImageUrl(TypeMoq.It.isValue(user1.Id), TypeMoq.It.isValue(profileImageUrl)), TypeMoq.Times.once());
+            expect(updated).to.be.true;
+            done();
+        });
+    });
 });
 
 function createTestUserWithId(id: number): User {

@@ -57,14 +57,28 @@ class UserRepository implements IUserRepository {
 
     insertUser(user: RegisterUserDTO): Promise<any> {
         let sql = `INSERT INTO users (first_name, last_name, email, username, password, job_desc, address, mobile, registration_date)
-         values(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-         let inserts = [user.first_name, user.last_name, user.email, user.username, user.password, user.job_desc, user.address, user.mobile, new Date()];
-         sql = mysql.format(sql, inserts);
+        values(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+        let inserts = [user.first_name, user.last_name, user.email, user.username, user.password, user.job_desc, user.address, user.mobile, new Date()];
+        sql = mysql.format(sql, inserts);
+
         return this.uow.query(sql)
             .then(result => {
                 return result;
             }).catch(err => {
                 throw err;
+            });
+    }
+
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
+        let sql = `UPDATE users SET profileImageUrl = ? WHERE Id = ? limit 1`;
+        var inserts = [profileImageUrl,userId];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return true;
+            }).catch(err => {
+                throw false;
             });
     }
 }

@@ -44,6 +44,10 @@ class UserService implements IUserService {
             });
     }
 
+    public setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
+        return this.userRepository.setProfileImageUrl(userId, profileImageUrl);
+    }
+
     //Implementation with callback instead promise
     // public insertUserCallback(user: User, callback) {
     //     bcrypt.genSalt(10, (err, salt) => {
