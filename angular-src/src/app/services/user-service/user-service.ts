@@ -52,6 +52,17 @@ export class UserService {
     return this.httpParent.getRequest("users/profile", headers).map(res => (<ProfileResponseDTO>res).user);
   }
 
+  setProfileImageUrl(imageUrl: string): Observable<any> {
+    let authToken = this.httpParent.getToken();
+    let headers: HttpHeaders = new HttpHeaders({'Authorization': authToken});
+
+    let body = {
+        "profileImageUrl": imageUrl
+    }
+
+    return this.httpParent.postRequest("users/uploadProfileImageUrl", body, headers);
+  }
+
 }
 
 
