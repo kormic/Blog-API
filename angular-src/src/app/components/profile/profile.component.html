@@ -10,7 +10,7 @@
                 <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
                     <img src="{{user.profileImageUrl ? user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
                     <div class="col-12">
-                        <button class="btn btn-block btn-info custom-btn-info">
+                        <button class="btn btn-block btn-info custom-btn-info" (click)="onUploadClick()">
                             <i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
                     </div>
                 </div>

@@ -34,4 +34,8 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
   }
 
+  onUploadClick() {
+    console.log('Upload picture');
+  }
+
 }
