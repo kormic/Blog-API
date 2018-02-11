@@ -14,6 +14,7 @@ import { Post } from 'app/model/domain/post/Post';
 })
 export class ProfileComponent implements OnInit {
 
+  showSetProfileImageModal = false;
   Role = Role
   user: User;
 
@@ -32,10 +33,14 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
+    console.log(this.user);
   }
 
   onUploadClick() {
-    console.log('Upload picture');
+    this.showSetProfileImageModal = true;
+    // this.userService.setProfileImageUrl("https://www.facebook.com/photo.php?fbid=10207078873272264&set=a.1571702494509.2077896.1293905410&type=3").subscribe(res => {
+    //   console.log(res);
+    // })
   }
 
 }
