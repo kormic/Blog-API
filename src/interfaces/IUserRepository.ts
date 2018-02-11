@@ -7,6 +7,7 @@ interface IUserRepository {
     getByUsername(username: string): Promise<any>;
     getByEmail(email: string): Promise<any>;
     insertUser(user: RegisterUserDTO): Promise<any>;
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean>;
 }
 
 export default IUserRepository;

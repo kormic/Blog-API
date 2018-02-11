@@ -99,6 +99,8 @@ class userServiceDouble implements IUserService {
     insertUser(user: RegisterUserDTO): Promise<any> { return null; }
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
+
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
 }
 class postServiceDouble implements IPostService {
     getPostByPostId(postId: number): Promise<Post> { return null }
