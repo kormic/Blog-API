@@ -195,27 +195,53 @@ describe('Users routes', () => {
             });
         });
     });
+    
     describe('/uploadProfileImageUrl route', () => {
-        it('should set the user\'s profile image url succesfully', (done) => {
-            let profileImageUrl = "http://www.someurl.com";
-            let user = createTestUser();
-            let stubSetProfileImageUrl = sinon.stub(mockUserService, "setProfileImageUrl").callsFake(() => {
-                return Promise.resolve(true);
-            });
-            chai.request(server)
-                .post('/users/uploadProfileImageUrl')
-                .set('Authorization', "JWT " + demoJWT)
-                .send({profileImageUrl: profileImageUrl})
-                .end((err, res) => {
-                    res.should.have.status(200);
-                    res.body.should.be.a('object');
-                    res.body.should.have.property('success', true);
-                    res.body.should.have.property('msg', 'Profile Image Url added succesfully');
-                    done();
+        describe('success cases', () => {
+            it('should set the user\'s profile image url succesfully', (done) => {
+                let profileImageUrl = "http://www.someurl.com";
+                let user = createTestUser();
+                let stubSetProfileImageUrl = sinon.stub(mockUserService, "setProfileImageUrl").callsFake(() => {
+                    return Promise.resolve(true);
                 });
+                chai.request(server)
+                    .post('/users/uploadProfileImageUrl')
+                    .set('Authorization', "JWT " + demoJWT)
+                    .send({profileImageUrl: profileImageUrl})
+                    .end((err, res) => {
+                        stubSetProfileImageUrl.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('msg', 'Profile Image Url added succesfully');
+                        done();
+                    });
+            });
+        });
+        describe('error cases', () => {
+            it('should return an error if the user\'s profile image url is not set', (done) => {
+                let profileImageUrl = "http://www.someurl.com";
+                let user = createTestUser();
+                let stubSetProfileImageUrl = sinon.stub(mockUserService, "setProfileImageUrl").callsFake(() => {
+                    return Promise.reject(new Error('An error has occured'));
+                });
+                chai.request(server)
+                    .post('/users/uploadProfileImageUrl')
+                    .set('Authorization', "JWT " + demoJWT)
+                    .send({profileImageUrl: profileImageUrl})
+                    .end((err, res) => {
+                        stubSetProfileImageUrl.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('errorMessage', 'An error has occured');
+                        res.body.should.have.property('errorStackTrace');
+                        done();
+                    });
+            });
         });
     });
 });
+
 describe('/authenticate user route', () => {
     describe('error cases', () => {
         it("it should return a response with success property false and msg User doesn't exist if the username is wrong", (done) => {

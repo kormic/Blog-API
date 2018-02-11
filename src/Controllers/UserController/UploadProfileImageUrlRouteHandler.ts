@@ -9,9 +9,9 @@ export function handleUploadProfileImageUrlRequest(req, res, next) {
             .then((updated: boolean) => {
                 res.json({ success: updated, msg: "Profile Image Url added succesfully" });
             })
-            // .catch(err => {
-            //     res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-            // });
+            .catch(err => {
+                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            });
     }
     catch (err) {
         res.json({ errorMessage: err.message, errorStackTrace: err.stack });
