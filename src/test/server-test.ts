@@ -17,7 +17,7 @@ import IPostService from '../../src/interfaces/IPostService';
 class ServerTest extends ServerCore {
 
     // ref to Express instance
-    private server: express.Application;
+    private server: any;
     public userServiceMock: IUserService;
     public postServiceMock: IPostService;
 
@@ -42,8 +42,8 @@ class ServerTest extends ServerCore {
 
         // service
         this.app.use((req, res, next) => {
-            req.userService = <IUserService>this.userServiceMock;
-            req.postService = <IPostService>this.postServiceMock;
+            req['userService'] = <IUserService>this.userServiceMock;
+            req['postService'] = <IPostService>this.postServiceMock;
             next();
         });
 
