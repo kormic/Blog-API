@@ -3,6 +3,7 @@ import * as express from 'express';
 import * as passport from 'passport';
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
+
 import IUserService from '../interfaces/IUserService';
 import UserService from '../services/UserService';
 import User from '../models/domain/User';
@@ -11,7 +12,16 @@ import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import UserRepository from '../repositories/UserRepository';
 import IUserRepository from '../interfaces/IUserRepository';
-import { UserController, handleRegisterRequest, handleAuthenticateRequest, handleProfileRequest, handleGetAllUsersRequest, handleGetUserById, handleUploadProfileImageUrlRequest } from '../Controllers/UserController/index';
+import { 
+    UserController, 
+    handleRegisterRequest, 
+    handleAuthenticateRequest, 
+    handleProfileRequest, 
+    handleGetAllUsersRequest, 
+    handleGetUserById, 
+    handleUploadProfileImageUrlRequest,
+    handleUploadProfileImageRequest
+} from '../Controllers/UserController/index';
 
 let router = express.Router();
 
@@ -21,5 +31,6 @@ router.get('/profile', passport.authenticate('jwt', { session: false }), handleP
 router.get('/', passport.authenticate('jwt', { session: false }), handleGetAllUsersRequest);
 router.get('/:id', passport.authenticate('jwt', { session: false }), handleGetUserById);
 router.post('/uploadProfileImageUrl', passport.authenticate('jwt', { session: false }), handleUploadProfileImageUrlRequest);
+router.use('/uploadImage', passport.authenticate('jwt', { session: false }), handleUploadProfileImageRequest);
 
 export = router;

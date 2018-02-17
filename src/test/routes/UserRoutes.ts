@@ -3,6 +3,7 @@
 import * as express from 'express';
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
+import * as fs from 'fs';
 
 //Promisifying
 import * as Promise from 'bluebird';
@@ -80,7 +81,7 @@ class userServiceDouble implements IUserService {
 let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
-const demoJWT = jwt.sign({"Id": 1}, config.secret, { expiresIn: 604800 });
+const demoJWT = jwt.sign({"Id": 1}, config['secret'], { expiresIn: 604800 });
 
 describe('Users routes', () => {
     
@@ -237,6 +238,49 @@ describe('Users routes', () => {
                         res.body.should.have.property('errorStackTrace');
                         done();
                     });
+            });
+        });
+    });
+
+    describe('/uploadImage route', () => {
+        describe('success cases', () => {
+            it('should upload the user\'s profile image succesfully and set the path to the db', (done) => {
+                let user = createTestUser();
+                let stubSetProfileImage = sinon.stub(mockUserService, "setProfileImageUrl").callsFake(() => {
+                    return Promise.resolve(true);
+                });
+                chai.request(server)
+                    .post('/users/uploadImage')
+                    .set('Authorization', "JWT " + demoJWT)
+                    .attach('userFile',  fs.readFileSync('./uploads/profile.jpg'), 'profile.jpg')
+                    .end((err, res) => {
+                        stubSetProfileImage.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('msg', 'Profile Image added succesfully');
+                        done();
+                    });
+            });
+        });
+        describe('error cases', () => {
+            it('should return an error if the user\'s image url uploads and fails to store the path to the db', (done) => {
+                let user = createTestUser();
+                let stubSetProfileImage = sinon.stub(mockUserService, "setProfileImageUrl").callsFake(() => {
+                    return Promise.reject(new Error('An error has occured'));
+                });
+                chai.request(server)
+                .post('/users/uploadImage')
+                .set('Authorization', "JWT " + demoJWT)
+                .attach('userFile',  fs.readFileSync('./uploads/profile.jpg'), 'profile.jpg')
+                .end((err, res) => {
+                    stubSetProfileImage.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('errorMessage', 'An error has occured');
+                    res.body.should.have.property('errorStackTrace');
+                    done();
+                });
             });
         });
     });

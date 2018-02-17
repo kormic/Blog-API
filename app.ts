@@ -13,9 +13,13 @@ import UserService from './src/services/UserService';
 import ServerCore from './server-core';
 import { getRoute } from './src/infrastructure/index';
 import RouteUrl from './src/models/domain/RouteUrl';
+import * as multer from 'multer';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {
+
+    private multerOptions: multer.Options = {};
+    private storageOptions: multer.DiskStorageOptions = {};
 
     //Run configuration methods on the Express instance.
     constructor() {
@@ -35,8 +39,8 @@ class AppServer extends ServerCore {
         // release connection on finish
         this.app.use((req, res, next) => {
             function release() {
-                if (req.uow) {
-                    req.uow.connection.release();
+                if (req['uow']) {
+                    req['uow'].connection.release();
                 }
             }
             res.on("finish", release);
@@ -48,7 +52,7 @@ class AppServer extends ServerCore {
         this.app.use((req, res, next) => {
             UnitOfWorkFactory.create()
                 .then((uow: IUnitOfWork) => {
-                    req.uow = uow;
+                    req['uow'] = uow;
                     next();
                 });
         });
@@ -66,7 +70,7 @@ class AppServer extends ServerCore {
                     break;
                 default:
                     break;
-            }            
+            }
             next();
         });
 
@@ -83,7 +87,7 @@ class AppServer extends ServerCore {
                     break;
                 default:
                     break;
-            }            
+            }
             next();
         });
     }
