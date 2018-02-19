@@ -8,7 +8,7 @@
         <div class="col-12">
             <div class="row">
                 <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
-                    <img src="{{user.profileImageUrl ? user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
+                    <img src="{{user.profileImageUrl ? ServerInfo.url + user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
                     <div class="col-12">
                         <button class="btn btn-block btn-info custom-btn-info" (click)="onUploadClick()">
                             <i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
@@ -78,6 +78,6 @@
         </div>
     </div>
     <div class="col-12">
-        <app-set-profile-image-modal [modalVisible]="showSetProfileImageModal"></app-set-profile-image-modal>
+        <app-set-profile-image-modal [modalVisible]="showSetProfileImageModal" (updateImage)="setProfileImg($event)"></app-set-profile-image-modal>
     </div>
 </div>

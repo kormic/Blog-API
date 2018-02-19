@@ -5,5 +5,5 @@
     <p>You can either set an image url</p>
     <input type="text" class="input-full-width" pInput placeholder="Paste an image url here..">
     <p>or upload a image file with maximum file size of 200kb</p>
-    <p-fileUpload name="myfile[]" url="./upload.php"  accept="image/*" maxFileSize="200000"></p-fileUpload>
+    <p-fileUpload name="userFile" customUpload="true" (uploadHandler)="myUploader($event)"  accept="image/*" maxFileSize="200000"></p-fileUpload>
 </p-dialog>

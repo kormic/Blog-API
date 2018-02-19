@@ -63,10 +63,10 @@
 
 .profile-img-wrapper img {
     width: 100%;
+    max-height: 180px;
     border-radius: 20%;
     border: 1px solid rgb(66, 67, 66);
     margin-bottom: 15px;
-    padding: 10px;
 }
 
 .custom-btn-info {

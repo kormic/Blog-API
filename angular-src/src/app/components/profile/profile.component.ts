@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
 import { PostService } from 'app/services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { Post } from 'app/model/domain/post/Post';
+import { ServerInfo } from 'app/shared/serverInfo';
 
 @Component({
   selector: 'app-profile',
@@ -14,6 +15,7 @@ import { Post } from 'app/model/domain/post/Post';
 })
 export class ProfileComponent implements OnInit {
 
+  ServerInfo = ServerInfo;
   showSetProfileImageModal = false;
   Role = Role
   user: User;
@@ -43,4 +45,10 @@ export class ProfileComponent implements OnInit {
     // })
   }
 
+  setProfileImg(imageUrl: string) {
+    this.showSetProfileImageModal = false;
+    //Refresh to clear cache and set image.
+    //Probably will fix this by setting a different image name on the server
+    location.reload();
+  }
 }

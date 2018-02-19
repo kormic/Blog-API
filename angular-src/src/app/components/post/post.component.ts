@@ -4,6 +4,7 @@ import { Post } from '../../model/domain/post/Post';
 import { PostService } from '../../services/post-service/post-service';
 import { UserService } from '../../services/user-service/user-service';
 import { User } from '../../model/domain/user/User';
+import { ServerInfo } from '../../shared/serverInfo';
 
 @Component({
   selector: 'app-post',
@@ -12,6 +13,7 @@ import { User } from '../../model/domain/user/User';
 })
 export class PostComponent implements OnInit {
 
+  ServerInfo = ServerInfo;
   selectedPost: Post
   user: User;
   constructor(
