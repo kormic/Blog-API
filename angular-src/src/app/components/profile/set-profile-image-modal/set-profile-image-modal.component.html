@@ -1,9 +1,8 @@
-<p-dialog [showHeader]="false" [(visible)]="modalVisible" modal="modal" width="500px" [responsive]="true">
-  <h2 class="upload-title">
-    Profile Image
-  </h2>
-    <p>You can either set an image url</p>
-    <input type="text" class="input-full-width" pInput placeholder="Paste an image url here..">
-    <p>or upload a image file with maximum file size of 200kb</p>
+<p-dialog header="Profile Image" [(visible)]="modalVisible" (onHide)="this.updateImage.emit(this.userService.user.profileImageUrl);" modal="modal" width="500px" [responsive]="true">
+    <!-- <p>You can either set an image url or upload a image file with maximum file size of 200kb</p>
+    <input type="text" class="input-full-width" pInput placeholder="Paste an image url here.." [(ngModel)]="imageUrl"> -->
+    <!-- <h5>Image Url</h5>
+    <button class="btn btn-block btn-success" (click)="uploadImageUrl()">Set Image Url</button> -->
+    <h5>Upload Image</h5>
     <p-fileUpload name="userFile" customUpload="true" (uploadHandler)="myUploader($event)"  accept="image/*" maxFileSize="200000"></p-fileUpload>
 </p-dialog>
