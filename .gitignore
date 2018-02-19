@@ -32,3 +32,5 @@ Thumbs.db
 //NPM log
 npm-debug.log
 
+//Uploads
+uploads/
