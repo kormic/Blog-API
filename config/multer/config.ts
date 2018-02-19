@@ -1,7 +1,6 @@
 export var storageOptions = {
-    destination: './uploads/',
+    destination: 'uploads/',
     filename: function (req, file, callback) {
-        console.log(file)
-        callback(null, file.originalname)
+        callback(null, 'profile.'+file.originalname.split('.')[1]);
     }
 };

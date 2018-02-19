@@ -63,6 +63,14 @@ export class UserService {
     return this.httpParent.postRequest("users/uploadProfileImageUrl", body, headers);
   }
 
+  uploadProfileImage(file): Observable<any> {
+    let authToken = this.httpParent.getToken();
+    let headers: HttpHeaders = new HttpHeaders({'Authorization': authToken});
+    let formData = new FormData();
+    formData.append('userFile', file, file.name)
+    return this.httpParent.postRequest("users/uploadImage", formData, headers);
+  }
+
 }
 
 

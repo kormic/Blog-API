@@ -6,6 +6,8 @@ import { Component, OnInit } from '@angular/core';
 import { PostService } from 'app/services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { Post } from 'app/model/domain/post/Post';
+import { ServerInfo } from 'app/shared/serverInfo';
+import { modalVisible } from './set-profile-image-modal/set-profile-image-modal-visibility';
 
 @Component({
   selector: 'app-profile',
@@ -14,7 +16,8 @@ import { Post } from 'app/model/domain/post/Post';
 })
 export class ProfileComponent implements OnInit {
 
-  showSetProfileImageModal = false;
+  ServerInfo = ServerInfo;
+  modalVisible;
   Role = Role
   user: User;
 
@@ -37,10 +40,15 @@ export class ProfileComponent implements OnInit {
   }
 
   onUploadClick() {
-    this.showSetProfileImageModal = true;
+    this.modalVisible = true;
     // this.userService.setProfileImageUrl("https://www.facebook.com/photo.php?fbid=10207078873272264&set=a.1571702494509.2077896.1293905410&type=3").subscribe(res => {
     //   console.log(res);
     // })
   }
 
+  setProfileImg(imageUrl: string) {
+    //Refresh to clear cache and set image.
+    //Probably will fix this by setting a different image name on the server
+    location.reload();
+  }
 }

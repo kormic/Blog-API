@@ -19,7 +19,7 @@ class ServerCore {
         this.app.use(bodyParser.urlencoded({ extended: true }));
         this.app.use(bodyParser.json());
         this.app.use(cors());
-        // this.app.use(express.static(path.join(__dirname, 'public')));
+        this.app.use(express.static('uploads'));
     }
 }
 
