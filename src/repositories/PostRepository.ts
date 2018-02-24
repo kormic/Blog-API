@@ -38,6 +38,19 @@ class PostRepository implements IPostRepository {
             return result;
         });
     }
+
+    likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
+        let sql = `INSERT INTO User_Likes (User_id, Post_id, Like) values(?,?,?)`;
+        var inserts = [userId, postId, like];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return result;
+            }).catch(err => {
+                throw err;
+            });
+    }
 }
 
 export default PostRepository;

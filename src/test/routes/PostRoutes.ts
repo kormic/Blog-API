@@ -22,6 +22,7 @@ import AddPostDTO from '../../models/dto/AddPostDTO';
 import Post from '../../models/domain/Post';
 import IUserService from '../../interfaces/IUserService';
 import IPostService from '../../interfaces/IPostService';
+import LikePostDTO from '../../models/dto/LikePostDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -106,6 +107,7 @@ class postServiceDouble implements IPostService {
     getPostByPostId(postId: number): Promise<Post> { return null }
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
     addPost(newPost: AddPostDTO): Promise<any> { return null }
+    likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return null }
 }
 
 let serverTest: ServerTest;
@@ -126,7 +128,7 @@ describe('Post routes', () => {
     });
 
     describe('success cases', () => {
-        it('should add a demo post', (done) => {
+        it('should return Post added when adding a post succeeds', (done) => {
             let testAddPostDTO = createTestAddPostDTO();
             let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
                 return Promise.resolve(createTestPost());
@@ -143,7 +145,7 @@ describe('Post routes', () => {
                     done();
             });
         });
-        it('should get a user\'s posts by user\'s id', (done) => {
+        it('should get return the user\'s posts by his/her id', (done) => {
             let userPosts = [createTestPost()];
             let userId = userPosts[0].user_id;
             let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
@@ -162,7 +164,7 @@ describe('Post routes', () => {
                     done();
                 });
         });
-        it('should get a post by its id', (done) => {
+        it('should get return a post by its id', (done) => {
             let testPost = createTestPost();
             let stubPostGetById = sinon.stub(mockPostService, "getPostByPostId").resolves(Promise.resolve(testPost));
 
@@ -178,6 +180,30 @@ describe('Post routes', () => {
                     done();
                 });
         });
+        it('should set the user\s like for the post to true or false', (done) => {
+            let testPost = createTestPost();
+            let testUserId = testPost.user_id;
+            let stubPostServiceLikePost = sinon.stub(mockPostService, "likePost").resolves(Promise.resolve(true));
+
+            let likePostDTO: LikePostDTO = {
+                post_id: testPost.id,
+                like: true
+            }
+
+            chai.request(server)
+                .post(`/posts/like`)
+                .set('Authorization', "JWT " + demoJWT)
+                .send(likePostDTO)
+                .end((err, res) => {
+                    stubPostServiceLikePost.calledWith(testUserId, likePostDTO.post_id, likePostDTO.like).should.be.true;
+                    stubPostServiceLikePost.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.property('msg', `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}`);
+                    done();
+                })
+        })
     });
     describe('error cases', () => {
         it('should return a response with success property false and msg Required fields are missing', (done) => {
