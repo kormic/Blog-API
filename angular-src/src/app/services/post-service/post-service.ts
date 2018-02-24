@@ -40,6 +40,6 @@ export class PostService {
     likePost(likePostDTO: LikePostDTO): Observable<LikePostResponseDTO> {
       let authToken = this.httpParent.getToken();
       let headers = new HttpHeaders({"Authorization": authToken});
-      return this.httpParent.postRequest('posts/likePost', likePostDTO, headers).map(res => <LikePostResponseDTO>res);
+      return this.httpParent.postRequest('posts/like', likePostDTO, headers).map(res => <LikePostResponseDTO>res);
     }
 }
