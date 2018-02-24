@@ -8,6 +8,8 @@ import { PostsResponseDTO } from '../../model/dto/PostsResponseDTO';
 import { AddPostResponseDTO } from '../../model/dto/AddPostResponseDTO';
 import { AddPostDTO } from '../../model/dto/AddPostDTO';
 import { PostResponseDTO } from '../../model/dto/PostResponseDTO';
+import { LikePostDTO } from '../../model/dto/LikePostDTO';
+import { LikePostResponseDTO } from '../../model/dto/LikePostResponseDTO';
 
 @Injectable()
 export class PostService {
@@ -33,5 +35,11 @@ export class PostService {
       let authToken = this.httpParent.getToken();
       let headers = new HttpHeaders({"Authorization": authToken});
       return this.httpParent.postRequest(`posts/add`, post, headers).map(res => <AddPostResponseDTO>res);
+    }
+
+    likePost(likePostDTO: LikePostDTO): Observable<LikePostResponseDTO> {
+      let authToken = this.httpParent.getToken();
+      let headers = new HttpHeaders({"Authorization": authToken});
+      return this.httpParent.postRequest('posts/likePost', likePostDTO, headers).map(res => <LikePostResponseDTO>res);
     }
 }
