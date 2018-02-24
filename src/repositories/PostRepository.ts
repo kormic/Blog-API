@@ -31,7 +31,7 @@ class PostRepository implements IPostRepository {
     }
 
     addPost(newPost: AddPostDTO): Promise<any> {
-        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values (?,?,?,?,?)";
+        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values(?,?,?,?,?)";
         let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
@@ -40,8 +40,9 @@ class PostRepository implements IPostRepository {
     }
 
     likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
-        let sql = `INSERT INTO User_Likes (User_id, Post_id, Like) values(?,?,?)`;
-        var inserts = [userId, postId, like];
+        let sql = "INSERT INTO `User_Likes` (`User_id`, `Post_id`, `Like`) values(?,?,?)";
+        // let sql = "SELECT * FROM User_Likes";
+        let inserts = [userId, postId, like];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
