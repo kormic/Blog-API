@@ -44,6 +44,15 @@
     color: darkslategrey;
 }
 
+.like-arrow {
+    color: gray;
+}
+
+.like-arrow:hover {
+    cursor: pointer;
+    color: darkslategray;
+}
+
 .post-wrapper {
     margin-top: 20px;
     margin-bottom: 20px;

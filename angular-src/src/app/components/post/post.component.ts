@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, Renderer2, ElementRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Post } from '../../model/domain/post/Post';
 import { PostService } from '../../services/post-service/post-service';
@@ -13,6 +13,8 @@ import { ServerInfo } from '../../shared/serverInfo';
 })
 export class PostComponent implements OnInit {
 
+  @ViewChild('likeArrow') likeArrow: ElementRef;
+
   ServerInfo = ServerInfo;
   selectedPost: Post
   user: User;
@@ -20,6 +22,7 @@ export class PostComponent implements OnInit {
     private route: ActivatedRoute, 
     private postService: PostService,
     private userService: UserService,
+    private renderer: Renderer2
   ) { 
     this.user = this.userService.user;
     route.params.subscribe(params => this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post));
@@ -28,4 +31,9 @@ export class PostComponent implements OnInit {
   ngOnInit() {
   }
 
+  togglePostLike() {
+    console.log("Toggling your like");
+    this.likeArrow.nativeElement.style.color !== 'darkslategray' ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
+    
+  }
 }
