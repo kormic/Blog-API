@@ -40,9 +40,9 @@ class PostRepository implements IPostRepository {
     }
 
     likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
-        let sql = "INSERT INTO `User_Likes` (`User_id`, `Post_id`, `Like`) values(?,?,?)";
+        let sql = "INSERT INTO `User_Likes` (`User_id`, `Post_id`, `Like`) values(?,?,?) ON DUPLICATE KEY UPDATE `Like` = ?";
         // let sql = "SELECT * FROM User_Likes";
-        let inserts = [userId, postId, like];
+        let inserts = [userId, postId, like, like];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
