@@ -31,12 +31,41 @@ class PostRepository implements IPostRepository {
     }
 
     addPost(newPost: AddPostDTO): Promise<any> {
-        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values (?,?,?,?,?)";
+        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values(?,?,?,?,?)";
         let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
             return result;
         });
+    }
+
+    likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
+        let sql = "INSERT INTO `User_Likes` (`User_id`, `Post_id`, `Like`) values(?,?,?) ON DUPLICATE KEY UPDATE `Like` = ?";
+        // let sql = "SELECT * FROM User_Likes";
+        let inserts = [userId, postId, like, like];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return result;
+            }).catch(err => {
+                throw err;
+            });
+    }
+
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
+        let sql = "SELECT `Like` FROM `User_Likes` WHERE User_id = ? AND Post_id = ? limit 1";
+        let inserts = [userId, postId];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                if(result.length === 0 || !result[0].Like)
+                    return false
+                return true;
+            }).catch(err => {
+                throw err;
+            });
     }
 }
 

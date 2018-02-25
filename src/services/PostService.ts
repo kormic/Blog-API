@@ -25,6 +25,13 @@ class PostService implements IPostService {
         return this.postRepository.addPost(newPost);
     }
 
+    likePost(userId: number, postId: number, like: boolean): Promise<boolean> {
+        return this.postRepository.likePost(userId, postId, like);
+    }
+
+    getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean> {
+        return this.postRepository.getIfUserLikesPostByPostId(userId, postId);
+    }
 }
 
 export default PostService;

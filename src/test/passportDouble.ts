@@ -15,7 +15,7 @@ function passportStrategyDouble(passport){
         passReqToCallback: true
     };
 
-    passport.use(new JwtStrategy(options, (req, jwt_payload, done) => done(null, demoUser) ));
+    passport.use(new JwtStrategy(options, (req, jwt_payload, done) => done(null, User.toProfileResponse(demoUser)) ));
 }
 
 export default passportStrategyDouble;

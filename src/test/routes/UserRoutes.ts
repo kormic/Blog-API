@@ -390,7 +390,7 @@ describe('/profile user route', () => {
             .end((err, res) => {
                 res.body.user.should.be.a('object');
                 res.status.should.equal(200);
-                res.body.user.should.have.property('Id', 1)
+                res.body.user.should.have.property('id', 1)
                 done();
             });
     });

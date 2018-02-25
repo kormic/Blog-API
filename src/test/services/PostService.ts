@@ -20,7 +20,7 @@ var pool: any;
 var connection: any;
 var postService: PostService;
 
-describe("User Service", () => {
+describe("Post Service", () => {
     it("should return a Promise<Post[]> correctly when calling getPostsByUserId", (done) => {
         let testPostId1 = 1;
         let testPostId2 = 2;
@@ -76,6 +76,37 @@ describe("User Service", () => {
             expect(result).to.equal(resultFromPromise);
             done();
         });
+    });
+
+    it("should return a Promise<boolean when setting the user\s post like field", (done) => {
+        let testPostId = 1;
+        let testUserId = 1;
+        let like = true
+
+        let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
+
+        postRepositoryMock.setup(pMock => pMock.likePost(testUserId, testPostId, like)).returns(() => Promise.resolve(true));
+        postService = new PostService(postRepositoryMock.object);
+
+        postService.likePost(testUserId, testPostId, like).then(result => {
+            postRepositoryMock.verify(pRMock => pRMock.likePost(TypeMoq.It.isValue(testUserId), TypeMoq.It.isValue(testPostId), TypeMoq.It.isValue(like)), TypeMoq.Times.once());
+            done();
+        })
+    });
+
+    it("should retrun a Promise<Boolean> when getting the user\s post like status", (done) => {
+        let testPostId = 1;
+        let testUserId = 1;
+        
+        let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
+
+        postRepositoryMock.setup(pMock => pMock.getIfUserLikesPostByPostId(testUserId, testPostId)).returns(() => Promise.resolve(true));
+        postService = new PostService(postRepositoryMock.object);
+
+        postService.getIfUserLikesPostByPostId(testUserId, testPostId).then(result => {
+            postRepositoryMock.verify(pRMock => pRMock.getIfUserLikesPostByPostId(TypeMoq.It.isValue(testUserId), TypeMoq.It.isValue(testPostId)), TypeMoq.Times.once());
+            done();
+        })
     });
 });
 
