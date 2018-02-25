@@ -52,6 +52,21 @@ class PostRepository implements IPostRepository {
                 throw err;
             });
     }
+
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
+        let sql = "SELECT `Like` FROM `User_Likes` WHERE User_id = ? AND Post_id = ? limit 1";
+        let inserts = [userId, postId];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                if(result.length === 0)
+                    return false
+                return true;
+            }).catch(err => {
+                throw err;
+            });
+    }
 }
 
 export default PostRepository;

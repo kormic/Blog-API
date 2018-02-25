@@ -92,7 +92,22 @@ describe("Post Service", () => {
             postRepositoryMock.verify(pRMock => pRMock.likePost(TypeMoq.It.isValue(testUserId), TypeMoq.It.isValue(testPostId), TypeMoq.It.isValue(like)), TypeMoq.Times.once());
             done();
         })
-    })
+    });
+
+    it("should retrun a Promise<Boolean> when getting the user\s post like status", (done) => {
+        let testPostId = 1;
+        let testUserId = 1;
+        
+        let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
+
+        postRepositoryMock.setup(pMock => pMock.getIfUserLikesPostByPostId(testUserId, testPostId)).returns(() => Promise.resolve(true));
+        postService = new PostService(postRepositoryMock.object);
+
+        postService.getIfUserLikesPostByPostId(testUserId, testPostId).then(result => {
+            postRepositoryMock.verify(pRMock => pRMock.getIfUserLikesPostByPostId(TypeMoq.It.isValue(testUserId), TypeMoq.It.isValue(testPostId)), TypeMoq.Times.once());
+            done();
+        })
+    });
 });
 
 function createTestPost(id: number, userId: number): Post {

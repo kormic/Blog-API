@@ -75,9 +75,9 @@ function createTestPost(): Post {
 // }
 
 // function createTestPostObjectWithMissingField(): Object {
-    
+
 //         let dummyUserID = new ObjectId("59ad7615a1c3832c3a15fa11")
-    
+
 //         let testPost = {
 //             user_id: dummyUserID,
 //             date: new Date(),
@@ -108,16 +108,17 @@ class postServiceDouble implements IPostService {
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
     addPost(newPost: AddPostDTO): Promise<any> { return null }
     likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return null }
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> { return null }
 }
 
 let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
 let mockPostService: IPostService = new postServiceDouble();
-const demoJWT = jwt.sign({"Id": 1}, config.secret, { expiresIn: 604800 });
+const demoJWT = jwt.sign({ "Id": 1 }, config.secret, { expiresIn: 604800 });
 
 describe('Post routes', () => {
-    
+
     beforeEach(() => {
         serverTest = new ServerTest(mockUserService, mockPostService);
         server = serverTest.app;
@@ -143,7 +144,7 @@ describe('Post routes', () => {
                     res.body.should.have.property('success', true);
                     res.body.should.have.property('msg', 'Post added');
                     done();
-            });
+                });
         });
         it('should get return the user\'s posts by his/her id', (done) => {
             let userPosts = [createTestPost()];
@@ -204,6 +205,35 @@ describe('Post routes', () => {
                     done();
                 })
         })
+        it('should return the post like status for a user', (done) => {
+            let testPost = createTestPost();
+            let testUserId = testPost.user_id;
+            let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getIfUserLikesPostByPostId").resolves(Promise.resolve(true));
+
+            chai.request(server)
+                .get(`/posts/like/${testPost.id}`)
+                .set('Authorization', "JWT " + demoJWT)
+                .end((err, res) => {
+                    stubPostServicePostLikeStatus.calledWith(testUserId, testPost.id.toString()).should.be.true;
+                    stubPostServicePostLikeStatus.restore();
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('like', true);
+
+
+                    stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getIfUserLikesPostByPostId").resolves(Promise.resolve(false));
+
+                    chai.request(server)
+                        .get(`/posts/like/${testPost.id}`)
+                        .set('Authorization', "JWT " + demoJWT)
+                        .end((err, res) => {
+                            stubPostServicePostLikeStatus.calledWith(testUserId, testPost.id.toString()).should.be.true;
+                            stubPostServicePostLikeStatus.restore();
+                            res.body.should.be.a('object');
+                            res.body.should.have.property('like', false);
+                            done();
+                        })
+                })
+        })
     });
     describe('error cases', () => {
         it('should return a response with success property false and msg Required fields are missing', (done) => {
@@ -220,7 +250,7 @@ describe('Post routes', () => {
                     res.body.should.have.property('success', false);
                     res.body.should.have.property('msg', 'Required fields are missing');
                     done();
-            });
+                });
         });
     });
 });
