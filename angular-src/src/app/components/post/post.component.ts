@@ -5,6 +5,8 @@ import { PostService } from '../../services/post-service/post-service';
 import { UserService } from '../../services/user-service/user-service';
 import { User } from '../../model/domain/user/User';
 import { ServerInfo } from '../../shared/serverInfo';
+import { LikePostDTO } from '../../model/dto/LikePostDTO';
+import { LikePostResponseDTO } from '../../model/dto/LikePostResponseDTO';
 
 @Component({
   selector: 'app-post',
@@ -18,6 +20,11 @@ export class PostComponent implements OnInit {
   ServerInfo = ServerInfo;
   selectedPost: Post
   user: User;
+  likePostDTO: LikePostDTO = {
+    post_id: -1,
+    like: false 
+  };
+
   constructor(
     private route: ActivatedRoute, 
     private postService: PostService,
@@ -25,15 +32,21 @@ export class PostComponent implements OnInit {
     private renderer: Renderer2
   ) { 
     this.user = this.userService.user;
-    route.params.subscribe(params => this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post));
+    route.params.subscribe(params => {
+      this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post);
+      this.likePostDTO.post_id = params.id;
+    });
+    
   }
 
   ngOnInit() {
   }
 
   togglePostLike() {
-    console.log("Toggling your like");
-    this.likeArrow.nativeElement.style.color !== 'darkslategray' ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
-    
+    this.likePostDTO.like = !this.likePostDTO.like;
+    this.postService.likePost(this.likePostDTO).subscribe((response: LikePostResponseDTO) => {
+      if(response.success)
+        this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
+    });    
   }
 }
