@@ -60,7 +60,7 @@ class PostRepository implements IPostRepository {
 
         return this.uow.query(sql)
             .then(result => {
-                if(result.length === 0)
+                if(result.length === 0 || !result[0].Like)
                     return false
                 return true;
             }).catch(err => {
