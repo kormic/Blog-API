@@ -13,7 +13,7 @@ class PostRepository implements IPostRepository {
     }
 
     getPostByPostId(postId: number): Promise<Post> {
-        let sql = "SELECT * FROM posts WHERE id=? limit 1";
+        let sql = "SELECT * FROM posts WHERE `id` = ? limit 1";
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
@@ -22,7 +22,7 @@ class PostRepository implements IPostRepository {
     }
 
     getPostsByUserId(userId: number): Promise<Post[]> {
-        let sql = "SELECT * FROM posts WHERE user_id=?";
+        let sql = "SELECT * FROM posts WHERE `user_id`=?";
         let inserts = [userId];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
@@ -54,7 +54,7 @@ class PostRepository implements IPostRepository {
     }
 
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
-        let sql = "SELECT `Like` FROM `User_Likes` WHERE User_id = ? AND Post_id = ? limit 1";
+        let sql = "SELECT `Like` FROM `User_Likes` WHERE User_id = ? AND `Post_id` = ? limit 1";
         let inserts = [userId, postId];
         sql = mysql.format(sql, inserts);
 
@@ -69,7 +69,7 @@ class PostRepository implements IPostRepository {
     }
 
     getNumberOfPostLikes(postId: number): Promise<number> {
-        let sql = "SELECT COUNT(*) FROM `User_Likes` WHERE Post_id = ?";
+        let sql = "SELECT COUNT(*) FROM `User_Likes` WHERE Post_id = ? AND `Like` IS TRUE";
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
 
