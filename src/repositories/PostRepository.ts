@@ -75,7 +75,7 @@ class PostRepository implements IPostRepository {
 
         return this.uow.query(sql)
             .then(result => {
-                return result;
+                return result[0]['COUNT(*)'];
             }).catch(err => {
                 throw err;
             });
