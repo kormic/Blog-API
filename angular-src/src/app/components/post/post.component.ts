@@ -8,6 +8,7 @@ import { ServerInfo } from '../../shared/serverInfo';
 import { LikePostDTO } from '../../model/dto/LikePostDTO';
 import { LikePostResponseDTO } from '../../model/dto/LikePostResponseDTO';
 import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
+import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
 
 @Component({
   selector: 'app-post',
@@ -41,15 +42,22 @@ export class PostComponent implements OnInit {
       this.postService.getUserPostLikeStatus(this.likePostDTO.post_id).subscribe((response: PostLikeStatusDTO) => {
         this.likePostDTO.like = response.like;
         this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
-      })
+      });
+      this.postService.getNumberOfPostLikes(this.likePostDTO.post_id).subscribe((response: NumberOfLikesDTO) => {
+        this.selectedPost.likes = response.likes;
+      });
     });
   }
 
   togglePostLike() {
     this.likePostDTO.like = !this.likePostDTO.like;
     this.postService.likePost(this.likePostDTO).subscribe((response: LikePostResponseDTO) => {
-      if(response.success)
+      if(response.success) {
         this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
+      }
+      this.postService.getNumberOfPostLikes(this.likePostDTO.post_id).subscribe((response: NumberOfLikesDTO) => {
+        this.selectedPost.likes = response.likes;
+      })
     });    
   }
 }
