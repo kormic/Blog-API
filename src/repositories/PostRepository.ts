@@ -67,6 +67,19 @@ class PostRepository implements IPostRepository {
                 throw err;
             });
     }
+
+    getNumberOfPostLikes(postId: number): Promise<number> {
+        let sql = "SELECT COUNT(*) FROM `User_Likes` WHERE Post_id = ?";
+        let inserts = [postId];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return result;
+            }).catch(err => {
+                throw err;
+            });
+    }
 }
 
 export default PostRepository;

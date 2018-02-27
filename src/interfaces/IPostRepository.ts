@@ -7,6 +7,7 @@ interface IPostRepository {
     addPost(post: AddPostDTO): Promise<any>;
     likePost(userId: number, postId: number, like:boolean): Promise<boolean>;
     getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean>;
+    getNumberOfPostLikes(postId: number): Promise<number>;
 }
 
 export default IPostRepository;

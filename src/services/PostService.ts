@@ -32,6 +32,10 @@ class PostService implements IPostService {
     getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean> {
         return this.postRepository.getIfUserLikesPostByPostId(userId, postId);
     }
+
+    getNumberOfPostLikes(postId: number): Promise<number> {
+        return this.postRepository.getNumberOfPostLikes(postId);
+    }
 }
 
 export default PostService;

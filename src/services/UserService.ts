@@ -68,7 +68,7 @@ class UserService implements IUserService {
         }).catch(err => {
             throw err;
         });
-    };
+    }
 }
 
 export default UserService;
