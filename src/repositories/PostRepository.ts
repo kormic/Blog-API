@@ -22,11 +22,15 @@ class PostRepository implements IPostRepository {
     }
 
     getPostsByUserId(userId: number): Promise<Post[]> {
-        let sql = "SELECT * FROM posts WHERE `user_id`=?";
+        // let sql = "SELECT * FROM posts WHERE `user_id`=?";
+        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, COUNT(ul.`Like`) FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE p.user_id = ? GROUP BY p.id;";
+        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, COUNT(ul.`Like`) FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE ul.`Like` IS TRUE GROUP BY p.id";
+        let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.`Like`) AS likes FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id GROUP BY p.id"
         let inserts = [userId];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
-            return <Post[]>result;
+            let posts = <Post[]>result;
+            return posts;
         });
     }
 

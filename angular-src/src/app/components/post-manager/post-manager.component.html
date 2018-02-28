@@ -47,11 +47,11 @@
             <div class="socials col-1">
                 <div class="social">
                     <i class="fa fa-thumbs-up"></i>
-                    <span>{{post.likes}}</span>
+                    <span>{{post.likes ? post.likes : 0}}</span>
                 </div>
                 <div class="social">
                     <i class="fa fa-comments"></i>
-                    <span>{{post.likes}}</span>
+                    <span>{{post.comments ? post.comments : 0}}</span>
                 </div>
             </div>
         </div>
