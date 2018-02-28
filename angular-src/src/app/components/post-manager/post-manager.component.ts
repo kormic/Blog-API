@@ -56,7 +56,7 @@ export class PostManagerComponent implements OnInit {
 
   paginate(event) {
     this.start = event.first
-    this.end = this.start + event.rows;
+    this.end = this.start + parseInt(event.rows);
     //event.rows = Number of rows to display in new page
     //event.page = Index of the new page
     //event.pageCount = Total number of pages
