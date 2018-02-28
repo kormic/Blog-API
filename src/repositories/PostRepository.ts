@@ -13,7 +13,7 @@ class PostRepository implements IPostRepository {
     }
 
     getPostByPostId(postId: number): Promise<Post> {
-        let sql = "SELECT * FROM posts WHERE id=? limit 1";
+        let sql = "SELECT * FROM posts WHERE `id` = ? limit 1";
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
@@ -22,11 +22,15 @@ class PostRepository implements IPostRepository {
     }
 
     getPostsByUserId(userId: number): Promise<Post[]> {
-        let sql = "SELECT * FROM posts WHERE user_id=?";
+        // let sql = "SELECT * FROM posts WHERE `user_id`=?";
+        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, COUNT(ul.`Like`) FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE p.user_id = ? GROUP BY p.id;";
+        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, COUNT(ul.`Like`) FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE ul.`Like` IS TRUE GROUP BY p.id";
+        let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.`Like`) AS likes FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id GROUP BY p.id"
         let inserts = [userId];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
-            return <Post[]>result;
+            let posts = <Post[]>result;
+            return posts;
         });
     }
 
@@ -54,7 +58,7 @@ class PostRepository implements IPostRepository {
     }
 
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
-        let sql = "SELECT `Like` FROM `User_Likes` WHERE User_id = ? AND Post_id = ? limit 1";
+        let sql = "SELECT `Like` FROM `User_Likes` WHERE User_id = ? AND `Post_id` = ? limit 1";
         let inserts = [userId, postId];
         sql = mysql.format(sql, inserts);
 
@@ -63,6 +67,19 @@ class PostRepository implements IPostRepository {
                 if(result.length === 0 || !result[0].Like)
                     return false
                 return true;
+            }).catch(err => {
+                throw err;
+            });
+    }
+
+    getNumberOfPostLikes(postId: number): Promise<number> {
+        let sql = "SELECT COUNT(*) FROM `User_Likes` WHERE Post_id = ? AND `Like` IS TRUE";
+        let inserts = [postId];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return result[0]['COUNT(*)'];
             }).catch(err => {
                 throw err;
             });

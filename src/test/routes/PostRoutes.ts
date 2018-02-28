@@ -109,6 +109,7 @@ class postServiceDouble implements IPostService {
     addPost(newPost: AddPostDTO): Promise<any> { return null }
     likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return null }
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> { return null }
+    getNumberOfPostLikes(postId:number): Promise<number> { return null }
 }
 
 let serverTest: ServerTest;
@@ -232,6 +233,21 @@ describe('Post routes', () => {
                             res.body.should.have.property('like', false);
                             done();
                         })
+                })
+        })
+
+        it('should return the number of a post\'s likes', (done) => {
+            let testPostId = 1;
+            let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getNumberOfPostLikes").resolves(Promise.resolve(5));
+
+            chai.request(server)
+                .get(`/posts/likes/${testPostId}`)
+                .end((err, res) => {
+                    stubPostServicePostLikeStatus.calledWith(testPostId.toString()).should.be.true;
+                    stubPostServicePostLikeStatus.restore();
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('likes', 5);
+                    done();
                 })
         })
     });

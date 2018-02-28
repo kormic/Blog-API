@@ -6,7 +6,7 @@ import Post from '../models/domain/Post';
 import AddPostDTO from '../models/dto/AddPostDTO';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import PostRepository from '../repositories/PostRepository';
-import { handleAddPost, handleGetPostsByUserId, handleGetPostByPostId, handleSetLikeRequest, handleGetPostLikeStatusRequest } from '../Controllers/PostsController/index';
+import { handleAddPost, handleGetPostsByUserId, handleGetPostByPostId, handleSetLikeRequest, handleGetPostLikeStatusRequest, handleGetPostLikesRequest } from '../Controllers/PostsController/index';
 import IPostService from '../interfaces/IPostService';
 
 let router = express.Router();
@@ -20,5 +20,7 @@ router.get('/:postId', handleGetPostByPostId);
 router.post('/like', passport.authenticate('jwt', { session: false }), handleSetLikeRequest)
 
 router.get('/like/:postId', passport.authenticate('jwt', { session: false }), handleGetPostLikeStatusRequest)
+
+router.get('/likes/:postId', handleGetPostLikesRequest)
 
 export = router;
