@@ -5,7 +5,8 @@
     "main": "app.js",
     "scripts": {
         "test": "tsc src/test/**/*.ts && mocha src/test --recursive",
-        "start": "export NODE_ENV=dev && tsc && node app"
+        "start": "export NODE_ENV=dev && tsc && node app",
+        "win": "set NODE_ENV=dev && tsc && node app"
     },
     "dependencies": {
         "bcryptjs": "2.4.3",
