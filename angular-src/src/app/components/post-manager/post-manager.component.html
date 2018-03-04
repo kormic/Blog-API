@@ -5,40 +5,43 @@
     <div class="col-3">
         <div class="row">
             <div class="col-12">
-                <div class="filters">
-                    <h1 class="filters-title">
+                <div class="actions">
+                    <h1 class="actions-title">
                         <i class="fa fa-cogs" aria-hidden="true"></i> Actions
                     </h1>
-                    <div class="row section-header">
+                    <div class=" actions-header">
                         <i class="fa fa-filter"></i> Search By
                     </div>
-                    <div class="row">
-                        <div class="col-12 share-wrapper">
-                            <div class="filter-type input-group">
-                                <span id="search-icon-title">
-                                    <i class="fa fa-search" aria-hidden="true"></i>
-                                </span>
-                                <input id="search-by-title-input" type="text" class="form-control" placeholder="Title" aria-describedby="search-icon-title">
-                            </div>
-                            <div class="filter-type input-group">
-                                <span id="search-icon-category">
-                                    <i class="fa fa-arrow-circle-o-down" aria-hidden="true"></i>
-                                </span>
-                                <input id="search-by-category-input" type="text" class="form-control" placeholder="Category" aria-describedby="search-icon-category">
-                            </div>
+                    <div class="col-12 actions-body-wrapper">
+                        <div class="actions-input-group input-group">
+                            <span id="search-icon-title">
+                                <i class="fa fa-search" aria-hidden="true"></i>
+                            </span>
+                            <input id="search-by-title-input" type="text" class="form-control" placeholder="Title" aria-describedby="search-icon-title">
+                        </div>
+                        <div class="actions-input-group input-group">
+                            <span id="search-icon-category">
+                                <i class="fa fa-arrow-circle-o-down" aria-hidden="true"></i>
+                            </span>
+                            <input id="search-by-category-input" type="text" class="form-control" placeholder="Category" aria-describedby="search-icon-category">
+                        </div>
+                    </div>
+                    <div class=" actions-header">
+                        <i class="fa fa-pencil-square-o"></i> Manage
+                    </div>
+                    <div class="col-12 actions-body-wrapper">
+                        <div class="actions-button input-group">
+                            <button class="btn btn-block add-post-button" (click)="addPostClicked()">
+                                <span class="fa fa-plus-circle"></span> Add a new Post</button>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-12">
-                <button class="btn btn-block btn-primary add-post-button" (click)="addPostClicked()">
-                    <span class="fa fa-plus-circle"></span> Add a new Post</button>
             </div>
         </div>
     </div>
     <div class="col-9 posts-wrapper">
         <h1 class="posts-title">
-            <i class="fa fa-pencil-square-o" aria-hidden="true"></i> Posts</h1>
+            <i class="fa fa-file-text-o" aria-hidden="true"></i> Posts</h1>
         <div *ngIf="this.user.posts?.length === 0" class="row">
             <p class="col-12">You haven't added any
                 <strong>posts</strong> yet.</p>
