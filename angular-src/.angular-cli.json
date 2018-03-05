@@ -31,6 +31,7 @@
             "../node_modules/particles.js/particles.js",
             "../node_modules/tether/dist/js/tether.min.js",
             "../node_modules/jquery/dist/jquery.min.js",
+            "../node_modules/popper.js/dist/umd/popper.js",
             "../node_modules/bootstrap/dist/js/bootstrap.min.js"
         ],
         "environmentSource": "environments/environment.ts",
