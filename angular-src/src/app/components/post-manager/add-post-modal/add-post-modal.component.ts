@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { AddPostDTO } from 'app/model/dto/AddPostDTO';
 import { UserService } from 'app/services/user-service/user-service';
+import { AddPostModalService } from './services/add-post-modal.service';
 
 @Component({
   selector: 'app-add-post-modal',
@@ -9,9 +10,6 @@ import { UserService } from 'app/services/user-service/user-service';
 })
 export class AddPostModalComponent implements OnInit {
 
-  @Input()
-  modalVisible: boolean = false;
-
   @Output()
   onUploadClicked: EventEmitter<AddPostDTO> = new EventEmitter();
 
@@ -19,7 +17,7 @@ export class AddPostModalComponent implements OnInit {
   postShortBody: string = '';
   postHtml: string = '';
 
-  constructor(private userService: UserService) { }
+  constructor(private userService: UserService, public addPostModalService: AddPostModalService) { }
 
   ngOnInit() {
   }
@@ -33,7 +31,7 @@ export class AddPostModalComponent implements OnInit {
         user_id: this.userService.user.id
       }
       this.onUploadClicked.emit(post);
+      this.addPostModalService.modalVisible = false;
     }
   }
-
 }

@@ -1,5 +1,5 @@
-<p-dialog [showHeader]="false" [(visible)]="modalVisible" modal="modal" width="700px" [responsive]="true">
-    <h1>New Post</h1>
+<p-dialog header="New Post" [(visible)]="addPostModalService.modalVisible" modal="modal" width="700px" [dismissableMask]="true" modal="true" [responsive]="true">
+    <!-- <h1>New Post</h1> -->
     <span class="ui-float-label post-title">
         <input id="float-input" type="text" pInputText [(ngModel)]="postTitle">
         <label for="float-input">Enter the title of your post</label>

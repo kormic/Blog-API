@@ -20,10 +20,17 @@
                             <input id="search-by-title-input" type="text" class="form-control" placeholder="Title" aria-describedby="search-icon-title">
                         </div>
                         <div class="actions-input-group input-group">
-                            <span id="search-icon-category">
-                                <i class="fa fa-arrow-circle-o-down" aria-hidden="true"></i>
-                            </span>
-                            <input id="search-by-category-input" type="text" class="form-control" placeholder="Category" aria-describedby="search-icon-category">
+                            <div class="dropdown">
+                                <button class="btn btn-block btn-custom dropdown-toggle" type="button" id="categoriesDropdown" data-toggle="dropdown" aria-haspopup="true"
+                                    aria-expanded="false">
+                                    Select a category
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                                    <a class="dropdown-item">News</a>
+                                    <a class="dropdown-item">Tutorial</a>
+                                    <a class="dropdown-item">Activities</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class=" actions-header">
@@ -31,7 +38,7 @@
                     </div>
                     <div class="col-12 actions-body-wrapper">
                         <div class="actions-button input-group">
-                            <button class="btn btn-block add-post-button" (click)="addPostClicked()">
+                            <button class="btn btn-block btn-custom add-post-button" (click)="onAddPostModalClicked()">
                                 <span class="fa fa-plus-circle"></span> Add a new Post</button>
                         </div>
                     </div>
@@ -73,6 +80,6 @@
             (onPageChange)="paginate($event)"></p-paginator>
     </div>
     <div class="col-12">
-        <app-add-post-modal [modalVisible]="showAddPostModal" (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>
+        <app-add-post-modal (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>
     </div>
 </div>

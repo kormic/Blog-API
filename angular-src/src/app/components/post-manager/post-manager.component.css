@@ -61,7 +61,6 @@
 }
 
 .actions-body-wrapper {
-    display: flex;
     flex-direction: column;
     background-color: white;
     padding: 10px;
@@ -78,10 +77,13 @@
     flex-basis: 45%;
 }
 
+.actions-input-group:first-child {
+    margin-bottom: 8px;
+}
+
 .actions-button {}
 
-#search-icon-title,
-#search-icon-category {
+#search-icon-title{
     position: absolute;
     top: 0;
     bottom: 0;
@@ -93,6 +95,24 @@
     z-index: 10;
 }
 
+.dropdown {
+    width: 100%;
+}
+
+.dropdown-menu {
+    right: 0;
+}
+
 .add-post-button:hover {
     cursor: pointer;
+}
+
+.btn-custom {
+    color: #fff;
+    background-color: rgb(87, 139, 139);
+    border-color: darkslategray;
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 0.2rem rgb(167, 209, 209)!important;
 }
