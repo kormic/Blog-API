@@ -20,6 +20,8 @@ export class PostManagerComponent implements OnInit {
   start: number = 0;
   end: number = 5;
   standarRows = 5;
+  filteredPosts: Post[] = [];
+
   constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService, private router: Router, public addPostModalService: AddPostModalService) {
     this.user = this.userService.user;
   }
@@ -48,9 +50,19 @@ export class PostManagerComponent implements OnInit {
   getPosts() {
     this.postService.getPostsByUserId(this.user.id).subscribe((posts: Post[]) => {
       this.user.posts = posts;
+      this.filteredPosts = this.user.posts;
     }, (error: Response) => {
       this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 });
     });
+  }
+
+  filterPosts(event: KeyboardEvent) {
+    let inputString: string = (<HTMLInputElement>event.target).value;
+    if(inputString.length > 0) {
+      this.filteredPosts = this.user.posts.filter(post => post.title.toLowerCase().startsWith(inputString.toLowerCase()));
+    } else {
+      this.filteredPosts = this.user.posts;
+    }
   }
 
   paginate(event) {

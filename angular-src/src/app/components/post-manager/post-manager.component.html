@@ -17,7 +17,7 @@
                             <span id="search-icon-title">
                                 <i class="fa fa-search" aria-hidden="true"></i>
                             </span>
-                            <input id="search-by-title-input" type="text" class="form-control" placeholder="Title" aria-describedby="search-icon-title">
+                            <input id="search-by-title-input" type="text" class="form-control" placeholder="Title" aria-describedby="search-icon-title" (keyup)="filterPosts($event)">
                         </div>
                         <div class="actions-input-group input-group">
                             <div class="dropdown">
@@ -55,7 +55,7 @@
             <p class="col-12">
                 <strong>Spread</strong> the knowledge by sharing your experiences!</p>
         </div>
-        <div *ngFor="let post of this.user.posts | slice:start:end" class="post" [routerLink]="['/post/',post.id]">
+        <div *ngFor="let post of this.filteredPosts | slice:start:end" class="post" [routerLink]="['/post/',post.id]">
             <div class="post-image-wrapper col-2">
                 <img src="{{post.post-image-url ? post.post-image-url : 'assets/images/post-default.png'}}" alt="default post image">
             </div>
@@ -76,7 +76,7 @@
         </div>
     </div>
     <div class="col-12">
-        <p-paginator rows="5" [totalRecords]="this.user.posts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]"
+        <p-paginator rows="5" [totalRecords]="this.filteredPosts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]"
             (onPageChange)="paginate($event)"></p-paginator>
     </div>
     <div class="col-12">
