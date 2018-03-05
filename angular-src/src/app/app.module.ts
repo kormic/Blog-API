@@ -12,6 +12,12 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './components/home/home.component';
 import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
+import { ProfileComponent } from './components/profile/profile.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { PostManagerComponent } from './components/post-manager/post-manager.component';
+import { AddPostModalComponent } from './components/post-manager/add-post-modal/add-post-modal.component';
+import { PostComponent } from './components/post/post.component';
+import { SetProfileImageModalComponent } from './components/profile/set-profile-image-modal/set-profile-image-modal.component';
 
 import { TopSectionService } from './services/topSection/topSection.service';
 import { ValidateService } from './services/validation/validate.service';
@@ -19,12 +25,8 @@ import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/authentication/auth.service';
 import { UserService } from './services/user-service/user-service';
 import { PostService } from './services/post-service/post-service';
-import { ProfileComponent } from './components/profile/profile.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { PostManagerComponent } from './components/post-manager/post-manager.component';
-import { AddPostModalComponent } from './components/post-manager/add-post-modal/add-post-modal.component';
-import { PostComponent } from './components/post/post.component';
-import { SetProfileImageModalComponent } from './components/profile/set-profile-image-modal/set-profile-image-modal.component';
+import { AddPostModalService } from './components/post-manager/add-post-modal/services/add-post-modal.service';
+
 
 @NgModule({
   declarations: [
@@ -55,7 +57,7 @@ import { SetProfileImageModalComponent } from './components/profile/set-profile-
     DropdownModule,
     FileUploadModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService, AddPostModalService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

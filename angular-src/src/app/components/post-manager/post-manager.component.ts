@@ -7,6 +7,7 @@ import { FlashMessagesService } from 'angular2-flash-messages';
 import { AddPostDTO } from '../../model/dto/AddPostDTO';
 import { Post } from '../../model/domain/post/Post';
 import { Router } from '@angular/router';
+import { AddPostModalService  } from './add-post-modal/services/add-post-modal.service';
 
 @Component({
   selector: 'app-post-manager',
@@ -15,12 +16,11 @@ import { Router } from '@angular/router';
 })
 export class PostManagerComponent implements OnInit {
 
-  showAddPostModal = false;
   user: User;
   start: number = 0;
   end: number = 5;
   standarRows = 5;
-  constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService, private router: Router) {
+  constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService, private router: Router, public addPostModalService: AddPostModalService) {
     this.user = this.userService.user;
   }
 
@@ -28,13 +28,12 @@ export class PostManagerComponent implements OnInit {
     this.getPosts();
   }
 
-  addPostClicked() {
-    this.showAddPostModal = true;
+  onAddPostModalClicked() {
+    this.addPostModalService.modalVisible = true;
   }
 
   uploadEvent(addPostDTO: AddPostDTO) {
     this.postService.addPost(addPostDTO).subscribe((res) => {
-      this.showAddPostModal = false;
       if(res.success){
         this.fMessage.show(res.msg, { cssClass: 'alert-primary', timeout: 3000 });
         this.getPosts();
@@ -50,7 +49,7 @@ export class PostManagerComponent implements OnInit {
     this.postService.getPostsByUserId(this.user.id).subscribe((posts: Post[]) => {
       this.user.posts = posts;
     }, (error: Response) => {
-      this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 })
+      this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 });
     });
   }
 
