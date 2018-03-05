@@ -69,13 +69,13 @@
     margin-bottom: 15px;
 }
 
-.custom-btn-info {
+.btn-upload {
     padding: 5px;
     font-family: 'Roboto', 'sans-serif';
     font-weight: lighter;
 }
 
-.custom-btn-info:hover {
+.btn-upload:hover {
     cursor: pointer;
 }
 

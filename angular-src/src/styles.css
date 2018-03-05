@@ -49,24 +49,6 @@
 }
 
 
-/*.nb-register form input:focus,
-.nb-register form textarea:focus {
-    background: rgba(255, 255, 255, 0.05);
-}*/
-
-
-/*.nb-register form ::-webkit-input-placeholder {
-    color: rgba(255, 255, 255, 0.5);
-}
-
-.nb-register form ::-moz-placeholder {
-    color: rgba(255, 255, 255, 0.5);
-}
-
-.nb-register form :-ms-input-placeholder {
-    color: rgba(255, 255, 255, 0.5);
-}*/
-
 .nb-register form .btn {
     border: 0px;
     /*border-radius: 25px;*/
@@ -181,6 +163,25 @@ a:focus {
     margin-bottom: 0!important;
 }
 
+.btn-custom {
+    color: #fff;
+    background-color: rgb(87, 139, 139);
+    border-color: darkslategray;
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 0.2rem rgb(167, 209, 209)!important;
+}
+
+.ui-paginator {
+    background: rgb(87, 139, 139);
+}
+
+.ui-state-active, .ui-state-highlight {
+    background: darkslategray!important;
+    color: #ffffff;
+    border-color: darkslategray!important;
+}
 
 @media only screen and (max-width: 796px) {
     nav {
