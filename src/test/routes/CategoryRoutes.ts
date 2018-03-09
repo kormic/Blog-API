@@ -32,7 +32,6 @@ function createTestAddCategoryDTO(): AddCategoryDTO {
     }
 }
 
-
 class userServiceDouble implements IUserService {
     getAll(): Promise<any> {
         return null;
@@ -61,7 +60,7 @@ let mockUserService: IUserService = new userServiceDouble();
 let mockCategoryService: ICategoryService = new categoryServiceDouble();
 const demoJWT = jwt.sign({ "Id": 1 }, config.secret, { expiresIn: 604800 });
 
-describe('Post routes', () => {
+describe('Category routes', () => {
 
     beforeEach(() => {
         serverTest = new ServerTest(mockUserService, null, mockCategoryService);
@@ -73,6 +72,27 @@ describe('Post routes', () => {
     });
 
     describe('success cases', () => {
+        it('should return Category added when adding a category succeeds', (done) => {
+            let testAddCategoryDTO: AddCategoryDTO = {
+                Name: "Test Name",
+                Description: "Test Description"
+            }
+
+            let stub = sinon.stub(mockCategoryService, "addCategory").callsFake((result) => {
+                return Promise.resolve(result);
+            });
+            chai.request(server)
+                .post('/category/add')
+                .set('Authorization', "JWT " + demoJWT)
+                .send(testAddCategoryDTO)
+                .end((err, res) => {
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.property('msg', 'Category added');
+                    done();
+                });
+        });
     });
 
 });
