@@ -8,6 +8,7 @@ import passportStrategyDouble from '../test/passportDouble';
 import * as config from 'config';
 import * as UserRoutes from '../../src/routes/UserRoutes';
 import * as PostRoutes from '../../src/routes/PostRoutes';
+import * as CategoryRoutes from '../../src/routes/CategoryRoutes';
 import UnitOfWorkFactory from '../../config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import IUserService from '../../src/interfaces/IUserService';
@@ -29,8 +30,8 @@ class ServerTest extends ServerCore {
         this.userServiceMock = mockUserService;
         if(mockPostService)
             this.postServiceMock = mockPostService;
-        if(this.categoryServiceMock)
-            this.categoryServiceMock = this.categoryServiceMock;
+        if(mockCategoryService)
+            this.categoryServiceMock = mockCategoryService;
         this.passportMiddlewareDouble();
         this.routes();
     }
@@ -48,11 +49,13 @@ class ServerTest extends ServerCore {
         this.app.use((req, res, next) => {
             req['userService'] = <IUserService>this.userServiceMock;
             req['postService'] = <IPostService>this.postServiceMock;
+            req['categoryService'] = <ICategoryService>this.categoryServiceMock;
             next();
         });
 
         this.app.use('/users', UserRoutes);
         this.app.use('/posts', PostRoutes);
+        this.app.use('/category', CategoryRoutes);
 
         this.app.get('/', (req, res) => {
             res.send('Invalid Endpoint');
