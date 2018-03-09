@@ -12,6 +12,15 @@ class CategoryRepository implements ICategoryRepository {
         this.uow = uow;
     }
 
+    addCategory(newCategory: AddCategoryDTO): Promise<any> {
+        let sql = "INSERT INTO Categories (Name, Description) values(?,?)";
+        let inserts = [newCategory.Name, newCategory.Description];
+        sql = mysql.format(sql, inserts);
+        return this.uow.query(sql).then(result => {
+            return result;
+        });
+    }
+
 }
 
 export default CategoryRepository;
