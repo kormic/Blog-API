@@ -29,7 +29,6 @@ describe("Category Service", () => {
             result: "success"
         }
 
-        // let postRepository = new PostRepository(uow);
         let categoryRepositoryMock = TypeMoq.Mock.ofType<CategoryRepository>();
         
         categoryRepositoryMock.setup(pRMock => pRMock.addCategory(testAddCategoryDTO)).returns(() => Promise.resolve(resultFromPromise));
