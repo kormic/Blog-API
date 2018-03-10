@@ -1,0 +1,22 @@
+import AddCategoryDTO from "../../models/dto/AddCategoryDTO";
+import ICategoryService from "../../interfaces/ICategoryService";
+import User from "../../models/domain/User";
+import Role from "../../models/domain/Role";
+
+export function handleAddCategory(req, res) {
+
+    const newCategory = <AddCategoryDTO>req.body;
+    const user: User = req.user;
+
+    if(user.role === Role.Human)
+        return res.json({ success: false, msg: 'You are not authorized for this action' });
+
+    try {
+        let categoryService = <ICategoryService>req.categoryService
+        categoryService.addCategory(newCategory).then(result => {
+            return res.json({ success: true, msg: "Category added" });
+        })
+    } catch (err) {
+        return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+    }
+}

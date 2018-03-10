@@ -1,7 +1,8 @@
 enum RouteUrl {
     Users = 0,
     Posts,
-    Root
+    Root,
+    Categories
 }
 
 export default RouteUrl
