@@ -55,7 +55,7 @@ class ServerTest extends ServerCore {
 
         this.app.use('/users', UserRoutes);
         this.app.use('/posts', PostRoutes);
-        this.app.use('/category', CategoryRoutes);
+        this.app.use('/categories', CategoryRoutes);
 
         this.app.get('/', (req, res) => {
             res.send('Invalid Endpoint');

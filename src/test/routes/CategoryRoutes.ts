@@ -82,7 +82,7 @@ describe('Category routes', () => {
                 return Promise.resolve(result);
             });
             chai.request(server)
-                .post('/category/add')
+                .post('/categories/add')
                 .set('Authorization', "JWT " + demoJWT)
                 .send(testAddCategoryDTO)
                 .end((err, res) => {

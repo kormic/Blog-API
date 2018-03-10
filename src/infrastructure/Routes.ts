@@ -6,7 +6,9 @@ export function getRoute(url: string): RouteUrl {
        return RouteUrl.Users;
    }else if (_.includes(url, "/posts")) {
        return RouteUrl.Posts;
-   }
+   }else if (_.includes(url, "/categories")) {
+    return RouteUrl.Categories;
+}
    return RouteUrl.Root;
 
 }

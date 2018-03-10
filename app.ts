@@ -4,16 +4,20 @@ import passportStrategy = require('./config/passport');
 import * as config from 'config';
 import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
+import * as CategoryRoutes from './src/routes/CategoryRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
-import { UserController } from './src/Controllers/UserController/UserController';
-import { PostsController } from './src/Controllers/PostsController/PostsController'
+
 import IUserService from './src/interfaces/IUserService';
 import UserService from './src/services/UserService';
 import ServerCore from './server-core';
 import { getRoute } from './src/infrastructure/index';
 import RouteUrl from './src/models/domain/RouteUrl';
 import * as multer from 'multer';
+
+import { UserController } from './src/Controllers/UserController/UserController';
+import { PostsController } from './src/Controllers/PostsController/PostsController'
+import { CategoryController } from './src/Controllers/CategoryController/CategoryController';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {
@@ -68,6 +72,8 @@ class AppServer extends ServerCore {
                 case RouteUrl.Posts:
                     PostsController.attachPostRepository(req, res, next);
                     break;
+                case RouteUrl.Categories:
+                    CategoryController.attachCategoryRepository(req, res, next);
                 default:
                     break;
             }
@@ -85,6 +91,8 @@ class AppServer extends ServerCore {
                 case RouteUrl.Posts:
                     PostsController.attachPostService(req, res);
                     break;
+                case RouteUrl.Categories:
+                    CategoryController.attachCategoryService(req, res);
                 default:
                     break;
             }
@@ -96,6 +104,7 @@ class AppServer extends ServerCore {
     private setRoutes(): void {
         this.app.use('/users', UserRoutes);
         this.app.use('/posts', PostRoutes);
+        this.app.use('/categories', CategoryRoutes);
 
         this.app.get('/', (req, res) => {
             res.send('Invalid Endpoint');
