@@ -21,6 +21,7 @@ import { MysqlError } from 'mysql';
 import AddCategoryDTO from '../../models/dto/AddCategoryDTO';
 import IUserService from '../../interfaces/IUserService';
 import ICategoryService from '../../interfaces/ICategoryService';
+import Role from '../../models/domain/Role';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -72,11 +73,12 @@ describe('Category routes', () => {
     });
 
     describe('success cases', () => {
-        it.skip('should return Category added when adding a category succeeds', (done) => {
+        it('should return Category added when adding a category succeeds', (done) => {
             let testAddCategoryDTO: AddCategoryDTO = {
                 Name: "Test Name",
                 Description: "Test Description"
             }
+            testAddCategoryDTO['testRole'] = Role.SuperHuman;
 
             let stub = sinon.stub(mockCategoryService, "addCategory").callsFake((result) => {
                 return Promise.resolve(result);
@@ -100,7 +102,7 @@ describe('Category routes', () => {
         it('should return an error when a user that has the role Human tries to add a category', (done) => {
             let testAddCategoryDTO: AddCategoryDTO = {
                 Name: "Test Name",
-                Description: "Test Description"
+                Description: "Test Description",
             }
 
             let stub = sinon.stub(mockCategoryService, "addCategory").callsFake((result) => {
