@@ -48,7 +48,6 @@ hr {
 
 .post-img {
     position: relative;
-    max-height: 265px;
 }
 
 .post-date-wrapper {
@@ -68,6 +67,7 @@ hr {
 
 .post-img>img {
     width: 100%;
+    max-height: 265px;
 }
 
 .post-footer {
