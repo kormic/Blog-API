@@ -8,8 +8,8 @@ export function handleAddCategory(req, res) {
     const newCategory = <AddCategoryDTO>req.body;
     const user: User = req.user;
 
-    if(user.role === Role.Human)
-        return res.json({ success: false, msg: 'You are not authorized for this action' });
+    if(user.role.toString() === Role[Role.Human])
+        return res.status(403).json({ success: false, msg: 'You are not authorized for this action' });
 
     try {
         let categoryService = <ICategoryService>req.categoryService

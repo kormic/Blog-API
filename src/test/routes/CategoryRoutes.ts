@@ -78,7 +78,7 @@ describe('Category routes', () => {
                 Name: "Test Name",
                 Description: "Test Description"
             }
-            testAddCategoryDTO['testRole'] = Role.SuperHuman;
+            testAddCategoryDTO['testRole'] = Role[Role.SuperHuman];
 
             let stub = sinon.stub(mockCategoryService, "addCategory").callsFake((result) => {
                 return Promise.resolve(result);
@@ -104,7 +104,7 @@ describe('Category routes', () => {
                 Name: "Test Name",
                 Description: "Test Description",
             }
-
+            testAddCategoryDTO['testRole'] = Role[Role.Human];
             let stub = sinon.stub(mockCategoryService, "addCategory").callsFake((result) => {
                 return Promise.resolve(result);
             });
@@ -115,7 +115,7 @@ describe('Category routes', () => {
                 .end((err, res) => {
                     stub.calledOnce.should.be.false;
                     stub.restore();
-                    res.should.have.status(200);
+                    res.should.have.status(403);
                     res.body.should.be.a('object');
                     res.body.should.have.property('success', false);
                     res.body.should.have.property('msg', 'You are not authorized for this action');
