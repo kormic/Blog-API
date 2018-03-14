@@ -53,6 +53,7 @@ class userServiceDouble implements IUserService {
 
 class categoryServiceDouble implements ICategoryService {
     addCategory(newCategory: AddCategoryDTO): Promise<any> { return null; }
+    setPostCategory(postId: number, categoryId: number): Promise<any> { return null; }
 }
 
 let serverTest: ServerTest;
