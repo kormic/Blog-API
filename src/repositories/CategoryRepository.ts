@@ -1,7 +1,6 @@
 import IUnitOfWork from "../../config/unitOfWork/IUnitOfWork";
 import ICategoryRepository from "../interfaces/ICategoryRepository";
 import * as mysql from 'mysql';
-import Category from '../models/domain/Category';
 import AddCategoryDTO from "../models/dto/AddCategoryDTO";
 
 class CategoryRepository implements ICategoryRepository {
@@ -21,6 +20,18 @@ class CategoryRepository implements ICategoryRepository {
         });
     }
 
+    setPostCategory(postId: number, categoryId: number): Promise<any> {
+        let sql = "INSERT INTO `Posts_Categories` (`Post_id`, `Category_id`) values(?,?) ON DUPLICATE KEY UPDATE `Category_id` = ?";
+        let inserts = [postId, categoryId, categoryId];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return result;
+            }).catch(err => {
+                throw err;
+            });
+    }
 }
 
 export default CategoryRepository;
