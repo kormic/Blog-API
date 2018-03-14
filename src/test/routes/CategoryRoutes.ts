@@ -22,6 +22,7 @@ import AddCategoryDTO from '../../models/dto/AddCategoryDTO';
 import IUserService from '../../interfaces/IUserService';
 import ICategoryService from '../../interfaces/ICategoryService';
 import Role from '../../models/domain/Role';
+import SetCategoryDTO from '../../models/dto/SetCategoryDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -95,6 +96,29 @@ describe('Category routes', () => {
                     res.body.should.be.a('object');
                     res.body.should.have.property('success', true);
                     res.body.should.have.property('msg', 'Category added');
+                    done();
+                });
+        });
+        it('should return Category set when setting a category succeeds', (done) => {
+            let setCategoryDTO: SetCategoryDTO = {
+                Post_id: 1,
+                Category_id: 1,
+            }
+            
+            let stub = sinon.stub(mockCategoryService, "setPostCategory").callsFake((result) => {
+                return Promise.resolve(result);
+            });
+            chai.request(server)
+                .post('/categories/setToPost')
+                .set('Authorization', "JWT " + demoJWT)
+                .send(setCategoryDTO)
+                .end((err, res) => {
+                    stub.calledOnce.should.be.true;
+                    stub.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.property('msg', 'Post Category Set');
                     done();
                 });
         });
