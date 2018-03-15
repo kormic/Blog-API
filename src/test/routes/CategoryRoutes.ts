@@ -23,6 +23,9 @@ import IUserService from '../../interfaces/IUserService';
 import ICategoryService from '../../interfaces/ICategoryService';
 import Role from '../../models/domain/Role';
 import SetCategoryDTO from '../../models/dto/SetCategoryDTO';
+import IPostService from '../../interfaces/IPostService';
+import Post from '../../models/domain/Post';
+import AddPostDTO from '../../models/dto/AddPostDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -52,6 +55,15 @@ class userServiceDouble implements IUserService {
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
 }
 
+class postServiceDouble implements IPostService {
+    getPostByPostId(postId: number): Promise<Post> { return null }
+    getPostsByUserId(userId: number): Promise<Post[]> { return null }
+    addPost(newPost: AddPostDTO): Promise<any> { return null }
+    likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return null }
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> { return null }
+    getNumberOfPostLikes(postId: number): Promise<number> { return null }
+}
+
 class categoryServiceDouble implements ICategoryService {
     addCategory(newCategory: AddCategoryDTO): Promise<any> { return null; }
     setPostCategory(postId: number, categoryId: number): Promise<any> { return null; }
@@ -60,13 +72,19 @@ class categoryServiceDouble implements ICategoryService {
 let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
+let mockPostService: IPostService = new postServiceDouble();
 let mockCategoryService: ICategoryService = new categoryServiceDouble();
 const demoJWT = jwt.sign({ "Id": 1 }, config.secret, { expiresIn: 604800 });
+
+
+//The post's user id is the demo user's id that the passportDouble returns
+let testPost = new Post(1, "title", "short", "fulll", 5, 1);
+let testPostWithDifferentUserId = new Post(2, "title", "short", "fulll", 5, 2);
 
 describe('Category routes', () => {
 
     beforeEach(() => {
-        serverTest = new ServerTest(mockUserService, null, mockCategoryService);
+        serverTest = new ServerTest(mockUserService, mockPostService, mockCategoryService);
         server = serverTest.app;
     });
 
@@ -104,7 +122,11 @@ describe('Category routes', () => {
                 Post_id: 1,
                 Category_id: 1,
             }
-            
+
+            let stubPostService = sinon.stub(mockPostService, "getPostByPostId").callsFake((testPostId) => {
+                return Promise.resolve(testPost);
+            });
+
             let stub = sinon.stub(mockCategoryService, "setPostCategory").callsFake((result) => {
                 return Promise.resolve(result);
             });
@@ -113,6 +135,8 @@ describe('Category routes', () => {
                 .set('Authorization', "JWT " + demoJWT)
                 .send(setCategoryDTO)
                 .end((err, res) => {
+                    // stubPostService.calledOnce.should.be.true;
+                    stubPostService.restore();
                     stub.calledOnce.should.be.true;
                     stub.restore();
                     res.should.have.status(200);
@@ -130,9 +154,12 @@ describe('Category routes', () => {
                 Description: "Test Description",
             }
             testAddCategoryDTO['testRole'] = Role[Role.Human];
+            
+
             let stub = sinon.stub(mockCategoryService, "addCategory").callsFake((result) => {
                 return Promise.resolve(result);
             });
+
             chai.request(server)
                 .post('/categories/add')
                 .set('Authorization', "JWT " + demoJWT)
@@ -144,6 +171,59 @@ describe('Category routes', () => {
                     res.body.should.be.a('object');
                     res.body.should.have.property('success', false);
                     res.body.should.have.property('msg', 'You are not authorized for this action');
+                    done();
+                });
+        });
+        it('should return an error when a user tries to set the category of a post and the service fails to set it', (done) => {
+            let setCategoryDTO: SetCategoryDTO = {
+                Post_id: 1,
+                Category_id: 1,
+            }
+
+            let stubPostService = sinon.stub(mockPostService, "getPostByPostId").callsFake((testPostId) => {
+                return Promise.resolve(testPost);
+            });
+
+            let stub = sinon.stub(mockCategoryService, "setPostCategory").callsFake((result) => {
+                return Promise.reject(result);
+            });
+            chai.request(server)
+                .post('/categories/setToPost')
+                .set('Authorization', "JWT " + demoJWT)
+                .send(setCategoryDTO)
+                .end((err, res) => {
+                    stubPostService.calledOnce.should.be.true;
+                    stubPostService.restore();
+                    stub.calledOnce.should.be.true;
+                    stub.restore();
+                    res.should.have.status(500);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property('msg', 'Post Category Set Failed');
+                    done();
+                });
+        });
+        it('should return an error when a user tries to set the category of a post he/she doesn\'t own', (done) => {
+            let setCategoryDTO: SetCategoryDTO = {
+                Post_id: 1,
+                Category_id: 1,
+            }
+
+            let stubPostService = sinon.stub(mockPostService, "getPostByPostId").callsFake((testPostId) => {
+                return Promise.resolve(testPostWithDifferentUserId);
+            });
+
+            chai.request(server)
+                .post('/categories/setToPost')
+                .set('Authorization', "JWT " + demoJWT)
+                .send(setCategoryDTO)
+                .end((err, res) => {
+                    stubPostService.calledOnce.should.be.true;
+                    stubPostService.restore();
+                    res.should.have.status(500);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property('msg', 'You are not allowed to set this post\'s category');
                     done();
                 });
         });

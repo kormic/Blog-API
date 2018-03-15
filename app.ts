@@ -73,6 +73,7 @@ class AppServer extends ServerCore {
                     PostsController.attachPostRepository(req, res, next);
                     break;
                 case RouteUrl.Categories:
+                    PostsController.attachPostRepository(req, res, next);
                     CategoryController.attachCategoryRepository(req, res, next);
                 default:
                     break;
@@ -92,6 +93,7 @@ class AppServer extends ServerCore {
                     PostsController.attachPostService(req, res);
                     break;
                 case RouteUrl.Categories:
+                    PostsController.attachPostService(req, res);
                     CategoryController.attachCategoryService(req, res);
                 default:
                     break;
