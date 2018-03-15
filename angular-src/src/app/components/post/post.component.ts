@@ -3,12 +3,14 @@ import { ActivatedRoute } from '@angular/router';
 import { Post } from '../../model/domain/post/Post';
 import { PostService } from '../../services/post-service/post-service';
 import { UserService } from '../../services/user-service/user-service';
+import { CategoriesService } from '../../services/categories/categories.service';
 import { User } from '../../model/domain/user/User';
 import { ServerInfo } from '../../shared/serverInfo';
 import { LikePostDTO } from '../../model/dto/LikePostDTO';
 import { LikePostResponseDTO } from '../../model/dto/LikePostResponseDTO';
 import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
 import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
+import { Category } from '../../model';
 
 @Component({
   selector: 'app-post',
@@ -26,16 +28,19 @@ export class PostComponent implements OnInit {
     post_id: -1,
     like: false 
   };
+  categories: Category[] = [];
 
   constructor(
     private route: ActivatedRoute, 
     private postService: PostService,
     private userService: UserService,
+    private categoriesService: CategoriesService,
     private renderer: Renderer2
   ) { }
 
   ngOnInit() {
     this.user = this.userService.user;
+    this.categoriesService.getPostCategories().subscribe(categories => this.categories = categories);
     this.route.params.subscribe(params => {
       this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post);
       this.likePostDTO.post_id = params.id;
@@ -59,5 +64,16 @@ export class PostComponent implements OnInit {
         this.selectedPost.likes = response.likes;
       })
     });    
+  }
+
+  showCategory(): string {
+    console.log(this.categories);
+    console.log(this.selectedPost);
+      let category = this.categories.filter(cat => cat.Id == this.selectedPost.categoryId)[0];
+      if(category){
+        return category.Name
+      }else {
+        return 'No Category Set';
+      }
   }
 }

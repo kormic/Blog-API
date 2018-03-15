@@ -14,8 +14,7 @@ import { Category } from '../../model';
 @Component({
   selector: 'app-post-manager',
   templateUrl: './post-manager.component.html',
-  styleUrls: ['./post-manager.component.css'],
-  providers:[CategoriesService]
+  styleUrls: ['./post-manager.component.css']
 })
 export class PostManagerComponent implements OnInit {
 

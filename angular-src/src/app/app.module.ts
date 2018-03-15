@@ -26,6 +26,7 @@ import { AuthService } from './services/authentication/auth.service';
 import { UserService } from './services/user-service/user-service';
 import { PostService } from './services/post-service/post-service';
 import { AddPostModalService } from './components/post-manager/add-post-modal/services/add-post-modal.service';
+import { CategoriesService } from './services/categories/categories.service';
 
 
 @NgModule({
@@ -57,7 +58,7 @@ import { AddPostModalService } from './components/post-manager/add-post-modal/se
     DropdownModule,
     FileUploadModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService, AddPostModalService],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService, AddPostModalService, CategoriesService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
