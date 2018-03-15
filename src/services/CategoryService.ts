@@ -20,6 +20,10 @@ class CategoryService implements ICategoryService {
         return this.categoryRepository.setPostCategory(postId, categoryId);
     }
 
+    getPostCategories(): Promise<Category[]> {
+        return this.categoryRepository.getPostCategories();
+    }
+
 }
 
 export default CategoryService;

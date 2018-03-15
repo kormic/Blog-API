@@ -103,6 +103,15 @@
     right: 0;
 }
 
+.category-item {
+    cursor: pointer;
+}
+
+.category-item:hover {
+    background-color: darkslategray;
+    color: #FFF!important;
+}
+
 .add-post-button:hover {
     cursor: pointer;
 }

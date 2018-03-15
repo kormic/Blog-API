@@ -8,11 +8,14 @@ import { AddPostDTO } from '../../model/dto/AddPostDTO';
 import { Post } from '../../model/domain/post/Post';
 import { Router } from '@angular/router';
 import { AddPostModalService  } from './add-post-modal/services/add-post-modal.service';
+import { CategoriesService } from '../../services/categories/categories.service';
+import { Category } from '../../model';
 
 @Component({
   selector: 'app-post-manager',
   templateUrl: './post-manager.component.html',
-  styleUrls: ['./post-manager.component.css']
+  styleUrls: ['./post-manager.component.css'],
+  providers:[CategoriesService]
 })
 export class PostManagerComponent implements OnInit {
 
@@ -21,13 +24,23 @@ export class PostManagerComponent implements OnInit {
   end: number = 5;
   standarRows = 5;
   filteredPosts: Post[] = [];
+  categories: Category[] = [];
+  selectedCategory: Category;
 
-  constructor(private userService: UserService, private postService: PostService, private fMessage: FlashMessagesService, private router: Router, public addPostModalService: AddPostModalService) {
+  constructor(
+    private userService: UserService, 
+    private postService: PostService, 
+    private fMessage: FlashMessagesService, 
+    private router: Router, 
+    public addPostModalService: AddPostModalService,
+    public categoriesService: CategoriesService
+  ) {
     this.user = this.userService.user;
   }
 
   ngOnInit() {
     this.getPosts();
+    this.categoriesService.getPostCategories().subscribe(categories => this.categories = categories);
   }
 
   onAddPostModalClicked() {
@@ -62,6 +75,20 @@ export class PostManagerComponent implements OnInit {
       this.filteredPosts = this.user.posts.filter(post => post.title.toLowerCase().startsWith(inputString.toLowerCase()));
     } else {
       this.filteredPosts = this.user.posts;
+    }
+  }
+
+  filterByCategory(category?: Category) {
+    this.selectedCategory = category;
+
+    if(!this.selectedCategory){
+      this.filteredPosts = this.user.posts;
+    }else {
+      this.filteredPosts = this.user.posts.filter(post => {
+        if(!post.categoryId)
+          return false;
+        return post.categoryId == this.selectedCategory.Id
+      });
     }
   }
 
