@@ -15,6 +15,11 @@ class CategoryService implements ICategoryService {
     addCategory(newCategory: AddCategoryDTO): Promise<any> {
         return this.categoryRepository.addCategory(newCategory);
     }
+
+    setPostCategory(postId: number, categoryId: number): Promise<any> {
+        return this.categoryRepository.setPostCategory(postId, categoryId);
+    }
+
 }
 
 export default CategoryService;
