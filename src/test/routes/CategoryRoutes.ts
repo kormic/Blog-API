@@ -26,6 +26,7 @@ import SetCategoryDTO from '../../models/dto/SetCategoryDTO';
 import IPostService from '../../interfaces/IPostService';
 import Post from '../../models/domain/Post';
 import AddPostDTO from '../../models/dto/AddPostDTO';
+import Category from '../../models/domain/Category';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -61,12 +62,13 @@ class postServiceDouble implements IPostService {
     addPost(newPost: AddPostDTO): Promise<any> { return null }
     likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return null }
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> { return null }
-    getNumberOfPostLikes(postId: number): Promise<number> { return null }
+    getNumberOfPostLikes(postId: number): Promise<number> { return null; }
 }
 
 class categoryServiceDouble implements ICategoryService {
     addCategory(newCategory: AddCategoryDTO): Promise<any> { return null; }
     setPostCategory(postId: number, categoryId: number): Promise<any> { return null; }
+    getPostCategories(): Promise<Category[]> { return null; }
 }
 
 let serverTest: ServerTest;
@@ -143,6 +145,29 @@ describe('Category routes', () => {
                     res.body.should.be.a('object');
                     res.body.should.have.property('success', true);
                     res.body.should.have.property('msg', 'Post Category Set');
+                    done();
+                });
+        });
+        it('should return all categories when calling the categories endpoint', (done) => {
+
+            let testCategories = [
+                new Category(1, "1", "1111"),
+                new Category(2, "2", "2222"),
+                new Category(3, "3", "3333")
+            ]
+
+            let stub = sinon.stub(mockCategoryService, "getPostCategories").callsFake(() => {
+                return Promise.resolve(testCategories);
+            });
+            chai.request(server)
+                .get('/categories')
+                .set('Authorization', "JWT " + demoJWT)
+                .end((err, res) => {
+                    console.log(res.body);
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.should.have.deep.property('categories', testCategories);
                     done();
                 });
         });

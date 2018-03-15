@@ -41,7 +41,7 @@ describe("Category Service", () => {
             expect(result).to.equal(resultFromPromise);
             done();
         });
-    })
+    });
 
     it("should return a Promise<any> correctly when setting a post's category", (done) => {
         let post = new Post(1, "test", "short", "full", 1, 1);
@@ -60,6 +60,24 @@ describe("Category Service", () => {
         categoryService.setPostCategory(post.id, category.Id).then((result: any) => {
             categoryRepositoryMock.verify(cRMock => cRMock.setPostCategory(TypeMoq.It.isValue(post.id), TypeMoq.It.isValue(category.Id)), TypeMoq.Times.once());
             expect(result).to.equal(resultFromPromise);
+            done();
+        });
+    });
+    it("should return a Promise<Category[]> correctly when getting all categories", (done) => {
+        let post = new Post(1, "test", "short", "full", 1, 1);
+
+        let categoriesFromPromise = {
+            result: "success"
+        }
+
+        let categoryRepositoryMock = TypeMoq.Mock.ofType<CategoryRepository>();
+        
+        categoryRepositoryMock.setup(pRMock => pRMock.getPostCategories()).returns(() => Promise.resolve(categoriesFromPromise));
+        categoryService = new CategoryService(categoryRepositoryMock.object);
+
+        categoryService.getPostCategories().then((categories: any) => {
+            categoryRepositoryMock.verify(cRMock => cRMock.getPostCategories(), TypeMoq.Times.once());
+            expect(categories).to.equal(categoriesFromPromise);
             done();
         });
     })

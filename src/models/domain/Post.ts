@@ -9,6 +9,7 @@ class Post {
         public body: string,
         public likes: number,
         public user_id: number,
+        public categoryId?: number
     ) {
         if(!title)
             throw new Error("A post should have a title");
@@ -32,7 +33,8 @@ class Post {
             title: post.title,
             short_body: post.short_body,
             body: post.body,
-            likes: post.likes
+            likes: post.likes,
+            categoryId: post.categoryId || -1
         }
     }
 

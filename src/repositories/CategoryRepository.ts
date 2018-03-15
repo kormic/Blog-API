@@ -2,6 +2,7 @@ import IUnitOfWork from "../../config/unitOfWork/IUnitOfWork";
 import ICategoryRepository from "../interfaces/ICategoryRepository";
 import * as mysql from 'mysql';
 import AddCategoryDTO from "../models/dto/AddCategoryDTO";
+import Category from '../models/domain/Category';
 
 class CategoryRepository implements ICategoryRepository {
 
@@ -28,6 +29,19 @@ class CategoryRepository implements ICategoryRepository {
         return this.uow.query(sql)
             .then(result => {
                 return result;
+            }).catch(err => {
+                throw err;
+            });
+    }
+
+    getPostCategories(): Promise<Category[]> {
+        let sql = "SELECT c.Id, c.Name, c.Description FROM `Categories` c";
+        let inserts = [];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql)
+            .then(result => {
+                return <Category[]>result;
             }).catch(err => {
                 throw err;
             });

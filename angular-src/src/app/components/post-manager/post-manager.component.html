@@ -23,12 +23,11 @@
                             <div class="dropdown">
                                 <button class="btn btn-block btn-custom dropdown-toggle" type="button" id="categoriesDropdown" data-toggle="dropdown" aria-haspopup="true"
                                     aria-expanded="false">
-                                    Select a category
+                                    {{selectedCategory ? selectedCategory.Name : 'Select a category'}}
                                 </button>
                                 <div class="dropdown-menu" aria-labelledby="categoriesDropdown">
-                                    <a class="dropdown-item">News</a>
-                                    <a class="dropdown-item">Tutorial</a>
-                                    <a class="dropdown-item">Activities</a>
+                                    <a class="dropdown-item category-item" (click)="filterByCategory()">-- Clear Category filter --</a>
+                                    <a *ngFor="let category of categories" class="dropdown-item category-item" (click)="filterByCategory(category)">{{category.Name}}</a>
                                 </div>
                             </div>
                         </div>

@@ -32,7 +32,7 @@ function createTestAddPostDTO(): AddPostDTO {
         user_id: 1,
         title: 'test post title',
         short_body: 'short body test',
-        body: 'full body test',
+        body: 'full body test'
     }
 }
 
@@ -43,6 +43,7 @@ function createTestPost(): Post {
         'short body test',
         'full body test',
         0,
+        1,
         1
     )
 }
