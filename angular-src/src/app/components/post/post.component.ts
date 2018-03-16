@@ -67,9 +67,7 @@ export class PostComponent implements OnInit {
   }
 
   showCategory(): string {
-    console.log(this.categories);
-    console.log(this.selectedPost);
-      let category = this.categories.filter(cat => cat.Id == this.selectedPost.categoryId)[0];
+      let category = this.categories.filter(cat => cat.Id === this.selectedPost.categoryId)[0];
       if(category){
         return category.Name
       }else {

@@ -25,6 +25,7 @@ export class PostManagerComponent implements OnInit {
   filteredPosts: Post[] = [];
   categories: Category[] = [];
   selectedCategory: Category;
+  filterString = '';
 
   constructor(
     private userService: UserService, 
@@ -68,25 +69,29 @@ export class PostManagerComponent implements OnInit {
     });
   }
 
-  filterPosts(event: KeyboardEvent) {
-    let inputString: string = (<HTMLInputElement>event.target).value;
-    if(inputString.length > 0) {
-      this.filteredPosts = this.user.posts.filter(post => post.title.toLowerCase().startsWith(inputString.toLowerCase()));
-    } else {
-      this.filteredPosts = this.user.posts;
+  filterPosts() {
+    if(this.filterString.length > 0 && this.selectedCategory) {
+      this.filteredPosts = this.user.posts.filter(post => post.title.toLowerCase().startsWith(this.filterString.toLowerCase()) && post.categoryId == this.selectedCategory.Id);
+    } else if (!this.selectedCategory){
+      this.filteredPosts = this.user.posts.filter(post => post.title.toLowerCase().startsWith(this.filterString.toLowerCase()));
+    } else if (this.filterString.length === 0) {
+      this.filteredPosts = this.user.posts.filter(post => {
+        if(!post.categoryId)
+          return false;
+        return post.categoryId == this.selectedCategory.Id;
+      });
     }
   }
 
   filterByCategory(category?: Category) {
     this.selectedCategory = category;
-
     if(!this.selectedCategory){
-      this.filteredPosts = this.user.posts;
+      this.filteredPosts = this.user.posts.filter(post => post.title.toLowerCase().startsWith(this.filterString.toLowerCase()));
     }else {
       this.filteredPosts = this.user.posts.filter(post => {
         if(!post.categoryId)
           return false;
-        return post.categoryId == this.selectedCategory.Id
+        return post.categoryId == this.selectedCategory.Id && post.title.toLowerCase().startsWith(this.filterString.toLowerCase());
       });
     }
   }
