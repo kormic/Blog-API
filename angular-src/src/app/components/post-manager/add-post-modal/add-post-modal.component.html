@@ -1,4 +1,6 @@
 <p-dialog header="New Post" [(visible)]="addPostModalService.modalVisible" modal="modal" width="700px" [dismissableMask]="true" modal="true" [responsive]="true">
+    <h5>Set the post's category</h5>
+    <button class="category" [ngClass]="{'category-selected': selectedCategory && category.Id === selectedCategory.Id}" *ngFor="let category of this.categories" (click)="setSelectedCategory(category)">{{category.Name}}</button>
     <span class="ui-float-label post-title">
         <input id="float-input" type="text" pInputText [(ngModel)]="postTitle">
         <label for="float-input">Enter the title of your post</label>

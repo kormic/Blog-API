@@ -2,6 +2,8 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { AddPostDTO } from 'app/model/dto/AddPostDTO';
 import { UserService } from 'app/services/user-service/user-service';
 import { AddPostModalService } from './services/add-post-modal.service';
+import { CategoriesService } from '../../../services/categories/categories.service';
+import { Category } from '../../../model';
 
 @Component({
   selector: 'app-add-post-modal',
@@ -16,10 +18,18 @@ export class AddPostModalComponent implements OnInit {
   postTitle: string = '';
   postShortBody: string = '';
   postHtml: string = '';
+  categories: Category[] = [];
+  selectedCategory: Category;
 
-  constructor(private userService: UserService, public addPostModalService: AddPostModalService) { }
+  constructor(private userService: UserService, public addPostModalService: AddPostModalService,
+    public categoriesService: CategoriesService) { }
 
   ngOnInit() {
+    this.categoriesService.getPostCategories().subscribe(categories => {
+      this.categories = categories;
+      this.selectedCategory = this.categories[0];
+
+    });
   }
 
   uploadPost(addPostDTO: AddPostDTO) {
@@ -33,5 +43,9 @@ export class AddPostModalComponent implements OnInit {
       this.onUploadClicked.emit(post);
       this.addPostModalService.modalVisible = false;
     }
+  }
+
+  setSelectedCategory(category: Category) {
+    this.selectedCategory = category;
   }
 }

@@ -19,3 +19,25 @@
 .post-title>input {
     width: 100%;
 }
+
+button:focus {
+    outline: none;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+.category {
+    background-color: white;
+    color: darkslategray;
+    padding: 5px 15px;
+    margin-right: 5px;
+    border: 1px solid darkslategray;
+    box-sizing: border-box;
+}
+
+.category-selected {
+    background-color: darkslategray;
+    color: white;
+}
