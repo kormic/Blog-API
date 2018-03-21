@@ -58,7 +58,8 @@ describe("Post Service", () => {
             user_id: testUserId1,
             title: "Test Add title",
             short_body: "Test Add short",
-            body: "Test Add body"
+            body: "Test Add body", 
+            categoryId: -1 
         }
 
         let resultFromPromise = {

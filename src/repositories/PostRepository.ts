@@ -46,12 +46,38 @@ class PostRepository implements IPostRepository {
     }
 
     addPost(newPost: AddPostDTO): Promise<any> {
-        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values(?,?,?,?,?)";
-        let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id];
-        sql = mysql.format(sql, inserts);
-        return this.uow.query(sql).then(result => {
-            return result;
-        });
+        
+        return this.uow.beginTransaction() 
+            .then(() => { 
+ 
+                let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values(?,?,?,?,?)"; 
+                let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id]; 
+                sql = mysql.format(sql, inserts); 
+ 
+                return this.uow.query(sql) 
+                        .then(result => { 
+                        let postId = result.insertId; 
+ 
+                        if(newPost.categoryId == -1){ 
+                            newPost.categoryId = 1; 
+                        } 
+ 
+                        let sqlToSetPostCategory = "INSERT INTO `Posts_Categories` (`Post_id`, `Category_id`) values(?,?) ON DUPLICATE KEY UPDATE `Category_id` = ?"; 
+                        let insertsNested = [postId, newPost.categoryId, newPost.categoryId]; 
+                        sqlToSetPostCategory = mysql.format(sqlToSetPostCategory, insertsNested); 
+ 
+                        return this.uow.query(sqlToSetPostCategory) 
+                            .then(resultFromSetPostCategory => { 
+                                return this.uow.complete() 
+                                    .then((final) => { 
+                                        return result; 
+                                    }) 
+                                    .catch(error => {this.uow.rollback().then(error => error)}); 
+                            }).catch(error => {this.uow.rollback().then(error => error)}); 
+                    }).catch(error => {this.uow.rollback().then(error => error)}); 
+ 
+                 
+            }).catch((error) => {this.uow.rollback().then(error => error)}); 
     }
 
     likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
