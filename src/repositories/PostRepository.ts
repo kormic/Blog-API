@@ -46,17 +46,25 @@ class PostRepository implements IPostRepository {
     }
 
     addPost(newPost: AddPostDTO): Promise<any> {
-        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values(?,?,?,?,?)";
-        let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id];
-        sql = mysql.format(sql, inserts);
-        return this.uow.query(sql).then(result => {
-            return result;
-        });
+        let insertPostResult;
+
+        return this.uow.beginTransaction() 
+            .then(() => this.insertPost(newPost)) 
+            .then(sql => this.uow.query(sql)) 
+            .then((result) => { 
+                insertPostResult = result 
+                return this.updatePostCategories(newPost, result); 
+            }) 
+            .then((sqlToSetPostCategory) => this.uow.query(sqlToSetPostCategory)) 
+            .then(() => this.uow.complete().then(() => insertPostResult)) 
+            .catch((errorFromSql) => { 
+                this.uow.rollback(); 
+                throw errorFromSql; 
+            }) 
     }
 
     likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
         let sql = "INSERT INTO `User_Likes` (`User_id`, `Post_id`, `Like`) values(?,?,?) ON DUPLICATE KEY UPDATE `Like` = ?";
-        // let sql = "SELECT * FROM User_Likes";
         let inserts = [userId, postId, like, like];
         sql = mysql.format(sql, inserts);
 
@@ -95,6 +103,25 @@ class PostRepository implements IPostRepository {
                 throw err;
             });
     }
+
+    private insertPost(newPost: AddPostDTO): string { 
+        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id) values(?,?,?,?,?)"; 
+        let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id]; 
+        sql = mysql.format(sql, inserts); 
+        return sql; 
+    } 
+ 
+    private updatePostCategories(newPost, result): string { 
+        let postId = result.insertId; 
+ 
+        if(newPost.categoryId == -1){ 
+            newPost.categoryId = 1; 
+        } 
+ 
+        let sqlToSetPostCategory = "INSERT INTO `Posts_Categories` (`Post_id`, `Category_id`) values(?,?) ON DUPLICATE KEY UPDATE `Category_id` = ?"; 
+        let insertsNested = [postId, newPost.categoryId, newPost.categoryId]; 
+        return sqlToSetPostCategory = mysql.format(sqlToSetPostCategory, insertsNested); 
+    } 
 }
 
 export default PostRepository;

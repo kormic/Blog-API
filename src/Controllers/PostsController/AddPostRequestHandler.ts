@@ -13,7 +13,7 @@ export function handleAddPost(req, res) {
         
         postService.addPost(newPost).then(result => {
             return res.json({ success: true, postID: result.insertId, msg: "Post added" });
-        })
+        }).catch(err => res.json({ errorMessage: err.message, errorStackTrace: err.stack })); 
     } catch (err) {
         return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }

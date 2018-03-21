@@ -16,11 +16,11 @@ class MySqlUnitOfWork implements IUnitOfWork {
     }
     
     rollback() {
-        this.connection.rollback();
+        return this.connection.rollback();
     }
 
 	complete() {
-        this.connection.commit();
+        return this.connection.commit();
     }
     
     escape(input) {
