@@ -38,7 +38,8 @@ export class AddPostModalComponent implements OnInit {
         title: this.postTitle,
         body: this.postHtml,
         short_body: this.postShortBody,
-        user_id: this.userService.user.id
+        user_id: this.userService.user.id,
+        categoryId: this.selectedCategory.Id || -1
       }
       this.onUploadClicked.emit(post);
       this.addPostModalService.modalVisible = false;

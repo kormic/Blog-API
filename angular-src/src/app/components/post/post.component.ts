@@ -7,7 +7,7 @@ import { CategoriesService } from '../../services/categories/categories.service'
 import { User } from '../../model/domain/user/User';
 import { ServerInfo } from '../../shared/serverInfo';
 import { LikePostDTO } from '../../model/dto/LikePostDTO';
-import { LikePostResponseDTO } from '../../model/dto/LikePostResponseDTO';
+import { GeneralResponseDTO } from '../../model/dto/GeneralResponseDTO'; 
 import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
 import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
 import { Category } from '../../model';
@@ -56,7 +56,7 @@ export class PostComponent implements OnInit {
 
   togglePostLike() {
     this.likePostDTO.like = !this.likePostDTO.like;
-    this.postService.likePost(this.likePostDTO).subscribe((response: LikePostResponseDTO) => {
+    this.postService.likePost(this.likePostDTO).subscribe((response: GeneralResponseDTO) => {
       if(response.success) {
         this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
       }

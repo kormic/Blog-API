@@ -9,7 +9,7 @@ import { AddPostResponseDTO } from '../../model/dto/AddPostResponseDTO';
 import { AddPostDTO } from '../../model/dto/AddPostDTO';
 import { PostResponseDTO } from '../../model/dto/PostResponseDTO';
 import { LikePostDTO } from '../../model/dto/LikePostDTO';
-import { LikePostResponseDTO } from '../../model/dto/LikePostResponseDTO';
+import { GeneralResponseDTO } from '../../model/dto/GeneralResponseDTO'; 
 import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
 import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
 
@@ -39,10 +39,10 @@ export class PostService {
       return this.httpParent.postRequest(`posts/add`, post, headers).map(res => <AddPostResponseDTO>res);
     }
 
-    likePost(likePostDTO: LikePostDTO): Observable<LikePostResponseDTO> {
+    likePost(likePostDTO: LikePostDTO): Observable<GeneralResponseDTO> {
       let authToken = this.httpParent.getToken();
       let headers = new HttpHeaders({"Authorization": authToken});
-      return this.httpParent.postRequest('posts/like', likePostDTO, headers).map(res => <LikePostResponseDTO>res);
+      return this.httpParent.postRequest('posts/like', likePostDTO, headers).map(res => <GeneralResponseDTO>res);
     }
 
     getUserPostLikeStatus(postId: number): Observable<PostLikeStatusDTO> {
@@ -56,4 +56,14 @@ export class PostService {
       let headers = new HttpHeaders({"Authorization": authToken});
       return this.httpParent.getRequest(`posts/likes/${postId}`, headers).map(res => <NumberOfLikesDTO>res);
     }
+
+    setPostCategory(postId: number, categoryId: number): Observable<GeneralResponseDTO> { 
+      let authToken = this.httpParent.getToken(); 
+      let headers = new HttpHeaders({"Authorization": authToken}); 
+      let body = { 
+        Post_id: postId, 
+        Category_id: categoryId 
+    } 
+      return this.httpParent.postRequest(`categories/setToPost`, body).map(res => <GeneralResponseDTO>res); 
+    } 
 }
