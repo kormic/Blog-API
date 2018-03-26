@@ -5,7 +5,8 @@ export function handleGetPostsByCategoryId(req, res, next) {
 
     try {
         let postService = <IPostService>req.postService;
-        postService.getPostsByCategoryId(req.params.categoryId).then((posts: Post[]) => {
+
+        postService.getPostsByCategoryId(req.params.categoryId,+req.query.offset,+req.query.limit).then((posts: Post[]) => {
             res.json({posts: Post.toPostArrayResponse(posts)});
         })
     } catch (err) {

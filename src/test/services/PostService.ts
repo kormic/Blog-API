@@ -61,13 +61,13 @@ describe("Post Service", () => {
         // let postRepository = new PostRepository(uow);
         let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
         //Take a more thorough look at this
-        postRepositoryMock.setup(pRMock => pRMock.getPostsByCategoryId(1)).returns(() => Promise.resolve([post1, post2]));
+        postRepositoryMock.setup(pRMock => pRMock.getPostsByCategoryId(1, null, null)).returns(() => Promise.resolve([post1, post2]));
         // userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve( Promise.resolve( [createTestUser(1), createTestUser(2)]) ));
 
         postService = new PostService(postRepositoryMock.object);
 
-        postService.getPostsByCategoryId(1).then((posts: Post[]) => {
-            postRepositoryMock.verify(uRMock => uRMock.getPostsByCategoryId(1), TypeMoq.Times.once());
+        postService.getPostsByCategoryId(1, null, null).then((posts: Post[]) => {
+            postRepositoryMock.verify(uRMock => uRMock.getPostsByCategoryId(1, null, null), TypeMoq.Times.once());
             expect(posts.length).to.equal(2);
             expect(posts[0]).to.be.instanceOf(Post);
             expect(posts[1]).to.be.instanceOf(Post);

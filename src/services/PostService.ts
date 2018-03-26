@@ -21,8 +21,8 @@ class PostService implements IPostService {
         return this.postRepository.getPostsByUserId(userId);
     }
 
-    getPostsByCategoryId(categoryId: number): Promise<Post[]> {
-        return this.postRepository.getPostsByCategoryId(categoryId);
+    getPostsByCategoryId(categoryId: number,  offset?: number, limit?: number): Promise<Post[]> {
+        return this.postRepository.getPostsByCategoryId(categoryId,  offset, limit);
     }
 
     addPost(newPost: AddPostDTO): Promise<any> {

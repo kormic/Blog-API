@@ -15,7 +15,7 @@ router.post('/add', passport.authenticate('jwt', { session: false }), handleAddP
 
 router.get('/user/:userId', passport.authenticate('jwt', { session: false }), handleGetPostsByUserId);
 
-router.get('/category/:categoryId', handleGetPostsByCategoryId);
+router.get('/category/:categoryId/', handleGetPostsByCategoryId);
 
 router.get('/:postId', handleGetPostByPostId);
 
