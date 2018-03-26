@@ -45,7 +45,7 @@ class PostRepository implements IPostRepository {
         });
     }
 
-    getPostsByCategory(categoryId: number): Promise<Post[]> {
+    getPostsByCategoryId(categoryId: number): Promise<Post[]> {
         let sql =  `SELECT 
                         p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, pc.Category_id As categoryId
                     FROM posts p 

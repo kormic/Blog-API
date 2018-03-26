@@ -5,7 +5,7 @@ import AddPostDTO from '../models/dto/AddPostDTO';
 interface IPostRepository {
     getPostByPostId(postId: number): Promise<Post>;
     getPostsByUserId(userId: number): Promise<Post[]>;
-    getPostsByCategory(category: number): Promise<Post[]>;
+    getPostsByCategoryId(category: number): Promise<Post[]>;
     addPost(post: AddPostDTO): Promise<any>;
     likePost(userId: number, postId: number, like:boolean): Promise<boolean>;
     getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean>;
