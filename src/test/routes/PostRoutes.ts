@@ -150,7 +150,7 @@ describe('Post routes', () => {
                     done();
                 });
         });
-        it('should get return the user\'s posts by his/her id', (done) => {
+        it('should get the user\'s posts by his/her id', (done) => {
             let userPosts = [createTestPost()];
             let userId = userPosts[0].user_id;
             let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
@@ -169,7 +169,7 @@ describe('Post routes', () => {
                     done();
                 });
         });
-        it('should get return a post by its id', (done) => {
+        it('should get a post by its id', (done) => {
             let testPost = createTestPost();
             let stubPostGetById = sinon.stub(mockPostService, "getPostByPostId").resolves(Promise.resolve(testPost));
 
@@ -182,6 +182,25 @@ describe('Post routes', () => {
                     res.body.should.be.a('object');
                     res.body.should.have.property('post');
                     res.body.post.should.deep.equal(Post.toPostResponse(testPost));
+                    done();
+                });
+        });
+        it('should get posts by a category id', (done) => {
+            let userPosts = [createTestPost()];
+            let categoryId = userPosts[0].categoryId;
+            let stubPostGetByCategoryId = sinon.stub(mockPostService, "getPostsByCategoryId").resolves(Promise.resolve(userPosts));
+
+            chai.request(server)
+                .get('/posts/category/' + categoryId.toString())
+                .set('Authorization', "JWT " + demoJWT)
+                .end((err, res) => {
+                    stubPostGetByCategoryId.calledWith(categoryId.toString()).should.be.true;
+                    stubPostGetByCategoryId.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('posts');
+                    res.body.posts.length.should.equal(userPosts.length);
+                    res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
                     done();
                 });
         });

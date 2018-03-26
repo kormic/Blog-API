@@ -1,0 +1,14 @@
+import IPostService from "../../interfaces/IPostService";
+import Post from "../../models/domain/Post";
+
+export function handleGetPostsByCategoryId(req, res, next) {
+
+    try {
+        let postService = <IPostService>req.postService;
+        postService.getPostsByCategoryId(req.params.categoryId).then((posts: Post[]) => {
+            res.json({posts: Post.toPostArrayResponse(posts)});
+        })
+    } catch (err) {
+        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+    }
+}
