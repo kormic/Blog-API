@@ -49,6 +49,35 @@ describe("Post Service", () => {
         });
     });
 
+    it("should return a Promise<Post[]> correctly when calling getPostsByCategoryId", (done) => {
+        let testPostId1 = 1;
+        let testPostId2 = 2;
+
+        let testUserId1 = 1;
+
+        let post1 = createTestPost(testPostId1, testUserId1);
+        let post2 = createTestPost(testPostId2, testUserId1);
+
+        // let postRepository = new PostRepository(uow);
+        let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
+        //Take a more thorough look at this
+        postRepositoryMock.setup(pRMock => pRMock.getPostsByCategoryId(1, null, null)).returns(() => Promise.resolve([post1, post2]));
+        // userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve( Promise.resolve( [createTestUser(1), createTestUser(2)]) ));
+
+        postService = new PostService(postRepositoryMock.object);
+
+        postService.getPostsByCategoryId(1, null, null).then((posts: Post[]) => {
+            postRepositoryMock.verify(uRMock => uRMock.getPostsByCategoryId(1, null, null), TypeMoq.Times.once());
+            expect(posts.length).to.equal(2);
+            expect(posts[0]).to.be.instanceOf(Post);
+            expect(posts[1]).to.be.instanceOf(Post);
+            expect(posts[0]).to.deep.equal(post1);
+            expect(posts[1]).to.deep.equal(post2);
+            done();
+        });
+    });
+
+
     it("should return a Promise<any> correctly when calling addPost", (done) => {
         let testPostId = 1;
 
@@ -132,6 +161,7 @@ function createTestPost(id: number, userId: number): Post {
         "Test Post short body",
         "test Post body",
         id,
-        userId
+        userId,
+        1
     )
 }

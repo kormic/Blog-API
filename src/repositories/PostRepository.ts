@@ -45,6 +45,31 @@ class PostRepository implements IPostRepository {
         });
     }
 
+    getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
+        let defaultOffset = offset || 0
+        let defaultLimit = limit || 6;
+        
+        let sql =  `SELECT 
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, pc.Category_id As categoryId
+                    FROM posts p 
+                    LEFT JOIN User_Likes ul 
+                    ON p.id = ul.Post_id
+                    LEFT JOIN Posts_Categories pc
+                    ON p.id = pc.Post_id
+                    WHERE pc.Category_id = ?
+                    GROUP BY p.id
+                    LIMIT ?
+                    OFFSET ?`;
+
+        let inserts = [categoryId, defaultLimit, defaultOffset];
+        sql = mysql.format(sql, inserts);
+
+        return this.uow.query(sql).then(result => {
+            let posts = <Post[]>result;
+            return posts;
+        });
+    }
+
     addPost(newPost: AddPostDTO): Promise<any> {
         let insertPostResult;
 
