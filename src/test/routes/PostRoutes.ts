@@ -108,6 +108,7 @@ class userServiceDouble implements IUserService {
 class postServiceDouble implements IPostService {
     getPostByPostId(postId: number): Promise<Post> { return null }
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
+    getPostsByCategoryId(categoryId: number): Promise<Post[]> { return null }
     addPost(newPost: AddPostDTO): Promise<any> { return null }
     likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return null }
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> { return null }
