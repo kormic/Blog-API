@@ -9,6 +9,8 @@ import Post from '../../models/domain/Post';
 import * as chai from 'chai';
 let expect = chai.expect;
 
+let createdAt = new Date();
+
 function createTestPost(): Post {
     return new Post(
         1,
@@ -17,6 +19,7 @@ function createTestPost(): Post {
         "Test body",
         0,
         1,
+        createdAt
     );
 };
 
@@ -28,6 +31,7 @@ function createTestPostWithNoUserId(): Post {
         "Test body",
         0,
         null,
+        createdAt
     );
 };
 
@@ -39,6 +43,7 @@ function createTestPostWithNoTitle(): Post {
         "Test body",
         0,
         1,
+        createdAt
     );
 };
 
@@ -50,6 +55,7 @@ function createTestPostWithNoBody(): Post {
         null,
         0,
         1,
+        createdAt
     );
 };
 
@@ -61,9 +67,9 @@ function createTestPostOnlyWithTitleAndBody(): Post {
         "Test short body",
         null,
         1,
+        createdAt
     );
 };
-
 
 describe('Post model', () => {
     it('should throw an error if the post title is empty', () => {

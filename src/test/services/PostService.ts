@@ -162,6 +162,7 @@ function createTestPost(id: number, userId: number): Post {
         "test Post body",
         id,
         userId,
+        new Date(),
         1
     )
 }

@@ -9,6 +9,7 @@ class Post {
         public body: string,
         public likes: number,
         public user_id: number,
+        public createdAt: Date,
         public categoryId?: number
     ) {
         if(!title)
@@ -34,6 +35,7 @@ class Post {
             short_body: post.short_body,
             body: post.body,
             likes: post.likes,
+            createdAt: post.createdAt.toLocaleString(),
             categoryId: post.categoryId || -1
         }
     }
