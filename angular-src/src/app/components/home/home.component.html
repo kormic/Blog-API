@@ -1,10 +1,17 @@
 <div class="content">
     <ul class="list-inline menu">
         <div class="row">
-            <li [@higlight]='this.states[0]' (mouseenter)="highlightMe(0)" (mouseleave)="normalizeMe(0)" class="category col-3 ml-auto">News</li>
-            <li [@higlight]='this.states[1]' (mouseenter)="highlightMe(1)" (mouseleave)="normalizeMe(1)" class="category col-3">Tutorials</li>
+            <li *ngFor="let category of categories;let i = index;" 
+                [@higlight]='this.states[i]' 
+                (mouseenter)="highlightMe(i)" 
+                (mouseleave)="normalizeMe(i)" 
+                class="category col-3" 
+                [ngClass]="{'ml-auto': i < 1,'mr-auto': i == categories?.length - 1}"
+                (click)="categorySelected(category)"
+                >{{category.Name}}</li>
+            <!-- <li [@higlight]='this.states[1]' (mouseenter)="highlightMe(1)" (mouseleave)="normalizeMe(1)" class="category col-3">Tutorials</li> -->
             <!-- <li [@higlight]='this.states[2]' (mouseenter)="highlightMe(2)" (mouseleave)="normalizeMe(2)" class="category col-3">Linux</li> -->
-            <li [@higlight]='this.states[3]' (mouseenter)="highlightMe(3)" (mouseleave)="normalizeMe(3)" class="category col-3 mr-auto">Gaming</li>
+            <!-- <li [@higlight]='this.states[3]' (mouseenter)="highlightMe(3)" (mouseleave)="normalizeMe(3)" class="category col-3 mr-auto">Gaming</li> -->
         </div>
     </ul>
     <hr class="col-6 ml-auto mr-auto">
