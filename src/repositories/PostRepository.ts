@@ -57,7 +57,8 @@ class PostRepository implements IPostRepository {
                     LEFT JOIN Posts_Categories pc
                     ON p.id = pc.Post_id
                     WHERE pc.Category_id = ?
-                    GROUP BY p.createdAt
+                    GROUP BY p.id
+                    ORDER BY createdAt DESC
                     LIMIT ?
                     OFFSET ?`;
 
