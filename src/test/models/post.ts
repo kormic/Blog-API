@@ -19,7 +19,7 @@ function createTestPost(): Post {
         "Test body",
         0,
         1,
-        createdAt
+        createdAt.toLocaleString()
     );
 };
 
@@ -31,7 +31,7 @@ function createTestPostWithNoUserId(): Post {
         "Test body",
         0,
         null,
-        createdAt
+        createdAt.toLocaleString()
     );
 };
 
@@ -43,7 +43,7 @@ function createTestPostWithNoTitle(): Post {
         "Test body",
         0,
         1,
-        createdAt
+        createdAt.toLocaleString()
     );
 };
 
@@ -55,7 +55,7 @@ function createTestPostWithNoBody(): Post {
         null,
         0,
         1,
-        createdAt
+        createdAt.toLocaleString()
     );
 };
 
@@ -67,7 +67,7 @@ function createTestPostOnlyWithTitleAndBody(): Post {
         "Test short body",
         null,
         1,
-        createdAt
+        createdAt.toLocaleString()
     );
 };
 

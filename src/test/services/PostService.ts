@@ -162,7 +162,7 @@ function createTestPost(id: number, userId: number): Post {
         "test Post body",
         id,
         userId,
-        new Date(),
+        new Date().toLocaleString(),
         1
     )
 }

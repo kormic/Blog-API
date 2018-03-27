@@ -45,7 +45,7 @@ function createTestPost(): Post {
         'full body test',
         0,
         1,
-        new Date(),
+        new Date().toLocaleString(),
         1
     )
 }
