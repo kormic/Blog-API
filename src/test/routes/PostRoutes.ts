@@ -45,6 +45,7 @@ function createTestPost(): Post {
         'full body test',
         0,
         1,
+        new Date(),
         1
     )
 }

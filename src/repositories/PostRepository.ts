@@ -50,14 +50,14 @@ class PostRepository implements IPostRepository {
         let defaultLimit = limit || 6;
         
         let sql =  `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, pc.Category_id As categoryId
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.createdAt, pc.Category_id As categoryId
                     FROM posts p 
                     LEFT JOIN User_Likes ul 
                     ON p.id = ul.Post_id
                     LEFT JOIN Posts_Categories pc
                     ON p.id = pc.Post_id
                     WHERE pc.Category_id = ?
-                    GROUP BY p.id
+                    GROUP BY p.createdAt
                     LIMIT ?
                     OFFSET ?`;
 

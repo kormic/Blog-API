@@ -9,6 +9,7 @@ class Post {
         public body: string,
         public likes: number,
         public user_id: number,
+        public createdAt: Date,
         public categoryId?: number
     ) {
         if(!title)
