@@ -4,6 +4,7 @@ interface PostResponseDTO {
     short_body: string,
     body: string,
     likes: number,
+    createdAt: string,
     categoryId?: number
 }
 

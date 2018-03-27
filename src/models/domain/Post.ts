@@ -35,6 +35,7 @@ class Post {
             short_body: post.short_body,
             body: post.body,
             likes: post.likes,
+            createdAt: post.createdAt.toLocaleString(),
             categoryId: post.categoryId || -1
         }
     }
