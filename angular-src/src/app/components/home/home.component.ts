@@ -44,7 +44,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.topSectionService.modifyTopSection(true, false);
     this.categoriesService.getPostCategories()
     .flatMap(categories => this.categories = categories)
-    .flatMap(() => this.postService.getPostsByCategory(this.categories[0].Id))
+    .flatMap(() => this.postService.getPostsByCategory(this.categories[0].Id, null,null))
     .subscribe(posts => this.posts = posts);
 
   }

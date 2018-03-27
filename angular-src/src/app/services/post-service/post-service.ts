@@ -23,8 +23,8 @@ export class PostService {
       this.headers = new HttpHeaders({"Content-Type": "application/json"});
     }
 
-    getPostsByCategory(categoryId:number): Observable<Post[]> {
-      return this.httpParent.getRequest(`posts/category/${categoryId}`).map(res => <Post[]>(<PostsResponseDTO>res).posts);
+    getPostsByCategory(categoryId:number, offset: number = 0, limit: number = 6): Observable<Post[]> {
+      return this.httpParent.getRequest(`posts/category/${categoryId}?offset=${offset}?limit=${limit}`).map(res => <Post[]>(<PostsResponseDTO>res).posts);
     }
 
     getPostByPostId(postId): Observable<Post> {
