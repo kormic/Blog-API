@@ -3,5 +3,6 @@ export interface AddPostDTO {
     title: string,
     short_body: string
     body: string,
+    createdAt: string,
     categoryId: number
 }

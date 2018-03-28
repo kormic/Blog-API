@@ -39,6 +39,7 @@ export class AddPostModalComponent implements OnInit {
         body: this.postHtml,
         short_body: this.postShortBody,
         user_id: this.userService.user.id,
+        createdAt: new Date().toLocaleString(),
         categoryId: this.selectedCategory.Id || -1
       }
       this.onUploadClicked.emit(post);
