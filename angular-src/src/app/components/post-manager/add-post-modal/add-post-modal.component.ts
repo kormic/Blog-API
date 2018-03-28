@@ -33,13 +33,14 @@ export class AddPostModalComponent implements OnInit {
   }
 
   uploadPost(addPostDTO: AddPostDTO) {
+    let createdAt = new Date();
     if (this.postHtml != '' && this.postShortBody !='' && this.postTitle != '') {
       let post: AddPostDTO = {
         title: this.postTitle,
         body: this.postHtml,
         short_body: this.postShortBody,
         user_id: this.userService.user.id,
-        createdAt: new Date().toLocaleString(),
+        createdAt: createdAt.getFullYear() + '-' + (createdAt.getMonth() + 1) + '-' + createdAt.getDate(),
         categoryId: this.selectedCategory.Id || -1
       }
       this.onUploadClicked.emit(post);
