@@ -27,12 +27,15 @@ import LikePostDTO from '../../models/dto/LikePostDTO';
 let should = chai.should();
 chai.use(chaiHttp);
 
+let createdAt = new Date().toLocaleString();
+
 function createTestAddPostDTO(): AddPostDTO {
     return {
         user_id: 1,
         title: 'test post title',
         short_body: 'short body test',
         body: 'full body test', 
+        createdAt,
         categoryId: -1 
     }
 }

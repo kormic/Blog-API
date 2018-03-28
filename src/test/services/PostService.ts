@@ -80,14 +80,15 @@ describe("Post Service", () => {
 
     it("should return a Promise<any> correctly when calling addPost", (done) => {
         let testPostId = 1;
-
         let testUserId1 = 1;
+        let createdAt = new Date().toLocaleString();
 
         let testAddPostDTO: AddPostDTO = {
             user_id: testUserId1,
             title: "Test Add title",
             short_body: "Test Add short",
-            body: "Test Add body", 
+            body: "Test Add body",
+            createdAt, 
             categoryId: -1 
         }
 
