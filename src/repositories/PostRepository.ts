@@ -29,7 +29,7 @@ class PostRepository implements IPostRepository {
         // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.`Like`) AS likes FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id GROUP BY p.id"
         // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE p.user_id = ? GROUP BY p.id";
         let sql =  `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, pc.Category_id As categoryId 
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.imageUrl, pc.Category_id As categoryId 
                     FROM posts p 
                     LEFT JOIN User_Likes ul 
                     ON p.id = ul.Post_id
