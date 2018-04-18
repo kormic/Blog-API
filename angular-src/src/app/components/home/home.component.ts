@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ServerInfo } from '../../shared/serverInfo';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
 import { posts } from "../../mockData/mockPosts";
 import { TopSectionService } from 'app/services/topSection/topSection.service';
@@ -27,6 +28,8 @@ declare var particlesJS: any;
   ]
 })
 export class HomeComponent implements OnInit, OnDestroy {
+
+  ServerInfo = ServerInfo;
 
   states: string[] = ['normal','normal','normal','normal'];
 

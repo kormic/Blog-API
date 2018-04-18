@@ -5,5 +5,6 @@ export class Post {
     body: string
     likes: number
     createdAt: Date
+    imageUrl: string
     categoryId?: number
 }
