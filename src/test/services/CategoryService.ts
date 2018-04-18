@@ -44,7 +44,7 @@ describe("Category Service", () => {
     });
 
     it("should return a Promise<any> correctly when setting a post's category", (done) => {
-        let post = new Post(1, "test", "short", "full", 1, 1, new Date().toLocaleString());
+        let post = new Post(1, "test", "short", "full", 1, 1, new Date().toLocaleString(), "testImageurl");
 
         let category = new Category(1, 'test', 'desc');
 
@@ -64,7 +64,7 @@ describe("Category Service", () => {
         });
     });
     it("should return a Promise<Category[]> correctly when getting all categories", (done) => {
-        let post = new Post(1, "test", "short", "full", 1, 1, new Date().toLocaleString());
+        let post = new Post(1, "test", "short", "full", 1, 1, new Date().toLocaleString(), "testImageurl");
 
         let categoriesFromPromise = {
             result: "success"

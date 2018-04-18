@@ -49,6 +49,7 @@ function createTestPost(): Post {
         0,
         1,
         new Date().toLocaleString(),
+        "testImageurl",
         1
     )
 }

@@ -10,6 +10,7 @@ class Post {
         public likes: number,
         public user_id: number,
         public createdAt: string,
+        public imageUrl: string,
         public categoryId?: number
     ) {
         if(!title)
@@ -20,6 +21,9 @@ class Post {
 
         if(!body)
             throw new Error("A post should have a body text");
+
+        if(!imageUrl)
+            throw new Error("A post should have an image url");
 
         if(!likes)
             this.likes = 0;
@@ -36,6 +40,7 @@ class Post {
             body: post.body,
             likes: post.likes,
             createdAt: post.createdAt,
+            imageUrl: post.imageUrl,
             categoryId: post.categoryId || -1
         }
     }

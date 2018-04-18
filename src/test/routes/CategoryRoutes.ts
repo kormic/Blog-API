@@ -81,8 +81,8 @@ const demoJWT = jwt.sign({ "Id": 1 }, config.secret, { expiresIn: 604800 });
 
 
 //The post's user id is the demo user's id that the passportDouble returns
-let testPost = new Post(1, "title", "short", "fulll", 5, 1, new Date().toLocaleString());
-let testPostWithDifferentUserId = new Post(2, "title", "short", "fulll", 5, 2, new Date().toLocaleString());
+let testPost = new Post(1, "title", "short", "fulll", 5, 1, new Date().toLocaleString(), "testImageurl");
+let testPostWithDifferentUserId = new Post(2, "title", "short", "fulll", 5, 2, new Date().toLocaleString(), "testImageurl");
 
 describe('Category routes', () => {
 

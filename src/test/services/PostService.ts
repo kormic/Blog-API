@@ -164,6 +164,7 @@ function createTestPost(id: number, userId: number): Post {
         id,
         userId,
         new Date().toLocaleString(),
+        "testImageurl",
         1
     )
 }

@@ -19,7 +19,8 @@ function createTestPost(): Post {
         "Test body",
         0,
         1,
-        createdAt.toLocaleString()
+        createdAt.toLocaleString(),
+        "testImageurl"
     );
 };
 
@@ -31,7 +32,8 @@ function createTestPostWithNoUserId(): Post {
         "Test body",
         0,
         null,
-        createdAt.toLocaleString()
+        createdAt.toLocaleString(),
+        "testImageurl"
     );
 };
 
@@ -43,7 +45,8 @@ function createTestPostWithNoTitle(): Post {
         "Test body",
         0,
         1,
-        createdAt.toLocaleString()
+        createdAt.toLocaleString(),
+        "testImageurl"
     );
 };
 
@@ -55,7 +58,8 @@ function createTestPostWithNoBody(): Post {
         null,
         0,
         1,
-        createdAt.toLocaleString()
+        createdAt.toLocaleString(),
+        "testImageurl"
     );
 };
 
@@ -67,7 +71,21 @@ function createTestPostOnlyWithTitleAndBody(): Post {
         "Test short body",
         null,
         1,
-        createdAt.toLocaleString()
+        createdAt.toLocaleString(),
+        "testImageurl"
+    );
+};
+
+function createTestPostWithNoImageUrl(): Post {
+    return new Post(
+        3,
+        "Test post title",
+        "Test short body",
+        "Test body",
+        0,
+        1,
+        createdAt.toLocaleString(),
+        null
     );
 };
 
@@ -82,6 +100,10 @@ describe('Post model', () => {
 
     it('should throw an error if the post body is empty', () => {
         expect(createTestPostWithNoBody).to.throw("A post should have a body text");
+    });
+
+    it('should throw an error if the post imageUrl is empty', () => {
+        expect(createTestPostWithNoImageUrl).to.throw("A post should have an image url");
     });
 
     it('should create a post with 0 likes and a short body created by the 20 first characters of body, if the short body and likes are null', () => {
