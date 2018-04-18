@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { AddPostModalService  } from './add-post-modal/services/add-post-modal.service';
 import { CategoriesService } from '../../services/categories/categories.service';
 import { Category } from '../../model';
+import { ServerInfo } from '../../shared/serverInfo';
 
 @Component({
   selector: 'app-post-manager',
@@ -17,6 +18,8 @@ import { Category } from '../../model';
   styleUrls: ['./post-manager.component.css']
 })
 export class PostManagerComponent implements OnInit {
+
+  ServerInfo = ServerInfo
 
   user: User;
   start: number = 0;

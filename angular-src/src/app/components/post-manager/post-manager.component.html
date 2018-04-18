@@ -55,7 +55,7 @@
         </div>
         <div *ngFor="let post of this.filteredPosts | slice:start:end" class="post" [routerLink]="['/post/',post.id]">
             <div class="post-image-wrapper col-2">
-                <img src="{{post.post-image-url ? post.post-image-url : 'assets/images/post-default.png'}}" alt="default post image">
+                <img src="{{ServerInfo.mediaUrl + (post.imageUrl ? post.imageUrl : 'assets/images/post-default.png')}}" alt="default post image">
             </div>
             <div class="post-body-wrapper col-9">
                 <h3 class="col-12">{{post.title}}</h3>
