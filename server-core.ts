@@ -20,6 +20,7 @@ class ServerCore {
         this.app.use(bodyParser.json());
         this.app.use(cors());
         this.app.use(express.static('uploads'));
+        this.app.use('/images', express.static(__dirname +'/src/assets/images'));
     }
 }
 
