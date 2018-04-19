@@ -1,14 +1,7 @@
 <div class="content">
     <ul class="list-inline menu">
         <div class="row">
-            <li *ngFor="let category of categories;let i = index;" 
-                [@higlight]='this.states[i]' 
-                (mouseenter)="highlightMe(i)" 
-                (mouseleave)="normalizeMe(i)" 
-                class="category col-3" 
-                [ngClass]="{'ml-auto': i < 1,'mr-auto': i == categories?.length - 1}"
-                (click)="categorySelected(category)"
-                >{{category.Name}}</li>
+            <li *ngFor="let category of categories;let i = index;" [@higlight]='this.states[i]' (mouseenter)="highlightMe(i)" (mouseleave)="normalizeMe(i)" class="category col-3" [ngClass]="{'ml-auto': i < 1,'mr-auto': i == categories?.length - 1}" (click)="categorySelected(category)">{{category.Name}}</li>
             <!-- <li [@higlight]='this.states[1]' (mouseenter)="highlightMe(1)" (mouseleave)="normalizeMe(1)" class="category col-3">Tutorials</li> -->
             <!-- <li [@higlight]='this.states[2]' (mouseenter)="highlightMe(2)" (mouseleave)="normalizeMe(2)" class="category col-3">Linux</li> -->
             <!-- <li [@higlight]='this.states[3]' (mouseenter)="highlightMe(3)" (mouseleave)="normalizeMe(3)" class="category col-3 mr-auto">Gaming</li> -->
@@ -21,7 +14,7 @@
                 {{post.title}}
             </div>
             <div class="post-img">
-                <img src="{{ServerInfo.mediaUrl + post.imageUrl}}" alt="">
+                <img src="{{ServerInfo.mediaUrl + (post.imageUrl ? post.imageUrl : 'Angular2-825x510.png')}}" alt="">
                 <div class="post-date-wrapper"><span class="post-date">{{post.createdAt | date}}</span></div>
             </div>
             <!-- <div class="post-body">
