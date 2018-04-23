@@ -39,9 +39,10 @@ export class PostComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.user = this.userService.user;
+    // this.user = this.userService.user;
     this.categoriesService.getPostCategories().subscribe(categories => this.categories = categories);
     this.route.params.subscribe(params => {
+      this.userService.getUserByPostId(params.id).subscribe(user => this.user = user);
       this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post);
       this.likePostDTO.post_id = params.id;
       this.postService.getUserPostLikeStatus(this.likePostDTO.post_id).subscribe((response: PostLikeStatusDTO) => {
@@ -55,15 +56,19 @@ export class PostComponent implements OnInit {
   }
 
   togglePostLike() {
-    this.likePostDTO.like = !this.likePostDTO.like;
-    this.postService.likePost(this.likePostDTO).subscribe((response: GeneralResponseDTO) => {
-      if(response.success) {
-        this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
-      }
-      this.postService.getNumberOfPostLikes(this.likePostDTO.post_id).subscribe((response: NumberOfLikesDTO) => {
-        this.selectedPost.likes = response.likes;
-      })
-    });    
+    if(this.userService.user) {
+      this.likePostDTO.like = !this.likePostDTO.like;
+      this.postService.likePost(this.likePostDTO).subscribe((response: GeneralResponseDTO) => {
+        if(response.success) {
+          this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
+        }
+        this.postService.getNumberOfPostLikes(this.likePostDTO.post_id).subscribe((response: NumberOfLikesDTO) => {
+          this.selectedPost.likes = response.likes;
+        })
+      }); 
+    }else {
+      alert("You are not logged in!");
+    }
   }
 
   showCategory(): string {

@@ -9,7 +9,7 @@
     </ul>
     <hr class="col-6 ml-auto mr-auto">
     <div class="row posts-wrapper">
-        <div *ngFor="let post of posts" class="col-10 ml-auto mr-auto col-md-4 post">
+        <div *ngFor="let post of posts" class="col-10 ml-auto mr-auto col-md-4 post" [routerLink]="['post',post.id]">
             <div class="post-title">
                 {{post.title}}
             </div>
