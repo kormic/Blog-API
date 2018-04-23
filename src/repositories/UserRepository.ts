@@ -55,6 +55,17 @@ class UserRepository implements IUserRepository {
         });
     }
 
+    getUserByPostId(postId: number): Promise<any> {
+        return this.uow.beginTransaction()
+            .then(() => this.getPostUserIdQuery(postId))
+            .then(query => this.uow.query(query))
+            .then((result) => this.getById(result[0]['user_id']))
+            .catch((errorFromSql) => { 
+                this.uow.rollback(); 
+                throw errorFromSql; 
+            }) 
+    }
+
     insertUser(user: RegisterUserDTO): Promise<any> {
         let sql = `INSERT INTO users (first_name, last_name, email, username, password, job_desc, address, mobile, registration_date)
         values(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
@@ -70,7 +81,7 @@ class UserRepository implements IUserRepository {
     }
 
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
-        let sql = `UPDATE users SET profileImageUrl = ?  WHERE Id = ?;`;
+        let sql = `UPDATE users SET profileImageUrl = ?  WHERE Id = ?`;
         var inserts = [profileImageUrl,userId];
         sql = mysql.format(sql, inserts);
 
@@ -80,6 +91,13 @@ class UserRepository implements IUserRepository {
             }).catch(err => {
                 throw false;
             });
+    }
+
+    private getPostUserIdQuery(postId: number): string {
+        let sql = `SELECT user_id FROM posts WHERE id=? limit 1`;
+        var inserts = [postId];
+        sql = mysql.format(sql, inserts);
+        return sql;
     }
 }
 

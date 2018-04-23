@@ -30,6 +30,10 @@ class UserService implements IUserService {
         return this.userRepository.getByEmail(email);
     }
 
+    public getUserByPostId(postId: number): Promise<User> {
+        return this.userRepository.getUserByPostId(postId);
+    }
+
     public insertUser(user: RegisterUserDTO): Promise<any> {
         return bcrypt.genSalt(10)
             .then(salt => {

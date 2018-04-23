@@ -104,6 +104,8 @@ class userServiceDouble implements IUserService {
 
     getByEmail(email: string): Promise<any> { return null; }
 
+    getUserByPostId(postId: number): Promise<any> { return null; }
+
     insertUser(user: RegisterUserDTO): Promise<any> { return null; }
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }

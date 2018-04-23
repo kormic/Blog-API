@@ -71,6 +71,8 @@ class userServiceDouble implements IUserService {
 
     getByEmail(email: string): Promise<any> { return null; }
 
+    getUserByPostId(postId: number): Promise<any> { return null; }
+
     insertUser(user: RegisterUserDTO): Promise<any> { return null; }
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
@@ -93,6 +95,29 @@ describe('Users routes', () => {
     afterEach(() => {
         serverTest.closeServer();
     });
+
+    describe('/byPostId route', () => {
+        it('should return a response with success property true and user property with the user object', (done) => {
+
+            let postId = 1;
+            let user = createTestUser();
+            
+            let stubUserByPost = sinon.stub(mockUserService, "getUserByPostId").callsFake(() => {
+                return Promise.resolve(user);
+            });
+
+            chai.request(server)
+                .get('/users/byPostId/'+ postId)
+                .end((err, res) => {
+                    stubUserByPost.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', true);
+                    res.body.user.should.deep.equal(User.toProfileResponse(user));
+                    done();
+                });
+        });
+    })
 
     describe('/register route', () => {
         describe('error cases', () => {
@@ -284,6 +309,7 @@ describe('Users routes', () => {
             });
         });
     });
+    
 });
 
 describe('/authenticate user route', () => {

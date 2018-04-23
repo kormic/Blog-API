@@ -39,7 +39,7 @@ class User {
             address: user.address,
             mobile: user.mobile,
             profileImageUrl: user.profileImageUrl,
-            registration_date: user.registration_date
+            registration_date: user.registration_date.toDateString()
         }
     }
 

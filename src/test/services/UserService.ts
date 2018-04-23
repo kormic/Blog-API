@@ -14,6 +14,7 @@ import User from "../../models/domain/User";
 // import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
 import { MysqlError } from 'mysql';
 import Role from "../../models/domain/Role";
+import Post from "../../models/domain/Post";
 
 var pool: any;
 var connection: any;
@@ -114,6 +115,24 @@ describe("User Service", () => {
 
         userService.getById(testUserId1).then((user: User) => {
             userRepositoryMock.verify(urMock => urMock.getById(TypeMoq.It.isValue(testUserId1)), TypeMoq.Times.once());
+            expect(user).to.deep.equal(user1);
+            done();
+        });
+    });
+
+    it("should return a Promise<User> correctly when calling getUserByPostId", (done) => {
+        let testUserId1 = 1;
+        let user1 = createTestUserWithId(testUserId1);
+
+        let demoPost = new Post(1, "testUser's post", "short body", "full body", 5, testUserId1, Date.now.toString(), "imageUrl");
+
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+        
+        userRepositoryMock.setup(uRMock => uRMock.getUserByPostId(demoPost.user_id)).returns(() => Promise.resolve(user1));
+        userService = new UserService(userRepositoryMock.object);
+
+        userService.getUserByPostId(testUserId1).then((user: User) => {
+            userRepositoryMock.verify(urMock => urMock.getUserByPostId(TypeMoq.It.isValue(demoPost.user_id)), TypeMoq.Times.once());
             expect(user).to.deep.equal(user1);
             done();
         });

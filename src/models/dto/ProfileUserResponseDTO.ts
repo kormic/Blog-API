@@ -11,7 +11,7 @@ interface ProfileUserResponseDTO {
     address: string,
     mobile: number,
     profileImageUrl: string,
-    registration_date: Date
+    registration_date: string
 }
 
 export default ProfileUserResponseDTO;
