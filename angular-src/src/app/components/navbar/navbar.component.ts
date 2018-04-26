@@ -29,6 +29,7 @@ export class NavbarComponent implements OnInit {
 
   onLogoutClick() {
     this.authService.logoutUser();
+    this.userService.user = null;
     this.router.navigate(["/"]);
   }
 

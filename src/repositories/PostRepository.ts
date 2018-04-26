@@ -94,12 +94,14 @@ class PostRepository implements IPostRepository {
         let inserts = [userId, postId, like, like];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql)
-            .then(result => {
-                return result;
-            }).catch(err => {
-                throw err;
-            });
+        return this.uow.beginTransaction()
+                .then(() => this.uow.query(sql))
+                .then(() => this.uow.complete())
+                .then((result) => result)
+                .catch(err => {
+                    this.uow.rollback();
+                    throw err;
+                });
     }
 
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
@@ -122,12 +124,16 @@ class PostRepository implements IPostRepository {
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql)
-            .then(result => {
-                return result[0]['COUNT(*)'];
-            }).catch(err => {
-                throw err;
-            });
+        return this.uow.beginTransaction()
+                .then(() => this.uow.query(sql))
+                .then((result) => {
+                    this.uow.complete()
+                    return result[0]['COUNT(*)'];
+                })
+                .catch(err => {
+                    this.uow.rollback();
+                    throw err;
+                });
     }
 
     private insertPost(newPost: AddPostDTO): string { 

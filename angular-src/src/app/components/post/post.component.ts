@@ -11,6 +11,7 @@ import { GeneralResponseDTO } from '../../model/dto/GeneralResponseDTO';
 import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
 import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
 import { Category } from '../../model';
+import { AuthService } from '../../services';
 
 @Component({
   selector: 'app-post',
@@ -33,6 +34,7 @@ export class PostComponent implements OnInit {
   constructor(
     private route: ActivatedRoute, 
     private postService: PostService,
+    private authService: AuthService,
     private userService: UserService,
     private categoriesService: CategoriesService,
     private renderer: Renderer2
@@ -45,13 +47,15 @@ export class PostComponent implements OnInit {
       this.userService.getUserByPostId(params.id).subscribe(user => this.user = user);
       this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post);
       this.likePostDTO.post_id = params.id;
-      this.postService.getUserPostLikeStatus(this.likePostDTO.post_id).subscribe((response: PostLikeStatusDTO) => {
-        this.likePostDTO.like = response.like;
-        this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
-      });
-      this.postService.getNumberOfPostLikes(this.likePostDTO.post_id).subscribe((response: NumberOfLikesDTO) => {
-        this.selectedPost.likes = response.likes;
-      });
+      if(this.authService.isLoggedIn()) {
+        this.postService.getUserPostLikeStatus(this.likePostDTO.post_id).subscribe((response: PostLikeStatusDTO) => {
+          this.likePostDTO.like = response.like;
+          this.likePostDTO.like ? this.renderer.setStyle(this.likeArrow.nativeElement, 'color', 'darkslategray') : this.renderer.removeStyle(this.likeArrow.nativeElement, 'color');
+          this.postService.getNumberOfPostLikes(this.likePostDTO.post_id).subscribe((response: NumberOfLikesDTO) => {
+            this.selectedPost.likes = response.likes;
+          });
+        });
+      }
     });
   }
 
