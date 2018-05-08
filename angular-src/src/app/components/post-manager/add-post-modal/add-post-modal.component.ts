@@ -4,6 +4,7 @@ import { UserService } from 'app/services/user-service/user-service';
 import { AddPostModalService } from './services/add-post-modal.service';
 import { CategoriesService } from '../../../services/categories/categories.service';
 import { Category } from '../../../model';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-add-post-modal',
@@ -20,16 +21,21 @@ export class AddPostModalComponent implements OnInit {
   postHtml: string = '';
   categories: Category[] = [];
   selectedCategory: Category;
+  postImageUrlOptions: string[] = ['adult-education-3258944_640.jpg','aerial-3303830_640.jpg', 'Angular2-825x510.png', 'child-3327374_640.png', 'code-647012_640.jpg'];
+  postImageUrlOptionsSanitized: SafeUrl[] = []
 
   constructor(private userService: UserService, public addPostModalService: AddPostModalService,
-    public categoriesService: CategoriesService) { }
+    public categoriesService: CategoriesService, private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
     this.categoriesService.getPostCategories().subscribe(categories => {
       this.categories = categories;
       this.selectedCategory = this.categories[0];
-
     });
+    for(let postImageUrlOption of this.postImageUrlOptions) {
+      this.postImageUrlOptionsSanitized.push(this.sanitizer.bypassSecurityTrustResourceUrl("http://localhost:3000/images/" + postImageUrlOption))
+    }
+      
   }
 
   uploadPost(addPostDTO: AddPostDTO) {

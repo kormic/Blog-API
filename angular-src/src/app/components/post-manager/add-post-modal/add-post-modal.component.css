@@ -41,3 +41,39 @@ button:hover {
     background-color: darkslategray;
     color: white;
 }
+
+.images-scrollbar {
+    width: 700px;
+    margin: 0px 0px 15px 0px;
+    overflow-x: scroll;
+    white-space: nowrap;
+}
+
+.images-scrollbar img {
+    width: 100%;
+    height: 100px;
+}
+
+.post-image-selection-wrapper {
+    width: 150px;
+    margin: 5px;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.post-image-selection-wrapper:first-child {
+    margin-left: 0px;
+}
+
+.post-image-selection-wrapper:last-child {
+    margin-right: 0px;
+}
+
+.post-image-selection {
+    transition: all .6s ease-in-out;
+}
+
+.post-image-selection:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
