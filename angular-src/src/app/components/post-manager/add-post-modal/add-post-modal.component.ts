@@ -22,7 +22,8 @@ export class AddPostModalComponent implements OnInit {
   categories: Category[] = [];
   selectedCategory: Category;
   postImageUrlOptions: string[] = ['adult-education-3258944_640.jpg','aerial-3303830_640.jpg', 'Angular2-825x510.png', 'child-3327374_640.png', 'code-647012_640.jpg'];
-  postImageUrlOptionsSanitized: SafeUrl[] = []
+  postImageUrlOptionsSanitized: SafeUrl[] = [];
+  selectedImage: SafeUrl;
 
   constructor(private userService: UserService, public addPostModalService: AddPostModalService,
     public categoriesService: CategoriesService, private sanitizer: DomSanitizer) {}
@@ -35,7 +36,7 @@ export class AddPostModalComponent implements OnInit {
     for(let postImageUrlOption of this.postImageUrlOptions) {
       this.postImageUrlOptionsSanitized.push(this.sanitizer.bypassSecurityTrustResourceUrl("http://localhost:3000/images/" + postImageUrlOption))
     }
-      
+    this.selectedImage = this.postImageUrlOptionsSanitized[0];      
   }
 
   uploadPost(addPostDTO: AddPostDTO) {

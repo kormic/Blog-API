@@ -1,4 +1,5 @@
-:host::ng-deep .ui-dialog-titlebar, .ui-dialog-titlebar-close {
+:host::ng-deep .ui-dialog-titlebar,
+.ui-dialog-titlebar-close {
     background: darkslategray;
     color: white;
 }
@@ -59,6 +60,7 @@ button:hover {
     margin: 5px;
     display: inline-block;
     overflow: hidden;
+    position: relative;
 }
 
 .post-image-selection-wrapper:first-child {
@@ -73,7 +75,18 @@ button:hover {
     transition: all .6s ease-in-out;
 }
 
-.post-image-selection:hover {
+.selected-image {
+    background: rgba(255, 255, 255, 0.5) url('../../../../assets/images/checkmark.png') no-repeat center center;
+    position: absolute;
+    background-size: 50%;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.post-image-selection:hover,
+.selected-image:hover {
     transform: scale(1.2);
     cursor: pointer;
 }
