@@ -4,7 +4,7 @@ import { UserService } from 'app/services/user-service/user-service';
 import { AddPostModalService } from './services/add-post-modal.service';
 import { CategoriesService } from '../../../services/categories/categories.service';
 import { Category } from '../../../model';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { ServerInfo } from '../../../shared/serverInfo';
 
 @Component({
   selector: 'app-add-post-modal',
@@ -16,27 +16,24 @@ export class AddPostModalComponent implements OnInit {
   @Output()
   onUploadClicked: EventEmitter<AddPostDTO> = new EventEmitter();
 
+  ServerInfo = ServerInfo
   postTitle: string = '';
   postShortBody: string = '';
   postHtml: string = '';
   categories: Category[] = [];
   selectedCategory: Category;
   postImageUrlOptions: string[] = ['adult-education-3258944_640.jpg','aerial-3303830_640.jpg', 'Angular2-825x510.png', 'child-3327374_640.png', 'code-647012_640.jpg'];
-  postImageUrlOptionsSanitized: SafeUrl[] = [];
-  selectedImage: SafeUrl;
+  selectedImage: string;
 
   constructor(private userService: UserService, public addPostModalService: AddPostModalService,
-    public categoriesService: CategoriesService, private sanitizer: DomSanitizer) {}
+    public categoriesService: CategoriesService) {}
 
   ngOnInit() {
     this.categoriesService.getPostCategories().subscribe(categories => {
       this.categories = categories;
       this.selectedCategory = this.categories[0];
     });
-    for(let postImageUrlOption of this.postImageUrlOptions) {
-      this.postImageUrlOptionsSanitized.push(this.sanitizer.bypassSecurityTrustResourceUrl("http://localhost:3000/images/" + postImageUrlOption))
-    }
-    this.selectedImage = this.postImageUrlOptionsSanitized[0];      
+    this.selectedImage = this.postImageUrlOptions[0];      
   }
 
   uploadPost(addPostDTO: AddPostDTO) {
@@ -48,6 +45,7 @@ export class AddPostModalComponent implements OnInit {
         short_body: this.postShortBody,
         user_id: this.userService.user.id,
         createdAt: createdAt.getFullYear() + '-' + (createdAt.getMonth() + 1) + '-' + createdAt.getDate(),
+        imageUrl: this.selectedImage,
         categoryId: this.selectedCategory.Id || -1
       }
       this.onUploadClicked.emit(post);
