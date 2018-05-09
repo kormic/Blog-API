@@ -4,6 +4,7 @@ interface AddPostDTO {
     short_body: string
     body: string,
     createdAt: string,
+    imageUrl: string,
     categoryId: number 
 }
 

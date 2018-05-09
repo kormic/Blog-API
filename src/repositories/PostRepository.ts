@@ -137,8 +137,8 @@ class PostRepository implements IPostRepository {
     }
 
     private insertPost(newPost: AddPostDTO): string { 
-        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id, createdAt) values(?,?,?,?,?,?)"; 
-        let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id, newPost.createdAt]; 
+        let sql = "INSERT INTO posts (title, short_body, body, likes, user_id, createdAt, imageUrl) values(?,?,?,?,?,?,?)"; 
+        let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id, newPost.createdAt, newPost.imageUrl]; 
         sql = mysql.format(sql, inserts); 
         return sql; 
     } 
