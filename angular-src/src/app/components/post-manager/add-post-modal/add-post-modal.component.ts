@@ -17,6 +17,7 @@ export class AddPostModalComponent implements OnInit {
   onUploadClicked: EventEmitter<AddPostDTO> = new EventEmitter();
 
   ServerInfo = ServerInfo
+  post: AddPostDTO;
   postTitle: string = '';
   postShortBody: string = '';
   postHtml: string = '';
@@ -33,13 +34,13 @@ export class AddPostModalComponent implements OnInit {
       this.categories = categories;
       this.selectedCategory = this.categories[0];
     });
-    this.selectedImage = this.postImageUrlOptions[0];      
+    this.selectedImage = this.postImageUrlOptions[0];
   }
 
   uploadPost(addPostDTO: AddPostDTO) {
     let createdAt = new Date();
     if (this.postHtml != '' && this.postShortBody !='' && this.postTitle != '') {
-      let post: AddPostDTO = {
+      this.post = {
         title: this.postTitle,
         body: this.postHtml,
         short_body: this.postShortBody,
@@ -48,12 +49,19 @@ export class AddPostModalComponent implements OnInit {
         imageUrl: this.selectedImage,
         categoryId: this.selectedCategory.Id || -1
       }
-      this.onUploadClicked.emit(post);
+      this.onUploadClicked.emit(this.post);
       this.addPostModalService.modalVisible = false;
     }
   }
 
   setSelectedCategory(category: Category) {
     this.selectedCategory = category;
+  }
+
+  clear() {
+    this.post = null;
+    this.postTitle = '';
+    this.postShortBody = '';
+    this.postHtml = '';
   }
 }

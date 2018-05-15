@@ -77,6 +77,6 @@
         <p-paginator rows="5" [totalRecords]="this.filteredPosts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]" (onPageChange)="paginate($event)"></p-paginator>
     </div>
     <div class="col-12">
-        <app-add-post-modal (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>
+        <app-add-post-modal #addPostModal (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>
     </div>
 </div>

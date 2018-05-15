@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { posts } from "../../mockData/mockPosts";
 import { User } from 'app/model/domain/user/User';
 import { UserService } from '../../services/user-service/user-service';
@@ -11,6 +11,8 @@ import { AddPostModalService  } from './add-post-modal/services/add-post-modal.s
 import { CategoriesService } from '../../services/categories/categories.service';
 import { Category } from '../../model';
 import { ServerInfo } from '../../shared/serverInfo';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AddPostModalComponent } from './add-post-modal/add-post-modal.component';
 
 @Component({
   selector: 'app-post-manager',
@@ -18,6 +20,8 @@ import { ServerInfo } from '../../shared/serverInfo';
   styleUrls: ['./post-manager.component.css']
 })
 export class PostManagerComponent implements OnInit {
+
+  @ViewChild("addPostModal") addPostModal: AddPostModalComponent;
 
   ServerInfo = ServerInfo
 
@@ -31,10 +35,10 @@ export class PostManagerComponent implements OnInit {
   filterString = '';
 
   constructor(
-    private userService: UserService, 
-    private postService: PostService, 
-    private fMessage: FlashMessagesService, 
-    private router: Router, 
+    private userService: UserService,
+    private postService: PostService,
+    private fMessage: FlashMessagesService,
+    private router: Router,
     public addPostModalService: AddPostModalService,
     public categoriesService: CategoriesService
   ) {
@@ -55,11 +59,16 @@ export class PostManagerComponent implements OnInit {
       if(res.success){
         this.fMessage.show(res.msg, { cssClass: 'alert-primary', timeout: 3000 });
         this.getPosts();
+        this.addPostModal.clear();
       }else {
-        this.fMessage.show(res.msg, { cssClass: 'alert-danger', timeout: 3000 });
+        this.fMessage.show(res['errorMessage'], { cssClass: 'alert-danger', timeout: 3000 });
       }
-    }, (error) => {
-      this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 });
+    }, (error: HttpErrorResponse) => {
+      if(error.status === 413) {
+        this.fMessage.show("The article's size is too large. Please reduce it to 5mb", { cssClass: 'alert-danger', timeout: 3000 });
+      }else {
+        this.fMessage.show(error.message, { cssClass: 'alert-danger', timeout: 3000 });
+      }
     });
   }
 
@@ -67,7 +76,7 @@ export class PostManagerComponent implements OnInit {
     this.postService.getPostsByUserId(this.user.id).subscribe((posts: Post[]) => {
       this.user.posts = posts;
       this.filteredPosts = this.user.posts;
-    }, (error: Response) => {
+    }, (error: HttpErrorResponse) => {
       this.fMessage.show(error.statusText, { cssClass: 'alert-danger', timeout: 3000 });
     });
   }
