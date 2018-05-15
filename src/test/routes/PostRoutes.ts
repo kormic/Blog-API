@@ -35,7 +35,8 @@ function createTestAddPostDTO(): AddPostDTO {
         title: 'test post title',
         short_body: 'short body test',
         body: 'full body test', 
-        createdAt,
+        createdAt: createdAt,
+        imageUrl: 'testImageUrl',
         categoryId: -1 
     }
 }

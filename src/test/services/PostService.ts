@@ -88,7 +88,8 @@ describe("Post Service", () => {
             title: "Test Add title",
             short_body: "Test Add short",
             body: "Test Add body",
-            createdAt, 
+            createdAt: createdAt,
+            imageUrl: 'testImageUrl', 
             categoryId: -1 
         }
 
