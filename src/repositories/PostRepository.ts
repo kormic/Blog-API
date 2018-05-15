@@ -75,17 +75,19 @@ class PostRepository implements IPostRepository {
         let insertPostResult;
 
         return this.uow.beginTransaction() 
-            .then(() => this.insertPost(newPost)) 
+            .then(() => this.insertPost(newPost))
             .then(sql => this.uow.query(sql)) 
             .then((result) => { 
                 insertPostResult = result 
                 return this.updatePostCategories(newPost, result); 
             }) 
             .then((sqlToSetPostCategory) => this.uow.query(sqlToSetPostCategory)) 
-            .then(() => this.uow.complete().then(() => insertPostResult)) 
-            .catch((errorFromSql) => { 
-                this.uow.rollback(); 
-                throw errorFromSql; 
+            .then(() => this.uow.complete().then(() => insertPostResult))
+            .catch((errorFromSql) => {
+                this.uow.rollback().catch(error => {
+                    console.log(error);
+                    throw error
+                });
             }) 
     }
 

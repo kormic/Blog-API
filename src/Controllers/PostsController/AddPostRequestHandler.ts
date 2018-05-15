@@ -7,13 +7,15 @@ export function handleAddPost(req, res) {
     if(!newPost.user_id) {
         return res.json({ success: false, msg: "Required fields are missing"});
     }
-
+    
     try {
         let postService = <IPostService>req.postService
         
         postService.addPost(newPost).then(result => {
             return res.json({ success: true, postID: result.insertId, msg: "Post added" });
-        }).catch(err => res.json({ errorMessage: err.message, errorStackTrace: err.stack })); 
+        }).catch(err => {
+            return res.json({ errorMessage: "Failed to insert post.", errorStackTrace: err.code })
+        }); 
     } catch (err) {
         return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
     }
