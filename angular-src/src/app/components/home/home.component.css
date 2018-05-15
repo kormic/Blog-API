@@ -39,11 +39,17 @@ hr {
 
 .post-title {
     font-family: 'Roboto', 'sans-serif';
-    font-weight: bolder;
+    font-weight: 500;
     font-size: 1.6rem;
-    white-space: nowrap;
-    background-color: rgba(66, 67, 66, 0.2);
+    background-color: rgba(66, 67, 66, 0.5);
     padding-left: 5px;
+    white-space: normal;
+    word-wrap: break-word;
+    position: absolute;
+    z-index: 10;
+    right: 5px;
+    left: 5px;
+    color: white;
 }
 
 .post-img {
@@ -58,7 +64,7 @@ hr {
     font-family: 'Roboto', 'sans-serif';
     font-weight: bold;
     color: #FFF;
-    background-color: rgb(66, 67, 66, 0.4)
+    background-color: rgba(66, 67, 66, 0.4);
 }
 
 .post-date {
@@ -67,7 +73,7 @@ hr {
 
 .post-img>img {
     width: 100%;
-    max-height: 265px;
+    height: 275px;
 }
 
 .post-footer {
