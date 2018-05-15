@@ -1,7 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpParentService } from '../../services/http-parent/http-parent.service';
-import { HttpHeaders } from '@angular/common/http';
+import { HttpHeaders, HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
+import 'rxjs/add/observable/throw';
+import { catchError } from 'rxjs/operators';
+import { map } from "rxjs/operators";
 
 import { Post } from '../../model/domain/post/Post';
 import { PostsResponseDTO } from '../../model/dto/PostsResponseDTO';
@@ -40,7 +43,11 @@ export class PostService {
     addPost(post: AddPostDTO): Observable<AddPostResponseDTO> {
       let authToken = this.httpParent.getToken();
       let headers = new HttpHeaders({"Authorization": authToken});
-      return this.httpParent.postRequest(`posts/add`, post, headers).map(res => <AddPostResponseDTO>res);
+      return this.httpParent.postRequest(`posts/add`, post, headers).pipe(map(res => {
+        return <AddPostResponseDTO>res
+      }), catchError((errorResponse: HttpErrorResponse) => {
+        return Observable.throw(errorResponse);
+      }));
     }
 
     likePost(likePostDTO: LikePostDTO): Observable<GeneralResponseDTO> {
