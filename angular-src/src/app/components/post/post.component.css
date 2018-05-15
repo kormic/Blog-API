@@ -8,6 +8,10 @@
     text-align: center;
 }
 
+:host ::ng-deep .post>p>img {
+    max-width: 100%;
+}
+
 .post-page-wrapper {
     justify-content: space-evenly;
 }
