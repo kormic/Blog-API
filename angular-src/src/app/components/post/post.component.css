@@ -12,6 +12,10 @@
     max-width: 100%;
 }
 
+:host ::ng-deep .post-wrapper>* {
+    word-break: break-all;
+}
+
 .post-page-wrapper {
     justify-content: space-evenly;
 }
