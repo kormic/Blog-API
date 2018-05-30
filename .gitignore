@@ -34,3 +34,6 @@ npm-debug.log
 
 //Uploads
 uploads/
+
+//Angular compiled Files
+public/
