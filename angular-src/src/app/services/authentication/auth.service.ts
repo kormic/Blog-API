@@ -23,7 +23,7 @@ export class AuthService {
     }
 
     if (isDevMode()) {
-      return this.http.post("http://localhost:3000/users/authenticate", body, { headers: this.headers }).map(res => <LoginResponseDTO>res);
+      return this.http.post(ServerInfo.devUrl + "users/authenticate", body, { headers: this.headers }).map(res => <LoginResponseDTO>res);
     } else {
       return this.http.post(ServerInfo.url + "users/authenticate", body, { headers: this.headers }).map(res => <LoginResponseDTO>res);
     }
