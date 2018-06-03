@@ -27,7 +27,8 @@ import { UserService } from './services/user-service/user-service';
 import { PostService } from './services/post-service/post-service';
 import { AddPostModalService } from './components/post-manager/add-post-modal/services/add-post-modal.service';
 import { CategoriesService } from './services/categories/categories.service';
-
+import { RegisterForm } from './components/register/register.form';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import { CategoriesService } from './services/categories/categories.service';
   imports: [
     BrowserModule,
     FormsModule,
+    ReactiveFormsModule,
     HttpClientModule,
     AppRoutingModule,
     BrowserAnimationsModule,
@@ -58,7 +60,7 @@ import { CategoriesService } from './services/categories/categories.service';
     DropdownModule,
     FileUploadModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService, AddPostModalService, CategoriesService],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService, AddPostModalService, CategoriesService, RegisterForm],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
