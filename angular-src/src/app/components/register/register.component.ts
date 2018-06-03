@@ -4,7 +4,8 @@ import { Router } from '@angular/router';
 import { ValidateService, UserService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { RegisterUserDTO } from '../../model/index';
-import { NgForm } from "@angular/forms";
+import { FormGroup } from '@angular/forms';
+import { RegisterForm } from './register.form';
 
 @Component({
   selector: 'app-register',
@@ -14,6 +15,7 @@ import { NgForm } from "@angular/forms";
 export class RegisterComponent implements OnInit {
 
   @ViewChild('fMessageElement') fMessageElement;
+  registerForm: FormGroup;
 
   first_name: string;
   last_name: string;
@@ -26,12 +28,14 @@ export class RegisterComponent implements OnInit {
   confirmPassword: string;
   terms: boolean;
   
-  constructor(private router: Router, private validate: ValidateService, private userService: UserService, private fMessage: FlashMessagesService) { }
+  constructor(private router: Router, private validate: ValidateService, private userService: UserService, private fMessage: FlashMessagesService, private registerFormBuilder: RegisterForm) { }
 
   ngOnInit() {
+    this.registerForm = this.registerFormBuilder.buildForm()
   }
 
-  onRegisterSubmit(form: NgForm) {
+  onRegisterSubmit() {
+    console.log(this.registerForm);
     const user: RegisterUserDTO = {
       first_name: this.first_name,
       last_name: this.last_name,
@@ -63,17 +67,17 @@ export class RegisterComponent implements OnInit {
         this.fMessage.show("Please confirm your password", { cssClass: 'alert-danger', timeout: 3000 });
       }
     } else {
-      this.userService.registerUser(user).subscribe(response => {
-        if (response.success) {
-          this.router.navigate(['/']);
-        } else {
-          if (this.fMessageElement.messages.length === 0) {
-            this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
-          }
-        }
-      }, error => {
-        this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })
-      })
+      // this.userService.registerUser(user).subscribe(response => {
+      //   if (response.success) {
+      //     this.router.navigate(['/']);
+      //   } else {
+      //     if (this.fMessageElement.messages.length === 0) {
+      //       this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
+      //     }
+      //   }
+      // }, error => {
+      //   this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })
+      // })
     }
   }
 
