@@ -37,14 +37,14 @@ export class RegisterComponent implements OnInit {
   onRegisterSubmit() {
 
     const user: RegisterUserDTO = {
-      first_name: this.first_name,
-      last_name: this.last_name,
-      email: this.email,
-      username: this.username,
-      password: this.password,
-      job_desc: this.job_desc,
-      address: this.address,
-      mobile: this.mobile
+      first_name: this.registerForm.get('firstNameControl').value,
+      last_name: this.registerForm.get('lastNameControl').value,
+      email: this.registerForm.get('emailControl').value,
+      username: this.registerForm.get('userNameControl').value,
+      password: this.registerForm.get('passwordControl').value,
+      job_desc: this.registerForm.get('jobDescriptionControl').value,
+      address: this.registerForm.get('addressControl').value,
+      mobile: this.registerForm.get('mobilePhoneControl').value
     }
     // new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile, Role.Human, [], [], []);
 
@@ -67,17 +67,17 @@ export class RegisterComponent implements OnInit {
     //     this.fMessage.show("Please confirm your password", { cssClass: 'alert-danger', timeout: 3000 });
     //   }
     // } else {
-      // this.userService.registerUser(user).subscribe(response => {
-      //   if (response.success) {
-      //     this.router.navigate(['/']);
-      //   } else {
-      //     if (this.fMessageElement.messages.length === 0) {
-      //       this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
-      //     }
-      //   }
-      // }, error => {
-      //   this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })
-      // })
+      this.userService.registerUser(user).subscribe(response => {
+        if (response.success) {
+          this.router.navigate(['/']);
+        } else {
+          if (this.fMessageElement.messages.length === 0) {
+            this.fMessage.show(response.msg, { cssClass: 'alert-danger', timeout: 3000 });
+          }
+        }
+      }, error => {
+        this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })
+      })
     // }
   }
 
