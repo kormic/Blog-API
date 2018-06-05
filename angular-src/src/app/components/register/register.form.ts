@@ -21,7 +21,7 @@ export class RegisterForm {
                     'mobilePhoneControl': ['', Validators.required],
                     'passwordControl': ['', [Validators.required, this.passwordValidator.bind(this)]],
                     'confirmPasswordControl': ['', [Validators.required, this.confirmPasswordValidator.bind(this)]],
-                    'termsControl': [null, Validators.required]
+                    'termsControl': [null, [Validators.required, this.termsValidator.bind(this)]]
                 });
     }
 
@@ -37,6 +37,13 @@ export class RegisterForm {
             if (control.value != control.root.get('passwordControl').value) {
                 return { "confirmationFailed": true };
             }
+        }
+        return null;
+    }
+
+    termsValidator(control: FormControl): ValidationErrors {
+        if (control.value == false) {
+            return { "termsNotChecked": true };
         }
         return null;
     }
