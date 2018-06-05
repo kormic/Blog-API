@@ -35,7 +35,7 @@ export class RegisterComponent implements OnInit {
   }
 
   onRegisterSubmit() {
-    console.log(this.registerForm);
+
     const user: RegisterUserDTO = {
       first_name: this.first_name,
       last_name: this.last_name,
@@ -48,25 +48,25 @@ export class RegisterComponent implements OnInit {
     }
     // new User(this.first_name,this.last_name,this.email,this.username,this.password,this.address,this.job_desc,this.mobile, Role.Human, [], [], []);
 
-    if (!this.validate.validateUserOnRegister(user)) {
-      if (this.fMessageElement.messages.length === 0) {
-        this.fMessage.show("Make sure you have filled out your name, lastname, email and password", { cssClass: 'alert-danger', timeout: 3000 });
-      }
-      return false;
-    }
+    // if (!this.validate.validateUserOnRegister(user)) {
+    //   if (this.fMessageElement.messages.length === 0) {
+    //     this.fMessage.show("Make sure you have filled out your name, lastname, email and password", { cssClass: 'alert-danger', timeout: 3000 });
+    //   }
+    //   return false;
+    // }
 
-    if (!this.validate.validateEmail(user.email)) {
-      if (this.fMessageElement.messages.length === 0) {
-        this.fMessage.show("Not valid email", { cssClass: 'alert-danger', timeout: 3000 });
-      }
-      return false;
-    }
+    // if (!this.validate.validateEmail(user.email)) {
+    //   if (this.fMessageElement.messages.length === 0) {
+    //     this.fMessage.show("Not valid email", { cssClass: 'alert-danger', timeout: 3000 });
+    //   }
+    //   return false;
+    // }
 
-    if (!this.validate.validateSamePassword(user.password, this.confirmPassword)) {
-      if (this.fMessageElement.messages.length === 0) {
-        this.fMessage.show("Please confirm your password", { cssClass: 'alert-danger', timeout: 3000 });
-      }
-    } else {
+    // if (!this.validate.validateSamePassword(user.password, this.confirmPassword)) {
+    //   if (this.fMessageElement.messages.length === 0) {
+    //     this.fMessage.show("Please confirm your password", { cssClass: 'alert-danger', timeout: 3000 });
+    //   }
+    // } else {
       // this.userService.registerUser(user).subscribe(response => {
       //   if (response.success) {
       //     this.router.navigate(['/']);
@@ -78,7 +78,7 @@ export class RegisterComponent implements OnInit {
       // }, error => {
       //   this.fMessage.show(error, { cssClass: 'alert-danger', timeout: 3000 })
       // })
-    }
+    // }
   }
 
 }

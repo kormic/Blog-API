@@ -107,15 +107,13 @@
                     type="password" 
                     class="form-control" 
                     placeholder="Enter Password" 
-                    minlength="8"
-                    maxlength="16" 
                 />
             </div>
             <!-- Matter -->
             <div class="form-group">
                 <input 
                     formControlName="confirmPasswordControl" 
-                    [ngClass]="{'custom-has-danger':(!this.registerForm.get('confirmPasswordControl').valid || (this.registerForm.get('passwordControl').value !== this.registerForm.get('confirmPasswordControl').value)) && this.registerForm.get('confirmPasswordControl').touched,'custom-has-success': (this.registerForm.get('confirmPasswordControl').valid && (this.registerForm.get('passwordControl').value === this.registerForm.get('confirmPasswordControl').value))}"
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('confirmPasswordControl').valid && this.registerForm.get('confirmPasswordControl').touched,'custom-has-success': this.registerForm.get('confirmPasswordControl').valid}"
                     name="confirmInput" 
                     type="password" 
                     class="form-control" 
