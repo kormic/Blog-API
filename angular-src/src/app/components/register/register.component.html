@@ -102,14 +102,14 @@
                 <label for="passwordInput">Password</label>
                 <input 
                     formControlName="passwordControl"
-                    [ngClass]="{'custom-has-danger':!this.registerForm.get('passwordControl').valid && this.registerForm.get('confirmPasswordControl').touched,'custom-has-success': this.registerForm.get('passwordControl').valid}"
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('passwordControl').valid && this.registerForm.get('passwordControl').touched,'custom-has-success': this.registerForm.get('passwordControl').valid}"
                     name="passwordInput" 
                     type="password" 
                     class="form-control" 
                     placeholder="Enter Password" 
                 />
             </div>
-            <!-- Matter -->
+            <!-- Confirm Password -->
             <div class="form-group">
                 <input 
                     formControlName="confirmPasswordControl" 
@@ -117,20 +117,19 @@
                     name="confirmInput" 
                     type="password" 
                     class="form-control" 
-                    rows="4" 
                     placeholder="Confirm Password"
                 />
             </div>
             <div class="form-check text-center">
-                <label class="form-check-label">
                     <input 
-                        formControlName="termsControl" 
-                        class="form-check-input" 
-                        [ngClass]="{'custom-has-danger':!this.registerForm.get('termsControl').valid, 'custom-has-success': this.registerForm.get('termsControl').valid}"
-                        name="termsInput" 
-                        type="checkbox"
-                    /> Accept Terms &amp; Conditions
-                </label>
+                    formControlName="termsControl" 
+                    class="form-check-input" 
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('termsControl').valid, 'custom-has-success': this.registerForm.get('termsControl').valid}"
+                    name="termsInput" 
+                    id="termsInput"
+                    type="checkbox"
+                /> 
+                <label for="termsInput" class="form-check-label">Accept Terms &amp; Conditions</label>
             </div>
             <!-- Button -->
             <button type="submit" class="btn btn-block" [disabled]="!this.registerForm.valid">Sign Up</button>

@@ -31,7 +31,7 @@ export class RegisterComponent implements OnInit {
   constructor(private router: Router, private validate: ValidateService, private userService: UserService, private fMessage: FlashMessagesService, private registerFormBuilder: RegisterForm) { }
 
   ngOnInit() {
-    this.registerForm = this.registerFormBuilder.buildForm()
+    this.registerForm = this.registerFormBuilder.form;
   }
 
   onRegisterSubmit() {
