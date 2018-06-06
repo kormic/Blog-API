@@ -8,6 +8,10 @@
     "start": "export NODE_ENV=dev && tsc && node app",
     "win": "set NODE_ENV=dev && tsc && node app"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/kormic/komicGR"
+  },
   "dependencies": {
     "bcryptjs": "2.4.3",
     "bluebird": "^3.5.1",

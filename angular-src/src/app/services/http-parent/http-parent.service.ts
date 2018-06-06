@@ -10,7 +10,7 @@ export class HttpParentService {
 
   getRequest(url: string, headers?: HttpHeaders) {
     if (isDevMode()) {
-      return this.http.get("http://localhost:3000/" + url, { headers: headers });
+      return this.http.get(ServerInfo.devUrl + url, { headers: headers });
     } else {
       return this.http.get(ServerInfo.url + url, { headers: headers });
     }
@@ -18,7 +18,7 @@ export class HttpParentService {
 
   postRequest(url: string, body: any, headers?: HttpHeaders) {
     if (isDevMode()) {
-      return this.http.post("http://localhost:3000/" + url, body, { headers: headers });
+      return this.http.post(ServerInfo.devUrl + url, body, { headers: headers });
     } else {
       return this.http.post(ServerInfo.url + url, body, { headers: headers });
     }
