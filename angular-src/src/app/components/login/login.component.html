@@ -2,22 +2,22 @@
     <!-- Registration Form -->
     <div class="nb-register">
         <h3 class="center">Please fill out the form with your info</h3>
-        <form (submit)="onLoginSubmit()">
+        <form #loginForm="ngForm" (submit)="onLoginSubmit()">
             <!-- Email -->
             <div class="form-group">
-                <input [(ngModel)]="username" name="username" type="text" class="form-control" placeholder="Enter Username">
+                <input [(ngModel)]="username" name="username" type="text" class="form-control" placeholder="Enter Username" required>
             </div>
             <!-- Password -->
             <div class="form-group">
-                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password">
+                <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="Enter Password" minlength="8" required>
             </div>
             <!-- Button -->
-            <button type="submit" class="btn btn-block">Login</button>
+            <button type="submit" class="btn btn-block" [disabled]="!loginForm.valid">Login</button>
         </form>
-        <div class="center or">OR</div>
-        <h3 class="center">Login Using</h3>
+        <!-- <div class="center or">OR</div>
+        <h3 class="center">Login Using</h3> -->
         <!-- Social media -->
-        <div class="social">
+        <!-- <div class="social">
             <div class="row">
                 <div class="col-md-4">
                     <a href="#" class="facebook"><i class="fa fa-facebook"></i> &nbsp; Login with Facebook</a>
@@ -29,7 +29,7 @@
                     <a href="#" class="google-plus"><i class="fa fa-google-plus"></i> &nbsp; Login with Google Plus</a>
                 </div>
             </div>
-        </div>
+        </div> -->
         <flash-messages></flash-messages>
     </div>
 </div>
