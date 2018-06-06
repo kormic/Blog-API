@@ -22,21 +22,9 @@
     color: darkgray;
 }
 
-.register-form-wrapper form input,
-.register-form-wrapper form textarea {
-    /* box-shadow: none !important; */
-    /* padding: 6px 5px; */
-    /*color: #fff;
-    border: 0px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-    background: transparent;*/
-    /* border-radius: 0px; */
-}
-
 
 .register-form-wrapper form .btn {
     border: 0px;
-    /*border-radius: 25px;*/
     padding: 10px 20px;
     border: 1px solid rgba(255, 255, 255, 0.5);
     color: #fff;
@@ -93,15 +81,15 @@
     color: #FFF;
 }
 
-input[type=checkbox] + label {
+.form-check-input + .form-check-label {
     display: inline-block;
 }
 
-input[type=checkbox] {
+.form-check-input {
     display: none;
 }
 
-input[type=checkbox] + label:before {
+.form-check-input + label.form-check-label:before {
     content: "\2714";
     display: inline-flex;
     margin-right: 5px;
@@ -114,7 +102,7 @@ input[type=checkbox] + label:before {
     border-radius: 0.1em
 }
 
-input[type=checkbox]:checked + label:before {
+.form-check-input:checked + label.form-check-label:before {
     background-color: rgb(66, 67, 66);;
     color: #FFF;
 }
