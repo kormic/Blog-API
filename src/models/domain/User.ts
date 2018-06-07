@@ -15,7 +15,8 @@ class User {
         public address: string,
         public mobile: number,
         public profileImageUrl: string,
-        public registration_date: Date
+        public registration_date: Date,
+        public confirmed: boolean = false
     ) { 
         if (!username)
             throw new Error("Username cannot be empty");
