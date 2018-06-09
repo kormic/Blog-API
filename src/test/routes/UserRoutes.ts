@@ -340,13 +340,14 @@ describe('/authenticate user route', () => {
                     done();
                 });
         });
-        it("it should return a response with success property false and msg Wrong Credentials if the password is wrong", (done) => {
+        it("it should return a response with success property false and msg Wrong Credentials if the password is wrong  and email is confirmed", (done) => {
             let testCredentials = {
                 username: 'test username',
                 password: 'test password'
             };
 
             let testuser: User = createTestUser();
+            testuser.confirmed = true;
             testuser.password = "storedHash"
             let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                 return Promise.resolve(testuser);
@@ -372,6 +373,33 @@ describe('/authenticate user route', () => {
                     done();
                 });
         });
+        it("should return a response with success property false and msg please confirm your email if the user hasn't confirmed his email", (done) => {
+            let testCredentials = {
+                username: 'test username',
+                password: 'test password'
+            };
+
+            let testuser: User = createTestUser();
+            testuser.password = "storedHash"
+            let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
+                return Promise.resolve(testuser);
+            });
+
+            chai.request(server)
+                .post('/users/authenticate')
+                .set('Content-Type', 'Application/json')
+                .send({
+                    "username": testCredentials.username,
+                    "password": testCredentials.password
+                })
+                .end((err, res) => {
+                    stubUsername.restore();
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property("msg","Please confirm your email");
+                    done();
+                });
+        });
     });
     describe('success cases', () => {
         it("it should return a response with success property true and a token property with the token", (done) => {
@@ -381,7 +409,7 @@ describe('/authenticate user route', () => {
             };
     
             let testUser = createTestUser();
-    
+            testUser.confirmed = true;
             let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                 return Promise.resolve(testUser);
             });

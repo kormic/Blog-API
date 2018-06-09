@@ -13,6 +13,9 @@ export function handleAuthenticateRequest(req, res, next) {
 
         userService.getByUsername(username).then((result: User) => {
             if (result) {
+                if(!result.confirmed) {
+                    return res.json({ success: false, msg: "Please confirm your email" });
+                }
                 userService.comparePassword(password, result.password).then(isMatch => {
                     if (isMatch) {
                         const token = jwt.sign({ "Id": result.Id }, config.secret, {
