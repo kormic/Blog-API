@@ -27,7 +27,7 @@ describe('Node Mailer Factory', () => {
         expect(nodeMailer.getTransporter().options).to.deep.equal(transporter.options);
     })
     it('should send a mail properly by calling node mailer\'s sendEmail function', () => {
-        let nodeMailer = new NodeMailerFactory();
+        let nodeMailer = new NodeMailerWrapper();
         let transporter = nodeMailer.getTransporter();
         let sendEmailStub = sinon.stub(transporter, 'sendMail');
         expect(nodeMailer.sendEmail).to.be.a('function');
