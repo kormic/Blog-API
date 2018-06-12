@@ -1,8 +1,6 @@
 import * as express from 'express';
-import * as path from 'path';
 import * as bodyParser from 'body-parser';
 import * as cors from 'cors';
-import { config } from './src/shared/config';
 
 class ServerCore {
     // ref to Express instance

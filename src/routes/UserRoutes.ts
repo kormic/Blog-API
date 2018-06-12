@@ -1,19 +1,7 @@
-import Role from '../models/domain/Role';
 import * as express from 'express';
 import * as passport from 'passport';
-import * as jwt from 'jsonwebtoken';
-import config = require('config');
 
-import IUserService from '../interfaces/IUserService';
-import UserService from '../services/UserService';
-import User from '../models/domain/User';
-import RegisterUserDTO from '../models/dto/RegisterUserDTO';
-import ProfileUserResponseDTO from '../models/dto/ProfileUserResponseDTO';
-import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
-import UserRepository from '../repositories/UserRepository';
-import IUserRepository from '../interfaces/IUserRepository';
 import { 
-    UserController, 
     handleRegisterRequest, 
     handleAuthenticateRequest, 
     handleProfileRequest, 

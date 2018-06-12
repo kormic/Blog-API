@@ -1,15 +1,11 @@
-import * as express from 'express';
 import * as passport from 'passport';
 import passportStrategy = require('./config/passport');
-import * as config from 'config';
 import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
 import * as CategoryRoutes from './src/routes/CategoryRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
-import IUserService from './src/interfaces/IUserService';
-import UserService from './src/services/UserService';
 import ServerCore from './server-core';
 import { getRoute } from './src/infrastructure/index';
 import RouteUrl from './src/models/domain/RouteUrl';
