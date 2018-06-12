@@ -219,6 +219,8 @@ describe('Users routes', () => {
                         done();
                     });
             });
+            xit('should send a confirmation email after a succesful registration', () => {
+            });
         });
     });
     
@@ -402,7 +404,7 @@ describe('/authenticate user route', () => {
         });
     });
     describe('success cases', () => {
-        it("it should return a response with success property true and a token property with the token", (done) => {
+        it("it should return a response with success property true and a token property with the token if the user has confirmed his/her email", (done) => {
             let testCredentials = {
                 username: 'test username',
                 password: 'test password'
@@ -449,74 +451,3 @@ describe('/profile user route', () => {
             });
     });
 });
-
-// it('it should register a user and set the registration date correctly', (done) => {
-    //     let user = createTestUserObject();
-    //     chai.request(server)
-    //         .post('/users/register')
-    //         .send(user)
-    //         .end((err, res) => {
-    //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
-    //                 //
-    //                 // let retrievedDate = retrievedUsers[0].registration_date.getFullYear() + retrievedUsers[0].registration_date.getMonth() + retrievedUsers[0].registration_date.getDate();
-    //                 // let testDate = user["registration_date"].getFullYear() + user["registration_date"].getMonth() + user["registration_date"].getDate();                        
-    //                 // retrievedDate.should.equal(testDate);
-    //                 new Date(retrievedUsers[0].registration_date).setHours(0,0,0,0).should.deep.equal(new Date(user["registration_date"]).setHours(0,0,0,0));
-    //                 done()
-    //             })
-    //         });
-    // });
-    // it('it should register a user and set job description if a job description was sent', (done) => {
-    //     let user = createTestUserObjectWithJobDescription();
-    //     chai.request(server)
-    //         .post('/users/register')
-    //         .send(user)
-    //         .end((err, res) => {
-    //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
-    //                 retrievedUsers[0].job_desc.should.equal(user["job_desc"]);
-    //                 done()
-    //             })
-    //         });
-    // });
-    // describe('/profile user', () => {
-    //     it('should get the user\'s profile', (done) => {
-    //         let testUser = createTestUser();
-    //         let unsalted_pass = testUser.password;
-            
-    //         //When adding the testUser in the DB, his/her password is being salted
-
-    //         UserClass.addUser(testUser, (err, usr) => {
-    //             chai.request(server)
-    //                 .post('/users/authenticate')
-    //                 .set('Content-Type', 'ServerTestlication/json')
-    //                 .send({
-    //                     "username": testUser.username,
-    //                     "password": unsalted_pass
-    //                 })
-    //                 .end((err, res) => {
-    //                     chai.request(server)
-    //                         .get('/users/profile')
-    //                         .set('Content-Type', 'ServerTestlication/json')
-    //                         .set('Authorization', res.body.token)
-    //                         .end((err, res) => {
-    //                             res.should.have.status(200);
-    //                             res.body.should.be.a('object');
-    //                             res.body["user"].should.be.a('object')
-    //                             res.body["user"].should.have.property("_id", usr.id);
-    //                             res.body["user"].should.have.property("role", usr.role);                                
-    //                             res.body["user"].should.have.property("first_name", testUser.first_name);
-    //                             res.body["user"].should.have.property("last_name", testUser.last_name);                                
-    //                             res.body["user"].should.have.property("email", testUser.email);
-    //                             res.body["user"].should.have.property("username", testUser.username);
-    //                             res.body["user"].should.have.property("password", testUser.password);
-    //                             res.body["user"].should.have.property("job_desc", testUser.job_desc);
-    //                             res.body["user"].should.have.property("address", testUser.address);
-    //                             res.body["user"].should.have.property("posts").and.deep.equal(testUser.posts);
-    //                             res.body["user"].should.have.property("favourites").and.deep.equal(testUser.favourites);
-    //                             res.body["user"].should.have.property("friends").and.deep.equal(testUser.friends);
-    //                             done();
-    //                         });
-    //                 });
-    //         });
-    //     });
-    // });
