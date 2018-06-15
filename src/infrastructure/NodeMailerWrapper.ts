@@ -1,15 +1,16 @@
 import * as nodemailer from 'nodemailer';
 import MailOptions from '../models/dto/MailOptionsDTO';
+import INodeMailerWrapper from '../interfaces/INodeMailerWrapper';
 
-class NodeMailerWrapper {
+class NodeMailerWrapper implements INodeMailerWrapper {
 
     private transporter = nodemailer.createTransport({
         host: 'mail.komic.gr',
         port: 465,
-        secure: true, // true for 465, false for other ports
+        secure: true,
         auth: {
-            user: "info@komic.gr", // generated ethereal user
-            pass: "komic@mail1!" // generated ethereal password
+            user: "info@komic.gr",
+            pass: "komic@mail1!"
         },
         tls: {
             rejectUnauthorized: false
@@ -25,8 +26,13 @@ class NodeMailerWrapper {
             if (error) {
                 console.log(error);
             }
-            console.log('Message sent: %s', info.messageId);
+            console.log('Message sent: %s', mailOptions.to);
         });
+    }
+
+    static  attachNodeMailerWrapper(req, res) {
+        let nodeMailerWrapper = new NodeMailerWrapper()
+        req.nodeMailerWrapper = nodeMailerWrapper;
     }
 }
 
