@@ -55,6 +55,8 @@ class userServiceDouble implements IUserService {
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> { return null; }
+
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
 }
 
@@ -166,7 +168,6 @@ describe('Category routes', () => {
                 .get('/categories')
                 .set('Authorization', "JWT " + demoJWT)
                 .end((err, res) => {
-                    console.log(res.body);
                     res.should.have.status(200);
                     res.body.should.be.a('object');
                     res.body.should.have.property('success', true);

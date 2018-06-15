@@ -1,23 +1,21 @@
-import * as express from 'express';
 import * as passport from 'passport';
 import passportStrategy = require('./config/passport');
-import * as config from 'config';
 import * as UserRoutes from './src/routes/UserRoutes';
 import * as PostRoutes from './src/routes/PostRoutes';
 import * as CategoryRoutes from './src/routes/CategoryRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
-import IUserService from './src/interfaces/IUserService';
-import UserService from './src/services/UserService';
 import ServerCore from './server-core';
-import { getRoute } from './src/infrastructure/index';
+import { getRoute, isRegisterRoute } from './src/infrastructure/index';
 import RouteUrl from './src/models/domain/RouteUrl';
+
 import * as multer from 'multer';
 
 import { UserController } from './src/Controllers/UserController/UserController';
 import { PostsController } from './src/Controllers/PostsController/PostsController'
 import { CategoryController } from './src/Controllers/CategoryController/CategoryController';
+import NodeMailerWrapper from './src/infrastructure/NodeMailerWrapper';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {
@@ -85,7 +83,11 @@ class AppServer extends ServerCore {
         this.app.use((req, res, next) => {
             UserController.attachUserService(req, res);
             switch (getRoute(<string>req.url)) {
-                // case RouteUrl.Users:
+                case RouteUrl.Users:
+                    if(isRegisterRoute(<string>req.url)) {
+                        NodeMailerWrapper.attachNodeMailerWrapper(req, res);
+                        break;
+                    }
                 //     UserController.attachUserService(req, res);
                 //     console.log("User Service");
                 //     break;

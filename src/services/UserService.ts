@@ -66,6 +66,10 @@ class UserService implements IUserService {
     //     });
     // }
 
+    public setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
+        return this.userRepository.setConfirmedEmail(userId, confirmed);
+    }
+
     public comparePassword(candidatePassword: string, hash: string): Promise<any> {
         return bcrypt.compare(candidatePassword, hash).then(isMatch => {
             return isMatch

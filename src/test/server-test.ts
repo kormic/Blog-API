@@ -14,20 +14,24 @@ import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import IUserService from '../../src/interfaces/IUserService';
 import IPostService from '../../src/interfaces/IPostService';
 import ICategoryService from '../../src/interfaces/ICategoryService';
+import INodeMailerWrapper from '../interfaces/INodeMailerWrapper';
 
 // Creates and configures an ExpressJS web server.
 class ServerTest extends ServerCore {
 
     // ref to Express instance
     private server: any;
+    public nodeMailerWrapperMock: INodeMailerWrapper;
     public userServiceMock: IUserService;
     public postServiceMock: IPostService;
     public categoryServiceMock: ICategoryService;
 
     //Run configuration methods on the Express instance.
-    constructor(mockUserService: IUserService, mockPostService?: IPostService, mockCategoryService?: ICategoryService) {
+    constructor(mockUserService: IUserService, mockPostService?: IPostService, mockCategoryService?: ICategoryService, mockNodeMailer?: INodeMailerWrapper) {
         super()
         this.userServiceMock = mockUserService;
+        if(mockNodeMailer)
+            this.nodeMailerWrapperMock = mockNodeMailer;
         if(mockPostService)
             this.postServiceMock = mockPostService;
         if(mockCategoryService)
@@ -47,6 +51,7 @@ class ServerTest extends ServerCore {
 
         // service
         this.app.use((req, res, next) => {
+            req['nodeMailerWrapper'] = <INodeMailerWrapper>this.nodeMailerWrapperMock;
             req['userService'] = <IUserService>this.userServiceMock;
             req['postService'] = <IPostService>this.postServiceMock;
             req['categoryService'] = <ICategoryService>this.categoryServiceMock;

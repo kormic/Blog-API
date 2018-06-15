@@ -1,6 +1,5 @@
 import * as express from 'express';
 import * as passport from 'passport';
-import * as jwt from 'jsonwebtoken';;
 
 import { handleAddCategory, handleSetPostCategory, handleGetPostCategories } from '../Controllers/CategoryController/index';
 

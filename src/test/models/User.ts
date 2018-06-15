@@ -77,6 +77,11 @@ function createTestUserWithNoEmail(): User {
 }
 
 describe('User Model', () => {
+    it('should have a confirmed boolean property set to false by default when a user is created', () => {
+        let user = createTestUser();
+        expect(user.confirmed).to.be.a('boolean');
+        expect(user.confirmed).to.be.false;
+    })
     it('should throw an error if the username is empty', () => {
         expect(createTestUserWithNoUsername).to.throw("Username cannot be empty");
     });

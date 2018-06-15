@@ -1,13 +1,6 @@
 import * as express from 'express';
 import * as passport from 'passport';
-import * as jwt from 'jsonwebtoken';
-import PostService from '../services/PostService';
-import Post from '../models/domain/Post';
-import AddPostDTO from '../models/dto/AddPostDTO';
-import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
-import PostRepository from '../repositories/PostRepository';
 import { handleAddPost, handleGetPostsByUserId, handleGetPostByPostId, handleSetLikeRequest, handleGetPostLikeStatusRequest, handleGetPostLikesRequest, handleGetPostsByCategoryId } from '../Controllers/PostsController/index';
-import IPostService from '../interfaces/IPostService';
 
 let router = express.Router();
 

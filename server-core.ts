@@ -1,8 +1,6 @@
 import * as express from 'express';
-import * as path from 'path';
 import * as bodyParser from 'body-parser';
 import * as cors from 'cors';
-import { config } from './src/shared/config';
 
 class ServerCore {
     // ref to Express instance
@@ -21,7 +19,7 @@ class ServerCore {
             allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Accept", "X-Access-Token", "Authorization"],
             credentials: true,
             methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
-            origin: config.APPLICATION_URL,
+            origin: process.env.APPLICATION_URL || "http://komic.gr",
             preflightContinue: false
           };
         this.app.use(cors(options));

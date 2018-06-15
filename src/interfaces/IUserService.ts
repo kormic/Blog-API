@@ -11,6 +11,7 @@ interface IUserService {
     insertUser(user: RegisterUserDTO): Promise<any>;
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean>;
     // insertUserCallback(user: User, callback: Function);
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean>;
     comparePassword(candidatePassword: string, hash: string): Promise<any>;
 }
 

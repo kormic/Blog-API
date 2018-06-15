@@ -23,6 +23,8 @@ import User from '../../models/domain/User';
 import UserService from '../../services/UserService';
 import IUserService from '../../interfaces/IUserService';
 import Role from '../../models/domain/Role';
+import INodeMailerWrapper from '../../interfaces/INodeMailerWrapper';
+import MailOptions from '../../models/dto/MailOptionsDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -77,18 +79,29 @@ class userServiceDouble implements IUserService {
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> { return null; }
+
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
+}
+
+class nodeMailerWrapperDouble implements INodeMailerWrapper {
+    getTransporter(): any { return null; }
+    sendEmail(mailOptions: MailOptions) {}
 }
 
 let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
-const demoJWT = jwt.sign({"Id": 1}, config['secret'], { expiresIn: 604800 });
+let mockNodeMailerWrapper: INodeMailerWrapper = new nodeMailerWrapperDouble();
+
+let testUserId = 1
+const demoJWT = jwt.sign({"Id": testUserId}, config['secret'], { expiresIn: 604800 });
+const demoJWTEmail = jwt.sign({"Id": testUserId}, config['confirmEmailSecret'], { expiresIn: "1d"});
 
 describe('Users routes', () => {
     
     beforeEach(() => {
-        serverTest = new ServerTest(mockUserService);
+        serverTest = new ServerTest(mockUserService ,null ,null , mockNodeMailerWrapper);
         server = serverTest.app;
     });
 
@@ -208,6 +221,49 @@ describe('Users routes', () => {
                     .post('/users/register')
                     .send(registerUserDTO)
                     .end((err, res) => {
+                        stubEmail.restore();
+                        stubUsername.restore();
+                        stubInsertUserId.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('msg', "User registered");
+                        res.body.should.have.property('userId', result.insertId);
+                        done();
+                    });
+            });
+            it('should send a confirmation email after a succesful registration', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                let result = {
+                    insertId: 1
+                }
+                let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
+                    return Promise.resolve(null);
+                });
+                let stubEmail = sinon.stub(mockUserService, "getByEmail").callsFake(() => {
+                    return Promise.resolve(null);
+                });
+                let stubInsertUserId = sinon.stub(mockUserService, "insertUser").callsFake(() => {
+                    return Promise.resolve(result);
+                });
+                let mailOptions:MailOptions = {
+                    from: "",
+                    to: "",
+                    subject: "",
+                    text: "",
+                    html: ""
+                }
+                let stubNodeMailerWrapperSendMail = sinon.stub(mockNodeMailerWrapper, 'sendEmail').callsFake((mailOptions) => {
+                    return;
+                })
+
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        stubNodeMailerWrapperSendMail.calledOnce.should.be.true;
+                        stubNodeMailerWrapperSendMail.calledWith(mailOptions);
+                        stubNodeMailerWrapperSendMail.restore();
                         stubEmail.restore();
                         stubUsername.restore();
                         stubInsertUserId.restore();
@@ -340,13 +396,14 @@ describe('/authenticate user route', () => {
                     done();
                 });
         });
-        it("it should return a response with success property false and msg Wrong Credentials if the password is wrong", (done) => {
+        it("it should return a response with success property false and msg Wrong Credentials if the password is wrong  and email is confirmed", (done) => {
             let testCredentials = {
                 username: 'test username',
                 password: 'test password'
             };
 
             let testuser: User = createTestUser();
+            testuser.confirmed = true;
             testuser.password = "storedHash"
             let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                 return Promise.resolve(testuser);
@@ -372,16 +429,43 @@ describe('/authenticate user route', () => {
                     done();
                 });
         });
+        it("should return a response with success property false and msg please confirm your email if the user hasn't confirmed his email", (done) => {
+            let testCredentials = {
+                username: 'test username',
+                password: 'test password'
+            };
+
+            let testuser: User = createTestUser();
+            testuser.password = "storedHash"
+            let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
+                return Promise.resolve(testuser);
+            });
+
+            chai.request(server)
+                .post('/users/authenticate')
+                .set('Content-Type', 'Application/json')
+                .send({
+                    "username": testCredentials.username,
+                    "password": testCredentials.password
+                })
+                .end((err, res) => {
+                    stubUsername.restore();
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('success', false);
+                    res.body.should.have.property("msg","Please confirm your email");
+                    done();
+                });
+        });
     });
     describe('success cases', () => {
-        it("it should return a response with success property true and a token property with the token", (done) => {
+        it("it should return a response with success property true and a token property with the token if the user has confirmed his/her email", (done) => {
             let testCredentials = {
                 username: 'test username',
                 password: 'test password'
             };
     
             let testUser = createTestUser();
-    
+            testUser.confirmed = true;
             let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
                 return Promise.resolve(testUser);
             });
@@ -408,6 +492,53 @@ describe('/authenticate user route', () => {
     });
 });
 
+describe('/confirmEmail user route', () => {
+    it("it should redirect the user if the confirmation is succeeded", (done) => {
+        let confirmed = true;
+        let stubsetConfrirmedEmail = sinon.stub(mockUserService, "setConfirmedEmail").callsFake((testUserId, confirmed) => {
+            return Promise.resolve(true);
+        });
+        chai.request(server)
+            .get('/users/confirmEmail/'+demoJWTEmail)
+            .end((err, res) => {
+                stubsetConfrirmedEmail.calledOnce.should.be.true;
+                stubsetConfrirmedEmail.calledWith(testUserId, confirmed).should.be.true;
+                stubsetConfrirmedEmail.restore();
+                res['redirects'].should.deep.equal([ 'http://komic.gr/' ])
+                done();
+            });
+    });
+    it("it should send to the user a message 'Confirm update failed' if the confirmation update fails", (done) => {
+        let confirmed = true;
+        let stubsetConfrirmedEmail = sinon.stub(mockUserService, "setConfirmedEmail").callsFake((testUserId, confirmed) => {
+            return Promise.reject(false);
+        });
+        chai.request(server)
+            .get('/users/confirmEmail/'+demoJWTEmail)
+            .end((err, res) => {
+                stubsetConfrirmedEmail.calledOnce.should.be.true;
+                stubsetConfrirmedEmail.calledWith(testUserId, confirmed).should.be.true;
+                stubsetConfrirmedEmail.restore();
+                res.text.should.deep.equal('<h1>Confirm update failed...</h1>');
+                done();
+            });
+    });
+    it("it should send to the user a message 'Confirmation Failed' if the confirmation fails", (done) => {
+        let confirmed = true;
+        let stubsetConfrirmedEmail = sinon.stub(mockUserService, "setConfirmedEmail").callsFake((testUserId, confirmed) => {
+            return Promise.reject(false);
+        });
+        chai.request(server)
+            .get('/users/confirmEmail/'+'ckjdsncskjdcvnksj')
+            .end((err, res) => {
+                stubsetConfrirmedEmail.calledOnce.should.be.false;
+                stubsetConfrirmedEmail.restore();
+                res.text.should.deep.equal('<h1>Confirmation failed...</h1>');
+                done();
+            });
+    });
+});
+
 describe('/profile user route', () => {
     it("it should return a response with success property false and msg User doesn't exist if the username is wrong", (done) => {
         chai.request(server)
@@ -421,74 +552,3 @@ describe('/profile user route', () => {
             });
     });
 });
-
-// it('it should register a user and set the registration date correctly', (done) => {
-    //     let user = createTestUserObject();
-    //     chai.request(server)
-    //         .post('/users/register')
-    //         .send(user)
-    //         .end((err, res) => {
-    //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
-    //                 //
-    //                 // let retrievedDate = retrievedUsers[0].registration_date.getFullYear() + retrievedUsers[0].registration_date.getMonth() + retrievedUsers[0].registration_date.getDate();
-    //                 // let testDate = user["registration_date"].getFullYear() + user["registration_date"].getMonth() + user["registration_date"].getDate();                        
-    //                 // retrievedDate.should.equal(testDate);
-    //                 new Date(retrievedUsers[0].registration_date).setHours(0,0,0,0).should.deep.equal(new Date(user["registration_date"]).setHours(0,0,0,0));
-    //                 done()
-    //             })
-    //         });
-    // });
-    // it('it should register a user and set job description if a job description was sent', (done) => {
-    //     let user = createTestUserObjectWithJobDescription();
-    //     chai.request(server)
-    //         .post('/users/register')
-    //         .send(user)
-    //         .end((err, res) => {
-    //             UserModel.find({username: user['username']},(error, retrievedUsers) => {
-    //                 retrievedUsers[0].job_desc.should.equal(user["job_desc"]);
-    //                 done()
-    //             })
-    //         });
-    // });
-    // describe('/profile user', () => {
-    //     it('should get the user\'s profile', (done) => {
-    //         let testUser = createTestUser();
-    //         let unsalted_pass = testUser.password;
-            
-    //         //When adding the testUser in the DB, his/her password is being salted
-
-    //         UserClass.addUser(testUser, (err, usr) => {
-    //             chai.request(server)
-    //                 .post('/users/authenticate')
-    //                 .set('Content-Type', 'ServerTestlication/json')
-    //                 .send({
-    //                     "username": testUser.username,
-    //                     "password": unsalted_pass
-    //                 })
-    //                 .end((err, res) => {
-    //                     chai.request(server)
-    //                         .get('/users/profile')
-    //                         .set('Content-Type', 'ServerTestlication/json')
-    //                         .set('Authorization', res.body.token)
-    //                         .end((err, res) => {
-    //                             res.should.have.status(200);
-    //                             res.body.should.be.a('object');
-    //                             res.body["user"].should.be.a('object')
-    //                             res.body["user"].should.have.property("_id", usr.id);
-    //                             res.body["user"].should.have.property("role", usr.role);                                
-    //                             res.body["user"].should.have.property("first_name", testUser.first_name);
-    //                             res.body["user"].should.have.property("last_name", testUser.last_name);                                
-    //                             res.body["user"].should.have.property("email", testUser.email);
-    //                             res.body["user"].should.have.property("username", testUser.username);
-    //                             res.body["user"].should.have.property("password", testUser.password);
-    //                             res.body["user"].should.have.property("job_desc", testUser.job_desc);
-    //                             res.body["user"].should.have.property("address", testUser.address);
-    //                             res.body["user"].should.have.property("posts").and.deep.equal(testUser.posts);
-    //                             res.body["user"].should.have.property("favourites").and.deep.equal(testUser.favourites);
-    //                             res.body["user"].should.have.property("friends").and.deep.equal(testUser.friends);
-    //                             done();
-    //                         });
-    //                 });
-    //         });
-    //     });
-    // });
