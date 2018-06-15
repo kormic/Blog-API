@@ -111,6 +111,8 @@ class userServiceDouble implements IUserService {
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> { return null; }
+
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
 }
 class postServiceDouble implements IPostService {

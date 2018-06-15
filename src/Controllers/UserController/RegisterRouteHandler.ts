@@ -2,6 +2,11 @@ import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
 import User from "../../models/domain/User";
+import NodeMailerWrapper from "../../infrastructure/NodeMailerWrapper";
+import MailOptions from "../../models/dto/MailOptionsDTO";
+import * as jwt from 'jsonwebtoken';
+import config = require('config');
+import INodeMailerWrapper from "../../interfaces/INodeMailerWrapper";
 
 export function handleRegisterRequest(req, res) {
     try {
@@ -24,6 +29,22 @@ export function handleRegisterRequest(req, res) {
                         if (!user) {
                             userService.insertUser(newUser)
                                 .then((result) => {
+
+                                    let nodeMailer = <INodeMailerWrapper>req.nodeMailerWrapper;
+                                    const token = jwt.sign({ "Id": result.insertId }, config.confirmEmailSecret, {
+                                        expiresIn: '1d'
+                                    });
+                                    let mailOptions: MailOptions = {
+                                        from: '"KomicGR" <info@komic.gr>',
+                                        to: newUser.email,
+                                        subject: "Confirmation Email",
+                                        text: "Please confirm your email by clicking the link",
+                                        html:   `<p>
+                                                    Please confirm your email by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/${token}'>link</a>
+                                                </p>
+                                                <i>This link will be active for 24 hours</i>`
+                                    }
+                                    nodeMailer.sendEmail(mailOptions);
                                     return res.json({
                                         success: true,
                                         msg: "User registered",

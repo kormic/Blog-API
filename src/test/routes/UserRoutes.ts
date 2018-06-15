@@ -23,6 +23,8 @@ import User from '../../models/domain/User';
 import UserService from '../../services/UserService';
 import IUserService from '../../interfaces/IUserService';
 import Role from '../../models/domain/Role';
+import INodeMailerWrapper from '../../interfaces/INodeMailerWrapper';
+import MailOptions from '../../models/dto/MailOptionsDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -77,18 +79,29 @@ class userServiceDouble implements IUserService {
 
     comparePassword(candidatePassword: string, hash: string): Promise<any> { return null; }
 
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> { return null; }
+
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
+}
+
+class nodeMailerWrapperDouble implements INodeMailerWrapper {
+    getTransporter(): any { return null; }
+    sendEmail(mailOptions: MailOptions) {}
 }
 
 let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
-const demoJWT = jwt.sign({"Id": 1}, config['secret'], { expiresIn: 604800 });
+let mockNodeMailerWrapper: INodeMailerWrapper = new nodeMailerWrapperDouble();
+
+let testUserId = 1
+const demoJWT = jwt.sign({"Id": testUserId}, config['secret'], { expiresIn: 604800 });
+const demoJWTEmail = jwt.sign({"Id": testUserId}, config['confirmEmailSecret'], { expiresIn: "1d"});
 
 describe('Users routes', () => {
     
     beforeEach(() => {
-        serverTest = new ServerTest(mockUserService);
+        serverTest = new ServerTest(mockUserService ,null ,null , mockNodeMailerWrapper);
         server = serverTest.app;
     });
 
@@ -219,7 +232,48 @@ describe('Users routes', () => {
                         done();
                     });
             });
-            xit('should send a confirmation email after a succesful registration', () => {
+            it('should send a confirmation email after a succesful registration', (done) => {
+                let registerUserDTO = createRegisterUserDTO();
+                let result = {
+                    insertId: 1
+                }
+                let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
+                    return Promise.resolve(null);
+                });
+                let stubEmail = sinon.stub(mockUserService, "getByEmail").callsFake(() => {
+                    return Promise.resolve(null);
+                });
+                let stubInsertUserId = sinon.stub(mockUserService, "insertUser").callsFake(() => {
+                    return Promise.resolve(result);
+                });
+                let mailOptions:MailOptions = {
+                    from: "",
+                    to: "",
+                    subject: "",
+                    text: "",
+                    html: ""
+                }
+                let stubNodeMailerWrapperSendMail = sinon.stub(mockNodeMailerWrapper, 'sendEmail').callsFake((mailOptions) => {
+                    return;
+                })
+
+                chai.request(server)
+                    .post('/users/register')
+                    .send(registerUserDTO)
+                    .end((err, res) => {
+                        stubNodeMailerWrapperSendMail.calledOnce.should.be.true;
+                        stubNodeMailerWrapperSendMail.calledWith(mailOptions);
+                        stubNodeMailerWrapperSendMail.restore();
+                        stubEmail.restore();
+                        stubUsername.restore();
+                        stubInsertUserId.restore();
+                        res.should.have.status(200);
+                        res.body.should.be.a('object');
+                        res.body.should.have.property('success', true);
+                        res.body.should.have.property('msg', "User registered");
+                        res.body.should.have.property('userId', result.insertId);
+                        done();
+                    });
             });
         });
     });
@@ -435,6 +489,53 @@ describe('/authenticate user route', () => {
                     done();
                 });
         });
+    });
+});
+
+describe('/confirmEmail user route', () => {
+    it("it should redirect the user if the confirmation is succeeded", (done) => {
+        let confirmed = true;
+        let stubsetConfrirmedEmail = sinon.stub(mockUserService, "setConfirmedEmail").callsFake((testUserId, confirmed) => {
+            return Promise.resolve(true);
+        });
+        chai.request(server)
+            .get('/users/confirmEmail/'+demoJWTEmail)
+            .end((err, res) => {
+                stubsetConfrirmedEmail.calledOnce.should.be.true;
+                stubsetConfrirmedEmail.calledWith(testUserId, confirmed).should.be.true;
+                stubsetConfrirmedEmail.restore();
+                res['redirects'].should.deep.equal([ 'http://komic.gr/' ])
+                done();
+            });
+    });
+    it("it should send to the user a message 'Confirm update failed' if the confirmation update fails", (done) => {
+        let confirmed = true;
+        let stubsetConfrirmedEmail = sinon.stub(mockUserService, "setConfirmedEmail").callsFake((testUserId, confirmed) => {
+            return Promise.reject(false);
+        });
+        chai.request(server)
+            .get('/users/confirmEmail/'+demoJWTEmail)
+            .end((err, res) => {
+                stubsetConfrirmedEmail.calledOnce.should.be.true;
+                stubsetConfrirmedEmail.calledWith(testUserId, confirmed).should.be.true;
+                stubsetConfrirmedEmail.restore();
+                res.text.should.deep.equal('<h1>Confirm update failed...</h1>');
+                done();
+            });
+    });
+    it("it should send to the user a message 'Confirmation Failed' if the confirmation fails", (done) => {
+        let confirmed = true;
+        let stubsetConfrirmedEmail = sinon.stub(mockUserService, "setConfirmedEmail").callsFake((testUserId, confirmed) => {
+            return Promise.reject(false);
+        });
+        chai.request(server)
+            .get('/users/confirmEmail/'+'ckjdsncskjdcvnksj')
+            .end((err, res) => {
+                stubsetConfrirmedEmail.calledOnce.should.be.false;
+                stubsetConfrirmedEmail.restore();
+                res.text.should.deep.equal('<h1>Confirmation failed...</h1>');
+                done();
+            });
     });
 });
 

@@ -9,12 +9,14 @@ import {
     handleGetUserById, 
     handleUploadProfileImageUrlRequest,
     handleUploadProfileImageRequest,
-    handelGetUserByPostId
+    handelGetUserByPostId,
+    handleConfirmEmailRequest
 } from '../Controllers/UserController/index';
 
 let router = express.Router();
 
-router.post('/register',handleRegisterRequest);
+router.get('/confirmEmail/:token', handleConfirmEmailRequest);
+router.post('/register', handleRegisterRequest);
 router.post('/authenticate', handleAuthenticateRequest);
 router.get('/profile', passport.authenticate('jwt', { session: false }), handleProfileRequest);
 router.get('/', passport.authenticate('jwt', { session: false }), handleGetAllUsersRequest);

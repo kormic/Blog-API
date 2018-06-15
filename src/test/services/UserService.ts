@@ -170,6 +170,19 @@ describe("User Service", () => {
         });
     });
 
+    it('should return a Promise<boolean> correctly when calling setConfirmedEMail', (done) => {
+        let testUserId1 = 1;
+        let user1 = createTestUserWithId(testUserId1);
+        let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
+        userRepositoryMock.setup(uRMock => uRMock.setConfirmedEmail(user1.Id, true)).returns(() => Promise.resolve(true));
+        userService = new UserService(userRepositoryMock.object);
+        userService.setConfirmedEmail(user1.Id, true).then(confirmed => {
+            userRepositoryMock.verify(urMock => urMock.setConfirmedEmail(TypeMoq.It.isValue(user1.Id), TypeMoq.It.isValue(true)), TypeMoq.Times.once());
+            expect(confirmed).to.be.true;
+            done();
+        })
+    })
+
     it("should return a Promise<boolean> correctly when calling setImageUrl", (done) => {
         let testUserId1 = 1;
         let user1 = createTestUserWithId(testUserId1);
