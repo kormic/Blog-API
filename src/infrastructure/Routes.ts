@@ -12,3 +12,7 @@ export function getRoute(url: string): RouteUrl {
    return RouteUrl.Root;
 
 }
+
+export function isRegisterRoute(url: string): boolean {
+    return _.includes(url, "register");
+}
