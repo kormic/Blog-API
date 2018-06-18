@@ -18,7 +18,7 @@ export class SetProfileImageModalComponent implements OnInit {
 
   imageUrl: string;
 
-  constructor(private userService: UserService) { }
+  constructor(public userService: UserService) { }
 
   ngOnInit() {
   }

@@ -37,7 +37,7 @@ export class AddPostModalComponent implements OnInit {
     this.selectedImage = this.postImageUrlOptions[0];
   }
 
-  uploadPost(addPostDTO: AddPostDTO) {
+  uploadPost() {
     let createdAt = new Date();
     if (this.postHtml != '' && this.postShortBody !='' && this.postTitle != '') {
       this.post = {

@@ -16,8 +16,8 @@ export class NavbarComponent implements OnInit {
     private router: Router,
     public authService: AuthService,
     private userService: UserService,
-    private topSectionService: TopSectionService,
-    private fMessage: FlashMessagesService
+    public topSectionService: TopSectionService,
+    public fMessage: FlashMessagesService
   ) {
     if (this.authService.isLoggedIn && localStorage.getItem('user')) {
       this.userService.restoreUserFromLocalStorage();
