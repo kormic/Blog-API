@@ -8,9 +8,9 @@
                 <img src="{{user?.profileImageUrl ? ServerInfo.url + user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="user profile picture">
             </div>
             <div class="col-9">
-                <h5>Komic</h5>
+                <h5>{{user?.username}}</h5>
                 <div class="small">
-                    <em>Software Developer</em>
+                    <em>{{user?.job_desc}}</em>
                 </div>
             </div>
             <div class="col-12 profile-card-socials">
