@@ -7,8 +7,6 @@ import { Post } from '../../model/domain/post/Post';
 import { Category } from '../../model';
 import 'rxjs/add/operator/mergeMap';
 
-declare var particlesJS: any;
-
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -35,11 +33,7 @@ export class HomeComponent implements OnInit {
 
   categories: Category[];
 
-  constructor(public categoriesService: CategoriesService, private postService: PostService) {
-    particlesJS.load('particles-js', '../assets/particles.json', () => {
-      console.log("Particles loaded!");
-    })
-  }
+  constructor(public categoriesService: CategoriesService, private postService: PostService) {}
 
   ngOnInit() {
     this.categoriesService.getPostCategories()
