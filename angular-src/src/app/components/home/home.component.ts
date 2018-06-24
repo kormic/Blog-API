@@ -10,24 +10,11 @@ import 'rxjs/add/operator/mergeMap';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css'],
-  animations: [
-    trigger('higlight', [
-      state('normal', style({
-            'margin-top': '0rem',
-        })),
-        state('highlighted', style({
-            'margin-top': '-2rem',
-        })),
-        transition('normal <=> highlighted', animate('200ms ease-in'))
-    ])
-  ]
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
 
   ServerInfo = ServerInfo;
-
-  states: string[] = ['normal','normal','normal','normal'];
 
   posts:Post[] = [];
 
@@ -41,14 +28,6 @@ export class HomeComponent implements OnInit {
     .flatMap(() => this.postService.getPostsByCategory(this.categories[0].Id, null,null))
     .subscribe(posts => this.posts = posts);
 
-  }
-
-  highlightMe(index: number) {
-    this.states[index] = 'highlighted';
-  }
-
-  normalizeMe(index: number) {
-    this.states[index] = 'normal';
   }
 
   categorySelected(category:Category) {
