@@ -1,8 +1,6 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ServerInfo } from '../../shared/serverInfo';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
-import { posts } from "../../mockData/mockPosts";
-import { TopSectionService } from 'app/services/topSection/topSection.service';
 import { PostService } from '../../services/post-service/post-service';
 import { CategoriesService } from '../../services/categories/categories.service';
 import { Post } from '../../model/domain/post/Post';
@@ -27,7 +25,7 @@ declare var particlesJS: any;
     ])
   ]
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit {
 
   ServerInfo = ServerInfo;
 
@@ -37,23 +35,18 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   categories: Category[];
 
-  constructor(private topSectionService: TopSectionService, public categoriesService: CategoriesService, private postService: PostService) {
+  constructor(public categoriesService: CategoriesService, private postService: PostService) {
     particlesJS.load('particles-js', '../assets/particles.json', () => {
       console.log("Particles loaded!");
     })
   }
 
   ngOnInit() {
-    this.topSectionService.modifyTopSection(true, false);
     this.categoriesService.getPostCategories()
     .flatMap(categories => this.categories = categories)
     .flatMap(() => this.postService.getPostsByCategory(this.categories[0].Id, null,null))
     .subscribe(posts => this.posts = posts);
 
-  }
-
-  ngOnDestroy() {
-    this.topSectionService.modifyTopSection(false, true);
   }
 
   highlightMe(index: number) {
