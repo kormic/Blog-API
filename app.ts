@@ -1,0 +1,123 @@
+import * as passport from 'passport';
+import passportStrategy = require('./config/passport');
+import * as UserRoutes from './src/routes/UserRoutes';
+import * as PostRoutes from './src/routes/PostRoutes';
+import * as CategoryRoutes from './src/routes/CategoryRoutes';
+import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
+import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
+
+import ServerCore from './server-core';
+import { getRoute, isRegisterRoute } from './src/infrastructure/index';
+import RouteUrl from './src/models/domain/RouteUrl';
+
+import * as multer from 'multer';
+
+import { UserController } from './src/Controllers/UserController/UserController';
+import { PostsController } from './src/Controllers/PostsController/PostsController'
+import { CategoryController } from './src/Controllers/CategoryController/CategoryController';
+import NodeMailerWrapper from './src/infrastructure/NodeMailerWrapper';
+
+// Creates and configures an ExpressJS web server.
+class AppServer extends ServerCore {
+
+    private multerOptions: multer.Options = {};
+    private storageOptions: multer.DiskStorageOptions = {};
+
+    //Run configuration methods on the Express instance.
+    constructor() {
+        super();
+        this.passportMiddleware();
+        this.repositoryPatternMiddleware();
+        this.setRoutes();
+    }
+
+    private passportMiddleware() {
+        this.app.use(passport.initialize());
+        this.app.use(passport.session());
+        passportStrategy(passport)
+    }
+
+    private repositoryPatternMiddleware() {
+        // release connection on finish
+        this.app.use((req, res, next) => {
+            function release() {
+                if (req['uow']) {
+                    req['uow'].connection.release();
+                }
+            }
+            res.on("finish", release);
+            res.on("close", release);
+            next();
+        });
+
+        // uow per-request
+        this.app.use((req, res, next) => {
+            UnitOfWorkFactory.create()
+                .then((uow: IUnitOfWork) => {
+                    req['uow'] = uow;
+                    next();
+                });
+        });
+
+        // repo
+        this.app.use((req, res, next) => {
+            UserController.attachUserRepository(req, res, next);
+            switch (getRoute(<string>req.url)) {
+                // case RouteUrl.Users:
+                //     UserController.attachUserRepository(req, res, next);
+                //     console.log("User Repo");
+                //     break;
+                case RouteUrl.Posts:
+                    PostsController.attachPostRepository(req, res, next);
+                    break;
+                case RouteUrl.Categories:
+                    PostsController.attachPostRepository(req, res, next);
+                    CategoryController.attachCategoryRepository(req, res, next);
+                default:
+                    break;
+            }
+            next();
+        });
+
+        // service
+        this.app.use((req, res, next) => {
+            UserController.attachUserService(req, res);
+            switch (getRoute(<string>req.url)) {
+                case RouteUrl.Users:
+                    if(isRegisterRoute(<string>req.url)) {
+                        NodeMailerWrapper.attachNodeMailerWrapper(req, res);
+                        break;
+                    }
+                //     UserController.attachUserService(req, res);
+                //     console.log("User Service");
+                //     break;
+                case RouteUrl.Posts:
+                    PostsController.attachPostService(req, res);
+                    break;
+                case RouteUrl.Categories:
+                    PostsController.attachPostService(req, res);
+                    CategoryController.attachCategoryService(req, res);
+                default:
+                    break;
+            }
+            next();
+        });
+    }
+
+    // Configure Web API endpoints.
+    private setRoutes(): void {
+        this.app.use('/users', UserRoutes);
+        this.app.use('/posts', PostRoutes);
+        this.app.use('/categories', CategoryRoutes);
+
+        this.app.get('/', (req, res) => {
+            res.send('Invalid Endpoint');
+        });
+
+        this.app.listen(this.port, () => {
+            console.log('App Server started on port: ' + this.port);
+        })
+    }
+}
+
+export default new AppServer();

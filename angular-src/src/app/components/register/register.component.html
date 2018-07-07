@@ -1,3 +1,155 @@
-<p>
-  register works!
-</p>
+<div class="col-md-12">
+    <!-- Registration Form -->
+    <div class="register-form-wrapper">
+        <h3 class="center">Please fill out the form with your info</h3>
+        <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()">
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="firstNameInput">First Name</label>
+                <input
+                    formControlName='firstNameControl' 
+                    [ngClass]="{'custom-has-danger':this.registerForm.get('firstNameControl').touched && this.registerForm.get('firstNameControl').invalid,'custom-has-success':this.registerForm.get('firstNameControl').valid}" 
+                    name="firstNameInput" 
+                    type="text" 
+                    class="form-control" 
+                    placeholder="Enter Your First Name"
+                    minlength="3"
+                />
+            </div>
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="lastNameInput">Last Name</label>
+                <input
+                    formControlName='lastNameControl' 
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('lastNameControl').valid && this.registerForm.get('lastNameControl').touched,'custom-has-success':this.registerForm.get('lastNameControl').valid}" 
+                    name="lastNameInput" 
+                    type="text" 
+                    class="form-control" 
+                    placeholder="Enter Your Last Name"
+                    minlength="3" 
+                />
+            </div>
+            <!-- User Name -->
+            <div class="form-group">
+                <label for="usernameInput">User Name</label>
+                <input 
+                    formControlName='userNameControl' 
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('userNameControl').valid && this.registerForm.get('userNameControl').touched,'custom-has-success':this.registerForm.get('userNameControl').valid}"
+                    name="usernameInput" 
+                    type="text" 
+                    class="form-control" 
+                    placeholder="Enter a User Name"
+                    minlength="3"
+                />
+            </div>
+            <!-- Email -->
+            <div class="form-group">
+                <label for="emailInput">Email</label>
+                <input 
+                    formControlName='emailControl'
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('emailControl').valid && this.registerForm.get('emailControl').touched,'custom-has-success':this.registerForm.get('emailControl').valid}" 
+                    name="emailInput" 
+                    type="email" 
+                    class="form-control" 
+                    placeholder="Enter Email"
+                    email
+                />
+            </div>
+            <!-- Job Description -->
+            <div class="form-group">
+                <label for="jobDescInput">Job Description</label>
+                <input 
+                    formControlName='jobDescriptionControl' 
+                    [ngClass]="{'custom-has-warning':!this.registerForm.get('jobDescriptionControl').valid && this.registerForm.get('jobDescriptionControl').touched,'custom-has-success':this.registerForm.get('jobDescriptionControl').valid}"
+                    name="jobDescInput" 
+                    type="text" 
+                    class="form-control" 
+                    placeholder="Enter Job Description"
+                    minlength="3"
+                    maxlength="30"
+                />
+            </div>
+            <!-- Address -->
+            <div class="form-group">
+                <label for="addressInput">Address</label>
+                <input 
+                    formControlName="addressControl" 
+                    [ngClass]="{'custom-has-warning':!this.registerForm.get('addressControl').valid && this.registerForm.get('addressControl').touched,'custom-has-success': this.registerForm.get('addressControl').value !== ''}"
+                    name="addressInput" 
+                    type="text" 
+                    class="form-control" 
+                    placeholder="Enter an address"
+                    minlength="3"
+                    maxlength="30"
+                />
+            </div>
+            <!-- Mobile Phone -->
+            <div class="form-group">
+                <label for="mobilePhoneInput">Mobile Phone</label>
+                <input 
+                    formControlName="mobilePhoneControl" 
+                    [ngClass]="{'custom-has-warning':!this.registerForm.get('mobilePhoneControl').valid && this.registerForm.get('mobilePhoneControl').touched, 'custom-has-success': this.registerForm.get('mobilePhoneControl').valid}"
+                    name="mobilePhoneInput" 
+                    type="tel" 
+                    class="form-control" 
+                    placeholder="Enter a mobile phone number"
+                    minlength="10"
+                    maxlength="10"
+                />
+            </div>
+            <!-- Password -->
+            <div class="form-group">
+                <label for="passwordInput">Password</label>
+                <input 
+                    formControlName="passwordControl"
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('passwordControl').valid && this.registerForm.get('passwordControl').touched,'custom-has-success': this.registerForm.get('passwordControl').valid}"
+                    name="passwordInput" 
+                    type="password" 
+                    class="form-control" 
+                    placeholder="Enter Password" 
+                />
+            </div>
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <input 
+                    formControlName="confirmPasswordControl" 
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('confirmPasswordControl').valid && this.registerForm.get('confirmPasswordControl').touched,'custom-has-success': this.registerForm.get('confirmPasswordControl').valid}"
+                    name="confirmInput" 
+                    type="password" 
+                    class="form-control" 
+                    placeholder="Confirm Password"
+                />
+            </div>
+            <div class="form-check text-center">
+                    <input 
+                    formControlName="termsControl" 
+                    class="form-check-input" 
+                    [ngClass]="{'custom-has-danger':!this.registerForm.get('termsControl').valid, 'custom-has-success': this.registerForm.get('termsControl').valid}"
+                    name="termsInput" 
+                    id="termsInput"
+                    type="checkbox"
+                /> 
+                <label for="termsInput" class="form-check-label">Accept Terms &amp; Conditions</label>
+            </div>
+            <!-- Button -->
+            <button type="submit" class="btn btn-block" [disabled]="!this.registerForm.valid">Sign Up</button>
+        </form>
+        <!-- <div class="center or">OR</div>
+        <h3 class="center">Sign Up Using</h3> -->
+        <!-- Social media -->
+        <!-- <div class="social">
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="#" class="facebook"><i class="fa fa-facebook"></i> &nbsp; Login with Facebook</a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="twitter"><i class="fa fa-twitter"></i> &nbsp; Login with Twitter</a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="google-plus"><i class="fa fa-google-plus"></i> &nbsp; Login with Google Plus</a>
+                </div>
+            </div>
+        </div> -->
+        <flash-messages #fMessageElement></flash-messages>
+    </div>
+</div>

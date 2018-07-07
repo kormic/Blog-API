@@ -1,0 +1,4 @@
+{
+    "secret": "@reallyBigSecret",
+    "confirmEmailSecret": "@notherReallyBigSecrete"
+}

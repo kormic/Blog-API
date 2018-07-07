@@ -1,43 +1,47 @@
 import { Component, OnInit } from '@angular/core';
+import { ServerInfo } from '../../shared/serverInfo';
 import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
-
-declare var particlesJS: any;
+import { PostService } from '../../services/post-service/post-service';
+import { CategoriesService } from '../../services/categories/categories.service';
+import { Post } from '../../model/domain/post/Post';
+import { Category } from '../../model';
+import 'rxjs/add/operator/mergeMap';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css'],
-  animations: [
-    trigger('higlight', [
-      state('normal', style({
-            'margin-top': '0rem',
-        })),
-        state('highlighted', style({
-            'margin-top': '-2rem',
-        })),
-        transition('normal <=> highlighted', animate('200ms ease-in'))
-    ])
-  ]
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
 
-  states: string[] = ['normal','normal','normal','normal'];
+  ServerInfo = ServerInfo;
+  posts:Post[] = [];
+  categories: Category[];
 
-  constructor() {
-    particlesJS.load('particles-js', '../assets/particles.json', () => {
-      console.log("Particles loaded!");
-    })
-  }
+  constructor(public categoriesService: CategoriesService, private postService: PostService) {}
 
   ngOnInit() {
+    this.categoriesService.getPostCategories()
+    .flatMap(categories => {
+      this.categoriesService.selectedCategory = categories[0];
+      return this.categories = categories
+    })
+    .flatMap(() => {
+      if (this.categoriesService.selectedCategory) {
+        return this.postService.getPostsByCategory(this.categoriesService.selectedCategory.Id, null,null);
+      }else {
+        return this.postService.getPostsByCategory(this.categories[0].Id, null,null);
+      }
+    })
+    .subscribe(posts => this.posts = posts);
   }
 
-  highlightMe(index: number) {
-    this.states[index] = 'highlighted';
+  categorySelected(category:Category) {
+    this.categoriesService.selectedCategory = category;
+    this.postService.getPostsByCategory(this.categoriesService.selectedCategory.Id).subscribe(posts => this.posts = posts);
   }
 
-  normalizeMe(index: number) {
-    this.states[index] = 'normal';
+  categoryIsActive(category: Category) {
+    return this.categoriesService.selectedCategory ? this.categoriesService.selectedCategory === category : false;
   }
-
 }

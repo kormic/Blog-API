@@ -1,6 +1,12 @@
 # dependencies
 /node_modules
 
+# Generated JS
+**/*.js
+**/*.map
+/src/**/*.js
+/src/**/*.map
+
 # IDEs and editors
 /.idea
 .project
@@ -9,6 +15,7 @@
 *.launch
 .settings/
 *.sublime-workspace
+angular-src/.idea
 
 # IDE - VSCode
 .vscode/*
@@ -20,3 +27,13 @@
 # System Files
 .DS_Store
 Thumbs.db
+.directory
+
+//NPM log
+npm-debug.log
+
+//Uploads
+uploads/
+
+//Angular compiled Files
+public/

@@ -1,21 +1,32 @@
-<div class="jumbotron jumbotron-fluid">
-    <div class="container text-center">
-        <h1 class="display-1">Let's code</h1>
-        <p class="lead">Tech news, tutorials and not only...</p>
-    </div>
-    <div class="back">
-        <div id="particles-js"></div>
-    </div>
-</div>
-<div class="container">
-    <div class="content">
-        <ul class="list-inline menu">
-            <div class="row">
-                <li [@higlight]='this.states[0]' (mouseenter)="highlightMe(0)" (mouseleave)="normalizeMe(0)" class="category col-3">News</li>
-                <li [@higlight]='this.states[1]' (mouseenter)="highlightMe(1)" (mouseleave)="normalizeMe(1)" class="category col-3">Tutorials</li>
-                <li [@higlight]='this.states[2]' (mouseenter)="highlightMe(2)" (mouseleave)="normalizeMe(2)" class="category col-3">Linux</li>
-                <li [@higlight]='this.states[3]' (mouseenter)="highlightMe(3)" (mouseleave)="normalizeMe(3)" class="category col-3">Gaming</li>
+<div class="content">
+    <ul class="list-inline menu">
+        <div class="row">
+            <li 
+                *ngFor="let category of categories;let i = index;"
+                class="category col-3" 
+                [ngClass]="{'active' : categoryIsActive(category), 'ml-auto': i < 1,'mr-auto': i == categories?.length - 1}" 
+                (click)="categorySelected(category)">
+                {{category.Name}}
+            </li>
+        </div>
+    </ul>
+    <div class="row posts-wrapper">
+        <div *ngFor="let post of posts" class="col-10 ml-auto mr-auto col-md-4 post" [routerLink]="['post',post.id]">
+            <div class="post-title">
+                {{post.title}}
             </div>
-        </ul>
+            <div class="post-img">
+                <img src="{{ServerInfo.mediaUrl + (post.imageUrl ? post.imageUrl : 'Angular2-825x510.png')}}" alt="">
+                <div class="post-date-wrapper"><span class="post-date">{{post.createdAt | date}}</span></div>
+            </div>
+            <!-- <div class="post-body">
+                {{post.short_body}}
+            </div> -->
+            <div class="post-footer">
+                <span><i class="fa fa-thumbs-o-up"></i> {{post.likes ? post.likes : 0}}</span>
+                <i class="fa fa-heart-o"></i>
+            </div>
+        </div>
     </div>
+    <hr class="col-6 ml-auto mr-auto">
 </div>
