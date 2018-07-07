@@ -11,6 +11,7 @@ import { Category } from '../../model/domain/Category';
 export class CategoriesService {
 
   headers: HttpHeaders;
+  selectedCategory: Category;
 
   constructor(private httpParent: HttpParentService) {
     this.headers = new HttpHeaders({'Content-Type':'application/json'});
