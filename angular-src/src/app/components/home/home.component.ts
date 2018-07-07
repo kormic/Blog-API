@@ -15,22 +15,33 @@ import 'rxjs/add/operator/mergeMap';
 export class HomeComponent implements OnInit {
 
   ServerInfo = ServerInfo;
-
   posts:Post[] = [];
-
   categories: Category[];
 
   constructor(public categoriesService: CategoriesService, private postService: PostService) {}
 
   ngOnInit() {
     this.categoriesService.getPostCategories()
-    .flatMap(categories => this.categories = categories)
-    .flatMap(() => this.postService.getPostsByCategory(this.categories[0].Id, null,null))
+    .flatMap(categories => {
+      this.categoriesService.selectedCategory = categories[0];
+      return this.categories = categories
+    })
+    .flatMap(() => {
+      if (this.categoriesService.selectedCategory) {
+        return this.postService.getPostsByCategory(this.categoriesService.selectedCategory.Id, null,null);
+      }else {
+        return this.postService.getPostsByCategory(this.categories[0].Id, null,null);
+      }
+    })
     .subscribe(posts => this.posts = posts);
-
   }
 
   categorySelected(category:Category) {
-    this.postService.getPostsByCategory(category.Id).subscribe(posts => this.posts = posts);
+    this.categoriesService.selectedCategory = category;
+    this.postService.getPostsByCategory(this.categoriesService.selectedCategory.Id).subscribe(posts => this.posts = posts);
+  }
+
+  categoryIsActive(category: Category) {
+    return this.categoriesService.selectedCategory ? this.categoriesService.selectedCategory === category : false;
   }
 }

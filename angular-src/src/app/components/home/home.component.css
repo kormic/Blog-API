@@ -1,25 +1,25 @@
 .category {
     padding: 0.75rem;
-    border-right: 1px solid darkslategray;
-    background-color: whitesmoke;
+    background-color: white;
+    box-shadow: inset 0px 0px 3px 1px darkslategrey;
+    color: darkslategray;
+    margin-top: 1px;
+}
+
+.category.active {
+    background-color: darkslategray;
+    color: white;
+    margin-top: 0px;
 }
 
 li:hover {
     cursor: pointer;
 }
 
-.category:last-child {
-    border-right: none;
-}
-
 .menu {
     text-align: center;
-}
-
-hr {
-    margin-top: 2.2rem;
-    margin-bottom: 2.2rem;
-    background-color: darkslategrey;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .posts-wrapper {
