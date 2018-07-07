@@ -19,7 +19,6 @@ import { AddPostModalComponent } from './components/post-manager/add-post-modal/
 import { PostComponent } from './components/post/post.component';
 import { SetProfileImageModalComponent } from './components/profile/set-profile-image-modal/set-profile-image-modal.component';
 
-import { TopSectionService } from './services/topSection/topSection.service';
 import { ValidateService } from './services/validation/validate.service';
 import { HttpParentService } from './services/http-parent/http-parent.service';
 import { AuthService } from './services/authentication/auth.service';
@@ -60,7 +59,7 @@ import { ReactiveFormsModule } from '@angular/forms';
     DropdownModule,
     FileUploadModule
   ],
-  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, TopSectionService, AddPostModalService, CategoriesService, RegisterForm],
+  providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, AddPostModalService, CategoriesService, RegisterForm],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

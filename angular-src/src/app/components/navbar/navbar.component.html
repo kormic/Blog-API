@@ -1,4 +1,4 @@
-<nav class="navbar navbar-light navbar-expand-md bg-faded" [class.nav-background-darkslategreen]="this.topSectionService.$colorNavIsDarkSlateGreen | async">
+<nav class="navbar navbar-light navbar-expand-md bg-faded">
     <div class="container-fluid">
 
         <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,12 +38,3 @@
         </div>
     </div>
 </nav>
-<div *ngIf="this.topSectionService.$showJumbotron | async" class="jumbotron jumbotron-fluid">
-    <div class="container text-center">
-        <h1 class="jumbotron-main-text">Angular's awesome</h1>
-        <p class="jumbotron-lead"><em>I am a fanboy, can you tell?</em></p>
-    </div>
-    <div class="back">
-        <div id="particles-js"></div>
-    </div>
-</div>
