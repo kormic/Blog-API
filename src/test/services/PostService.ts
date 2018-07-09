@@ -49,6 +49,31 @@ describe("Post Service", () => {
         });
     });
 
+    it('should return a Promise<Post[]> correctly when calling getAllPosts', (done) => {
+        let testPostId1 = 1;
+        let testPostId2 = 2;
+
+        let testUserId1 = 1;
+
+        let post1 = createTestPost(testPostId1, testUserId1);
+        let post2 = createTestPost(testPostId2, testUserId1);
+
+        let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
+        postRepositoryMock.setup(pRMock => pRMock.getAllPosts()).returns(() => Promise.resolve([post1, post2]));
+
+        postService = new PostService(postRepositoryMock.object);
+
+        postService.getAllPosts().then((posts: Post[]) => {
+            postRepositoryMock.verify(uRMock => uRMock.getAllPosts(), TypeMoq.Times.once());
+            expect(posts.length).to.equal(2);
+            expect(posts[0]).to.be.instanceOf(Post);
+            expect(posts[1]).to.be.instanceOf(Post);
+            expect(posts[0]).to.deep.equal(post1);
+            expect(posts[1]).to.deep.equal(post2);
+            done();
+        });
+    })
+
     it("should return a Promise<Post[]> correctly when calling getPostsByCategoryId", (done) => {
         let testPostId1 = 1;
         let testPostId2 = 2;
