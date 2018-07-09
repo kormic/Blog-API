@@ -3,6 +3,7 @@ import AddPostDTO from '../models/dto/AddPostDTO';
 
 
 interface IPostRepository {
+    getAllPosts(): Promise<Post[]>;
     getPostByPostId(postId: number): Promise<Post>;
     getPostsByUserId(userId: number): Promise<Post[]>;
     getPostsByCategoryId(category: number, offset?: number, limit?: number): Promise<Post[]>;

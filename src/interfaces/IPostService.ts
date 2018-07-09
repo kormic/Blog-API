@@ -2,6 +2,7 @@ import Post from '../models/domain/Post';
 import AddPostDTO from '../models/dto/AddPostDTO';
 
 interface IPostService {
+    getAllPosts(): Promise<Post[]>;
     getPostByPostId(postId: number): Promise<Post>;
     getPostsByUserId(userId: number): Promise<Post[]>;
     getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]>;

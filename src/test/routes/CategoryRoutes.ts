@@ -61,6 +61,7 @@ class userServiceDouble implements IUserService {
 }
 
 class postServiceDouble implements IPostService {
+    getAllPosts(): Promise<Post[]> { return null };
     getPostByPostId(postId: number): Promise<Post> { return null }
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
     getPostsByCategoryId(categoryId: number): Promise<Post[]> { return null }

@@ -55,6 +55,20 @@ function createTestPost(): Post {
     )
 }
 
+function createAnotherTestPost(): Post {
+    return new Post(
+        2,
+        'test post title 2',
+        'short body test 2',
+        'full body test 2',
+        0,
+        2,
+        new Date().toLocaleString(),
+        "testImageurl",
+        2
+    )
+}
+
 // function createAnotherTestPost(): IPost {
 //     return new PostModel({
 //         user_id: new ObjectId('59ad7615a1c3832c3a15fae7'),
@@ -116,6 +130,7 @@ class userServiceDouble implements IUserService {
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return null };
 }
 class postServiceDouble implements IPostService {
+    getAllPosts(): Promise<Post[]> { return null };
     getPostByPostId(postId: number): Promise<Post> { return null }
     getPostsByUserId(userId: number): Promise<Post[]> { return null }
     getPostsByCategoryId(categoryId: number): Promise<Post[]> { return null }
@@ -171,6 +186,24 @@ describe('Post routes', () => {
                 .end((err, res) => {
                     stubPostGetById.calledWith(userId.toString()).should.be.true;
                     stubPostGetById.restore();
+                    res.should.have.status(200);
+                    res.body.should.be.a('object');
+                    res.body.should.have.property('posts');
+                    res.body.posts.length.should.equal(userPosts.length);
+                    res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
+                    done();
+                });
+        });
+        it('should get all posts', (done) => {
+            let userPosts = [createTestPost(), createAnotherTestPost()];
+            let stubPostGetByAllPosts = sinon.stub(mockPostService, "getAllPosts").resolves(Promise.resolve(userPosts));
+
+            chai.request(server)
+                .get('/posts/')
+                .set('Authorization', "JWT " + demoJWT)
+                .end((err, res) => {
+                    stubPostGetByAllPosts.calledOnce.should.be.true;
+                    stubPostGetByAllPosts.restore();
                     res.should.have.status(200);
                     res.body.should.be.a('object');
                     res.body.should.have.property('posts');

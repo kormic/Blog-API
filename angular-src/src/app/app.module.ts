@@ -28,6 +28,7 @@ import { AddPostModalService } from './components/post-manager/add-post-modal/se
 import { CategoriesService } from './services/categories/categories.service';
 import { RegisterForm } from './components/register/register.form';
 import { ReactiveFormsModule } from '@angular/forms';
+import { AllPostsComponent } from './components/all-posts/all-posts.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +42,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     PostManagerComponent,
     AddPostModalComponent,
     PostComponent,
-    SetProfileImageModalComponent
+    SetProfileImageModalComponent,
+    AllPostsComponent
   ],
   imports: [
     BrowserModule,
