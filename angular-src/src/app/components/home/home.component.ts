@@ -6,6 +6,7 @@ import { CategoriesService } from '../../services/categories/categories.service'
 import { Post } from '../../model/domain/post/Post';
 import { Category } from '../../model';
 import 'rxjs/add/operator/mergeMap';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -18,7 +19,7 @@ export class HomeComponent implements OnInit {
   posts:Post[] = [];
   categories: Category[];
 
-  constructor(public categoriesService: CategoriesService, private postService: PostService) {}
+  constructor(private router:Router, public categoriesService: CategoriesService, private postService: PostService) {}
 
   ngOnInit() {
     this.categoriesService.getPostCategories()
@@ -43,5 +44,9 @@ export class HomeComponent implements OnInit {
 
   categoryIsActive(category: Category) {
     return this.categoriesService.selectedCategory ? this.categoriesService.selectedCategory === category : false;
+  }
+
+  getAllPosts() {
+    this.router.navigate(['all-posts']);
   }
 }

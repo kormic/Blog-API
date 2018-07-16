@@ -8,7 +8,7 @@ export function handleConfirmEmailRequest(req, res) {
         let userService: IUserService = req.userService;
         let userId = verified.Id;
         userService.setConfirmedEmail(userId, true).then((result: boolean) => {
-            return res.redirect(process.env.APPLICATION_URL || "http://komic.gr");
+            return res.redirect('http://www.komic.gr');
         }).catch((error) => {
             return res.send('<h1>Confirm update failed...</h1>')
         });

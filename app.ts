@@ -111,7 +111,7 @@ class AppServer extends ServerCore {
         this.app.use('/categories', CategoryRoutes);
 
         this.app.get('/', (req, res) => {
-            res.send('Invalid Endpoint');
+            res.send('Komic gr api v0.2.0');
         });
 
         this.app.listen(this.port, () => {

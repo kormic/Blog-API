@@ -504,7 +504,7 @@ describe('/confirmEmail user route', () => {
                 stubsetConfrirmedEmail.calledOnce.should.be.true;
                 stubsetConfrirmedEmail.calledWith(testUserId, confirmed).should.be.true;
                 stubsetConfrirmedEmail.restore();
-                res['redirects'].should.deep.equal([ 'http://komic.gr/' ])
+                res['redirects'].should.deep.equal([ 'http://www.komic.gr/' ])
                 done();
             });
     });
