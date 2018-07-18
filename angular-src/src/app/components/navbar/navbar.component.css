@@ -59,17 +59,6 @@ canvas {
     vertical-align: bottom;
 }
 
-
-/* ---- particles.js container ---- */
-
-/* #particles-js {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-} */
-
 @media only screen and (max-width: 796px) {
     .jumbotron {
         min-height: 280px;
