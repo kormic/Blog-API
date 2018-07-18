@@ -29,6 +29,7 @@ import { CategoriesService } from './services/categories/categories.service';
 import { RegisterForm } from './components/register/register.form';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AllPostsComponent } from './components/all-posts/all-posts.component';
+import { LoaderModule } from './modules/loader/loader.module';
 
 @NgModule({
   declarations: [
@@ -52,6 +53,7 @@ import { AllPostsComponent } from './components/all-posts/all-posts.component';
     HttpClientModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    LoaderModule,
     FlashMessagesModule,
     DialogModule,
     EditorModule,

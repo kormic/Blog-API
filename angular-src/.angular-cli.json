@@ -28,7 +28,6 @@
         ],
         "scripts": [
             "../node_modules/quill/dist/quill.js",
-            "../node_modules/particles.js/particles.js",
             "../node_modules/tether/dist/js/tether.min.js",
             "../node_modules/jquery/dist/jquery.min.js",
             "../node_modules/popper.js/dist/umd/popper.js",
