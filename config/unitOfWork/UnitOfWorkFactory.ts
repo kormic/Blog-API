@@ -5,6 +5,7 @@ import IUnitOfWork from './IUnitOfWork';
 var pool: any;
 
 pool = mysql.createPool({
+    connectionLimit : 10,
     host            : 'db35.grserver.gr', 
     user            : 'chisa_komicgr', 
     password        : 'Komic@komicgr1!', 
