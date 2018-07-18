@@ -9,4 +9,4 @@
     </div>
 </div>
 <app-footer></app-footer>
-<app-loader></app-loader>
+<app-loader *ngIf="this.loaderService.$loaderIsVisible | async"></app-loader>
