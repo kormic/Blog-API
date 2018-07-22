@@ -8,6 +8,8 @@ import { FlashMessagesService } from 'angular2-flash-messages';
 import { Post } from 'app/model/domain/post/Post';
 import { ServerInfo } from 'app/shared/serverInfo';
 import { modalVisible } from './set-profile-image-modal/set-profile-image-modal-visibility';
+import { LoaderService } from '../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
   selector: 'app-profile',
@@ -16,13 +18,15 @@ import { modalVisible } from './set-profile-image-modal/set-profile-image-modal-
 })
 export class ProfileComponent implements OnInit {
 
+  $loading: Observable<boolean>;
   ServerInfo = ServerInfo;
   modalVisible;
   Role = Role
   user: User;
 
   constructor(
-    private authService: AuthService, 
+    private authService: AuthService,
+    private loaderService: LoaderService,
     private userService: UserService, 
     private postService: PostService,
     private fMessage: FlashMessagesService
@@ -36,7 +40,7 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.user);
+    this.$loading = this.loaderService.getLoaderVisibility();
   }
 
   onUploadClick() {

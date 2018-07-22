@@ -80,3 +80,4 @@
         <app-add-post-modal #addPostModal (onUploadClicked)="uploadEvent($event)"></app-add-post-modal>
     </div>
 </div>
+<app-loader *ngIf="this.$loading | async"></app-loader>

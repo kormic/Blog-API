@@ -19,7 +19,7 @@ class ServerCore {
             allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Accept", "X-Access-Token", "Authorization"],
             credentials: true,
             methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
-            origin: process.env.APPLICATION_URL || "http://www.komic.gr",
+            origin: process.env.APPLICATION_URL || "https://www.komic.gr",
             preflightContinue: false
           };
         this.app.use(cors(options));

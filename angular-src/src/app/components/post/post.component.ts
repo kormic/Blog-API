@@ -12,6 +12,8 @@ import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
 import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
 import { Category } from '../../model';
 import { AuthService } from '../../services';
+import { LoaderService } from '../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
   selector: 'app-post',
@@ -30,19 +32,26 @@ export class PostComponent implements OnInit {
     like: false 
   };
   categories: Category[] = [];
+  $loading: Observable<boolean>;
 
   constructor(
-    private route: ActivatedRoute, 
+    private route: ActivatedRoute,
+    private loaderService: LoaderService,
     private postService: PostService,
     private authService: AuthService,
     private userService: UserService,
     private categoriesService: CategoriesService,
     private renderer: Renderer2
-  ) { }
+  ) {
+   }
 
   ngOnInit() {
-    // this.user = this.userService.user;
-    this.categoriesService.getPostCategories().subscribe(categories => this.categories = categories);
+    this.$loading = this.loaderService.getLoaderVisibility();
+
+    this.categoriesService.getPostCategories().subscribe(categories => {
+      this.categories = categories
+    });
+    
     this.route.params.subscribe(params => {
       this.userService.getUserByPostId(params.id).subscribe(user => this.user = user);
       this.postService.getPostByPostId(params.id).subscribe(post => this.selectedPost = post);

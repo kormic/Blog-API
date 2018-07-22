@@ -7,6 +7,8 @@ import { Post } from '../../model/domain/post/Post';
 import { Category } from '../../model';
 import 'rxjs/add/operator/mergeMap';
 import { Router } from '@angular/router';
+import { LoaderService } from '../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
   selector: 'app-home',
@@ -15,13 +17,16 @@ import { Router } from '@angular/router';
 })
 export class HomeComponent implements OnInit {
 
+  $loading: Observable<boolean>;
   ServerInfo = ServerInfo;
   posts:Post[] = [];
   categories: Category[];
 
-  constructor(private router:Router, public categoriesService: CategoriesService, private postService: PostService) {}
+  constructor(private router:Router, private loaderService: LoaderService, public categoriesService: CategoriesService, private postService: PostService) {}
 
   ngOnInit() {
+    this.$loading = this.loaderService.getLoaderVisibility();
+    
     this.categoriesService.getPostCategories()
     .flatMap(categories => {
       this.categoriesService.selectedCategory = categories[0];
