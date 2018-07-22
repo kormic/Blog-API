@@ -16,7 +16,8 @@
       </div>
   </div>
   <hr class="col-6 ml-auto mr-auto">
-  <div class="col-12">
-    <p-paginator rows="6" [totalRecords]="this.posts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]" (onPageChange)="paginate($event)"></p-paginator>
+    <div class="col-12">
+        <p-paginator rows="6" [totalRecords]="this.posts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]" (onPageChange)="paginate($event)"></p-paginator>
+    </div>
 </div>
-</div>
+<app-loader *ngIf="this.$loading | async"></app-loader>
