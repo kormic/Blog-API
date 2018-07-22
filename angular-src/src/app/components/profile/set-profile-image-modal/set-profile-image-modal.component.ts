@@ -2,6 +2,9 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { UserService } from '../../../services';
 import { ServerInfo } from '../../../shared/serverInfo';
 import { modalVisible } from './set-profile-image-modal-visibility';
+import { LoaderService } from '../../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-set-profile-image-modal',
@@ -16,11 +19,13 @@ export class SetProfileImageModalComponent implements OnInit {
   @Output()
   updateImage: EventEmitter<string> = new EventEmitter();
 
+  $loading: Observable<boolean>;
   imageUrl: string;
 
-  constructor(public userService: UserService) { }
+  constructor(public userService: UserService, private loaderService: LoaderService) { }
 
   ngOnInit() {
+    this.$loading = this.loaderService.getLoaderVisibility();
   }
 
   uploadImageUrl() {
@@ -35,7 +40,7 @@ export class SetProfileImageModalComponent implements OnInit {
   }
 
   myUploader(event: any) {
-    this.userService.uploadProfileImage(event['files'][0]).subscribe(response => {
+    this.userService.uploadProfileImage(event['files'][0]).pipe(finalize(() => this.modalVisible = false)).subscribe(response => {
       if (response.success) {
         this.userService.user.profileImageUrl = `/profile-images/${this.userService.user.id}/profile.${event['files'][0]['name'].split('.')[1]}`
         this.userService.storeUser(this.userService.user);

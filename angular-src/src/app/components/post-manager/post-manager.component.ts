@@ -6,13 +6,14 @@ import { PostService } from '../../services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { AddPostDTO } from '../../model/dto/AddPostDTO';
 import { Post } from '../../model/domain/post/Post';
-import { Router } from '@angular/router';
 import { AddPostModalService  } from './add-post-modal/services/add-post-modal.service';
 import { CategoriesService } from '../../services/categories/categories.service';
 import { Category } from '../../model';
 import { ServerInfo } from '../../shared/serverInfo';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AddPostModalComponent } from './add-post-modal/add-post-modal.component';
+import { LoaderService } from '../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
   selector: 'app-post-manager',
@@ -23,6 +24,7 @@ export class PostManagerComponent implements OnInit {
 
   @ViewChild("addPostModal") addPostModal: AddPostModalComponent;
 
+  $loading: Observable<boolean>;
   ServerInfo = ServerInfo
 
   user: User;
@@ -35,10 +37,10 @@ export class PostManagerComponent implements OnInit {
   filterString = '';
 
   constructor(
+    private loaderService: LoaderService,
     private userService: UserService,
     private postService: PostService,
     private fMessage: FlashMessagesService,
-    private router: Router,
     public addPostModalService: AddPostModalService,
     public categoriesService: CategoriesService
   ) {
@@ -46,6 +48,7 @@ export class PostManagerComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.$loading = this.loaderService.getLoaderVisibility();
     this.getPosts();
     this.categoriesService.getPostCategories().subscribe(categories => this.categories = categories);
   }

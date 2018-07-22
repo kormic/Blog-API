@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { User } from 'app/model/domain/user/User';
+import { LoaderService } from '../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
   selector: 'app-login',
@@ -12,16 +14,21 @@ import { User } from 'app/model/domain/user/User';
 })
 export class LoginComponent implements OnInit {
 
+  $loading: Observable<boolean>;
   username: String;
   email: string;
   password: String;
 
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
+    private loaderService: LoaderService,
     private authService: AuthService,
     private userService: UserService,
-    private fMessage: FlashMessagesService) { }
+    private fMessage: FlashMessagesService
+  ) { }
 
   ngOnInit() {
+    this.$loading = this.loaderService.getLoaderVisibility();
   }
 
   onLoginSubmit() {
