@@ -2,9 +2,10 @@ import { ServerInfo } from '../../shared/serverInfo';
 import { Injectable, isDevMode } from '@angular/core';
 import 'rxjs/add/operator/map';
 import { tokenNotExpired } from 'angular2-jwt';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
 import { LoginResponseDTO } from '../../model/dto/LoginResponseDTO';
+import { HttpParentService } from '../http-parent/http-parent.service';
 
 @Injectable()
 export class AuthService {
@@ -12,7 +13,7 @@ export class AuthService {
   authToken: any;
   headers: HttpHeaders;
 
-  constructor(private http: HttpClient) {
+  constructor(private httpParent: HttpParentService) {
     this.headers = new HttpHeaders({"Content-Type": "application/json"});
   }
 
@@ -23,9 +24,9 @@ export class AuthService {
     }
 
     if (isDevMode()) {
-      return this.http.post(ServerInfo.devUrl + "users/authenticate", body, { headers: this.headers }).map(res => <LoginResponseDTO>res);
+      return this.httpParent.postRequest("users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
     } else {
-      return this.http.post(ServerInfo.url + "users/authenticate", body, { headers: this.headers }).map(res => <LoginResponseDTO>res);
+      return this.httpParent.postRequest("users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
     }
   }
 
