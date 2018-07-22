@@ -6,6 +6,8 @@ import { FlashMessagesService } from 'angular2-flash-messages';
 import { RegisterUserDTO } from '../../model/index';
 import { FormGroup } from '@angular/forms';
 import { RegisterForm } from './register.form';
+import { LoaderService } from '../../modules/loader/services/loader.service';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
   selector: 'app-register',
@@ -14,6 +16,7 @@ import { RegisterForm } from './register.form';
 })
 export class RegisterComponent implements OnInit {
 
+  $loading: Observable<boolean>;
   @ViewChild('fMessageElement') fMessageElement;
   registerForm: FormGroup;
 
@@ -28,9 +31,10 @@ export class RegisterComponent implements OnInit {
   confirmPassword: string;
   terms: boolean;
 
-  constructor(private router: Router, private validate: ValidateService, private userService: UserService, private fMessage: FlashMessagesService, private registerFormBuilder: RegisterForm) { }
+  constructor(private router: Router, private loaderService: LoaderService, private validate: ValidateService, private userService: UserService, private fMessage: FlashMessagesService, private registerFormBuilder: RegisterForm) { }
 
   ngOnInit() {
+    this.$loading = this.loaderService.getLoaderVisibility();
     this.registerForm = this.registerFormBuilder.form;
   }
 

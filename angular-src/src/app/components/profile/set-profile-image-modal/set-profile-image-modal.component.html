@@ -6,3 +6,4 @@
     <h5>Upload Image</h5>
     <p-fileUpload name="userFile" customUpload="true" (uploadHandler)="myUploader($event)"  accept="image/*" maxFileSize="200000"></p-fileUpload>
 </p-dialog>
+<app-loader *ngIf="this.$loading | async"></app-loader>

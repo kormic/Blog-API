@@ -65,3 +65,4 @@
         <div class="post" [innerHtml]=selectedPost?.body></div>
     </div>
 </div>
+<app-loader *ngIf="this.$loading | async"></app-loader>
