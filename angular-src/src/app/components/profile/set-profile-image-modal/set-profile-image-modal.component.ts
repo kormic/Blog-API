@@ -1,6 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { UserService } from '../../../services';
-import { ServerInfo } from '../../../shared/serverInfo';
 import { modalVisible } from './set-profile-image-modal-visibility';
 import { LoaderService } from '../../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';

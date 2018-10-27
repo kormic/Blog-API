@@ -1,6 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ServerInfo } from '../../shared/serverInfo';
-import { trigger, state, style, transition, animate, keyframes } from '@angular/animations';
 import { PostService } from '../../services/post-service/post-service';
 import { CategoriesService } from '../../services/categories/categories.service';
 import { Post } from '../../model/domain/post/Post';
@@ -9,6 +7,7 @@ import 'rxjs/add/operator/mergeMap';
 import { Router } from '@angular/router';
 import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
+import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-home',
@@ -18,7 +17,7 @@ import { Observable } from 'rxjs/Observable';
 export class HomeComponent implements OnInit {
 
   $loading: Observable<boolean>;
-  ServerInfo = ServerInfo;
+  mediaUrl = environment.mediaUrl;
   posts:Post[] = [];
   categories: Category[];
 

@@ -4,7 +4,7 @@ import { UserService } from 'app/services/user-service/user-service';
 import { AddPostModalService } from './services/add-post-modal.service';
 import { CategoriesService } from '../../../services/categories/categories.service';
 import { Category } from '../../../model';
-import { ServerInfo } from '../../../shared/serverInfo';
+import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-add-post-modal',
@@ -16,7 +16,7 @@ export class AddPostModalComponent implements OnInit {
   @Output()
   onUploadClicked: EventEmitter<AddPostDTO> = new EventEmitter();
 
-  ServerInfo = ServerInfo
+  mediaUrl = environment.mediaUrl;
   post: AddPostDTO;
   postTitle: string = '';
   postShortBody: string = '';
