@@ -5,7 +5,6 @@ import { PostService } from '../../services/post-service/post-service';
 import { UserService } from '../../services/user-service/user-service';
 import { CategoriesService } from '../../services/categories/categories.service';
 import { User } from '../../model/domain/user/User';
-import { ServerInfo } from '../../shared/serverInfo';
 import { LikePostDTO } from '../../model/dto/LikePostDTO';
 import { GeneralResponseDTO } from '../../model/dto/GeneralResponseDTO'; 
 import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
@@ -14,6 +13,7 @@ import { Category } from '../../model';
 import { AuthService } from '../../services';
 import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
+import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-post',
@@ -24,7 +24,7 @@ export class PostComponent implements OnInit {
 
   @ViewChild('likeArrow') likeArrow: ElementRef;
 
-  ServerInfo = ServerInfo;
+  apiUrl = environment.url;
   selectedPost: Post
   user: User;
   likePostDTO: LikePostDTO = {

@@ -12,7 +12,7 @@
     <div class="images-scrollbar">
         <div *ngFor="let postImageUrlOption of postImageUrlOptions" class="post-image-selection-wrapper" (click)="selectedImage = postImageUrlOption">
             <div *ngIf="selectedImage === postImageUrlOption" class="selected-image"></div>
-            <img class="post-image-selection" [src]="ServerInfo.mediaUrl + postImageUrlOption" alt="demo">
+            <img class="post-image-selection" [src]="mediaUrl + postImageUrlOption" alt="demo">
         </div>
     </div>
     <p-editor appendTo="body" [(ngModel)]="postHtml" [style]="{'height':'750px', 'width':'700px'}"></p-editor>

@@ -1,7 +1,6 @@
 import { Injectable, isDevMode } from '@angular/core';
 import { HttpParentService } from '../../services/http-parent/http-parent.service';
 import 'rxjs/add/operator/map';
-import { ServerInfo } from '../../shared/serverInfo';
 import { User } from '../../model/index';
 import { Observable } from 'rxjs/Observable';
 import { HttpHeaders } from '@angular/common/http';

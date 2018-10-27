@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ServerInfo } from '../../shared/serverInfo';
 import { Post } from '../../model/domain/post/Post';
 import { PostService } from '../../services/post-service/post-service';
 import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
+import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-all-posts',
@@ -13,7 +13,8 @@ import { Observable } from 'rxjs/Observable';
 export class AllPostsComponent implements OnInit {
 
   $loading: Observable<boolean>;
-  ServerInfo = ServerInfo;
+  mediaUrl = environment.mediaUrl;
+
   posts:Post[] = [];
   start: number = 0;
   end: number = 6;
@@ -29,7 +30,5 @@ export class AllPostsComponent implements OnInit {
   paginate(event) {
     this.start = event.first;
     this.end = this.start + parseInt(event.rows);
-    console.log(this.start);
-    console.log(this.end);
   }
 }

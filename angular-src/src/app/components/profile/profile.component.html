@@ -8,7 +8,7 @@
         <div class="col-12">
             <div class="row">
                 <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
-                    <img src="{{user.profileImageUrl ? ServerInfo.devUrl + user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
+                    <img src="{{user.profileImageUrl ? apiUrl + user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
                     <div class="col-12">
                         <button class="btn btn-block btn-custom btn-upload" (click)="onUploadClick()">
                             <i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
