@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { Post } from '../../model/domain/post/Post';
-import { PostService } from '../../services/post-service/post-service';
-import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
 import { environment } from 'environments/environment';
+import { Post } from 'app/model/domain/post/Post';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
+import { PostService } from 'app/services/post-service/post-service';
 
 @Component({
   selector: 'app-all-posts',
   templateUrl: './all-posts.component.html',
-  styleUrls: ['../home/home.component.css']
+  styleUrls: ['../../home/components/home.component.css']
 })
 export class AllPostsComponent implements OnInit {
 

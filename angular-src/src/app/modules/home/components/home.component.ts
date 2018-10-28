@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { PostService } from '../../services/post-service/post-service';
-import { CategoriesService } from '../../services/categories/categories.service';
-import { Post } from '../../model/domain/post/Post';
-import { Category } from '../../model';
 import 'rxjs/add/operator/mergeMap';
 import { Router } from '@angular/router';
-import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
 import { environment } from 'environments/environment';
+import { Post } from 'app/model/domain/post/Post';
+import { Category } from 'app/model';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
+import { CategoriesService } from 'app/services/categories/categories.service';
+import { PostService } from 'app/services/post-service/post-service';
 
 @Component({
   selector: 'app-home',

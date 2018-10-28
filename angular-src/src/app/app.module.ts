@@ -9,7 +9,6 @@ import { EditorModule, DialogModule, InputTextModule, InputTextareaModule, Pagin
 
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
-import { HomeComponent } from './components/home/home.component';
 import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
 import { ProfileComponent } from './components/profile/profile.component';
@@ -28,14 +27,14 @@ import { AddPostModalService } from './components/post-manager/add-post-modal/se
 import { CategoriesService } from './services/categories/categories.service';
 import { RegisterForm } from './components/register/register.form';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AllPostsComponent } from './components/all-posts/all-posts.component';
 import { LoaderModule } from './modules/loader/loader.module';
+import { HomeModule } from './modules/home/home.module';
+import { AllPostsModule } from './modules/all-posts/all-posts.module';
 
 @NgModule({
   declarations: [
     AppComponent,
     NavbarComponent,
-    HomeComponent,
     RegisterComponent,
     LoginComponent,
     ProfileComponent,
@@ -43,8 +42,7 @@ import { LoaderModule } from './modules/loader/loader.module';
     PostManagerComponent,
     AddPostModalComponent,
     PostComponent,
-    SetProfileImageModalComponent,
-    AllPostsComponent
+    SetProfileImageModalComponent
   ],
   imports: [
     BrowserModule,
@@ -61,6 +59,8 @@ import { LoaderModule } from './modules/loader/loader.module';
     InputTextareaModule,
     PaginatorModule,
     DropdownModule,
+    HomeModule,
+    AllPostsModule,
     FileUploadModule
   ],
   providers: [ValidateService, HttpParentService, AuthService, UserService, PostService, AddPostModalService, CategoriesService, RegisterForm],
