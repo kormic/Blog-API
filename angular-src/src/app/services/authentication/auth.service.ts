@@ -23,7 +23,7 @@ export class AuthService {
       password: credentials.password
     }
 
-    return this.httpParent.postRequest(environment.url + "users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
+    return this.httpParent.postRequest("users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
   }
 
   storeToken(token: string) {

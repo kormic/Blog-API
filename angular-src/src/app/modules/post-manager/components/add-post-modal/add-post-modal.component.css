@@ -76,7 +76,7 @@ button:hover {
 }
 
 .selected-image {
-    background: rgba(255, 255, 255, 0.5) url('../../../../assets/images/checkmark.png') no-repeat center center;
+    background: rgba(255, 255, 255, 0.5) url('/angular-src/src/assets/images/checkmark.png') no-repeat center center;
     position: absolute;
     background-size: 50%;
     width: 100%;

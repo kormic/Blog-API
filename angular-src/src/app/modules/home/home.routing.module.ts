@@ -5,13 +5,7 @@ import { HomeComponent } from './components/home.component';
 const routes: Routes = [
     {
         path: '',
-        component: HomeComponent,
-        children: []
-    },
-    {
-        path: '**',
-        redirectTo: '',
-        pathMatch: 'full'
+        component: HomeComponent
     }
 ]
 

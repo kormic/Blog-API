@@ -1,15 +1,14 @@
-import { Role } from '../../mockData/roles';
-import { User } from '../../model/index';
-import { AuthService } from '../../services/authentication/auth.service';
-import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
 import { PostService } from 'app/services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { Post } from 'app/model/domain/post/Post';
 import { modalVisible } from './set-profile-image-modal/set-profile-image-modal-visibility';
-import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
 import { environment } from 'environments/environment';
+import { Role } from 'app/mockData/roles';
+import { User } from 'app/model';
+import { AuthService, UserService } from 'app/services';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
 
 @Component({
   selector: 'app-profile',

@@ -1,18 +1,18 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { User } from 'app/model/domain/user/User';
-import { UserService } from '../../services/user-service/user-service';
-import { PostService } from '../../services/post-service/post-service';
 import { FlashMessagesService } from 'angular2-flash-messages';
-import { AddPostDTO } from '../../model/dto/AddPostDTO';
-import { Post } from '../../model/domain/post/Post';
 import { AddPostModalService  } from './add-post-modal/services/add-post-modal.service';
-import { CategoriesService } from '../../services/categories/categories.service';
-import { Category } from '../../model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AddPostModalComponent } from './add-post-modal/add-post-modal.component';
-import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
 import { environment } from 'environments/environment.prod';
+import { Post } from 'app/model/domain/post/Post';
+import { Category } from 'app/model';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
+import { UserService } from 'app/services';
+import { PostService } from 'app/services/post-service/post-service';
+import { CategoriesService } from 'app/services/categories/categories.service';
+import { AddPostDTO } from 'app/model/dto/AddPostDTO';
 
 @Component({
   selector: 'app-post-manager',

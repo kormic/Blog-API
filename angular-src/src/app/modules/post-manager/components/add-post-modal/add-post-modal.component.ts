@@ -2,9 +2,9 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { AddPostDTO } from 'app/model/dto/AddPostDTO';
 import { UserService } from 'app/services/user-service/user-service';
 import { AddPostModalService } from './services/add-post-modal.service';
-import { CategoriesService } from '../../../services/categories/categories.service';
-import { Category } from '../../../model';
 import { environment } from 'environments/environment';
+import { Category } from 'app/model';
+import { CategoriesService } from 'app/services/categories/categories.service';
 
 @Component({
   selector: 'app-add-post-modal',

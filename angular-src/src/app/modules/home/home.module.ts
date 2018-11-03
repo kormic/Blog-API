@@ -14,7 +14,6 @@ import { LoaderModule } from '../loader/loader.module';
         HomeRoutingModule,
         LoaderModule
     ],
-    exports: [],
     declarations: [HomeComponent],
     providers: [LoaderService, CategoriesService, PostService],
 })

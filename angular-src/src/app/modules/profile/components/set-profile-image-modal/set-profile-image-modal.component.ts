@@ -1,9 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { UserService } from '../../../services';
 import { modalVisible } from './set-profile-image-modal-visibility';
-import { LoaderService } from '../../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
 import { finalize } from 'rxjs/operators';
+import { UserService } from 'app/services';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
 
 @Component({
   selector: 'app-set-profile-image-modal',

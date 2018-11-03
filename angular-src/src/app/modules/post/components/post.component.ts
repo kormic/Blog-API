@@ -1,19 +1,17 @@
 import { Component, OnInit, ViewChild, Renderer2, ElementRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Post } from '../../model/domain/post/Post';
-import { PostService } from '../../services/post-service/post-service';
-import { UserService } from '../../services/user-service/user-service';
-import { CategoriesService } from '../../services/categories/categories.service';
-import { User } from '../../model/domain/user/User';
-import { LikePostDTO } from '../../model/dto/LikePostDTO';
-import { GeneralResponseDTO } from '../../model/dto/GeneralResponseDTO'; 
-import { PostLikeStatusDTO } from '../../model/dto/PostLikeStatusDTO';
-import { NumberOfLikesDTO } from '../../model/dto/NumberOfLikesDTO';
-import { Category } from '../../model';
-import { AuthService } from '../../services';
-import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
 import { environment } from 'environments/environment';
+import { Post } from 'app/model/domain/post/Post';
+import { User, Category } from 'app/model';
+import { LikePostDTO } from 'app/model/dto/LikePostDTO';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
+import { PostService } from 'app/services/post-service/post-service';
+import { AuthService, UserService } from 'app/services';
+import { CategoriesService } from 'app/services/categories/categories.service';
+import { PostLikeStatusDTO } from 'app/model/dto/PostLikeStatusDTO';
+import { NumberOfLikesDTO } from 'app/model/dto/NumberOfLikesDTO';
+import { GeneralResponseDTO } from 'app/model/dto/GeneralResponseDTO';
 
 @Component({
   selector: 'app-post',

@@ -1,8 +1,7 @@
-import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
+import { AuthService, UserService } from 'app/services';
 
 @Component({
   selector: 'app-navbar',

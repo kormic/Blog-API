@@ -1,11 +1,10 @@
-import { UserService } from '../../services/user-service/user-service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/index';
 import { FlashMessagesService } from 'angular2-flash-messages';
 import { User } from 'app/model/domain/user/User';
-import { LoaderService } from '../../modules/loader/services/loader.service';
 import { Observable } from 'rxjs/Observable';
+import { LoaderService } from 'app/modules/loader/services/loader.service';
+import { AuthService, UserService } from 'app/services';
 
 @Component({
   selector: 'app-login',
