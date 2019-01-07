@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+
 @NgModule({
   imports: [
-    CommonModule
+    CommonModule,
   ],
-  exports: [],
-  declarations: []
+  declarations: [],
+  exports: []
 })
 export class SharedModule { }
