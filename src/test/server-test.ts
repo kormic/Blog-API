@@ -1,20 +1,13 @@
 import ServerCore from '../../server-core';
-import * as express from 'express';
-import * as path from 'path';
-import * as bodyParser from 'body-parser';
-import * as cors from 'cors';
 import * as passport from 'passport';
 import passportStrategyDouble from '../test/passportDouble';
-import * as config from 'config';
-import * as UserRoutes from '../../src/routes/UserRoutes';
-import * as PostRoutes from '../../src/routes/PostRoutes';
-import * as CategoryRoutes from '../../src/routes/CategoryRoutes';
-import UnitOfWorkFactory from '../../config/unitOfWork/UnitOfWorkFactory';
-import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
-import IUserService from '../../src/interfaces/IUserService';
-import IPostService from '../../src/interfaces/IPostService';
-import ICategoryService from '../../src/interfaces/ICategoryService';
-import INodeMailerWrapper from '../interfaces/INodeMailerWrapper';
+import * as UserRoutes from '../../src/WebApi/Routes/UserRoutes';
+import * as PostRoutes from '../../src/WebApi/Routes/PostRoutes';
+import * as CategoryRoutes from '../../src/WebApi/Routes/CategoryRoutes';
+import IUserService from '../../src/Application.Services/User/IUserService';
+import IPostService from '../../src/Application.Services/Post/IPostService';
+import ICategoryService from '../../src/Application.Services/Category/ICategoryService';
+import INodeMailerWrapper from '../../src/Helpers/NodeMailer/INodeMailerWrapper';
 
 // Creates and configures an ExpressJS web server.
 class ServerTest extends ServerCore {

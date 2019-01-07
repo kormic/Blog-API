@@ -5,16 +5,13 @@ let expect = chai.expect;
 
 //Promisifying
 import * as Promise from 'bluebird';
-import * as mysql from 'promise-mysql';
 
-import UserService from '../../services/UserService';
-import UserRepository from '../../repositories/UserRepository';
-import User from "../../models/domain/User";
+import UserService from '../../Application.Services/User/UserService';
+import UserRepository from '../../DataAccess/Sql/Repositories/User/UserRepository';
+import User from "../../Domain/Models/User/User";
 
-// import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
-import { MysqlError } from 'mysql';
-import Role from "../../models/domain/Role";
-import Post from "../../models/domain/Post";
+import Role from "../../Domain/Models/Role/Role";
+import Post from "../../Domain/Models/Post/Post";
 
 var pool: any;
 var connection: any;

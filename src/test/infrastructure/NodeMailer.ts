@@ -1,8 +1,8 @@
 import * as chai from "chai";
-import NodeMailerWrapper from '../../Helpers/NodeMailerWrapper';
+import NodeMailerWrapper from '../../Helpers/NodeMailer/NodeMailerWrapper';
 import * as nodemailer from 'nodemailer';
 import * as sinon from 'sinon';
-import MailOptions from '../../models/dto/MailOptionsDTO';
+import MailOptions from '../../Domain/Dtos/MailOptionsDTO';
 
 let expect = chai.expect;
 

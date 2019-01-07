@@ -2,10 +2,10 @@
 // //During the test the env variable is set to test
 // process.env.NODE_ENV = 'test';
 
-import User from "../../models/domain/User";
-import ProfileUserResponseDTO from '../../models/dto/ProfileUserResponseDTO';
+import User from "../../Domain/Models/User/User";
+import ProfileUserResponseDTO from '../../Domain/Dtos/User/ProfileUserResponseDTO';
 import * as chai from "chai";
-import Role from "../../models/domain/Role";
+import Role from "../../Domain/Models/Role/Role";
 let expect = chai.expect;
 
 function createTestUser(): User {

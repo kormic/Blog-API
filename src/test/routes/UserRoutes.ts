@@ -16,15 +16,13 @@ import * as TypeMoq from "typemoq";
 import * as chai from 'chai';
 import chaiHttp = require('chai-http');
 import ServerTest from '../server-test';
-import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
+import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
-import { MysqlError } from 'mysql';
-import User from '../../models/domain/User';
-import UserService from '../../services/UserService';
-import IUserService from '../../interfaces/IUserService';
-import Role from '../../models/domain/Role';
-import INodeMailerWrapper from '../../interfaces/INodeMailerWrapper';
-import MailOptions from '../../models/dto/MailOptionsDTO';
+import User from '../../Domain/Models/User/User';
+import IUserService from '../../Application.Services/User/IUserService';
+import Role from '../../Domain/Models/Role/Role';
+import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
+import MailOptions from '../../Domain/Dtos/MailOptionsDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -501,10 +499,11 @@ describe('/confirmEmail user route', () => {
         chai.request(server)
             .get('/users/confirmEmail/'+demoJWTEmail)
             .end((err, res) => {
+                console.log(res['redirects']);
                 stubsetConfrirmedEmail.calledOnce.should.be.true;
                 stubsetConfrirmedEmail.calledWith(testUserId, confirmed).should.be.true;
                 stubsetConfrirmedEmail.restore();
-                res['redirects'].should.deep.equal([ 'http://www.komic.gr/' ])
+                res['redirects'].should.deep.equal([ 'http://www.komic.gr/', 'https://www.komic.gr/' ])
                 done();
             });
     });

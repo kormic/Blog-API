@@ -6,27 +6,23 @@ import config = require('config');
 
 //Promisifying
 import * as Promise from 'bluebird';
-import * as mysql from 'promise-mysql';
 import * as sinon from 'sinon';
-import { SinonSpy } from 'sinon';
-import * as TypeMoq from "typemoq";
 
 //Require the dev-dependencies
 import * as chai from 'chai';
 import chaiHttp = require('chai-http');
 import ServerTest from '../server-test';
-import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
+import RegisterUserDTO from '../../Domain/Dtos//User/RegisterUserDTO';
 
-import { MysqlError } from 'mysql';
-import AddCategoryDTO from '../../models/dto/AddCategoryDTO';
-import IUserService from '../../interfaces/IUserService';
-import ICategoryService from '../../interfaces/ICategoryService';
-import Role from '../../models/domain/Role';
-import SetCategoryDTO from '../../models/dto/SetCategoryDTO';
-import IPostService from '../../interfaces/IPostService';
-import Post from '../../models/domain/Post';
-import AddPostDTO from '../../models/dto/AddPostDTO';
-import Category from '../../models/domain/Category';
+import AddCategoryDTO from '../../Domain/Dtos/Category/AddCategoryDTO';
+import IUserService from '../../Application.Services/User/IUserService';
+import ICategoryService from '../../Application.Services/Category/ICategoryService';
+import Role from '../../Domain/Models/Role/Role';
+import SetCategoryDTO from '../../Domain/Dtos/Category/SetCategoryDTO';
+import IPostService from '../../Application.Services/Post/IPostService';
+import Post from '../../Domain/Models/Post/Post';
+import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
+import Category from '../../Domain/Models/Category/Category';
 
 let should = chai.should();
 chai.use(chaiHttp);

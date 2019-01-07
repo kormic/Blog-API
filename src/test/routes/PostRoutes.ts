@@ -6,23 +6,19 @@ import config = require('config');
 
 //Promisifying
 import * as Promise from 'bluebird';
-import * as mysql from 'promise-mysql';
 import * as sinon from 'sinon';
-import { SinonSpy } from 'sinon';
-import * as TypeMoq from "typemoq";
 
 //Require the dev-dependencies
 import * as chai from 'chai';
 import chaiHttp = require('chai-http');
 import ServerTest from '../server-test';
-import RegisterUserDTO from '../../models/dto/RegisterUserDTO';
+import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
-import { MysqlError } from 'mysql';
-import AddPostDTO from '../../models/dto/AddPostDTO';
-import Post from '../../models/domain/Post';
-import IUserService from '../../interfaces/IUserService';
-import IPostService from '../../interfaces/IPostService';
-import LikePostDTO from '../../models/dto/LikePostDTO';
+import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
+import Post from '../../Domain/Models/Post/Post';
+import IUserService from '../../Application.Services/User/IUserService';
+import IPostService from '../../Application.Services/Post/IPostService';
+import LikePostDTO from '../../Domain/Dtos/Post/LikePostDTO';
 
 let should = chai.should();
 chai.use(chaiHttp);
@@ -144,7 +140,7 @@ let serverTest: ServerTest;
 let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
 let mockPostService: IPostService = new postServiceDouble();
-const demoJWT = jwt.sign({ "Id": 1 }, config.secret, { expiresIn: 604800 });
+const demoJWT = jwt.sign({ "Id": 1 }, config['secret'], { expiresIn: 604800 });
 
 describe('Post routes', () => {
 
