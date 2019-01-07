@@ -5,7 +5,7 @@ import * as PostRoutes from './src/WebApi/Routes/PostRoutes';
 import * as CategoryRoutes from './src/WebApi/Routes/CategoryRoutes';
 
 import ServerCore from './server-core';
-import { getRoute, isRegisterRoute } from './src/Helpers/index';
+import { getRoute, isRegisterRoute } from './src/Helpers/Routes';
 
 import * as multer from 'multer';
 
