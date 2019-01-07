@@ -2,7 +2,7 @@ import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-j
 import config = require('config');
 import IUserRepository from '../src/interfaces/IUserRepository';
 import UserRepository from '../src/repositories/UserRepository';
-import User from '../src/Domain/Models/User';
+import User from '../src/Domain/Models/User/User';
 
 function passportStrategy(passport){
     let extractJwt = ExtractJwt;

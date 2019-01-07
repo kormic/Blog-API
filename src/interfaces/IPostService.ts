@@ -1,5 +1,5 @@
-import AddPostDTO from '../Domain/Dtos/Posts/AddPostDTO';
-import Post from '../Domain/Models/Post';
+import AddPostDTO from '../Domain/Dtos/Post/AddPostDTO';
+import Post from '../Domain/Models/Post/Post';
 
 interface IPostService {
     getAllPosts(): Promise<Post[]>;

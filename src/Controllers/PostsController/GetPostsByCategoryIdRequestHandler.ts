@@ -1,5 +1,5 @@
 import IPostService from "../../interfaces/IPostService";
-import Post from "../../Domain/Models/Post";
+import Post from "../../Domain/Models/Post/Post";
 
 export function handleGetPostsByCategoryId(req, res, next) {
 

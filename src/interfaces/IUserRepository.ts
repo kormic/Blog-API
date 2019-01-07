@@ -1,4 +1,4 @@
-import RegisterUserDTO from "../Domain/Dtos/Users/RegisterUserDTO";
+import RegisterUserDTO from "../Domain/Dtos/User/RegisterUserDTO";
 
 interface IUserRepository {
     getAll(): Promise<any>;

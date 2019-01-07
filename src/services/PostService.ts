@@ -1,7 +1,7 @@
 import IPostService from '../interfaces/IPostService';
 import IPostRepository from '../interfaces/IPostRepository';
-import AddPostDTO from '../Domain/Dtos/Posts/AddPostDTO';
-import Post from '../Domain/Models/Post';
+import Post from '../Domain/Models/Post/Post';
+import AddPostDTO from '../Domain/Dtos/Post/AddPostDTO';
 
 class PostService implements IPostService {
 

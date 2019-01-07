@@ -1,9 +1,8 @@
 import IUnitOfWork from "../../config/unitOfWork/IUnitOfWork";
 import ICategoryRepository from "../interfaces/ICategoryRepository";
 import * as mysql from 'mysql';
-import AddCategoryDTO from "../Domain/Dtos/Categories/AddCategoryDTO";
-import Category from "../Domain/Models/Category";
-
+import AddCategoryDTO from "../Domain/Dtos/Category/AddCategoryDTO";
+import Category from "../Domain/Models/Category/Category";
 class CategoryRepository implements ICategoryRepository {
 
     private uow: IUnitOfWork;

@@ -1,6 +1,6 @@
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
-import User from "../../Domain/Models/User";
+import User from "../../Domain/Models/User/User";
 
 export function handleGetAllUsersRequest(req, res, next) {
     try {

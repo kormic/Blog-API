@@ -1,8 +1,8 @@
 import * as mysql from 'mysql';
 import IUnitOfWork from '../../config/unitOfWork/IUnitOfWork';
 import IUserRepository from '../interfaces/IUserRepository';
-import RegisterUserDTO from '../Domain/Dtos/Users/RegisterUserDTO';
-import User from '../Domain/Models/User';
+import User from '../Domain/Models/User/User';
+import RegisterUserDTO from '../Domain/Dtos/User/RegisterUserDTO';
 
 class UserRepository implements IUserRepository {
     private uow: IUnitOfWork;
