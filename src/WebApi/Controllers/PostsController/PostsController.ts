@@ -1,7 +1,6 @@
-import PostRepository from "../../../repositories/PostRepository";
 import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
 import PostService from "../../../Application.Services/Post/PostService";
-
+import PostRepository from "../../../DataAccess/Sql/Repositories/Post/PostRepository";
 
 export class PostsController {
     static attachPostRepository(req, res, next) {

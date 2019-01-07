@@ -1,8 +1,8 @@
-import IUnitOfWork from "../../config/unitOfWork/IUnitOfWork";
-import IPostRepository from "../interfaces/IPostRepository";
 import * as mysql from 'mysql';
-import Post from "../Domain/Models/Post/Post";
-import AddPostDTO from "../Domain/Dtos/Post/AddPostDTO";
+import IPostRepository from './IPostRepository';
+import IUnitOfWork from '../../../../../config/unitOfWork/IUnitOfWork';
+import Post from '../../../../Domain/Models/Post/Post';
+import AddPostDTO from '../../../../Domain/Dtos/Post/AddPostDTO';
 
 class PostRepository implements IPostRepository {
 

@@ -1,8 +1,7 @@
 import ICategoryService from "./ICategoryService";
-import ICategoryRepository from "../../interfaces/ICategoryRepository";
 import AddCategoryDTO from "../../Domain/Dtos/Category/AddCategoryDTO";
 import Category from "../../Domain/Models/Category/Category";
-
+import ICategoryRepository from "../../DataAccess/Sql/Repositories/Category/ICategoryRepository";
 
 class CategoryService implements ICategoryService {
 

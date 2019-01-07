@@ -1,8 +1,8 @@
 import * as bcrypt from 'bcryptjs';
 import IUserService from './IUserService';
-import IUserRepository from '../../interfaces/IUserRepository';
 import User from '../../Domain/Models/User/User';
 import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
+import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
 
 class UserService implements IUserService {
     
