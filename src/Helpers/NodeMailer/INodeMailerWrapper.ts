@@ -1,4 +1,4 @@
-import MailOptions from "../Domain/Dtos/MailOptionsDTO";
+import MailOptions from "../../Domain/Dtos/MailOptionsDTO";
 
 interface INodeMailerWrapper {
     getTransporter(): any;

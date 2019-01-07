@@ -2,10 +2,10 @@ import * as jwt from 'jsonwebtoken';
 import config = require('config');
 import RegisterUserDTO from '../../../Domain/Dtos/User/RegisterUserDTO';
 import User from '../../../Domain/Models/User/User';
-import INodeMailerWrapper from '../../../interfaces/INodeMailerWrapper';
 import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
 import IUserService from '../../../Application.Services/User/IUserService';
 import UserService from '../../../Application.Services/User/UserService';
+import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
 
 
 export function handleRegisterRequest(req, res) {

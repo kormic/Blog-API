@@ -14,8 +14,8 @@ import * as multer from 'multer';
 import { UserController } from './src/WebApi/Controllers/UserController/UserController';
 import { PostsController } from './src/WebApi/Controllers/PostsController/PostsController'
 import { CategoryController } from './src/WebApi/Controllers/CategoryController/CategoryController';
-import NodeMailerWrapper from './src/Helpers/NodeMailerWrapper';
 import RouteUrl from './src/Domain/Models/RouteUrl';
+import NodeMailerWrapper from './src/Helpers/NodeMailer/NodeMailerWrapper';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {

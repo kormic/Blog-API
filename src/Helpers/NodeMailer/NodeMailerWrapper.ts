@@ -1,6 +1,6 @@
 import * as nodemailer from 'nodemailer';
-import INodeMailerWrapper from '../interfaces/INodeMailerWrapper';
-import MailOptions from '../Domain/Dtos/MailOptionsDTO';
+import INodeMailerWrapper from './INodeMailerWrapper';
+import MailOptions from '../../Domain/Dtos/MailOptionsDTO';
 
 class NodeMailerWrapper implements INodeMailerWrapper {
 
