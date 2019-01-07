@@ -1,6 +1,6 @@
 import CategoryRepository from "../../../repositories/CategoryRepository";
 import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
-import CategoryService from "../../../services/CategoryService";
+import CategoryService from "../../../Application.Services/Category/CategoryService";
 
 export class CategoryController {
     static attachCategoryRepository(req, res, next) {

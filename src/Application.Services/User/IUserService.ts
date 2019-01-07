@@ -1,4 +1,4 @@
-import RegisterUserDTO from "../Domain/Dtos/User/RegisterUserDTO";
+import RegisterUserDTO from "../../Domain/Dtos/User/RegisterUserDTO";
 
 interface IUserService {
 

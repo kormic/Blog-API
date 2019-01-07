@@ -1,7 +1,8 @@
 import * as multer from 'multer';
 import { storageOptions } from '../../../../config/multer/config';
-import IUserService from '../../../interfaces/IUserService';
-import UserService from '../../../services/UserService';
+import IUserService from '../../../Application.Services/User/IUserService';
+import UserService from '../../../Application.Services/User/UserService';
+
 
 export function handleUploadProfileImageRequest(req, res) {
     let storagePath = storageOptions.destination

@@ -1,4 +1,4 @@
-import IPostService from "../../../interfaces/IPostService";
+import IPostService from "../../../Application.Services/Post/IPostService";
 
 export function handleGetPostLikesRequest(req, res) {
     try {

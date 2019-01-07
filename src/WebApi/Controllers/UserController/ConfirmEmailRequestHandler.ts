@@ -1,5 +1,5 @@
 import * as jwt from 'jsonwebtoken';
-import IUserService from '../../../interfaces/IUserService';
+import IUserService from '../../../Application.Services/User/IUserService';
 let config = require('config');
 
 export function handleConfirmEmailRequest(req, res) {

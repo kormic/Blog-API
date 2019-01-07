@@ -1,6 +1,6 @@
 import PostRepository from "../../../repositories/PostRepository";
 import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
-import PostService from "../../../services/PostService";
+import PostService from "../../../Application.Services/Post/PostService";
 
 
 export class PostsController {

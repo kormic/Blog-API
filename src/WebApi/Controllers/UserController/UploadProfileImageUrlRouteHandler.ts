@@ -1,5 +1,5 @@
-import IUserService from "../../../interfaces/IUserService";
-import UserService from "../../../services/UserService";
+import UserService from "../../../Application.Services/User/UserService";
+import IUserService from "../../../Application.Services/User/IUserService";
 
 
 export function handleUploadProfileImageUrlRequest(req, res, next) {
