@@ -1,5 +1,5 @@
 import * as chai from "chai";
-import NodeMailerWrapper from '../../infrastructure/NodeMailerWrapper';
+import NodeMailerWrapper from '../../Helpers/NodeMailerWrapper';
 import * as nodemailer from 'nodemailer';
 import * as sinon from 'sinon';
 import MailOptions from '../../models/dto/MailOptionsDTO';

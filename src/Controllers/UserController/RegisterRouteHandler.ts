@@ -2,7 +2,7 @@ import RegisterUserDTO from "../../models/dto/RegisterUserDTO";
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
 import User from "../../models/domain/User";
-import NodeMailerWrapper from "../../infrastructure/NodeMailerWrapper";
+import NodeMailerWrapper from "../../Helpers/NodeMailerWrapper";
 import MailOptions from "../../models/dto/MailOptionsDTO";
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
