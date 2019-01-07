@@ -30,7 +30,7 @@ class ServerCore {
             next(); // if it's not a 413, let the default error handling do it. 
           });
         this.app.use(express.static('uploads'));
-        this.app.use('/images', express.static(__dirname +'/src/assets/images'));
+        this.app.use('/images', express.static(__dirname +'/src/Assets/Images'));
     }
 }
 

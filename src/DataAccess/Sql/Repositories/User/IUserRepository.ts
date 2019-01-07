@@ -1,0 +1,14 @@
+import RegisterUserDTO from "../../../../Domain/Dtos/User/RegisterUserDTO";
+
+interface IUserRepository {
+    getAll(): Promise<any>;
+    getById(id: number): Promise<any>;
+    getByUsername(username: string): Promise<any>;
+    getByEmail(email: string): Promise<any>;
+    getUserByPostId(postId: number): Promise<any>;
+    insertUser(user: RegisterUserDTO): Promise<any>;
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean>;
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean>;
+}
+
+export default IUserRepository;
