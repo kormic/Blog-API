@@ -18,7 +18,7 @@ export function handleAuthenticateRequest(req, res, next) {
                 }
                 userService.comparePassword(password, result.password).then(isMatch => {
                     if (isMatch) {
-                        const token = jwt.sign({ "Id": result.Id }, config.secret, {
+                        const token = jwt.sign({ "Id": result.Id }, config['secret'], {
                             expiresIn: 604800 //1 week
                         });
                         return res.json({

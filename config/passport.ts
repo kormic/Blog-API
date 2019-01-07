@@ -8,7 +8,7 @@ function passportStrategy(passport){
     let extractJwt = ExtractJwt;
     let options: StrategyOptions = {
         jwtFromRequest: extractJwt.fromAuthHeaderWithScheme('jwt'),
-        secretOrKey: config.secret,
+        secretOrKey: config['secret'],
         passReqToCallback: true
     };
     

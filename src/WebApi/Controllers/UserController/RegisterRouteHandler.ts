@@ -31,7 +31,7 @@ export function handleRegisterRequest(req, res) {
                                 .then((result) => {
 
                                     let nodeMailer = <INodeMailerWrapper>req.nodeMailerWrapper;
-                                    const token = jwt.sign({ "Id": result.insertId }, config.confirmEmailSecret, {
+                                    const token = jwt.sign({ "Id": result.insertId }, config['confirmEmailSecret'], {
                                         expiresIn: '1d'
                                     });
                                     let mailOptions: MailOptions = {

@@ -78,7 +78,7 @@ let server: express.Application
 let mockUserService: IUserService = new userServiceDouble();
 let mockPostService: IPostService = new postServiceDouble();
 let mockCategoryService: ICategoryService = new categoryServiceDouble();
-const demoJWT = jwt.sign({ "Id": 1 }, config.secret, { expiresIn: 604800 });
+const demoJWT = jwt.sign({ "Id": 1 }, config['secret'], { expiresIn: 604800 });
 
 
 //The post's user id is the demo user's id that the passportDouble returns
