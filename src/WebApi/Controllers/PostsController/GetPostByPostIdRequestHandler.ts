@@ -1,8 +1,7 @@
-import IPostService from "../../interfaces/IPostService";
-import Post from "../../Domain/Models/Post/Post";
+import IPostService from "../../../interfaces/IPostService";
+import Post from "../../../Domain/Models/Post/Post";
 
 export function handleGetPostByPostId(req, res, next) {
-
     try {
         let postService = <IPostService>req.postService;
         postService.getPostByPostId(req.params.postId).then((post: Post) => {

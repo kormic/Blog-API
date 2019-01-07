@@ -1,6 +1,6 @@
-import IUnitOfWork from "../../../config/unitOfWork/IUnitOfWork";
-import UserRepository from "../../repositories/UserRepository";
-import UserService from "../../services/UserService";
+import UserRepository from "../../../repositories/UserRepository";
+import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
+import UserService from "../../../services/UserService";
 
 export class UserController {
     static attachUserRepository(req, res, next) {

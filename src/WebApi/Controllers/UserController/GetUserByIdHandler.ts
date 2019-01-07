@@ -1,14 +1,15 @@
-import IUserService from "../../interfaces/IUserService";
-import UserService from "../../services/UserService";
-import User from "../../Domain/Models/User/User";
+import IUserService from "../../../interfaces/IUserService";
+import UserService from "../../../services/UserService";
+import User from "../../../Domain/Models/User/User";
 
-export function handelGetUserByPostId(req, res, next) {
+
+export function handleGetUserById(req, res, next) {
     try {
         let userService: IUserService = <UserService>req.userService;
         
-        userService.getUserByPostId(req.params.postId)
+        userService.getById(req.params.id)
             .then((user: User) => {
-                res.json({ success: true, user: User.toProfileResponse(user) });
+                res.json(User.toProfileResponse(user));
             })
             .catch(err => {
                 res.json({ errorMessage: err.message, errorStackTrace: err.stack });

@@ -1,6 +1,6 @@
-import ICategoryService from "../../interfaces/ICategoryService";
-import IPostService from "../../interfaces/IPostService";
-import SetCategoryDTO from "../../Domain/Dtos/Category/SetCategoryDTO";
+import SetCategoryDTO from "../../../Domain/Dtos/Category/SetCategoryDTO";
+import IPostService from "../../../interfaces/IPostService";
+import ICategoryService from "../../../interfaces/ICategoryService";
 
 export function handleSetPostCategory(req, res) {
     

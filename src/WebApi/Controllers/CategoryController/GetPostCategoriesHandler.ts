@@ -1,4 +1,4 @@
-import ICategoryService from "../../interfaces/ICategoryService";
+import ICategoryService from "../../../interfaces/ICategoryService";
 
 export function handleGetPostCategories(req, res) {
     try {

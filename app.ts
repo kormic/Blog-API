@@ -1,8 +1,8 @@
 import * as passport from 'passport';
 import passportStrategy = require('./config/passport');
-import * as UserRoutes from './src/routes/UserRoutes';
-import * as PostRoutes from './src/routes/PostRoutes';
-import * as CategoryRoutes from './src/routes/CategoryRoutes';
+import * as UserRoutes from './src/WebApi/Routes/UserRoutes';
+import * as PostRoutes from './src/WebApi/Routes/PostRoutes';
+import * as CategoryRoutes from './src/WebApi/Routes/CategoryRoutes';
 import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
@@ -11,9 +11,9 @@ import { getRoute, isRegisterRoute } from './src/Helpers/index';
 
 import * as multer from 'multer';
 
-import { UserController } from './src/Controllers/UserController/UserController';
-import { PostsController } from './src/Controllers/PostsController/PostsController'
-import { CategoryController } from './src/Controllers/CategoryController/CategoryController';
+import { UserController } from './src/WebApi/Controllers/UserController/UserController';
+import { PostsController } from './src/WebApi/Controllers/PostsController/PostsController'
+import { CategoryController } from './src/WebApi/Controllers/CategoryController/CategoryController';
 import NodeMailerWrapper from './src/Helpers/NodeMailerWrapper';
 import RouteUrl from './src/Domain/Models/RouteUrl';
 
