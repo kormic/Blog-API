@@ -1,5 +1,5 @@
-import ProfileUserResponseDTO from "../dto/ProfileUserResponseDTO";
 import Role from "./Role";
+import ProfileUserResponseDTO from "../../Domain/Dtos/Users/ProfileUserResponseDTO";
 
 class User {
 

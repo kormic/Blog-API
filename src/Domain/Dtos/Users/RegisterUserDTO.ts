@@ -1,5 +1,3 @@
-import Role from '../domain/Role';
-
 interface RegisterUserDTO {
     first_name: string,
     last_name: string,

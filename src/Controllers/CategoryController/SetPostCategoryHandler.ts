@@ -1,8 +1,6 @@
-import SetCategoryDTO from "../../models/dto/SetCategoryDTO";
 import ICategoryService from "../../interfaces/ICategoryService";
-import User from "../../models/domain/User";
-import Role from "../../models/domain/Role";
 import IPostService from "../../interfaces/IPostService";
+import SetCategoryDTO from "../../Domain/Dtos/Categories/SetCategoryDTO";
 
 export function handleSetPostCategory(req, res) {
     

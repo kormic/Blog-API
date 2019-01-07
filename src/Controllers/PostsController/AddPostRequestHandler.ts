@@ -1,5 +1,5 @@
-import AddPostDTO from "../../models/dto/AddPostDTO";
 import IPostService from "../../interfaces/IPostService";
+import AddPostDTO from "../../Domain/Dtos/Posts/AddPostDTO";
 
 export function handleAddPost(req, res) {
     const newPost = <AddPostDTO>req.body;

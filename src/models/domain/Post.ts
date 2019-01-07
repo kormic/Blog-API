@@ -1,4 +1,4 @@
-import PostResponseDTO from "../dto/PostResponseDTO";
+import PostResponseDTO from "../../Domain/Dtos/Posts/PostResponseDTO";
 
 class Post {
 

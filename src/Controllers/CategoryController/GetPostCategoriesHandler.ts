@@ -1,4 +1,3 @@
-import SetCategoryDTO from "../../models/dto/SetCategoryDTO";
 import ICategoryService from "../../interfaces/ICategoryService";
 
 export function handleGetPostCategories(req, res) {

@@ -1,5 +1,4 @@
-import User from "../models/domain/User";
-import RegisterUserDTO from "../models/dto/RegisterUserDTO";
+import RegisterUserDTO from "../Domain/Dtos/Users/RegisterUserDTO";
 
 interface IUserService {
 

@@ -1,5 +1,5 @@
 import IPostService from "../../interfaces/IPostService";
-import LikePostDTO from "../../models/dto/LikePostDTO";
+import LikePostDTO from "../../Domain/Dtos/Posts/LikePostDTO";
 
 export function handleSetLikeRequest(req, res) {
     let likePostDTO = <LikePostDTO>req.body;

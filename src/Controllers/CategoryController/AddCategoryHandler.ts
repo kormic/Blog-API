@@ -1,7 +1,7 @@
-import AddCategoryDTO from "../../models/dto/AddCategoryDTO";
 import ICategoryService from "../../interfaces/ICategoryService";
 import User from "../../models/domain/User";
 import Role from "../../models/domain/Role";
+import AddCategoryDTO from "../../Domain/Dtos/Categories/AddCategoryDTO";
 
 export function handleAddCategory(req, res) {
 
