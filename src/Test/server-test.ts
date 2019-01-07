@@ -1,6 +1,6 @@
 import ServerCore from '../../server-core';
 import * as passport from 'passport';
-import passportStrategyDouble from '../test/passportDouble';
+import passportStrategyDouble from '../Test/passportDouble';
 import * as UserRoutes from '../../src/WebApi/Routes/UserRoutes';
 import * as PostRoutes from '../../src/WebApi/Routes/PostRoutes';
 import * as CategoryRoutes from '../../src/WebApi/Routes/CategoryRoutes';
@@ -14,10 +14,10 @@ class ServerTest extends ServerCore {
 
     // ref to Express instance
     private server: any;
-    public nodeMailerWrapperMock: INodeMailerWrapper;
+    public nodeMailerWrapperMock?: INodeMailerWrapper;
     public userServiceMock: IUserService;
-    public postServiceMock: IPostService;
-    public categoryServiceMock: ICategoryService;
+    public postServiceMock?: IPostService;
+    public categoryServiceMock?: ICategoryService;
 
     //Run configuration methods on the Express instance.
     constructor(mockUserService: IUserService, mockPostService?: IPostService, mockCategoryService?: ICategoryService, mockNodeMailer?: INodeMailerWrapper) {

@@ -62,6 +62,6 @@
     "exclude": [
         "node_modules",
         "angular-src",
-        "src/test"
+        "src/Test"
     ]
 }

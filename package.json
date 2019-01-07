@@ -4,7 +4,7 @@
   "description": "TechWebsite",
   "main": "app.js",
   "scripts": {
-    "test": "tsc src/test/**/*.ts && mocha src/test --recursive",
+    "test": "tsc src/Test/**/*.ts && mocha src/Test --recursive",
     "start": "export NODE_ENV=dev && export BACKEND_URL=http://localhost:3000 && export APPLICATION_URL=http://localhost:4200 && tsc && node app",
     "win": "set NODE_ENV=dev && tsc && node app"
   },
