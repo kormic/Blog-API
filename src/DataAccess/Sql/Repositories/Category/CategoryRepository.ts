@@ -1,8 +1,8 @@
 import * as mysql from 'mysql';
 import ICategoryRepository from './ICategoryRepository';
-import IUnitOfWork from '../../../../../config/unitOfWork/IUnitOfWork';
 import AddCategoryDTO from '../../../../Domain/Dtos/Category/AddCategoryDTO';
 import Category from '../../../../Domain/Models/Category/Category';
+import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 
 class CategoryRepository implements ICategoryRepository {
 

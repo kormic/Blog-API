@@ -1,4 +1,4 @@
-import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
+import IUnitOfWork from "../../../UnitOfWork/IUnitOfWork";
 import CategoryService from "../../../Application.Services/Category/CategoryService";
 import CategoryRepository from "../../../DataAccess/Sql/Repositories/Category/CategoryRepository";
 

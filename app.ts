@@ -3,8 +3,6 @@ import passportStrategy = require('./config/passport');
 import * as UserRoutes from './src/WebApi/Routes/UserRoutes';
 import * as PostRoutes from './src/WebApi/Routes/PostRoutes';
 import * as CategoryRoutes from './src/WebApi/Routes/CategoryRoutes';
-import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
-import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
 import ServerCore from './server-core';
 import { getRoute, isRegisterRoute } from './src/Helpers/index';
@@ -16,6 +14,8 @@ import { PostsController } from './src/WebApi/Controllers/PostsController/PostsC
 import { CategoryController } from './src/WebApi/Controllers/CategoryController/CategoryController';
 import RouteUrl from './src/Domain/Models/RouteUrl';
 import NodeMailerWrapper from './src/Helpers/NodeMailer/NodeMailerWrapper';
+import UnitOfWorkFactory from './src/UnitOfWork/UnitOfWorkFactory';
+import IUnitOfWork from './src/UnitOfWork/IUnitOfWork';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {

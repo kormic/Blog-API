@@ -1,4 +1,4 @@
-import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
+import IUnitOfWork from "../../../UnitOfWork/IUnitOfWork";
 import PostService from "../../../Application.Services/Post/PostService";
 import PostRepository from "../../../DataAccess/Sql/Repositories/Post/PostRepository";
 

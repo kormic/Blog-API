@@ -1,4 +1,4 @@
-import IUnitOfWork from "../../../../config/unitOfWork/IUnitOfWork";
+import IUnitOfWork from "../../../UnitOfWork/IUnitOfWork";
 import UserService from "../../../Application.Services/User/UserService";
 import UserRepository from "../../../DataAccess/Sql/Repositories/User/UserRepository";
 
