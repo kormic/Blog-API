@@ -1,4 +1,4 @@
-import Role from "../../../models/domain/Role";
+import Role from "../../Models/Role";
 
 interface ProfileUserResponseDTO {
     id: number,

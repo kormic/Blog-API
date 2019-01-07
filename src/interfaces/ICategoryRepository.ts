@@ -1,5 +1,5 @@
 import AddCategoryDTO from '../Domain/Dtos/Categories/AddCategoryDTO';
-import Category from '../models/domain/Category';
+import Category from '../Domain/Models/Category';
 
 interface ICategoryRepository {
     addCategory(newCategory: AddCategoryDTO): Promise<any>;

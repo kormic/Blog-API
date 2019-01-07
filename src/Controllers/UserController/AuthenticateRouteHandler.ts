@@ -1,8 +1,8 @@
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
-import User from "../../models/domain/User";
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
+import User from "../../Domain/Models/User";
 
 export function handleAuthenticateRequest(req, res, next) {
     const username = req.body.username;

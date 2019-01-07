@@ -8,7 +8,6 @@ import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
 import ServerCore from './server-core';
 import { getRoute, isRegisterRoute } from './src/Helpers/index';
-import RouteUrl from './src/models/domain/RouteUrl';
 
 import * as multer from 'multer';
 
@@ -16,6 +15,7 @@ import { UserController } from './src/Controllers/UserController/UserController'
 import { PostsController } from './src/Controllers/PostsController/PostsController'
 import { CategoryController } from './src/Controllers/CategoryController/CategoryController';
 import NodeMailerWrapper from './src/Helpers/NodeMailerWrapper';
+import RouteUrl from './src/Domain/Models/RouteUrl';
 
 // Creates and configures an ExpressJS web server.
 class AppServer extends ServerCore {

@@ -1,6 +1,5 @@
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
-import User from "../../models/domain/User";
 
 export function handleUploadProfileImageUrlRequest(req, res, next) {
     try {

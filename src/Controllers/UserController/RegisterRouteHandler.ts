@@ -1,11 +1,11 @@
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
-import User from "../../models/domain/User";
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
 import INodeMailerWrapper from "../../interfaces/INodeMailerWrapper";
 import RegisterUserDTO from "../../Domain/Dtos/Users/RegisterUserDTO";
 import MailOptions from "../../Domain/Dtos/MailOptionsDTO";
+import User from "../../Domain/Models/User";
 
 export function handleRegisterRequest(req, res) {
     try {

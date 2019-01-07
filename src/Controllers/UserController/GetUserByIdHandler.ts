@@ -1,6 +1,6 @@
 import IUserService from "../../interfaces/IUserService";
 import UserService from "../../services/UserService";
-import User from "../../models/domain/User";
+import User from "../../Domain/Models/User";
 
 export function handleGetUserById(req, res, next) {
     try {

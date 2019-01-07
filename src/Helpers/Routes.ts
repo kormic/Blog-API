@@ -1,5 +1,5 @@
-import RouteUrl from '../models/domain/RouteUrl';
 import * as _ from 'lodash';
+import RouteUrl from '../Domain/Models/RouteUrl';
 
 export function getRoute(url: string): RouteUrl {
    if(_.includes(url, "/users")) {
