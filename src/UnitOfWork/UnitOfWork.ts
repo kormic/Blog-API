@@ -1,6 +1,6 @@
 import IUnitOfWork from './IUnitOfWork'
 
-class MySqlUnitOfWork implements IUnitOfWork {
+class UnitOfWork implements IUnitOfWork {
     private connection: any;
 
 	constructor(connection) {
@@ -28,4 +28,4 @@ class MySqlUnitOfWork implements IUnitOfWork {
     }
 }
 
-export default MySqlUnitOfWork;
+export default UnitOfWork;
