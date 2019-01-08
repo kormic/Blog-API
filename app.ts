@@ -1,10 +1,12 @@
+import * as express from 'express';
+import * as bodyParser from 'body-parser';
+import * as cors from 'cors';
 import * as passport from 'passport';
 import passportStrategy = require('./config/passport');
 import * as UserRoutes from './src/WebApi/Routes/UserRoutes';
 import * as PostRoutes from './src/WebApi/Routes/PostRoutes';
 import * as CategoryRoutes from './src/WebApi/Routes/CategoryRoutes';
 
-import ServerCore from './server-core';
 import { getRoute, isRegisterRoute } from './src/Helpers/Routes';
 
 import * as multer from 'multer';
@@ -17,18 +19,42 @@ import NodeMailerWrapper from './src/Helpers/NodeMailer/NodeMailerWrapper';
 import UnitOfWorkFactory from './src/UnitOfWork/UnitOfWorkFactory';
 import IUnitOfWork from './src/UnitOfWork/IUnitOfWork';
 
-// Creates and configures an ExpressJS web server.
-class AppServer extends ServerCore {
+class App {
 
     private multerOptions: multer.Options = {};
     private storageOptions: multer.DiskStorageOptions = {};
 
+    // ref to Express instance
+    public app: express.Application;
+    port = 3000;
+
     //Run configuration methods on the Express instance.
     constructor() {
-        super();
+        this.app = express();
+        this.coreMiddleware();
         this.passportMiddleware();
         this.repositoryPatternMiddleware();
         this.setRoutes();
+    }
+
+    // Configure Express middleware.
+    private coreMiddleware(): void {
+        const options:cors.CorsOptions = {
+            allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Accept", "X-Access-Token", "Authorization"],
+            credentials: true,
+            methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
+            origin: process.env.APPLICATION_URL || "https://www.komic.gr",
+            preflightContinue: false
+            };
+        this.app.use(cors(options));
+        this.app.use(bodyParser.urlencoded({ extended: true }));
+        this.app.use(bodyParser.json({limit: '1.5mb'}),(err, req, res, next) => {
+            if(err)
+                return res.status(err.status).json({errorMessage: err.message, errorStackTrace: err.code});
+            next(); // if it's not a 413, let the default error handling do it. 
+            });
+        this.app.use(express.static('uploads'));
+        this.app.use('/images', express.static(__dirname +'/src/Assets/Images'));
     }
 
     private passportMiddleware() {
@@ -120,4 +146,4 @@ class AppServer extends ServerCore {
     }
 }
 
-export default new AppServer();
+export default new App();
