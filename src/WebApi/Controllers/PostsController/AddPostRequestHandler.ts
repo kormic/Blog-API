@@ -1,23 +1,17 @@
 import AddPostDTO from "../../../Domain/Dtos/Post/AddPostDTO";
 import IPostService from "../../../Application.Services/Post/IPostService";
+import { Request, Response } from 'express';
 
-
-export function handleAddPost(req, res) {
+export async function handleAddPost(req: Request, res: Response) {
     const newPost = <AddPostDTO>req.body;
 
     if(!newPost.user_id) {
-        return res.json({ success: false, msg: "Required fields are missing"});
+        return res.send({ success: false, msg: "Required fields are missing"});
     }
     
-    try {
-        let postService = <IPostService>req.postService
-        
-        postService.addPost(newPost).then(result => {
-            return res.json({ success: true, postID: result.insertId, msg: "Post added" });
-        }).catch(err => {
-            return res.json({ errorMessage: "Failed to insert post.", errorStackTrace: err.code })
-        }); 
-    } catch (err) {
-        return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
+    const postService = <IPostService>req['postService'];
+    
+    const result = await postService.addPost(newPost);
+    
+    return res.json({ success: true, postID: result.insertId, msg: "Post added" });
 }

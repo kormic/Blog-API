@@ -1,15 +1,11 @@
 import Post from "../../../Domain/Models/Post/Post";
 import IPostService from "../../../Application.Services/Post/IPostService";
+import { Request, Response } from "express";
 
-export function handleGetPostsByCategoryId(req, res, next) {
+export async function handleGetPostsByCategoryId(req: Request, res: Response) {
+    const postService = <IPostService>req['postService'];
 
-    try {
-        let postService = <IPostService>req.postService;
-
-        postService.getPostsByCategoryId(req.params.categoryId,+req.query.offset,+req.query.limit).then((posts: Post[]) => {
-            res.json({posts: Post.toPostArrayResponse(posts)});
-        })
-    } catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
+    const posts = await postService.getPostsByCategoryId(req.params.categoryId,+req.query.offset,+req.query.limit)
+    
+    return res.send({posts: Post.toPostArrayResponse(posts)});
 }

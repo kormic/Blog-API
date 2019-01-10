@@ -1,23 +1,95 @@
-import * as express from 'express';
 import * as passport from 'passport';
-import { handleAddPost, handleGetPostsByUserId, handleGetAllPosts, handleGetPostByPostId, handleSetLikeRequest, handleGetPostLikeStatusRequest, handleGetPostLikesRequest, handleGetPostsByCategoryId } from '../Controllers/PostsController/index';
 
-let router = express.Router();
+import { 
+    handleAddPost, 
+    handleGetPostsByUserId, 
+    handleGetAllPosts, 
+    handleGetPostByPostId, 
+    handleSetLikeRequest, 
+    handleGetPostLikeStatusRequest, 
+    handleGetPostLikesRequest, 
+    handleGetPostsByCategoryId 
+} from '../Controllers/PostsController/index';
 
-router.post('/add', passport.authenticate('jwt', { session: false }), handleAddPost);
+import { Request, Response } from 'express';
+import { controller, httpPost, httpGet } from 'inversify-express-utils';
+import { NextFunction } from 'express-serve-static-core';
 
-router.get('/user/:userId', passport.authenticate('jwt', { session: false }), handleGetPostsByUserId);
+@controller('/posts')
+class PostRoutes {
+    
+    constructor() {
+    }
 
-router.get('/category/:categoryId/', handleGetPostsByCategoryId);
+    @httpGet('/', passport.authenticate('jwt', { session: false }))
+    async getAllPosts(req: Request, res: Response) {
+        try {
+            await handleGetAllPosts(req, res);
+        } catch (err) {
+            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
 
-router.get('/', handleGetAllPosts);
+    @httpGet('/like/:postId', passport.authenticate('jwt', { session: false }))
+    async getPostLikeStatus(req: Request, res: Response) {
+        try {
+            await handleGetPostLikeStatusRequest(req, res);
+        } catch (err) {
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
 
-router.get('/:postId', handleGetPostByPostId);
+    @httpGet('/likes/:postId')
+    async getPostLikes(req: Request, res: Response) {
+        try {
+            await handleGetPostLikesRequest(req, res);
+        } catch (err) {
+            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
 
-router.post('/like', passport.authenticate('jwt', { session: false }), handleSetLikeRequest)
+    @httpGet('/user/:userId', passport.authenticate('jwt', { session: false }))
+    async getPostsByUserId(req: Request, res: Response) {
+        try {
+            await handleGetPostsByUserId(req, res);
+        } catch (err) {
+            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
 
-router.get('/like/:postId', passport.authenticate('jwt', { session: false }), handleGetPostLikeStatusRequest)
+    @httpGet('/category/:categoryId/')
+    async getPostByCategoryId(req: Request, res: Response) {
+        try {
+            await handleGetPostsByCategoryId(req, res);
+        } catch (err) {
+            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
 
-router.get('/likes/:postId', handleGetPostLikesRequest)
+    @httpGet('/:postId')
+    async getPostById(req: Request, res: Response) {
+        try {
+            await handleGetPostByPostId(req, res);
+        } catch (err) {
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
 
-export = router;
+    @httpPost('/like', passport.authenticate('jwt', { session: false }))
+    async likePost(req: Request, res: Response) {
+        try {
+            await handleSetLikeRequest(req, res);
+        } catch (err) {
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
+
+    @httpPost('/add', passport.authenticate('jwt', { session: false }))
+    async addPost(req: Request, res: Response, next: NextFunction) {
+        try {
+            await handleAddPost(req, res);
+        } catch (err) {
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
+}
