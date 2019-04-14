@@ -3,31 +3,34 @@ import ICategoryRepository from './ICategoryRepository';
 import AddCategoryDTO from '../../../../Domain/Dtos/Category/AddCategoryDTO';
 import Category from '../../../../Domain/Models/Category/Category';
 import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
+import { injectable, inject } from 'inversify';
+import TYPES from '../../../../Helpers/DI/Types';
 
+@injectable()
 class CategoryRepository implements ICategoryRepository {
 
-    private uow: IUnitOfWork;
-
-    constructor(uow: IUnitOfWork) {
-        this.uow = uow;
-    }
+    constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) { }
 
     addCategory(newCategory: AddCategoryDTO): Promise<any> {
         let sql = "INSERT INTO Categories (Name, Description) values(?,?)";
         let inserts = [newCategory.Name, newCategory.Description];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
+            this.uow.release();
+
             return result;
         });
     }
 
     setPostCategory(postId: number, categoryId: number): Promise<any> {
-        let sql = "INSERT INTO `Posts_Categories` (`Post_id`, `Category_id`) values(?,?) ON DUPLICATE KEY UPDATE `Category_id` = ?";
+        let sql = "INSERT INTO `posts_categories` (`Post_id`, `Category_id`) values(?,?) ON DUPLICATE KEY UPDATE `Category_id` = ?";
         let inserts = [postId, categoryId, categoryId];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
             .then(result => {
+                this.uow.release();
+
                 return result;
             }).catch(err => {
                 throw err;
@@ -41,8 +44,11 @@ class CategoryRepository implements ICategoryRepository {
 
         return this.uow.query(sql)
             .then(result => {
+                this.uow.release();
+                
                 return <Category[]>result;
             }).catch(err => {
+                console.log(err);
                 throw err;
             });
     }

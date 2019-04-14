@@ -1,10 +1,10 @@
 import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-jwt';
 import config = require('config');
+import { PassportStatic } from 'passport';
 import User from '../src/Domain/Models/User/User';
 import IUserRepository from '../src/DataAccess/Sql/Repositories/User/IUserRepository';
-import UserRepository from '../src/DataAccess/Sql/Repositories/User/UserRepository';
 
-function passportStrategy(passport){
+export const passportFactory = (userRepository: IUserRepository) => (passport: PassportStatic) => {
     let extractJwt = ExtractJwt;
     let options: StrategyOptions = {
         jwtFromRequest: extractJwt.fromAuthHeaderWithScheme('jwt'),
@@ -13,7 +13,6 @@ function passportStrategy(passport){
     };
     
     passport.use(new JwtStrategy(options, (req, jwt_payload, done) => {
-            let userRepository: IUserRepository = <UserRepository>req.userRepo;
             userRepository.getById(jwt_payload.Id).then((user: User) => {
                 if(user){
                     return done(null, User.toProfileResponse(user));
@@ -25,5 +24,3 @@ function passportStrategy(passport){
             });
     }));
 }
-
-export = passportStrategy;

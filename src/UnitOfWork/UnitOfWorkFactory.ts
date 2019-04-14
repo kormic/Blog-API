@@ -1,14 +1,10 @@
 import * as mysql from 'promise-mysql';
-import MySqlUnitOfWork from './MySqlUnitOfWork';
-import IUnitOfWork from './IUnitOfWork';
 
-var pool: any;
-
-pool = mysql.createPool({
+const pool: mysql.Pool = mysql.createPool({
     host            : 'localhost', 
     user            : 'komic', 
     password        : 'komic@komicgr', 
-    database        : 'komicgr' 
+    database        : 'komicgr'
 }); 
 
 //Live DB
@@ -20,11 +16,10 @@ pool = mysql.createPool({
 // }
 
 class UnitOfWorkFactory {
-	static create(): Promise<IUnitOfWork> {
-        return pool.getConnection()
-            .then(connection => {
-                return new MySqlUnitOfWork(connection);
-            });
+	static async create(): Promise<mysql.PoolConnection> {
+        const poolConnection = await pool.getConnection();
+        
+        return poolConnection;
     }
 }
 

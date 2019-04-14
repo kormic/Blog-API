@@ -1,28 +1,17 @@
 import SetCategoryDTO from "../../../Domain/Dtos/Category/SetCategoryDTO";
 import IPostService from "../../../Application.Services/Post/IPostService";
 import ICategoryService from "../../../Application.Services/Category/ICategoryService";
+import { Request, Response } from "express";
 
-export function handleSetPostCategory(req, res) {
+export async function handleSetPostCategory(req: Request, res: Response, categoryService: ICategoryService, postService: IPostService) {
+    const setCategoryDTO = <SetCategoryDTO>req.body;    
+    const post = await postService.getPostByPostId(setCategoryDTO.Post_id);  
     
-    const setCategoryDTO = <SetCategoryDTO>req.body;
-
-    try {
-        let postService = <IPostService>req.postService;
-        let categoryService = <ICategoryService>req.categoryService
-        
-        postService.getPostByPostId(setCategoryDTO.Post_id).then(post => {
-            
-            if(post.user_id != req.user.id)
-                return res.status(500).json({ success: false, msg: 'You are not allowed to set this post\'s category' });
-
-            categoryService.setPostCategory(setCategoryDTO.Post_id, setCategoryDTO.Category_id).then(result => {
-                return res.json({ success: true, msg: 'Post Category Set'})
-            }).catch((err) => {
-                return res.status(500).json({ success: false, msg: 'Post Category Set Failed' });
-            });
-        
-        });
-    } catch (err) {
-        return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+    if(post.user_id != req.user.id) {
+        return res.status(500).json({ success: false, msg: 'You are not allowed to set this post\'s category' });
     }
+
+    const result = await categoryService.setPostCategory(setCategoryDTO.Post_id, setCategoryDTO.Category_id);
+    
+    return res.json({ success: true, msg: 'Post Category Set'});
 }

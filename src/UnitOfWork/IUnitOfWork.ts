@@ -1,13 +1,12 @@
+import { QueryOptions, Query } from "mysql";
+
 interface IUnitOfWork {
     beginTransaction();
-
-    query(sql);
-
+    query(sql: string | Query | QueryOptions);
     rollback();
-
     complete();
-
-    escape(input);
+    release();
+    escape(input: any);
 }
 
 export default IUnitOfWork;

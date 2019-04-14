@@ -2,14 +2,13 @@ import IPostService from "./IPostService";
 import Post from "../../Domain/Models/Post/Post";
 import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
 import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostRepository";
+import { injectable, inject } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
 
+@injectable()
 class PostService implements IPostService {
 
-    private postRepository: IPostRepository;
-
-    constructor(postRepository: IPostRepository) {
-        this.postRepository = postRepository;
-    }
+    constructor(@inject(TYPES.IPostRepository) private postRepository: IPostRepository) { }
 
     getAllPosts(): Promise<Post[]> {
         return this.postRepository.getAllPosts();

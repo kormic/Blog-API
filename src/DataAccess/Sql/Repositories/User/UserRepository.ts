@@ -3,13 +3,13 @@ import IUserRepository from './IUserRepository';
 import User from '../../../../Domain/Models/User/User';
 import RegisterUserDTO from '../../../../Domain/Dtos/User/RegisterUserDTO';
 import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
+import { injectable, inject } from 'inversify';
+import TYPES from '../../../../Helpers/DI/Types';
 
+@injectable()
 class UserRepository implements IUserRepository {
-    private uow: IUnitOfWork;
 
-    constructor(uow: IUnitOfWork) {
-        this.uow = uow;
-    }
+    constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) { }
 
     getAll(): Promise<User[]> {
         let sql = "SELECT * FROM users";
@@ -17,6 +17,8 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
+            this.uow.release();
+            
             return <User[]>result;
         });
     }
@@ -27,6 +29,8 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
+            this.uow.release();
+
             return <User>result[0];
         });
     }
@@ -37,6 +41,7 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
+            this.uow.release();
             return <User>result[0];
         }).catch(err => {
             throw err;
@@ -49,6 +54,7 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
+            this.uow.release();
             return <User>result[0];
         }).catch(err => {
             throw err;
@@ -74,6 +80,7 @@ class UserRepository implements IUserRepository {
 
         return this.uow.query(sql)
             .then(result => {
+                this.uow.release();
                 return result;
             }).catch(err => {
                 throw err;
@@ -87,6 +94,7 @@ class UserRepository implements IUserRepository {
 
         return this.uow.query(sql)
             .then(result => {
+                this.uow.release();
                 return true;
             }).catch(err => {
                 throw false;
@@ -100,6 +108,7 @@ class UserRepository implements IUserRepository {
 
         return this.uow.query(sql)
             .then(result => {
+                this.uow.release();
                 return true;
             }).catch(err => {
                 throw false;

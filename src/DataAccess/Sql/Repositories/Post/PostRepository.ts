@@ -3,14 +3,13 @@ import IPostRepository from './IPostRepository';
 import Post from '../../../../Domain/Models/Post/Post';
 import AddPostDTO from '../../../../Domain/Dtos/Post/AddPostDTO';
 import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
+import { inject, injectable } from 'inversify';
+import TYPES from '../../../../Helpers/DI/Types';
 
+@injectable()
 class PostRepository implements IPostRepository {
 
-    private uow: IUnitOfWork;
-
-    constructor(uow: IUnitOfWork) {
-        this.uow = uow;
-    }
+    constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) { }
 
     getPostByPostId(postId: number): Promise<Post> {
         // let sql = "SELECT * FROM posts WHERE `id` = ? limit 1";
@@ -18,6 +17,8 @@ class PostRepository implements IPostRepository {
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
+            this.uow.release();
+
             return <Post>result[0];
         });
     }
@@ -41,6 +42,9 @@ class PostRepository implements IPostRepository {
         sql = mysql.format(sql, inserts);
         return this.uow.query(sql).then(result => {
             let posts = <Post[]>result;
+            
+            this.uow.release();
+
             return posts;
         });
     }
@@ -58,6 +62,9 @@ class PostRepository implements IPostRepository {
         sql = mysql.format(sql, []);
         return this.uow.query(sql).then(result => {
             let posts = <Post[]>result;
+
+            this.uow.release();
+
             return posts;
         });
     }
@@ -84,6 +91,8 @@ class PostRepository implements IPostRepository {
 
         return this.uow.query(sql).then(result => {
             let posts = <Post[]>result;
+            this.uow.release();
+
             return posts;
         });
     }
@@ -99,7 +108,11 @@ class PostRepository implements IPostRepository {
                 return this.updatePostCategories(newPost, result); 
             }) 
             .then((sqlToSetPostCategory) => this.uow.query(sqlToSetPostCategory)) 
-            .then(() => this.uow.complete().then(() => insertPostResult))
+            .then(() => this.uow.complete().then(() => {
+                this.uow.release();
+
+                return insertPostResult
+            }))
             .catch((errorFromSql) => {
                 this.uow.rollback().catch(error => {
                     console.log(error);
@@ -116,7 +129,11 @@ class PostRepository implements IPostRepository {
         return this.uow.beginTransaction()
                 .then(() => this.uow.query(sql))
                 .then(() => this.uow.complete())
-                .then((result) => result)
+                .then((result) => {
+                    this.uow.release();
+
+                    return result
+                })
                 .catch(err => {
                     this.uow.rollback();
                     throw err;
@@ -130,6 +147,8 @@ class PostRepository implements IPostRepository {
 
         return this.uow.query(sql)
             .then(result => {
+                this.uow.release();
+
                 if(result.length === 0 || !result[0].Like)
                     return false
                 return true;
@@ -146,7 +165,9 @@ class PostRepository implements IPostRepository {
         return this.uow.beginTransaction()
                 .then(() => this.uow.query(sql))
                 .then((result) => {
-                    this.uow.complete()
+                    this.uow.complete();
+                    this.uow.release();
+                    
                     return result[0]['COUNT(*)'];
                 })
                 .catch(err => {

@@ -1,19 +1,11 @@
 import UserService from "../../../Application.Services/User/UserService";
 import IUserService from "../../../Application.Services/User/IUserService";
+import { Response, Request } from "express";
 
 
-export function handleUploadProfileImageUrlRequest(req, res, next) {
-    try {
-        let userService: IUserService = <UserService>req.userService;
-        userService.setProfileImageUrl(req.user.id, req.body.profileImageUrl)
-            .then((updated: boolean) => {
-                res.json({ success: updated, msg: "Profile Image Url added succesfully" });
-            })
-            .catch(err => {
-                res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-            });
-    }
-    catch (err) {
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
-    }
+export async function handleUploadProfileImageUrlRequest(req: Request, res: Response, userService: IUserService) {    
+    const updated = await userService.setProfileImageUrl(req.user.id, req.body.profileImageUrl);
+    
+    return res.send({ success: updated, msg: "Profile Image Url added succesfully" });
+    
 }
