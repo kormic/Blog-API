@@ -1,14 +1,17 @@
+import { injectable, inject } from "inversify";
+
 import ICategoryService from "./ICategoryService";
-import AddCategoryDTO from "../../Domain/Dtos/Category/AddCategoryDTO";
-import Category from "../../Domain/Models/Category/Category";
 import ICategoryRepository from "../../DataAccess/Sql/Repositories/Category/ICategoryRepository";
 
+import AddCategoryDTO from "../../Domain/Dtos/Category/AddCategoryDTO";
+import Category from "../../Domain/Models/Category/Category";
+import TYPES from "../../Helpers/DI/Types";
+
+@injectable()
 class CategoryService implements ICategoryService {
 
-    private categoryRepository: ICategoryRepository;
 
-    constructor(categoryRepository: ICategoryRepository) {
-        this.categoryRepository = categoryRepository;
+    constructor(@inject(TYPES.ICategoryRepository) private categoryRepository: ICategoryRepository) {
     }
 
     addCategory(newCategory: AddCategoryDTO): Promise<any> {

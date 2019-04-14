@@ -1,0 +1,15 @@
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "outDir": "tests",
+        "baseUrl": "tests"
+    },
+    "include": [
+        "src/Test"
+    ]
+    ,
+    "exclude": [
+        "node_modules",
+        "angular-src",
+    ]
+}

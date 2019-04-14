@@ -1,14 +1,13 @@
 import * as jwt from 'jsonwebtoken';
 import config = require('config');
 import RegisterUserDTO from '../../../Domain/Dtos/User/RegisterUserDTO';
-import User from '../../../Domain/Models/User/User';
 import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
 import IUserService from '../../../Application.Services/User/IUserService';
-import UserService from '../../../Application.Services/User/UserService';
 import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
+import { Response, Request } from "express";
 
 
-export async function handleRegisterRequest(req, res) {
+export async function handleRegisterRequest(req: Request, res: Response, userService: IUserService, nodeMailerWrapper: INodeMailerWrapper) {
         const newUser = <RegisterUserDTO>req.body;
         
         if (newUser.username.length < 3) {
@@ -19,8 +18,6 @@ export async function handleRegisterRequest(req, res) {
             return res.json({ success: false, msg: "Password must have at least 8 characters." });
         }
 
-        let userService: IUserService = <UserService>req.userService;
-
         const userByUserName = await userService.getByUsername(newUser.username);
 
         if (!userByUserName) {
@@ -29,7 +26,6 @@ export async function handleRegisterRequest(req, res) {
             if (!userByEmail) {
                 const insertedUser = await userService.insertUser(newUser);
 
-                let nodeMailer = <INodeMailerWrapper>req.nodeMailerWrapper;
                 const token = jwt.sign({ "Id": insertedUser.insertId }, config['confirmEmailSecret'], {
                     expiresIn: '1d'
                 });
@@ -44,7 +40,7 @@ export async function handleRegisterRequest(req, res) {
                             <i>This link will be active for 24 hours</i>`
                 }
                 
-                nodeMailer.sendEmail(mailOptions);
+                nodeMailerWrapper.sendEmail(mailOptions);
 
                 return res.json({
                     success: true,

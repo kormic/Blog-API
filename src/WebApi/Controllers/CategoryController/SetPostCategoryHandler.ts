@@ -3,11 +3,8 @@ import IPostService from "../../../Application.Services/Post/IPostService";
 import ICategoryService from "../../../Application.Services/Category/ICategoryService";
 import { Request, Response } from "express";
 
-export async function handleSetPostCategory(req: Request, res: Response) {
-    const setCategoryDTO = <SetCategoryDTO>req.body;
-    const postService = <IPostService>req['postService'];
-    const categoryService = <ICategoryService>req['categoryService']
-    
+export async function handleSetPostCategory(req: Request, res: Response, categoryService: ICategoryService, postService: IPostService) {
+    const setCategoryDTO = <SetCategoryDTO>req.body;    
     const post = await postService.getPostByPostId(setCategoryDTO.Post_id);  
     
     if(post.user_id != req.user.id) {

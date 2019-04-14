@@ -4,11 +4,32 @@ import TYPES from './Types';
 
 import IUnitOfWork from "../../UnitOfWork/IUnitOfWork";
 import UnitOfWork from '../../UnitOfWork/UnitOfWork';
+import ICategoryService from "../../Application.Services/Category/ICategoryService";
+import CategoryService from "../../Application.Services/Category/CategoryService";
+import ICategoryRepository from "../../DataAccess/Sql/Repositories/Category/ICategoryRepository";
+import CategoryRepository from "../../DataAccess/Sql/Repositories/Category/CategoryRepository";
+import PostService from "../../Application.Services/Post/PostService";
+import IPostService from "../../Application.Services/Post/IPostService";
+import PostRepository from "../../DataAccess/Sql/Repositories/Post/PostRepository";
+import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostRepository";
+import NodeMailerWrapper from "../../Helpers/NodeMailer/NodeMailerWrapper";
+import INodeMailerWrapper from "../../Helpers/NodeMailer/INodeMailerWrapper";
+import IUserService from "../../Application.Services/User/IUserService";
+import UserService from "../../Application.Services/User/UserService";
+import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
+import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepository";
 
 export function CreateContainer(): Container {
     const container = new Container();
 
     container.bind<IUnitOfWork>(TYPES.IUnitOfWork).to(UnitOfWork);
-    
+    container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryService);
+    container.bind<ICategoryRepository>(TYPES.ICategoryRepository).to(CategoryRepository);
+    container.bind<IPostService>(TYPES.IPostService).to(PostService);
+    container.bind<IPostRepository>(TYPES.IPostRepository).to(PostRepository);
+    container.bind<IUserService>(TYPES.IUserService).to(UserService);
+    container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
+    container.bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper).to(NodeMailerWrapper);
+
     return container;
 }

@@ -2,9 +2,8 @@ import LikePostDTO from "../../../Domain/Dtos/Post/LikePostDTO";
 import IPostService from "../../../Application.Services/Post/IPostService";
 import { Request, Response } from 'express';
 
-export async function handleSetLikeRequest(req: Request, res: Response) {
+export async function handleSetLikeRequest(req: Request, res: Response, postService: IPostService) {
     const likePostDTO = <LikePostDTO>req.body;
-    const postService = <IPostService>req['postService'];
 
     const result = await postService.likePost(req.user.id, likePostDTO.post_id, likePostDTO.like);
 

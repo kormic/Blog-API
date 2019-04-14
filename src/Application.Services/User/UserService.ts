@@ -3,14 +3,13 @@ import IUserService from './IUserService';
 import User from '../../Domain/Models/User/User';
 import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
+import { injectable, inject } from 'inversify';
+import TYPES from '../../Helpers/DI/Types';
 
+@injectable()
 class UserService implements IUserService {
     
-    private userRepository: IUserRepository;
-
-    constructor(userRepository: IUserRepository) {
-        this.userRepository = userRepository;
-    }
+    constructor(@inject(TYPES.IUserRepository) private userRepository: IUserRepository) { }
 
     public getAll(): Promise<User[]> {
         return this.userRepository.getAll();

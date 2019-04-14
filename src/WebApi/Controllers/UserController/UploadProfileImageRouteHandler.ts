@@ -1,23 +1,21 @@
-import * as multer from 'multer';
 import IUserService from '../../../Application.Services/User/IUserService';
-import UserService from '../../../Application.Services/User/UserService';
-import { storageOptions } from '../../../Helpers/Multer/config';
+import { multerFactory, storageOptions } from '../../../Helpers/Multer/config';
 import { RequestHandler } from 'express-serve-static-core';
 import { Request, Response } from 'express';
 
-export async function handleUploadProfileImageRequest(req: Request, res: Response) {
+
+export async function handleUploadProfileImageRequest(req: Request, res: Response, userService: IUserService) {
     const storagePath = storageOptions.destination
     storageOptions.destination = storageOptions.destination.concat('profile-images/').concat(req.user.id).concat('/');
-    const upload = multer({storage: multer.diskStorage(storageOptions)}).single('userFile');
+    const createMulterInstance = multerFactory(storageOptions);
 
     try {
-        const uploadPromise = await promisifyMulter(upload, req, res);
+        const uploadPromise = await promisifyMulter(createMulterInstance().single('userFile'), req, res);
+        const profileImageUrl = '/profile-images/' + req.user.id + '/profile.' + req.file.originalname.split('.')[1];
 
-        let userService: IUserService = <UserService>req['userService'];
-        let profileImageUrl = '/profile-images/' + req.user.id + '/profile.' + req.file.originalname.split('.')[1];
-    
         const updated = await userService.setProfileImageUrl(req.user.id, profileImageUrl);
         storageOptions.destination = storagePath;
+
         res.json({ success: updated, msg: "Profile Image added succesfully" });
     } catch(err) {
         storageOptions.destination = storagePath;
@@ -25,10 +23,11 @@ export async function handleUploadProfileImageRequest(req: Request, res: Respons
     }
 }
 
-function promisifyMulter(upload: RequestHandler, req: Request, res: Response) {
+function promisifyMulter(multerInstance: RequestHandler, req: Request, res: Response) {
         return new Promise((resolve, reject) => {
-            upload(req, res, (err) => {
+            multerInstance(req, res, (err) => {
                 if(err) {
+                    console.log(err);
                     reject(err);
                 } else {
                     resolve();

@@ -5,11 +5,9 @@ import IUserService from '../../../Application.Services/User/IUserService';
 import UserService from '../../../Application.Services/User/UserService';
 import { Request, Response } from 'express';
 
-export async function handleAuthenticateRequest(req: Request, res: Response) {
+export async function handleAuthenticateRequest(req: Request, res: Response, userService: IUserService) {
     const username = req.body.username;
     const password = req.body.password;
-
-    let userService: IUserService = <UserService>req['userService'];
 
     const user: User = await userService.getByUsername(username);
 

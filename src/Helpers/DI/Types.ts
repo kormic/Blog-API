@@ -1,5 +1,12 @@
 const TYPES = {
-    IUnitOfWork: Symbol.for('IUnitOfWork')
+    IUnitOfWork: Symbol.for('IUnitOfWork'),
+    ICategoryService: Symbol.for('ICategoryService'),
+    ICategoryRepository: Symbol.for('ICategoryRepository'),
+    IPostService: Symbol.for('IPostService'),
+    IPostRepository: Symbol.for('IPostRepository'),
+    IUserService: Symbol.for('IUserService'),
+    IUserRepository: Symbol.for('IUserRepository'),
+    INodeMailerWrapper: Symbol.for('INodeMailerWrapper'),
 };
 
 export default TYPES;

@@ -1,7 +1,9 @@
 import * as nodemailer from 'nodemailer';
 import INodeMailerWrapper from './INodeMailerWrapper';
 import MailOptions from '../../Domain/Dtos/MailOptionsDTO';
+import { injectable } from 'inversify';
 
+@injectable()
 class NodeMailerWrapper implements INodeMailerWrapper {
 
     private transporter = nodemailer.createTransport({
@@ -28,11 +30,6 @@ class NodeMailerWrapper implements INodeMailerWrapper {
             }
             console.log('Message sent: %s', mailOptions.to);
         });
-    }
-
-    static  attachNodeMailerWrapper(req, res) {
-        let nodeMailerWrapper = new NodeMailerWrapper()
-        req.nodeMailerWrapper = nodeMailerWrapper;
     }
 }
 
