@@ -1,9 +1,3 @@
-// //During the test the env variable is set to test
-// import Role from '../../models/domain/Role';
-// process.env.NODE_ENV = 'test';
-
-// const {ObjectId} = require('mongodb');
-// import { ObjectId } from 'mongodb';
 import Post from '../../Domain/Models/Post/Post';
 import * as chai from 'chai';
 let expect = chai.expect;
