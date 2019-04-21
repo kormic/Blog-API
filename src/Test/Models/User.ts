@@ -111,6 +111,6 @@ describe('User Model', () => {
         expect(profile.registration_date).to.equal(user.registration_date.toDateString());
         expect(profile.mobile).to.equal(user.mobile);
         expect(profile.profileImageUrl).to.equal(user.profileImageUrl);
-        expect(profile).should.not.have.property('password');
+        expect(profile).not.have.property('password');
     })
 });
