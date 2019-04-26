@@ -1,3 +1,4 @@
+import "reflect-metadata";
 import * as chai from "chai";
 import NodeMailerWrapper from '../../Helpers/NodeMailer/NodeMailerWrapper';
 import * as nodemailer from 'nodemailer';

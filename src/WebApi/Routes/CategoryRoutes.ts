@@ -9,8 +9,8 @@ import ICategoryService from '../../Application.Services/Category/ICategoryServi
 import IPostService from '../../Application.Services/Post/IPostService';
 
 @controller('/categories')
-class CategoryRoutes {
-    
+export class CategoryRoutes {
+
     constructor(
         @inject(TYPES.ICategoryService) private categoryService: ICategoryService,
         @inject(TYPES.IPostService) private postService: IPostService

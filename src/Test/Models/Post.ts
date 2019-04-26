@@ -24,7 +24,7 @@ function createTestPostWithNoUserId(): Post {
         "Test short body",
         "Test body",
         0,
-        null,
+        0,
         createdAt.toLocaleString(),
         "testImageurl"
     );
@@ -33,7 +33,7 @@ function createTestPostWithNoUserId(): Post {
 function createTestPostWithNoTitle(): Post {
     return new Post(
         2,
-        null,
+        "",
         "Test short body",
         "Test body",
         0,
@@ -48,7 +48,7 @@ function createTestPostWithNoBody(): Post {
         3,
         "Test post title",
         "Test short body",
-        null,
+        "",
         0,
         1,
         createdAt.toLocaleString(),
@@ -60,9 +60,9 @@ function createTestPostOnlyWithTitleAndBody(): Post {
     return new Post(
         4,
         "Test post title",
-        null,
+        "",
         "Test short body",
-        null,
+        0,
         1,
         createdAt.toLocaleString(),
         "testImageurl"
@@ -78,7 +78,7 @@ function createTestPostWithNoImageUrl(): Post {
         0,
         1,
         createdAt.toLocaleString(),
-        null
+        ""
     );
 };
 
