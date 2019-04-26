@@ -7,15 +7,17 @@ import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
 import { Response, Request } from "express";
 
 
-export async function handleRegisterRequest(req: Request, res: Response, userService: IUserService, nodeMailerWrapper: INodeMailerWrapper) {
+export async function handleRegisterRequest(
+        req: Request, res: Response, userService: IUserService, nodeMailerWrapper: INodeMailerWrapper
+    ): Promise<{ success: boolean, msg: string, userId?: number }> {
         const newUser = <RegisterUserDTO>req.body;
         
         if (newUser.username.length < 3) {
-            return res.json({ success: false, msg: "Username must have at least 3 characters." });
+            return { success: false, msg: "Username must have at least 3 characters." };
         }
 
         if (newUser.password.length < 8) {
-            return res.json({ success: false, msg: "Password must have at least 8 characters." });
+            return { success: false, msg: "Password must have at least 8 characters." };
         }
 
         const userByUserName = await userService.getByUsername(newUser.username);
@@ -42,16 +44,16 @@ export async function handleRegisterRequest(req: Request, res: Response, userSer
                 
                 nodeMailerWrapper.sendEmail(mailOptions);
 
-                return res.json({
+                return {
                     success: true,
                     msg: "User registered",
                     userId: insertedUser.insertId
-                });
+                };
                     
             } else {
-                return res.json({ success: false, msg: "This email already exists" });
+                return { success: false, msg: "This email already exists" };
             }
         } else {
-            return res.json({ success: false, msg: "This username already exists" });
+            return { success: false, msg: "This username already exists" };
         }
 }

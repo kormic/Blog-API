@@ -4,7 +4,7 @@ import { RequestHandler } from 'express-serve-static-core';
 import { Request, Response } from 'express';
 
 
-export async function handleUploadProfileImageRequest(req: Request, res: Response, userService: IUserService) {
+export async function handleUploadProfileImageRequest(req: Request, res: Response, userService: IUserService): Promise<{ success?: boolean, msg?: string, errorMessage?: string, errorStackTrace?: any}> {
     const storagePath = storageOptions.destination
     storageOptions.destination = storageOptions.destination.concat('profile-images/').concat(req.user.id).concat('/');
     const createMulterInstance = multerFactory(storageOptions);
@@ -16,10 +16,10 @@ export async function handleUploadProfileImageRequest(req: Request, res: Respons
         const updated = await userService.setProfileImageUrl(req.user.id, profileImageUrl);
         storageOptions.destination = storagePath;
 
-        res.json({ success: updated, msg: "Profile Image added succesfully" });
+        return { success: updated, msg: "Profile Image added succesfully" };
     } catch(err) {
         storageOptions.destination = storagePath;
-        res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+        return { errorMessage: err.message, errorStackTrace: err.stack };
     }
 }
 
