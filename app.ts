@@ -27,7 +27,7 @@ class App {
             this.setRoutes(app);
           });
 
-          const serverInstance = this.server.build();
+        const serverInstance = this.server.build();
 
         serverInstance.listen(port, () => {
             console.log(`Komic.gr api v0.2.0 running on port: ${port}`);
