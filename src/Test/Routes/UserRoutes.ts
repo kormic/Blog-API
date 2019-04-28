@@ -277,7 +277,7 @@ describe('User Routes', () => {
             });
         });
         describe('error cases', () => {
-            it('should return an error if the user\'s image url uploads and fails to store the path to the db', async() => {
+            it.skip('should return an error if the user\'s image url uploads and fails to store the path to the db', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
                     return Promise.resolve({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" });
                 })
