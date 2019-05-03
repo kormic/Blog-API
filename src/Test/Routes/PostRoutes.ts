@@ -1,15 +1,7 @@
 import "reflect-metadata";
-//During the test the env variable is set to test
-// process.env.NODE_ENV = 'test';
-import * as express from 'express';
-import * as jwt from 'jsonwebtoken';
-import config = require('config');
 
 import * as sinon from 'sinon';
 
-//Require the dev-dependencies
-import * as chai from 'chai';
-import chaiHttp = require('chai-http');
 import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
 import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
@@ -17,9 +9,6 @@ import Post from '../../Domain/Models/Post/Post';
 import IUserService from '../../Application.Services/User/IUserService';
 import IPostService from '../../Application.Services/Post/IPostService';
 import LikePostDTO from '../../Domain/Dtos/Post/LikePostDTO';
-
-let should = chai.should();
-chai.use(chaiHttp);
 
 let createdAt = new Date().toLocaleString();
 
@@ -134,17 +123,13 @@ class postServiceDouble implements IPostService {
     getNumberOfPostLikes(postId:number): Promise<number> { return Promise.resolve(-1); }
 }
 
-let mockUserService: IUserService = new userServiceDouble();
-let mockPostService: IPostService = new postServiceDouble();
-const demoJWT = jwt.sign({ "Id": 1 }, config['secret'], { expiresIn: 604800 });
-
 describe.skip('Post routes', () => {
     describe('success cases', () => {
-        it('should return Post added when adding a post succeeds', (done) => {
-            let testAddPostDTO = createTestAddPostDTO();
-            let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
-                return Promise.resolve(createTestPost());
-            });
+        it('should return Post added when adding a post succeeds', () => {
+            // let testAddPostDTO = createTestAddPostDTO();
+            // let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
+            //     return Promise.resolve(createTestPost());
+            // });
             // chai.request(server)
             //     .post('/posts/add')
             //     .set('Authorization', "JWT " + demoJWT)
@@ -154,13 +139,12 @@ describe.skip('Post routes', () => {
             //         res.body.should.be.a('object');
             //         res.body.should.have.property('success', true);
             //         res.body.should.have.property('msg', 'Post added');
-                    done();
             //     });
         });
         it('should get the user\'s posts by his/her id', (done) => {
-            let userPosts = [createTestPost()];
-            let userId = userPosts[0].user_id;
-            let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
+            // let userPosts = [createTestPost()];
+            // let userId = userPosts[0].user_id;
+            // let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
 
             // chai.request(server)
             //     .get('/posts/user/' + userId.toString())
@@ -176,9 +160,9 @@ describe.skip('Post routes', () => {
                     done();
             //     });
         });
-        it('should get all posts', (done) => {
-            let userPosts = [createTestPost(), createAnotherTestPost()];
-            let stubPostGetByAllPosts = sinon.stub(mockPostService, "getAllPosts").resolves(Promise.resolve(userPosts));
+        it('should get all posts', () => {
+            // let userPosts = [createTestPost(), createAnotherTestPost()];
+            // let stubPostGetByAllPosts = sinon.stub(mockPostService, "getAllPosts").resolves(Promise.resolve(userPosts));
 
             // chai.request(server)
             //     .get('/posts/')
@@ -191,12 +175,11 @@ describe.skip('Post routes', () => {
             //         res.body.should.have.property('posts');
             //         res.body.posts.length.should.equal(userPosts.length);
             //         res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
-                    done();
             //     });
         });
-        it('should get a post by its id', (done) => {
-            let testPost = createTestPost();
-            let stubPostGetById = sinon.stub(mockPostService, "getPostByPostId").resolves(Promise.resolve(testPost));
+        it('should get a post by its id', () => {
+            // let testPost = createTestPost();
+            // let stubPostGetById = sinon.stub(mockPostService, "getPostByPostId").resolves(Promise.resolve(testPost));
 
             // chai.request(server)
             //     .get('/posts/' + testPost.id)
@@ -207,13 +190,12 @@ describe.skip('Post routes', () => {
             //         res.body.should.be.a('object');
             //         res.body.should.have.property('post');
             //         res.body.post.should.deep.equal(Post.toPostResponse(testPost));
-                    done();
             //     });
         });
-        it('should get posts by a category id', (done) => {
-            let userPosts = [createTestPost()];
-            let categoryId = userPosts[0].categoryId;
-            let stubPostGetByCategoryId = sinon.stub(mockPostService, "getPostsByCategoryId").resolves(Promise.resolve(userPosts));
+        it('should get posts by a category id', () => {
+            // let userPosts = [createTestPost()];
+            // let categoryId = userPosts[0].categoryId;
+            // let stubPostGetByCategoryId = sinon.stub(mockPostService, "getPostsByCategoryId").resolves(Promise.resolve(userPosts));
 
             // chai.request(server)
             //     .get('/posts/category/' + categoryId.toString())
@@ -226,18 +208,17 @@ describe.skip('Post routes', () => {
             //         res.body.should.have.property('posts');
             //         res.body.posts.length.should.equal(userPosts.length);
             //         res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
-                    done();
             //     });
         });
-        it('should set the user\s like for the post to true or false', (done) => {
-            let testPost = createTestPost();
-            let testUserId = testPost.user_id;
-            let stubPostServiceLikePost = sinon.stub(mockPostService, "likePost").resolves(Promise.resolve(true));
+        it('should set the user\s like for the post to true or false', () => {
+            // let testPost = createTestPost();
+            // let testUserId = testPost.user_id;
+            // let stubPostServiceLikePost = sinon.stub(mockPostService, "likePost").resolves(Promise.resolve(true));
 
-            let likePostDTO: LikePostDTO = {
-                post_id: testPost.id,
-                like: true
-            }
+            // let likePostDTO: LikePostDTO = {
+            //     post_id: testPost.id,
+            //     like: true
+            // }
 
             // chai.request(server)
             //     .post(`/posts/like`)
@@ -250,13 +231,12 @@ describe.skip('Post routes', () => {
             //         res.body.should.be.a('object');
             //         res.body.should.have.property('success', true);
             //         res.body.should.have.property('msg', `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}`);
-                    done();
             //     })
         });
-        it('should return the post like status for a user', (done) => {
-            let testPost = createTestPost();
-            let testUserId = testPost.user_id;
-            let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getIfUserLikesPostByPostId").resolves(Promise.resolve(true));
+        it('should return the post like status for a user', () => {
+            // let testPost = createTestPost();
+            // let testUserId = testPost.user_id;
+            // let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getIfUserLikesPostByPostId").resolves(Promise.resolve(true));
 
             // chai.request(server)
             //     .get(`/posts/like/${testPost.id}`)
@@ -278,13 +258,12 @@ describe.skip('Post routes', () => {
             //                 stubPostServicePostLikeStatus.restore();
             //                 res.body.should.be.a('object');
             //                 res.body.should.have.property('like', false);
-                            done();
             //             })
             //     })
         });
-        it('should return the number of a post\'s likes', (done) => {
-            let testPostId = 1;
-            let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getNumberOfPostLikes").resolves(Promise.resolve(5));
+        it('should return the number of a post\'s likes', () => {
+            // let testPostId = 1;
+            // let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getNumberOfPostLikes").resolves(Promise.resolve(5));
 
             // chai.request(server)
             //     .get(`/posts/likes/${testPostId}`)
@@ -293,14 +272,13 @@ describe.skip('Post routes', () => {
             //         stubPostServicePostLikeStatus.restore();
             //         res.body.should.be.a('object');
             //         res.body.should.have.property('likes', 5);
-                    done();
             //     })
         });
     });
     describe('error cases', () => {
-        it('should return a response with success property false and msg Required fields are missing', (done) => {
-            let testAddPostDTO = createTestAddPostDTO();
-            testAddPostDTO.user_id = -1;
+        it('should return a response with success property false and msg Required fields are missing', () => {
+            // let testAddPostDTO = createTestAddPostDTO();
+            // testAddPostDTO.user_id = -1;
 
             // chai.request(server)
             //     .post('/posts/add')
@@ -311,7 +289,6 @@ describe.skip('Post routes', () => {
             //         res.body.should.be.a('object');
             //         res.body.should.have.property('success', false);
             //         res.body.should.have.property('msg', 'Required fields are missing');
-                    done();
             //     });
         });
     });
