@@ -1,4 +1,3 @@
-import UserService from "../../../Application.Services/User/UserService";
 import IUserService from "../../../Application.Services/User/IUserService";
 import { Response, Request } from "express";
 
