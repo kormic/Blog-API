@@ -1,9 +1,11 @@
 import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-jwt';
-import User from '../../src/Domain/Models/User/User';
+
 import config = require('config');
+
+import User from '../../src/Domain/Models/User/User';
 import Role from '../Domain/Models/Role/Role';
 
-let demoUser = new User(1,Role.Human,'t','t','t@t.com','t','dascdsc','adfa','acvavd',12123,"",new Date());
+const demoUser = new User(1,Role.Human,'t','t','t@t.com','t','dascdsc','adfa','acvavd',12123,"",new Date());
 
 function passportStrategyDouble(passport){
     let extractJwt = ExtractJwt;

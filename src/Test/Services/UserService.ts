@@ -1,18 +1,7 @@
 import "reflect-metadata";
-//Test helpers
-import * as chai from "chai";
-let expect = chai.expect;
 
-import UserService from '../../Application.Services/User/UserService';
-import UserRepository from '../../DataAccess/Sql/Repositories/User/UserRepository';
 import User from "../../Domain/Models/User/User";
-
 import Role from "../../Domain/Models/Role/Role";
-import Post from "../../Domain/Models/Post/Post";
-
-var pool: any;
-var connection: any;
-var userService: UserService;
 
 describe.skip("User Service", () => {
     // beforeEach((done) => {
@@ -36,7 +25,7 @@ describe.skip("User Service", () => {
         //     })
     // });
 
-    it("should return a Promise<User[]> correctly when calling getAll", (done) => {   
+    it("should return a Promise<User[]> correctly when calling getAll", () => {   
         // let testUserId1 = 1;
         // let testUserId2 = 2;
         // let user1 = createTestUserWithId(testUserId1);
@@ -57,7 +46,6 @@ describe.skip("User Service", () => {
         //     expect(users[1]).to.be.instanceOf(User);
         //     expect(users[0]).to.deep.equal(user1);
         //     expect(users[1]).to.deep.equal(user2);
-            done();
         // });
         /*
             OLD ATTEMPTS
@@ -98,7 +86,7 @@ describe.skip("User Service", () => {
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getById", (done) => {
+    it("should return a Promise<User> correctly when calling getById", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -110,11 +98,10 @@ describe.skip("User Service", () => {
         // userService.getById(testUserId1).then((user: User) => {
         //     userRepositoryMock.verify(urMock => urMock.getById(TypeMoq.It.isValue(testUserId1)), TypeMoq.Times.once());
         //     expect(user).to.deep.equal(user1);
-            done();
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getUserByPostId", (done) => {
+    it("should return a Promise<User> correctly when calling getUserByPostId", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -128,11 +115,10 @@ describe.skip("User Service", () => {
         // userService.getUserByPostId(testUserId1).then((user: User) => {
         //     userRepositoryMock.verify(urMock => urMock.getUserByPostId(TypeMoq.It.isValue(demoPost.user_id)), TypeMoq.Times.once());
         //     expect(user).to.deep.equal(user1);
-            done();
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getByUsername", (done) => {
+    it("should return a Promise<User> correctly when calling getByUsername", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -144,11 +130,10 @@ describe.skip("User Service", () => {
         // userService.getByUsername(user1.username).then((user: User) => {
         //     userRepositoryMock.verify(urMock => urMock.getByUsername(TypeMoq.It.isValue(user1.username)), TypeMoq.Times.once());
         //     expect(user).to.deep.equal(user1);
-            done();
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getByEmail", (done) => {
+    it("should return a Promise<User> correctly when calling getByEmail", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -160,11 +145,10 @@ describe.skip("User Service", () => {
         // userService.getByEmail(user1.email).then((user: User) => {
         //     userRepositoryMock.verify(urMock => urMock.getByEmail(TypeMoq.It.isValue(user1.email)), TypeMoq.Times.once());
         //     expect(user).to.deep.equal(user1);
-            done();
         // });
     });
 
-    it('should return a Promise<boolean> correctly when calling setConfirmedEMail', (done) => {
+    it('should return a Promise<boolean> correctly when calling setConfirmedEMail', () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
         // let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
@@ -173,11 +157,10 @@ describe.skip("User Service", () => {
         // userService.setConfirmedEmail(user1.Id, true).then(confirmed => {
         //     userRepositoryMock.verify(urMock => urMock.setConfirmedEmail(TypeMoq.It.isValue(user1.Id), TypeMoq.It.isValue(true)), TypeMoq.Times.once());
         //     expect(confirmed).to.be.true;
-            done();
         // })
     })
 
-    it("should return a Promise<boolean> correctly when calling setImageUrl", (done) => {
+    it("should return a Promise<boolean> correctly when calling setImageUrl", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
         // let profileImageUrl = "http://www.someurl.com";
@@ -190,7 +173,6 @@ describe.skip("User Service", () => {
         // userService.setProfileImageUrl(user1.Id, profileImageUrl).then((updated: boolean) => {
         //     userRepositoryMock.verify(urMock => urMock.setProfileImageUrl(TypeMoq.It.isValue(user1.Id), TypeMoq.It.isValue(profileImageUrl)), TypeMoq.Times.once());
         //     expect(updated).to.be.true;
-            done();
         // });
     });
 });

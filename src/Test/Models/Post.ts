@@ -1,8 +1,9 @@
-import Post from '../../Domain/Models/Post/Post';
 import * as chai from 'chai';
-let expect = chai.expect;
+const expect = chai.expect;
 
-let createdAt = new Date();
+import Post from '../../Domain/Models/Post/Post';
+
+const createdAt = new Date();
 
 function createTestPost(): Post {
     return new Post(

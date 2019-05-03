@@ -1,23 +1,9 @@
 import "reflect-metadata";
-//Test helpers
-import * as chai from "chai";
-let expect = chai.expect;
 
-import * as mysql from 'promise-mysql';
-
-import PostService from '../../Application.Services/Post/PostService';
-import PostRepository from '../../DataAccess/Sql/Repositories/Post/PostRepository';
 import Post from "../../Domain/Models/Post/Post";
-import User from "../../Domain/Models/User/User";
-
-import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
-
-var pool: any;
-var connection: any;
-var postService: PostService;
 
 describe.skip("Post Service", () => {
-    it("should return a Promise<Post[]> correctly when calling getPostsByUserId", (done) => {
+    it("should return a Promise<Post[]> correctly when calling getPostsByUserId", () => {
         let testPostId1 = 1;
         let testPostId2 = 2;
 
@@ -41,11 +27,10 @@ describe.skip("Post Service", () => {
         //     expect(posts[1]).to.be.instanceOf(Post);
         //     expect(posts[0]).to.deep.equal(post1);
         //     expect(posts[1]).to.deep.equal(post2);
-            done();
         // });
     });
 
-    it('should return a Promise<Post[]> correctly when calling getAllPosts', (done) => {
+    it('should return a Promise<Post[]> correctly when calling getAllPosts', () => {
         // let testPostId1 = 1;
         // let testPostId2 = 2;
 
@@ -66,11 +51,10 @@ describe.skip("Post Service", () => {
         //     expect(posts[1]).to.be.instanceOf(Post);
         //     expect(posts[0]).to.deep.equal(post1);
         //     expect(posts[1]).to.deep.equal(post2);
-            done();
         // });
     })
 
-    it("should return a Promise<Post[]> correctly when calling getPostsByCategoryId", (done) => {
+    it("should return a Promise<Post[]> correctly when calling getPostsByCategoryId", () => {
         // let testPostId1 = 1;
         // let testPostId2 = 2;
 
@@ -94,12 +78,11 @@ describe.skip("Post Service", () => {
         //     expect(posts[1]).to.be.instanceOf(Post);
         //     expect(posts[0]).to.deep.equal(post1);
         //     expect(posts[1]).to.deep.equal(post2);
-            done();
         // });
     });
 
 
-    it("should return a Promise<any> correctly when calling addPost", (done) => {
+    it("should return a Promise<any> correctly when calling addPost", () => {
         // let testPostId = 1;
         // let testUserId1 = 1;
         // let createdAt = new Date().toLocaleString();
@@ -127,11 +110,10 @@ describe.skip("Post Service", () => {
         // postService.addPost(testAddPostDTO).then((result: any) => {
         //     postRepositoryMock.verify(pRMock => pRMock.addPost(TypeMoq.It.isValue(testAddPostDTO)), TypeMoq.Times.once());
         //     expect(result).to.equal(resultFromPromise);
-            done();
         // });
     });
 
-    it("should return a Promise<boolean when setting the user\s post like field", (done) => {
+    it("should return a Promise<boolean when setting the user\s post like field", () => {
         // let testPostId = 1;
         // let testUserId = 1;
         // let like = true
@@ -143,11 +125,10 @@ describe.skip("Post Service", () => {
 
         // postService.likePost(testUserId, testPostId, like).then(result => {
         //     postRepositoryMock.verify(pRMock => pRMock.likePost(TypeMoq.It.isValue(testUserId), TypeMoq.It.isValue(testPostId), TypeMoq.It.isValue(like)), TypeMoq.Times.once());
-            done();
         // })
     });
 
-    it("should retrun a Promise<Boolean> when getting the user\s post like status", (done) => {
+    it("should retrun a Promise<Boolean> when getting the user\s post like status", () => {
         // let testPostId = 1;
         // let testUserId = 1;
         
@@ -158,11 +139,10 @@ describe.skip("Post Service", () => {
 
         // postService.getIfUserLikesPostByPostId(testUserId, testPostId).then(result => {
         //     postRepositoryMock.verify(pRMock => pRMock.getIfUserLikesPostByPostId(TypeMoq.It.isValue(testUserId), TypeMoq.It.isValue(testPostId)), TypeMoq.Times.once());
-            done();
         // })
     });
 
-    it("should retrun a Promise<number> when getting the post's likes", (done) => {
+    it("should retrun a Promise<number> when getting the post's likes", () => {
     //     let testPostId = 1;
         
     //     let postRepositoryMock = TypeMoq.Mock.ofType<PostRepository>();
@@ -172,7 +152,6 @@ describe.skip("Post Service", () => {
 
     //     postService.getNumberOfPostLikes(testPostId).then(result => {
     //         postRepositoryMock.verify(pRMock => pRMock.getNumberOfPostLikes(TypeMoq.It.isValue(testPostId)), TypeMoq.Times.once());
-            done();
     //     })
     });
 });

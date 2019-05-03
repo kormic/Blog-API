@@ -1,12 +1,10 @@
-// This was for mongo db
-// //During the test the env variable is set to test
-// process.env.NODE_ENV = 'test';
+
+import * as chai from "chai";
+const expect = chai.expect;
 
 import User from "../../Domain/Models/User/User";
 import ProfileUserResponseDTO from '../../Domain/Dtos/User/ProfileUserResponseDTO';
-import * as chai from "chai";
 import Role from "../../Domain/Models/Role/Role";
-let expect = chai.expect;
 
 function createTestUser(): User {
         return new User(
