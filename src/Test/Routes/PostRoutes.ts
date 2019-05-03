@@ -1,28 +1,24 @@
 import "reflect-metadata";
 
+import * as express from 'express';
 import * as sinon from 'sinon';
+import * as chai from 'chai';
 
-import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
+const expect = chai.expect;
 
-import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
-import Post from '../../Domain/Models/Post/Post';
+import { Container, injectable } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
+
+import * as PostHandlers from "../../WebApi/Controllers/PostsController";
+import { PostRoute } from '../../WebApi/Routes/PostRoutes';
+
 import IUserService from '../../Application.Services/User/IUserService';
 import IPostService from '../../Application.Services/Post/IPostService';
+
+import Post from '../../Domain/Models/Post/Post';
+import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
+import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
 import LikePostDTO from '../../Domain/Dtos/Post/LikePostDTO';
-
-let createdAt = new Date().toLocaleString();
-
-function createTestAddPostDTO(): AddPostDTO {
-    return {
-        user_id: 1,
-        title: 'test post title',
-        short_body: 'short body test',
-        body: 'full body test', 
-        createdAt: createdAt,
-        imageUrl: 'testImageUrl',
-        categoryId: -1 
-    }
-}
 
 function createTestPost(): Post {
     return new Post(
@@ -52,244 +48,169 @@ function createAnotherTestPost(): Post {
     )
 }
 
-// function createAnotherTestPost(): IPost {
-//     return new PostModel({
-//         user_id: new ObjectId('59ad7615a1c3832c3a15fae7'),
-//         date: new Date(),
-//         title: 'test post title 2',
-//         short_body: "short body test 2",
-//         body: 'full body test 2',
-//         likes: 15,
-//         tags: [],
-//         category: []
-//     })
-// }
-
-// function createTestPostObject(): Object {
-
-//     let dummyUserID = new ObjectId("59ad7615a1c3832c3a15fae1")
-
-//     let testPost = {
-//         user_id: dummyUserID,
-//         date: new Date(),
-//         title: "Test Post Title",
-//         short_body: "Test Short Body",
-//         body: "Test Body"
-//     };
-//     return testPost;
-// }
-
-// function createTestPostObjectWithMissingField(): Object {
-
-//         let dummyUserID = new ObjectId("59ad7615a1c3832c3a15fa11")
-
-//         let testPost = {
-//             user_id: dummyUserID,
-//             date: new Date(),
-//             short_body: "Test Short Body",
-//             body: "Test Body"
-//         };
-//         return testPost;
-//     }
-class userServiceDouble implements IUserService {
-    getAll(): Promise<any> {
-        return Promise.resolve(null);
+@injectable()
+class PostServiceMOCK implements IPostService {
+    getAllPosts(): Promise<Post[]> {
+        throw new Error("Method not implemented.");
+    }    
+    getPostByPostId(postId: number): Promise<Post> {
+        throw new Error("Method not implemented.");
     }
-
-    getById(id: number): Promise<any> { return Promise.resolve(null); }
-
-    getByUsername(username: string): Promise<any> { return Promise.resolve(null); }
-
-    getByEmail(email: string): Promise<any> { return Promise.resolve(null); }
-
-    getUserByPostId(postId: number): Promise<any> { return Promise.resolve(null); }
-
-    insertUser(user: RegisterUserDTO): Promise<any> { return Promise.resolve(null); }
-
-    comparePassword(candidatePassword: string, hash: string): Promise<any> { return Promise.resolve(null); }
-
-    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> { return Promise.resolve(false); }
-
-    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> { return Promise.resolve(false); };
-}
-class postServiceDouble implements IPostService {
-    getAllPosts(): Promise<Post[]> { return Promise.resolve([]); };
-    getPostByPostId(postId: number): Promise<Post> { return Promise.resolve(createTestPost()); }
-    getPostsByUserId(userId: number): Promise<Post[]> { return Promise.resolve([]); }
-    getPostsByCategoryId(categoryId: number): Promise<Post[]> { return Promise.resolve([]); }
-    addPost(newPost: AddPostDTO): Promise<any> { return Promise.resolve(null); }
-    likePost(userId: number, postId: number, like: boolean): Promise<boolean> { return Promise.resolve(false); }
-    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> { return Promise.resolve(false); }
-    getNumberOfPostLikes(postId:number): Promise<number> { return Promise.resolve(-1); }
+    getPostsByUserId(userId: number): Promise<Post[]> {
+        throw new Error("Method not implemented.");
+    }
+    getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
+        throw new Error("Method not implemented.");
+    }
+    addPost(newPost: AddPostDTO): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    likePost(userId: number, postId: number, like: boolean): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    getNumberOfPostLikes(postId: number): Promise<number> {
+        throw new Error("Method not implemented.");
+    }
 }
 
-describe.skip('Post routes', () => {
+describe('Post routes', () => {
+    let postRoute: PostRoute;
+    let postService: IPostService;
+    let container: Container;
+    let request: express.Request;
+    let response: express.Response;
+    
+    beforeEach((done) => {
+        response = {
+            send: (body?: any) => {},
+            json: (body?: any) => {},
+            redirect: (body?: any) => {},
+            status: (body?: any) => {}
+        } as express.Response;
+        request = {
+            get: (name: string) => {},
+            params: {}
+        } as express.Request;
+        container = new Container();
+        container.bind<IPostService>(TYPES.IPostService).to(PostServiceMOCK);
+        postService = container.get(TYPES.IPostService);
+        postRoute = new PostRoute(postService);
+        done();
+    });
+
     describe('success cases', () => {
-        it('should return Post added when adding a post succeeds', () => {
-            // let testAddPostDTO = createTestAddPostDTO();
-            // let stub = sinon.stub(mockPostService, "addPost").callsFake((post) => {
-            //     return Promise.resolve(createTestPost());
-            // });
-            // chai.request(server)
-            //     .post('/posts/add')
-            //     .set('Authorization', "JWT " + demoJWT)
-            //     .send(testAddPostDTO)
-            //     .end((err, res) => {
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('success', true);
-            //         res.body.should.have.property('msg', 'Post added');
-            //     });
+        it('should return Post added when adding a post succeeds', async() => {
+            const testPost = createTestPost();
+            const stubHandler = sinon.stub(PostHandlers, "handleAddPost").callsFake(() => {
+                return Promise.resolve({ success: true, postID: testPost.id, msg: "Post added" });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.addPost(request, response)
+
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ success: true, postID: testPost.id, msg: "Post added" })).to.be.true; 
         });
-        it('should get the user\'s posts by his/her id', (done) => {
-            // let userPosts = [createTestPost()];
-            // let userId = userPosts[0].user_id;
-            // let stubPostGetById = sinon.stub(mockPostService, "getPostsByUserId").resolves(Promise.resolve(userPosts));
+        it('should get the user\'s posts by his/her id', async() => {
+            const userPosts = [createTestPost(), createAnotherTestPost()];
+            const postsResponse = Post.toPostArrayResponse(userPosts);
+            const stubHandler = sinon.stub(PostHandlers, "handleGetPostsByUserId").callsFake(() => {
+                return Promise.resolve({ posts: postsResponse });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.getPostsByUserId(request, response);
 
-            // chai.request(server)
-            //     .get('/posts/user/' + userId.toString())
-            //     .set('Authorization', "JWT " + demoJWT)
-            //     .end((err, res) => {
-            //         stubPostGetById.calledWith(userId.toString()).should.be.true;
-            //         stubPostGetById.restore();
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('posts');
-            //         res.body.posts.length.should.equal(userPosts.length);
-            //         res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
-                    done();
-            //     });
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
         });
-        it('should get all posts', () => {
-            // let userPosts = [createTestPost(), createAnotherTestPost()];
-            // let stubPostGetByAllPosts = sinon.stub(mockPostService, "getAllPosts").resolves(Promise.resolve(userPosts));
+        it('should get all posts', async() => {
+            const userPosts = [createTestPost(), createAnotherTestPost()];
+            const postsResponse = Post.toPostArrayResponse(userPosts);
+            const stubHandler = sinon.stub(PostHandlers, "handleGetAllPosts").callsFake(() => {
+                return Promise.resolve({ posts: postsResponse });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.getAllPosts(request, response);
 
-            // chai.request(server)
-            //     .get('/posts/')
-            //     .set('Authorization', "JWT " + demoJWT)
-            //     .end((err, res) => {
-            //         stubPostGetByAllPosts.calledOnce.should.be.true;
-            //         stubPostGetByAllPosts.restore();
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('posts');
-            //         res.body.posts.length.should.equal(userPosts.length);
-            //         res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
-            //     });
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
         });
-        it('should get a post by its id', () => {
-            // let testPost = createTestPost();
-            // let stubPostGetById = sinon.stub(mockPostService, "getPostByPostId").resolves(Promise.resolve(testPost));
+        it('should get a post by its id', async() => {
+            const testPost = createTestPost();
+            const stubHandler = sinon.stub(PostHandlers, "handleGetPostByPostId").callsFake(() => {
+                return Promise.resolve({ post: Post.toPostResponse(testPost) });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.getPostById(request, response);
 
-            // chai.request(server)
-            //     .get('/posts/' + testPost.id)
-            //     .end((err, res) => {
-            //         stubPostGetById.calledWith(testPost.id.toString()).should.be.true;
-            //         stubPostGetById.restore();
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('post');
-            //         res.body.post.should.deep.equal(Post.toPostResponse(testPost));
-            //     });
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ post: Post.toPostResponse(testPost) })).to.be.true;
         });
-        it('should get posts by a category id', () => {
-            // let userPosts = [createTestPost()];
-            // let categoryId = userPosts[0].categoryId;
-            // let stubPostGetByCategoryId = sinon.stub(mockPostService, "getPostsByCategoryId").resolves(Promise.resolve(userPosts));
+        it('should get posts by a category id', async() => {
+            const userPosts = [createTestPost(), createAnotherTestPost()];
+            const stubHandler = sinon.stub(PostHandlers, "handleGetPostsByCategoryId").callsFake(() => {
+                return Promise.resolve({ posts: Post.toPostArrayResponse(userPosts) });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.getPostByCategoryId(request, response);
 
-            // chai.request(server)
-            //     .get('/posts/category/' + categoryId.toString())
-            //     .set('Authorization', "JWT " + demoJWT)
-            //     .end((err, res) => {
-            //         stubPostGetByCategoryId.calledWith(categoryId.toString()).should.be.true;
-            //         stubPostGetByCategoryId.restore();
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('posts');
-            //         res.body.posts.length.should.equal(userPosts.length);
-            //         res.body.posts.should.deep.equal(Post.toPostArrayResponse(userPosts));
-            //     });
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ posts: Post.toPostArrayResponse(userPosts) })).to.be.true;
         });
-        it('should set the user\s like for the post to true or false', () => {
-            // let testPost = createTestPost();
-            // let testUserId = testPost.user_id;
-            // let stubPostServiceLikePost = sinon.stub(mockPostService, "likePost").resolves(Promise.resolve(true));
+        it('should set the user\s like status for the post to true or false', async() => {
+            const likePostDTO:LikePostDTO = {
+                post_id: 1,
+                like: true
+            }
+            const stubHandler = sinon.stub(PostHandlers, "handleSetLikeRequest").callsFake(() => {
+                return Promise.resolve({ success: true, msg: `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}` });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.likePost(request, response);
 
-            // let likePostDTO: LikePostDTO = {
-            //     post_id: testPost.id,
-            //     like: true
-            // }
-
-            // chai.request(server)
-            //     .post(`/posts/like`)
-            //     .set('Authorization', "JWT " + demoJWT)
-            //     .send(likePostDTO)
-            //     .end((err, res) => {
-            //         stubPostServiceLikePost.calledWith(testUserId, likePostDTO.post_id, likePostDTO.like).should.be.true;
-            //         stubPostServiceLikePost.restore();
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('success', true);
-            //         res.body.should.have.property('msg', `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}`);
-            //     })
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ success: true, msg: `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}` })).to.be.true;
         });
-        it('should return the post like status for a user', () => {
-            // let testPost = createTestPost();
-            // let testUserId = testPost.user_id;
-            // let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getIfUserLikesPostByPostId").resolves(Promise.resolve(true));
+        it('should return the post like status for a user', async() => {
+            const stubHandler = sinon.stub(PostHandlers, "handleGetPostLikeStatusRequest").callsFake(() => {
+                return Promise.resolve({ like: true });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.getPostLikeStatus(request, response);
 
-            // chai.request(server)
-            //     .get(`/posts/like/${testPost.id}`)
-            //     .set('Authorization', "JWT " + demoJWT)
-            //     .end((err, res) => {
-            //         stubPostServicePostLikeStatus.calledWith(testUserId, testPost.id.toString()).should.be.true;
-            //         stubPostServicePostLikeStatus.restore();
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('like', true);
-
-
-            //         stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getIfUserLikesPostByPostId").resolves(Promise.resolve(false));
-
-            //         chai.request(server)
-            //             .get(`/posts/like/${testPost.id}`)
-            //             .set('Authorization', "JWT " + demoJWT)
-            //             .end((err, res) => {
-            //                 stubPostServicePostLikeStatus.calledWith(testUserId, testPost.id.toString()).should.be.true;
-            //                 stubPostServicePostLikeStatus.restore();
-            //                 res.body.should.be.a('object');
-            //                 res.body.should.have.property('like', false);
-            //             })
-            //     })
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ like: true })).to.be.true;
         });
-        it('should return the number of a post\'s likes', () => {
-            // let testPostId = 1;
-            // let stubPostServicePostLikeStatus = sinon.stub(mockPostService, "getNumberOfPostLikes").resolves(Promise.resolve(5));
+        it('should return the number of a post\'s likes', async() => {
+            const stubHandler = sinon.stub(PostHandlers, "handleGetPostLikesRequest").callsFake(() => {
+                return Promise.resolve({ likes: 50 });
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.getPostLikes(request, response);
 
-            // chai.request(server)
-            //     .get(`/posts/likes/${testPostId}`)
-            //     .end((err, res) => {
-            //         stubPostServicePostLikeStatus.calledWith(testPostId.toString()).should.be.true;
-            //         stubPostServicePostLikeStatus.restore();
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('likes', 5);
-            //     })
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ likes: 50 })).to.be.true;
         });
     });
     describe('error cases', () => {
-        it('should return a response with success property false and msg Required fields are missing', () => {
-            // let testAddPostDTO = createTestAddPostDTO();
-            // testAddPostDTO.user_id = -1;
+        it('should return a response with success property false and msg Required fields are missing', async() => {
+            const stubHandler = sinon.stub(PostHandlers, "handleAddPost").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
+            const spySend = sinon.spy(response, "send");
+            const execute = await postRoute.addPost(request, response)
 
-            // chai.request(server)
-            //     .post('/posts/add')
-            //     .set('authorization', "JWT " + demoJWT)
-            //     .send(testAddPostDTO)
-            //     .end((err, res) => {
-            //         res.should.have.status(200);
-            //         res.body.should.be.a('object');
-            //         res.body.should.have.property('success', false);
-            //         res.body.should.have.property('msg', 'Required fields are missing');
-            //     });
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" })).to.be.true; 
         });
     });
 });
