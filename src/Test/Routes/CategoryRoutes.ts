@@ -1,26 +1,65 @@
 import "reflect-metadata";
-//During the test the env variable is set to test
-// process.env.NODE_ENV = 'test';
+
 import * as express from 'express';
+import * as sinon from 'sinon';
+import * as chai from 'chai';
+const expect = chai.expect;
+
+import { Container, injectable } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
+
+import * as CategoryHandlers from '../../WebApi/Controllers/CategoryController';
 import { CategoryRoute } from '../../WebApi/Routes/CategoryRoutes';
 
-import app from '../../../app';
-
-import * as sinon from 'sinon';
-
-//Require the dev-dependencies
-import * as chai from 'chai';
 import ICategoryService from '../../Application.Services/Category/ICategoryService';
 import IPostService from '../../Application.Services/Post/IPostService';
-import Category from '../../Domain/Models/Category/Category';
-import { Container } from "inversify";
-import { CreateContainer } from "../../Helpers/DI/DI";
-import TYPES from "../../Helpers/DI/Types";
-import * as CategoryHandlers from '../../WebApi/Controllers/CategoryController';
-import { InversifyExpressServer, cleanUpMetadata } from "inversify-express-utils";
 
-let expect = chai.expect;
-let server;
+import Category from '../../Domain/Models/Category/Category';
+import AddCategoryDTO from "../../Domain/Dtos/Category/AddCategoryDTO";
+import Post from "../../Domain/Models/Post/Post";
+import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
+
+
+@injectable()
+class PostServiceMOCK implements IPostService {
+    getAllPosts(): Promise<Post[]> {
+        throw new Error("Method not implemented.");
+    }        
+    getPostByPostId(postId: number): Promise<Post> {
+        throw new Error("Method not implemented.");
+    }
+    getPostsByUserId(userId: number): Promise<Post[]> {
+        throw new Error("Method not implemented.");
+    }
+    getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
+        throw new Error("Method not implemented.");
+    }
+    addPost(newPost: AddPostDTO): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    likePost(userId: number, postId: number, like: boolean): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    getNumberOfPostLikes(postId: number): Promise<number> {
+        throw new Error("Method not implemented.");
+    }
+}
+
+@injectable()
+class CategoryServiceMOCK implements ICategoryService {
+    addCategory(newCategory: AddCategoryDTO): Promise<any> {
+        throw new Error("Method not implemented.");
+    }        
+    setPostCategory(postId: number, categoryId: number): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getPostCategories(): Promise<Category[]> {
+        throw new Error("Method not implemented.");
+    }
+}
 
 describe('Category routes', () => {
     let categoryService: ICategoryService;
@@ -29,6 +68,7 @@ describe('Category routes', () => {
     let container: Container;
     let request: express.Request;
     let response: express.Response;
+
 
     beforeEach((done) => {
         response = {
@@ -41,17 +81,14 @@ describe('Category routes', () => {
             get: (name: string) => {},
             params: {}
         } as express.Request;
-        cleanUpMetadata();
-        container = CreateContainer()
+        container = new Container();
+        container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryServiceMOCK);
+        container.bind<IPostService>(TYPES.IPostService).to(PostServiceMOCK);
         categoryService = container.get(TYPES.ICategoryService);
         postService = container.get(TYPES.IPostService);
         categoryRoute = new CategoryRoute(categoryService, postService);
-        server = new InversifyExpressServer(container).build().listen(3000, () => {
-            done();
-        });
+        done();
     });
-
-    afterEach((done) => server.close(() => done()));
 
     describe('success cases', () => {
         it('should return Category added when adding a category succeeds', async() => {

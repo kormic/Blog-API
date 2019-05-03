@@ -1,33 +1,28 @@
 import "reflect-metadata";
-import * as chai from 'chai';
-import chaiHttp = require('chai-http');
-import * as sinon from 'sinon';
 
-import { UserRoute } from '../../WebApi/Routes/UserRoutes';
 import * as express from 'express';
-import * as jwt from 'jsonwebtoken';
-import config = require('config');
-import * as fs from 'fs';
+import * as sinon from 'sinon';
+import * as chai from 'chai';
 
-import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
+const expect = chai.expect;
+
+import { Container, injectable } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
+
+import * as UserHandlers from "../../WebApi/Controllers/UserController";
+import { UserRoute } from '../../WebApi/Routes/UserRoutes';
+
+import IUserService from "../../Application.Services/User/IUserService";
+import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
 
 import User from '../../Domain/Models/User/User';
-import IUserService from '../../Application.Services/User/IUserService';
 import Role from '../../Domain/Models/Role/Role';
-import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
 import MailOptions from '../../Domain/Dtos/MailOptionsDTO';
-import { Container } from "inversify";
-import { CreateContainer } from '../../Helpers/DI/DI'; 
-import TYPES from "../../Helpers/DI/Types";
-import * as UserHandlers from "../../WebApi/Controllers/UserController";
 import ProfileUserResponseDTO from "../../Domain/Dtos/User/ProfileUserResponseDTO";
-let should = chai.should();
-chai.use(chaiHttp);
+import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
-let expect = chai.expect;
 
 function createTestUser(): User {
-    
     return new User(
         1,
         Role.Human,
@@ -74,14 +69,42 @@ function createRegisterUserDTO(): RegisterUserDTO {
     return registerUserDTO;
 }
 
+@injectable()
 class NodeMailerWrapperDouble implements INodeMailerWrapper {
     getTransporter(): any { return null; }
     sendEmail(mailOptions: MailOptions) {}
 }
 
-let testUserId = 1
-const demoJWT = jwt.sign({"Id": testUserId}, config['secret'], { expiresIn: 604800 });
-const demoJWTEmail = jwt.sign({"Id": testUserId}, config['confirmEmailSecret'], { expiresIn: "1d"});
+@injectable()
+class UserServiceMOCK implements IUserService {
+    getAll(): Promise<any> {
+        throw new Error("Method not implemented.");
+    }    
+    getById(id: number): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getByUsername(username: string): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getByEmail(email: string): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getUserByPostId(postId: number): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    insertUser(user: RegisterUserDTO): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    comparePassword(candidatePassword: string, hash: string): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+}
 
 describe('User Routes', () => {
     let userService: IUserService;
@@ -91,7 +114,7 @@ describe('User Routes', () => {
     let request: express.Request;
     let response: express.Response;
     
-    beforeEach(() => {
+    beforeEach((done) => {
         response = {
             send: (body?: any) => {},
             json: (body?: any) => {},
@@ -102,10 +125,12 @@ describe('User Routes', () => {
             get: (name: string) => {},
             params: {}
         } as express.Request;
-        container = CreateContainer()
+        container = new Container();
+        container.bind<IUserService>(TYPES.IUserService).to(UserServiceMOCK);
         userService = container.get(TYPES.IUserService);
         nodeMailerWrapper = new NodeMailerWrapperDouble();
         userRoute = new UserRoute(userService, nodeMailerWrapper);
+        done();
     });
 
     describe('/byPostId route', () => {
@@ -392,4 +417,4 @@ describe('User Routes', () => {
             expect(spySend.calledOnceWith({ user: testUser })).to.be.true;
         });
     });
-})
+});
