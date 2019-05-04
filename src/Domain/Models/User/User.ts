@@ -1,7 +1,6 @@
 import Role from "../Role/Role";
 import ProfileUserResponseDTO from "../../Dtos/User/ProfileUserResponseDTO";
 
-
 class User {
 
     constructor(

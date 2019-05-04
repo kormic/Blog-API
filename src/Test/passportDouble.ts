@@ -2,7 +2,7 @@ import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-j
 
 import config = require('config');
 
-import User from '../../src/Domain/Models/User/User';
+import User from '../Domain/Models/User/User';
 import Role from '../Domain/Models/Role/Role';
 
 const demoUser = new User(1,Role.Human,'t','t','t@t.com','t','dascdsc','adfa','acvavd',12123,"",new Date());
