@@ -4,7 +4,7 @@
   "description": "TechWebsite",
   "main": "app.js",
   "scripts": {
-    "test": "export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --recursive",
+    "test": "export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
     "start": "export NODE_ENV=dev && export BACKEND_URL=http://localhost:3000 && export APPLICATION_URL=http://localhost:4200 && tsc -p ./tsconfig.json && node dist/app.js",
     "win": "set NODE_ENV=dev && tsc && node app"
   },
