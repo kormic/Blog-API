@@ -1,5 +1,3 @@
-import "reflect-metadata";
-
 import * as express from 'express';
 import * as sinon from 'sinon';
 import * as chai from 'chai';
