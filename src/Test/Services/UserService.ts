@@ -1,45 +1,70 @@
-import "reflect-metadata";
+import * as sinon from 'sinon';
+import * as chai from 'chai';
+
+const expect = chai.expect;
+
+import { injectable, Container } from "inversify";
+
+import UserService from '../../Application.Services/User/UserService';
+import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
 
 import User from "../../Domain/Models/User/User";
 import Role from "../../Domain/Models/Role/Role";
+import TYPES from "../../Helpers/DI/Types";
 
-describe.skip("User Service", () => {
-    // beforeEach((done) => {
-        // pool = mysql.createPool({
-        //     connectionLimit: 10,
-        //     host: 'localhost',
-        //     user: 'komic',
-        //     password: 'komic@komicgr',
-        //     database: 'komicgr_test'
-        // });
+@injectable()
+class UserRepositoryMock implements IUserRepository {
+    getAll(): Promise<any> {
+        throw new Error("Method not implemented.");
+    }    
+    getById(id: number): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getByUsername(username: string): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getByEmail(email: string): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getUserByPostId(postId: number): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    insertUser(user: import("../../Domain/Dtos/User/RegisterUserDTO").default): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+}
 
-        // pool.getConnection()
-        //     .then(connection => {
-        //             connection = connection;
-        //             connection.query(mysql.format("DELETE FROM users", [])).then(result => {
-        //             done();
-        //         });
-        //     }).catch((err:MysqlError) => {
-        //         console.log("Failed connecting to the database. Have you started the mariadb service? Fatal: ", err.fatal);
-        //         done();
-        //     })
-    // });
+describe("User Service", () => {
+    let userService: UserService;
+    let userRepositoryMock: IUserRepository;
+    let container: Container;
 
-    it("should return a Promise<User[]> correctly when calling getAll", () => {   
-        // let testUserId1 = 1;
-        // let testUserId2 = 2;
-        // let user1 = createTestUserWithId(testUserId1);
-        // let user2 = createTestUserWithId(testUserId2);
+    beforeEach(() => {
+        container = new Container();
+        container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepositoryMock);
+        userRepositoryMock = container.get(TYPES.IUserRepository);
+        userService = new UserService(userRepositoryMock);
+    });
 
-        // // let userRepository = new UserRepository(uow.object);
-        // let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
-        // //Take a more thorough look at this
-        // userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve([user1, user2]));
-        // // userRepositoryMock.setup(uRMock => uRMock.getAll()).returns(() => Promise.resolve( Promise.resolve( [createTestUser(1), createTestUser(2)]) ));
+    it("should return a Promise<User[]> correctly when calling getAll", async() => {   
+        const testUserId1 = 1;
+        const testUserId2 = 2;
+        const user1 = createTestUserWithId(testUserId1);
+        const user2 = createTestUserWithId(testUserId2);
+        const testUsers = [user1, user2];
 
-        // userService = new UserService(userRepositoryMock.object);
+        const stubHandler = sinon.stub(userRepositoryMock, "getAll").callsFake(() => {
+            return Promise.resolve(testUsers);
+        });
 
-        // userService.getAll().then((users: User[]) => {
+        const users: User[] = await userService.getAll();
+        expect(testUsers).to.deep.equal(users);
         //     userRepositoryMock.verify(uRMock => uRMock.getAll(), TypeMoq.Times.once());
         //     expect(users.length).to.equal(2);
         //     expect(users[0]).to.be.instanceOf(User);
@@ -47,46 +72,9 @@ describe.skip("User Service", () => {
         //     expect(users[0]).to.deep.equal(user1);
         //     expect(users[1]).to.deep.equal(user2);
         // });
-        /*
-            OLD ATTEMPTS
-            LEAVE THEM HERE FOR A WHILE
-        */
-
-        // pool.getConnection()
-        //     .then(connection => {
-        // let queries = [];
-        // for(let i = 0; i < 5; i++) {
-        //     let testUser: RegisterUserDTO = createTestUser(i);
-
-        //     let sql = `INSERT INTO users (first_name, last_name, email, username, password, job_desc, address, mobile, registration_date) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-
-        //     let inserts = [testUser.first_name, testUser.last_name, testUser.email, testUser.username, testUser.password, testUser.job_desc, testUser.address, testUser.mobile, new Date()];
-
-        //     sql = mysql.format(sql, inserts);
-
-        //     queries.push(connection.query(sql));
-        // }
-
-        // Promise.all(queries).then(result => {
-        //     userService.getAll().then(userArray => {
-        //         expect(userArray.length).to.equal(5);
-        //         done();
-        //     });
-        // });
-        // let promise = userService.getAll();
-        // expect(promise).to.be.a('object');
-        // expect(promise.then).to.be.a('function');     
-        // });
-        // pool = mysql.createPool({
-        //     connectionLimit: 10,
-        //     host: 'localhost',
-        //     user: 'komic',
-        //     password: 'komic@komicgr',
-        //     database: 'komicgr_test'
-        // });
     });
 
-    it("should return a Promise<User> correctly when calling getById", () => {
+    it.skip("should return a Promise<User> correctly when calling getById", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -101,7 +89,7 @@ describe.skip("User Service", () => {
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getUserByPostId", () => {
+    it.skip("should return a Promise<User> correctly when calling getUserByPostId", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -118,7 +106,7 @@ describe.skip("User Service", () => {
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getByUsername", () => {
+    it.skip("should return a Promise<User> correctly when calling getByUsername", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -133,7 +121,7 @@ describe.skip("User Service", () => {
         // });
     });
 
-    it("should return a Promise<User> correctly when calling getByEmail", () => {
+    it.skip("should return a Promise<User> correctly when calling getByEmail", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
 
@@ -148,7 +136,7 @@ describe.skip("User Service", () => {
         // });
     });
 
-    it('should return a Promise<boolean> correctly when calling setConfirmedEMail', () => {
+    it.skip('should return a Promise<boolean> correctly when calling setConfirmedEMail', () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
         // let userRepositoryMock = TypeMoq.Mock.ofType<UserRepository>();
@@ -160,7 +148,7 @@ describe.skip("User Service", () => {
         // })
     })
 
-    it("should return a Promise<boolean> correctly when calling setImageUrl", () => {
+    it.skip("should return a Promise<boolean> correctly when calling setImageUrl", () => {
         // let testUserId1 = 1;
         // let user1 = createTestUserWithId(testUserId1);
         // let profileImageUrl = "http://www.someurl.com";
