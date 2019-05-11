@@ -1,16 +1,17 @@
+import { injectable, Container } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
+
 import * as sinon from 'sinon';
 import * as chai from 'chai';
-
 const expect = chai.expect;
 
-import { injectable, Container } from "inversify";
+
 
 import UserService from '../../Application.Services/User/UserService';
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
 
 import User from "../../Domain/Models/User/User";
 import Role from "../../Domain/Models/Role/Role";
-import TYPES from "../../Helpers/DI/Types";
 
 @injectable()
 class UserRepositoryMock implements IUserRepository {
