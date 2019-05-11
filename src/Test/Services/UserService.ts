@@ -1,9 +1,9 @@
+import { injectable, Container } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
+
 import * as sinon from 'sinon';
 import * as chai from 'chai';
 const expect = chai.expect;
-
-import { injectable, Container } from "inversify";
-import TYPES from "../../Helpers/DI/Types";
 
 import UserService from '../../Application.Services/User/UserService';
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
