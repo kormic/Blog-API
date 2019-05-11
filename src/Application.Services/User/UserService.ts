@@ -1,10 +1,13 @@
-import * as bcrypt from 'bcryptjs';
-import IUserService from './IUserService';
-import User from '../../Domain/Models/User/User';
-import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
-import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
 import { injectable, inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
+
+import * as bcrypt from 'bcryptjs';
+
+import IUserService from './IUserService';
+import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
+
+import User from '../../Domain/Models/User/User';
+import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
 @injectable()
 class UserService implements IUserService {
