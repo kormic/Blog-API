@@ -1,61 +1,86 @@
-import "reflect-metadata";
+import * as sinon from 'sinon';
+import * as chai from 'chai';
+const expect = chai.expect;
 
-describe.skip("Category Service", () => {
-    it("should return a Promise<any> correctly when calling add category", () => {
-        // let testAddCategoryDTO: AddCategoryDTO = {
-        //     Name: "Test Name",
-        //     Description: "Test Description"
-        // }
+import { injectable, Container } from "inversify";
+import TYPES from "../../Helpers/DI/Types";
 
-        // let resultFromPromise = {
-        //     result: "success"
-        // }
+import CategoryService from '../../Application.Services/Category/CategoryService';
+import ICategoryRepository from '../../DataAccess/Sql/Repositories/Category/ICategoryRepository';
 
-        // let categoryRepositoryMock = TypeMoq.Mock.ofType<CategoryRepository>();
-        
-        // categoryRepositoryMock.setup(pRMock => pRMock.addCategory(testAddCategoryDTO)).returns(() => Promise.resolve(resultFromPromise));
-        // categoryService = new CategoryService(categoryRepositoryMock.object);
+import AddCategoryDTO from '../../Domain/Dtos/Category/AddCategoryDTO';
+import Category from '../../Domain/Models/Category/Category';
 
-        // categoryService.addCategory(testAddCategoryDTO).then((result: any) => {
-        //     categoryRepositoryMock.verify(cRMock => cRMock.addCategory(TypeMoq.It.isValue(testAddCategoryDTO)), TypeMoq.Times.once());
-        //     expect(result).to.equal(resultFromPromise);
-        // });
+@injectable()
+class CategoryRepositoryMock implements ICategoryRepository {
+    addCategory(newCategory: import("../../Domain/Dtos/Category/AddCategoryDTO").default): Promise<any> {
+        throw new Error("Method not implemented.");
+    }    
+    setPostCategory(postId: number, categoryId: number): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    getPostCategories(): Promise<import("../../Domain/Models/Category/Category").default[]> {
+        throw new Error("Method not implemented.");
+    }
+}
+
+describe("Category Service", () => {
+    let container: Container;
+    let categoryService: CategoryService;
+    let categoryRepositoryMock: ICategoryRepository;
+    const successResultFromPromise = {
+        result: "success"
+    }
+    beforeEach(() => {
+        container = new Container();
+        container.bind<ICategoryRepository>(TYPES.ICategoryRepository).to(CategoryRepositoryMock);
+        categoryRepositoryMock = container.get(TYPES.ICategoryRepository);
+        categoryService = new CategoryService(categoryRepositoryMock);
     });
 
-    it("should return a Promise<any> correctly when setting a post's category", () => {
-        // let post = new Post(1, "test", "short", "full", 1, 1, new Date().toLocaleString(), "testImageurl");
+    it("should return a Promise<any> correctly when calling add category", async() => {
+        const testAddCategoryDTO: AddCategoryDTO = {
+            Name: "Test Name",
+            Description: "Test Description"
+        }
 
-        // let category = new Category(1, 'test', 'desc');
+        const stubHandler = sinon.stub(categoryRepositoryMock, "addCategory").callsFake(() => {
+            return Promise.resolve(successResultFromPromise);
+        });
 
-        // let resultFromPromise = {
-        //     result: "success"
-        // }
+        const response = await categoryService.addCategory(testAddCategoryDTO);
+        stubHandler.restore();
 
-        // let categoryRepositoryMock = TypeMoq.Mock.ofType<CategoryRepository>();
-        
-        // categoryRepositoryMock.setup(pRMock => pRMock.setPostCategory(post.id, category.Id)).returns(() => Promise.resolve(resultFromPromise));
-        // categoryService = new CategoryService(categoryRepositoryMock.object);
-
-        // categoryService.setPostCategory(post.id, category.Id).then((result: any) => {
-        //     categoryRepositoryMock.verify(cRMock => cRMock.setPostCategory(TypeMoq.It.isValue(post.id), TypeMoq.It.isValue(category.Id)), TypeMoq.Times.once());
-        //     expect(result).to.equal(resultFromPromise);
-        // });
+        expect(stubHandler.calledOnceWith(testAddCategoryDTO)).to.be.true;
+        expect(response).to.deep.equal(successResultFromPromise);
     });
-    it("should return a Promise<Category[]> correctly when getting all categories", () => {
-        // let post = new Post(1, "test", "short", "full", 1, 1, new Date().toLocaleString(), "testImageurl");
 
-        // let categoriesFromPromise = {
-        //     result: "success"
-        // }
+    it("should return a Promise<any> correctly when setting a post's category", async() => {
+        const postId = 1;
+        const categoryId = 1;
 
-        // let categoryRepositoryMock = TypeMoq.Mock.ofType<CategoryRepository>();
-        
-        // categoryRepositoryMock.setup(pRMock => pRMock.getPostCategories()).returns(() => Promise.resolve(categoriesFromPromise));
-        // categoryService = new CategoryService(categoryRepositoryMock.object);
+        const stubHandler = sinon.stub(categoryRepositoryMock, "setPostCategory").callsFake(() => {
+            return Promise.resolve(successResultFromPromise);
+        });
 
-        // categoryService.getPostCategories().then((categories: any) => {
-        //     categoryRepositoryMock.verify(cRMock => cRMock.getPostCategories(), TypeMoq.Times.once());
-        //     expect(categories).to.equal(categoriesFromPromise);
-        // });
+        const response = await categoryService.setPostCategory(postId, categoryId);
+        stubHandler.restore();
+
+        expect(stubHandler.calledOnceWith(postId, categoryId)).to.be.true;
+        expect(response).to.deep.equal(successResultFromPromise);
+    });
+    it("should return a Promise<Category[]> correctly when getting all categories", async() => {
+        const categories = [new Category(1, "Test Cat 1", "Desc 1"), new Category(2, "Test Cat 2", "Desc 2")]
+
+        const stubHandler = sinon.stub(categoryRepositoryMock, "getPostCategories").callsFake(() => {
+            return Promise.resolve(categories);
+        });
+
+        const response = await categoryService.getPostCategories();
+        stubHandler.restore();
+
+        expect(stubHandler.calledOnce).to.be.true;
+        expect(response).to.deep.equal(categories);
+        expect(response.length).to.equal(categories.length);
     });
 });
