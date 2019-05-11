@@ -6,18 +6,9 @@ import { injectable } from 'inversify';
 @injectable()
 class NodeMailerWrapper implements INodeMailerWrapper {
 
-    private transporter = nodemailer.createTransport({
-        host: 'mail.komic.gr',
-        port: 465,
-        secure: true,
-        auth: {
-            user: "info@komic.gr",
-            pass: "komic@mail1!"
-        },
-        tls: {
-            rejectUnauthorized: false
-        }
-    });
+    constructor(private transportOptions: any) {}
+    
+    private transporter = nodemailer.createTransport(this.transportOptions);
 
     getTransporter(): any {
         return this.transporter;
