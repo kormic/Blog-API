@@ -11,6 +11,23 @@ import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserReposit
 import User from "../../Domain/Models/User/User";
 import Role from "../../Domain/Models/Role/Role";
 
+function createTestUserWithId(id: number): User {
+    return new User(
+        id,
+        Role.Human,
+        "Test First Name",
+        "Test Last Name",
+        "test" + id + "@test.com",
+        "test_username_" + id,
+        "test_pass",
+        "test job_desc",
+        "test address",
+        11111111,
+        "http://www.someurl.com",
+        new Date()
+    )
+}
+
 @injectable()
 class UserRepositoryMock implements IUserRepository {
     getAll(): Promise<any> {
@@ -54,7 +71,7 @@ describe("User Service", () => {
         user1 = createTestUserWithId(testUserId1);
     });
 
-    it("should return a Promise<User[]> correctly when calling getAll", async() => {   
+    it("should return a Promise with an array of users, when calling getAll", async() => {   
         const testUserId2 = 2;
         const user2 = createTestUserWithId(testUserId2);
         const testUsers = [user1, user2];
@@ -70,9 +87,10 @@ describe("User Service", () => {
         expect(users).to.deep.equal(testUsers);
         expect(users.length).to.equal(testUsers.length);
         expect(users[0]).to.be.instanceOf(User);
+        // Maybe test if then and catch are functions to test if it is actually a promise
     });
 
-    it("should return a Promise<User> correctly when calling getById", async() => {
+    it("should return a Promise with an array of users, when calling getById", async() => {
         const stubHandler = sinon.stub(userRepositoryMock, "getById").callsFake(() => {
             return Promise.resolve(user1);
         });        
@@ -84,7 +102,7 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(testUserId1)).to.be.true;
     });
 
-    it("should return a Promise<User> correctly when calling getUserByPostId", async() => {
+    it("should return a Promise with a user, when calling getUserByPostId", async() => {
         const demoPostId = 1;
 
         const stubHandler = sinon.stub(userRepositoryMock, "getUserByPostId").callsFake(() => {
@@ -98,7 +116,7 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(demoPostId)).to.be.true;
     });
 
-    it("should return a Promise<User> correctly when calling getByUsername", async() => {
+    it("should return a Promise with a user, when calling getByUsername", async() => {
         const stubHandler = sinon.stub(userRepositoryMock, "getByUsername").callsFake(() => {
             return Promise.resolve(user1);
         });              
@@ -110,7 +128,7 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.username)).to.be.true;
     });
 
-    it("should return a Promise<User> correctly when calling getByEmail", async() => {
+    it("should return a Promise with a user, when calling getByEmail", async() => {
         const stubHandler = sinon.stub(userRepositoryMock, "getByEmail").callsFake(() => {
             return Promise.resolve(user1);
         });              
@@ -122,7 +140,7 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.email)).to.be.true;
     });
 
-    it('should return a Promise<boolean> correctly when calling setConfirmedEMail', async() => {
+    it('should return a Promise with a boolean, when calling setConfirmedEMail', async() => {
         const stubHandler = sinon.stub(userRepositoryMock, "setConfirmedEmail").callsFake(() => {
             return Promise.resolve(true);
         });       
@@ -134,7 +152,7 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.Id, true)).to.be.true;
     })
 
-    it("should return a Promise<boolean> correctly when calling setImageUrl", async() => {
+    it("should return a Promise with a boolean, correctly when calling setImageUrl", async() => {
         const profileImageUrl = "http://www.someurl.com";
 
         const stubHandler = sinon.stub(userRepositoryMock, "setProfileImageUrl").callsFake(() => {
@@ -148,20 +166,3 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.Id, profileImageUrl)).to.be.true;
     });
 });
-
-function createTestUserWithId(id: number): User {
-    return new User(
-        id,
-        Role.Human,
-        "Test First Name",
-        "Test Last Name",
-        "test" + id + "@test.com",
-        "test_username_" + id,
-        "test_pass",
-        "test job_desc",
-        "test address",
-        11111111,
-        "http://www.someurl.com",
-        new Date()
-    )
-}
