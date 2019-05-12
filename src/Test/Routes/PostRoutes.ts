@@ -100,7 +100,7 @@ describe('Post routes', () => {
     });
 
     describe('success cases', () => {
-        it('should return Post added when adding a post succeeds', async() => {
+        it('should return a respnose with success property true and msg "Post added", when adding a post succeeds', async() => {
             const testPost = createTestPost();
             const stubHandler = sinon.stub(PostHandlers, "handleAddPost").callsFake(() => {
                 return Promise.resolve({ success: true, postID: testPost.id, msg: "Post added" });
@@ -112,7 +112,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, postID: testPost.id, msg: "Post added" })).to.be.true; 
         });
-        it('should get the user\'s posts by his/her id', async() => {
+        it('should return a response with property posts with the user\'s posts, filtered by his/her id', async() => {
             const userPosts = [createTestPost(), createAnotherTestPost()];
             const postsResponse = Post.toPostArrayResponse(userPosts);
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostsByUserId").callsFake(() => {
@@ -125,7 +125,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
         });
-        it('should get all posts', async() => {
+        it('should return a response with property posts with all the posts', async() => {
             const userPosts = [createTestPost(), createAnotherTestPost()];
             const postsResponse = Post.toPostArrayResponse(userPosts);
             const stubHandler = sinon.stub(PostHandlers, "handleGetAllPosts").callsFake(() => {
@@ -138,7 +138,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
         });
-        it('should get a post by its id', async() => {
+        it('should return a response with property post with a post, filtered by its id', async() => {
             const testPost = createTestPost();
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostByPostId").callsFake(() => {
                 return Promise.resolve({ post: Post.toPostResponse(testPost) });
@@ -150,7 +150,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ post: Post.toPostResponse(testPost) })).to.be.true;
         });
-        it('should get posts by a category id', async() => {
+        it('should return a response with property posts with the posts, filtered by a category id', async() => {
             const userPosts = [createTestPost(), createAnotherTestPost()];
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostsByCategoryId").callsFake(() => {
                 return Promise.resolve({ posts: Post.toPostArrayResponse(userPosts) });
@@ -162,7 +162,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ posts: Post.toPostArrayResponse(userPosts) })).to.be.true;
         });
-        it('should set the user\s like status for the post to true or false', async() => {
+        it('should return a response with property success true and msg "Like set to true/false for post with post id {postId}", when the user\'s post like status is set', async() => {
             const likePostDTO:LikePostDTO = {
                 post_id: 1,
                 like: true
@@ -177,7 +177,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, msg: `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}` })).to.be.true;
         });
-        it('should return the post like status for a user', async() => {
+        it('should return a response with property like with the user\'s post like status', async() => {
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostLikeStatusRequest").callsFake(() => {
                 return Promise.resolve({ like: true });
             });
@@ -188,7 +188,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ like: true })).to.be.true;
         });
-        it('should return the number of a post\'s likes', async() => {
+        it('should return a response with property likes with the number of a post\'s likes', async() => {
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostLikesRequest").callsFake(() => {
                 return Promise.resolve({ likes: 50 });
             });
@@ -201,7 +201,7 @@ describe('Post routes', () => {
         });
     });
     describe('error cases', () => {
-        it('should return a response with success property false and msg Required fields are missing', async() => {
+        it('should return a response with success property false and msg Required fields are missing, if fields are missing from the request', async() => {
             const stubHandler = sinon.stub(PostHandlers, "handleAddPost").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
             const spySend = sinon.spy(response, "send");
             const execute = await postRoute.addPost(request, response)
