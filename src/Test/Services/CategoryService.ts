@@ -38,7 +38,7 @@ describe("Category Service", () => {
         categoryService = new CategoryService(categoryRepositoryMock);
     });
 
-    it("should return a Promise<any> correctly when calling add category", async() => {
+    it("should return a Promise with an object with a property result, when calling add category", async() => {
         const testAddCategoryDTO: AddCategoryDTO = {
             Name: "Test Name",
             Description: "Test Description"
@@ -55,7 +55,7 @@ describe("Category Service", () => {
         expect(response).to.deep.equal(successResultFromPromise);
     });
 
-    it("should return a Promise<any> correctly when setting a post's category", async() => {
+    it("should return a Promise with an object with a property result, when setting a post's category", async() => {
         const postId = 1;
         const categoryId = 1;
 
@@ -69,7 +69,7 @@ describe("Category Service", () => {
         expect(stubHandler.calledOnceWith(postId, categoryId)).to.be.true;
         expect(response).to.deep.equal(successResultFromPromise);
     });
-    it("should return a Promise<Category[]> correctly when getting all categories", async() => {
+    it("should return a Promise with a categories array, when getting all categories", async() => {
         const categories = [new Category(1, "Test Cat 1", "Desc 1"), new Category(2, "Test Cat 2", "Desc 2")]
 
         const stubHandler = sinon.stub(categoryRepositoryMock, "getPostCategories").callsFake(() => {
