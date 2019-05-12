@@ -1,14 +1,9 @@
-// //During the test the env variable is set to test
-// import Role from '../../models/domain/Role';
-// process.env.NODE_ENV = 'test';
-
-// const {ObjectId} = require('mongodb');
-// import { ObjectId } from 'mongodb';
-import Post from '../../Domain/Models/Post/Post';
 import * as chai from 'chai';
-let expect = chai.expect;
+const expect = chai.expect;
 
-let createdAt = new Date();
+import Post from '../../Domain/Models/Post/Post';
+
+const createdAt = new Date();
 
 function createTestPost(): Post {
     return new Post(
@@ -30,7 +25,7 @@ function createTestPostWithNoUserId(): Post {
         "Test short body",
         "Test body",
         0,
-        null,
+        0,
         createdAt.toLocaleString(),
         "testImageurl"
     );
@@ -39,7 +34,7 @@ function createTestPostWithNoUserId(): Post {
 function createTestPostWithNoTitle(): Post {
     return new Post(
         2,
-        null,
+        "",
         "Test short body",
         "Test body",
         0,
@@ -54,7 +49,7 @@ function createTestPostWithNoBody(): Post {
         3,
         "Test post title",
         "Test short body",
-        null,
+        "",
         0,
         1,
         createdAt.toLocaleString(),
@@ -66,9 +61,9 @@ function createTestPostOnlyWithTitleAndBody(): Post {
     return new Post(
         4,
         "Test post title",
-        null,
+        "",
         "Test short body",
-        null,
+        0,
         1,
         createdAt.toLocaleString(),
         "testImageurl"
@@ -84,7 +79,7 @@ function createTestPostWithNoImageUrl(): Post {
         0,
         1,
         createdAt.toLocaleString(),
-        null
+        ""
     );
 };
 

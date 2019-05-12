@@ -1,10 +1,13 @@
-import * as bcrypt from 'bcryptjs';
-import IUserService from './IUserService';
-import User from '../../Domain/Models/User/User';
-import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
-import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
 import { injectable, inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
+
+import * as bcrypt from 'bcryptjs';
+
+import IUserService from './IUserService';
+import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
+
+import User from '../../Domain/Models/User/User';
+import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
 @injectable()
 class UserService implements IUserService {
@@ -48,20 +51,6 @@ class UserService implements IUserService {
     public setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
         return this.userRepository.setProfileImageUrl(userId, profileImageUrl);
     }
-
-    //Implementation with callback instead promise
-    // public insertUserCallback(user: User, callback) {
-    //     bcrypt.genSalt(10, (err, salt) => {
-    //         if (err) throw err;
-    //         bcrypt.hash(user.password, salt, (err, hash) => {
-    //             if (err) throw err;
-    //             user.password = hash;
-    //             this.userRepository.insertUser(user).then(result => {
-    //                 callback(result);
-    //             });
-    //         });
-    //     });
-    // }
 
     public setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
         return this.userRepository.setConfirmedEmail(userId, confirmed);

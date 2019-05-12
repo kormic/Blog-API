@@ -10,9 +10,7 @@ import TYPES from "../../Helpers/DI/Types";
 @injectable()
 class CategoryService implements ICategoryService {
 
-
-    constructor(@inject(TYPES.ICategoryRepository) private categoryRepository: ICategoryRepository) {
-    }
+    constructor(@inject(TYPES.ICategoryRepository) private categoryRepository: ICategoryRepository) {}
 
     addCategory(newCategory: AddCategoryDTO): Promise<any> {
         return this.categoryRepository.addCategory(newCategory);

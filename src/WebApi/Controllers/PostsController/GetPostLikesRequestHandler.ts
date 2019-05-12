@@ -1,8 +1,9 @@
-import IPostService from "../../../Application.Services/Post/IPostService";
 import { Request, Response } from 'express';
 
-export async function handleGetPostLikesRequest(req: Request, res: Response, postService: IPostService) {
-    const likes = await postService.getNumberOfPostLikes(req.params.postId);
+import IPostService from "../../../Application.Services/Post/IPostService";
 
-    return res.send({likes: likes});
+export async function handleGetPostLikesRequest(req: Request, res: Response, postService: IPostService): Promise< { likes: number }> {
+    const likesCount = await postService.getNumberOfPostLikes(req.params.postId);
+
+    return { likes: likesCount };
 }

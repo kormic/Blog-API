@@ -1,8 +1,9 @@
-import IPostService from "../../../Application.Services/Post/IPostService";
 import { Request, Response } from 'express';
 
-export async function handleGetPostLikeStatusRequest(req: Request, res: Response, postService: IPostService) {
+import IPostService from "../../../Application.Services/Post/IPostService";
+
+export async function handleGetPostLikeStatusRequest(req: Request, res: Response, postService: IPostService): Promise<{ like: boolean }> {
     const result = await postService.getIfUserLikesPostByPostId(req.user.id, req.params.postId);
 
-    return res.json({ like: result });
+    return { like: result };
 }

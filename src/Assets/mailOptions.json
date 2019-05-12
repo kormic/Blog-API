@@ -1,0 +1,12 @@
+{
+    "host": "mail.komic.gr",
+    "port": 465,
+    "secure": true,
+    "auth": {
+        "user": "info@komic.gr",
+        "pass": "komic@mail1!"
+    },
+    "tls": {
+        "rejectUnauthorized": false
+    }
+}

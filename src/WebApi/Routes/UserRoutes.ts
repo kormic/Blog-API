@@ -18,12 +18,12 @@ import { NextFunction } from 'express-serve-static-core';
 import { inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
 import IUserService from '../../Application.Services/User/IUserService';
-import NodeMailerWrapper from '../../Helpers/NodeMailer/NodeMailerWrapper';
+import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
 
 @controller('/users')
-class UserRoutes {
+export class UserRoute {
     
-    constructor(@inject(TYPES.IUserService) private userService: IUserService, @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: NodeMailerWrapper) {
+    constructor(@inject(TYPES.IUserService) private userService: IUserService, @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: INodeMailerWrapper) {
     }
 
     @httpGet('/', passport.authenticate('jwt', { session: false }))
@@ -31,7 +31,7 @@ class UserRoutes {
         try {
             await handleGetAllUsersRequest(req, res, this.userService);
         } catch (err) {
-            return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
     }
 
@@ -39,13 +39,17 @@ class UserRoutes {
 
     @httpGet('/profile', passport.authenticate('jwt', { session: false }))
     getUserProfile(req: Request, res: Response) {
-        handleProfileRequest(req, res);
+        const response = handleProfileRequest(req, res);
+        
+        res.send(response);
     }
 
     @httpGet('/confirmEmail/:token')
     async confirmEmail(req: Request, res: Response) {
         try {
-            await handleConfirmEmailRequest(req, res, this.userService);
+            const response = await handleConfirmEmailRequest(req, res, this.userService);
+
+            res.redirect(response);
         } catch (err) {
             console.log(err);
             return res.send('<h1>Confirmation failed...</h1>')
@@ -55,9 +59,11 @@ class UserRoutes {
     @httpGet('/byPostId/:postId')
     async getUserByPostId(req: Request, res: Response) {
         try {
-            await handelGetUserByPostId(req, res, this.userService);
+            const response = await handelGetUserByPostId(req, res, this.userService);
+
+            res.send(response);
         } catch (err) {
-            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
     }
 
@@ -66,23 +72,27 @@ class UserRoutes {
         try {
             await handleGetUserById(req, res, this.userService);
         } catch (err) {
-            return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
     }
 
     @httpPost('/register')
     async registerUser(req: Request, res: Response) {
         try {
-            await handleRegisterRequest(req, res, this.userService, this.nodeMailerWrapper);
+            const response = await handleRegisterRequest(req, res, this.userService, this.nodeMailerWrapper);
+
+            res.send(response);
         } catch (err) {
-            return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
     }
 
     @httpPost('/authenticate')
     async authenticateUser(req: Request, res: Response) {
         try {
-            await handleAuthenticateRequest(req, res, this.userService);
+            const response = await handleAuthenticateRequest(req, res, this.userService);
+
+            res.send(response);
         } catch (err) {
             return res.status(500).send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
@@ -91,14 +101,18 @@ class UserRoutes {
     @httpPost('/uploadProfileImageUrl', passport.authenticate('jwt', { session: false }))
     async uploadProfileImageUrl(req: Request, res: Response) {
         try {
-            await handleUploadProfileImageUrlRequest(req, res, this.userService);
+            const response = await handleUploadProfileImageUrlRequest(req, res, this.userService);
+
+            res.send(response);
         } catch (err) {
-            res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
     }
 
     @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
     async uploadImage(req: Request, res: Response) {
-        await handleUploadProfileImageRequest(req, res, this.userService);
+        const response = await handleUploadProfileImageRequest(req, res, this.userService);
+
+        res.send(response);
     }
 }

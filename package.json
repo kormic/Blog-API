@@ -4,9 +4,8 @@
   "description": "TechWebsite",
   "main": "app.js",
   "scripts": {
-    "test": "tsc -p ./tsconfig.spec.json && mocha tests --recursive",
-    "start": 
-      "export NODE_ENV=dev && export BACKEND_URL=http://localhost:3000 && export APPLICATION_URL=http://localhost:4200 && tsc -p ./tsconfig.json && node dist/app.js",
+    "test": "export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
+    "start": "export NODE_ENV=dev && export BACKEND_URL=http://localhost:3000 && export APPLICATION_URL=http://localhost:4200 && tsc -p ./tsconfig.json && node dist/app.js",
     "win": "set NODE_ENV=dev && tsc && node app"
   },
   "repository": {
@@ -18,7 +17,6 @@
     "@types/inversify": "^2.0.33",
     "@types/passport": "^1.0.0",
     "bcryptjs": "2.4.3",
-    "bluebird": "^3.5.3",
     "body-parser": "^1.18.3",
     "config": "^1.31.0",
     "cors": "2.8.4",
@@ -31,10 +29,10 @@
     "mysql": "^2.16.0",
     "nodemailer": "^4.7.0",
     "passport": "0.4.0",
-    "passport-jwt": "3.0.0",
+    "passport-jwt": "4.0.0",
     "promise-mysql": "^3.3.1",
     "reflect-metadata": "^0.1.12",
-    "typescript": "^3.4.3"
+    "typescript": "^3.4.4"
   },
   "author": "komic",
   "license": "MIT",
@@ -47,9 +45,8 @@
     "@types/node": "^8.10.39",
     "@types/sinon": "^4.3.3",
     "chai": "^4.2.0",
-    "chai-http": "^3.0.0",
+    "chai-http": "4.2.1",
     "mocha": "^5.2.0",
-    "sinon": "^4.5.0",
-    "typemoq": "^2.1.0"
+    "sinon": "^4.5.0"
   }
 }

@@ -9,8 +9,8 @@ import ICategoryService from '../../Application.Services/Category/ICategoryServi
 import IPostService from '../../Application.Services/Post/IPostService';
 
 @controller('/categories')
-class CategoryRoutes {
-    
+export class CategoryRoute {
+
     constructor(
         @inject(TYPES.ICategoryService) private categoryService: ICategoryService,
         @inject(TYPES.IPostService) private postService: IPostService
@@ -19,7 +19,9 @@ class CategoryRoutes {
     @httpGet('/')
     async getPostCategories(req: Request, res: Response) {
         try {
-            await handleGetPostCategories(req, res, this.categoryService);
+            const response = await handleGetPostCategories(req, res, this.categoryService);
+
+            res.send(response);
         } catch (err) {
             return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
         }
@@ -28,7 +30,9 @@ class CategoryRoutes {
     @httpPost('/add', passport.authenticate('jwt', { session: false }))
     async addCategory(req: Request, res: Response) {
         try {
-            await handleAddCategory(req, res, this.categoryService);
+            const response = await handleAddCategory(req, res, this.categoryService);
+
+            res.send(response);
         } catch (err) {
             return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
@@ -37,7 +41,9 @@ class CategoryRoutes {
     @httpPost('/setToPost', passport.authenticate('jwt', { session: false }))
     async setCategoryToPost(req: Request, res: Response) {
         try {
-            await handleSetPostCategory(req, res, this.categoryService, this.postService);
+            const response = await handleSetPostCategory(req, res, this.categoryService, this.postService);
+
+            res.send(response);
         } catch (err) {
             return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
