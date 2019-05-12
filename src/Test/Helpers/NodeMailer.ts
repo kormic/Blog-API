@@ -35,8 +35,8 @@ describe('Node Mailer Factory', () => {
         const transporter = nodeMailer.getTransporter();
         const sendEmailStub = sinon.stub(transporter, 'sendMail');
         const mailOptions: MailOptions = {
-            from: '"KomicGR 👻" <info@komic.gr>', // sender address
-            to: 'kornelakism@gmail.com', // list of receivers
+            from: '"Test 👻" <info@test.gr>', // sender address
+            to: 'test@test.com', // list of receivers
             subject: 'Hello ✔', // Subject line
             text: 'Hello world?', // plain text body
             html: '<b>Hello world?</b>' // html body
