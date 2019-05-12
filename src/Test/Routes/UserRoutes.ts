@@ -131,7 +131,7 @@ describe('User Routes', () => {
     });
 
     describe('/byPostId route', () => {
-        it('should return a response with success property true and user property with the user object, if a user has been found by the handler', async() => {
+        it('should return a response with success property true and user property with the user\'s profile if a user has been found by the handler', async() => {
             const user = createTestUser();
             const stubHandler = sinon.stub(UserHandlers, "handelGetUserByPostId").callsFake(() => {
                 return Promise.resolve({ success: true, user: User.toProfileResponse(user) });
@@ -147,7 +147,7 @@ describe('User Routes', () => {
 
     describe('/register route', () => {
         describe('error cases', () => {
-            it('should return a response with success property false and msg Username must have at least 3 characters', async() => {
+            it('should return a response with success property false and msg Username must have at least 3 characters, if the username in the request is less than 3 characters', async() => {
                 const registerUserDTO = createRegisterUserDTO();
                 const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "Username must have at least 3 characters" });
@@ -159,7 +159,7 @@ describe('User Routes', () => {
                 expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
                 expect(spySend.calledOnceWith({ success: false, msg: "Username must have at least 3 characters" })).to.be.true;
             });
-            it('should return a response with success property false and msg password must have have at least 8 characters', async() => {
+            it('should return a response with success property false and msg password must have have at least 8 characters, if the password in the request is less than 8 characters', async() => {
                 const registerUserDTO = createRegisterUserDTO();
                 const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "password must have have at least 8 characters" });
@@ -171,7 +171,7 @@ describe('User Routes', () => {
                 expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
                 expect(spySend.calledOnceWith({ success: false, msg: "password must have have at least 8 characters" })).to.be.true;
             });
-            it('it should return a response with success property false and msg property username exists', async() => {
+            it('it should return a response with success property false and msg property username exists, if the username already exists', async() => {
                 const registerUserDTO = createRegisterUserDTO();
                 const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "username exists" });
@@ -183,7 +183,7 @@ describe('User Routes', () => {
                 expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
                 expect(spySend.calledOnceWith({ success: false, msg: "username exists" })).to.be.true;
             });
-            it('it should return a response with success property false and msg property email exists', async() => {
+            it('it should return a response with success property false and msg property email exists, if the email already exists', async() => {
                 const registerUserDTO = createRegisterUserDTO();
                 const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "email exists" });
@@ -197,7 +197,7 @@ describe('User Routes', () => {
             });
         });
         describe('success cases', () => {
-            it('should return a response with success property true and msg "User registered" and the insertId as userId', async() => {
+            it('should return a response with success property true and msg "User registered" and the insertId as userId, when the registration is succeeded', async() => {
                 const registerUserDTO = createRegisterUserDTO();
                 const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
                     return Promise.resolve({ success: true, msg: "User registered", insertId: 1 });
@@ -257,7 +257,7 @@ describe('User Routes', () => {
     
     describe('/uploadProfileImageUrl route', () => {
         describe('success cases', () => {
-            it('should call the upload profile image handler and return the response successfully', async() => {
+            it('should return the response with success property true and and msg "Profile Image Url added successfully", when setting the img url successfuly', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageUrlRequest").callsFake(() => {
                     return Promise.resolve({ success: true, msg: "Profile Image Url added succesfully" });
                 })
@@ -270,7 +270,7 @@ describe('User Routes', () => {
             });
         });
         describe('error cases', () => {
-            it('should return an error if the user\'s profile image url is not set', async() => {
+            it('should return the response with success property false and and msg "profile image url is not set", if the user\'s profile image url is not set', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageUrlRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "profile image url is not set" });
                 })
@@ -286,7 +286,7 @@ describe('User Routes', () => {
 
     describe('/uploadImage route', () => {
         describe('success cases', () => {
-            it('should upload the user\'s profile image succesfully and set the path to the db', async() => {
+            it('should return the response with success property true and and msg "Profile Image added succesfully", if the user\'s profile image and the path to the db are set succesfully', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
                     return Promise.resolve({ success: true, msg: "Profile Image added succesfully" });
                 })
@@ -299,7 +299,7 @@ describe('User Routes', () => {
             });
         });
         describe('error cases', () => {
-            it('should return an error if the user\'s image url uploads and fails to store the path to the db', async() => {
+            it('should return the response with the errrorMessage property and the errorStackTace, if the user\'s image url uploads fails', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
                     return Promise.resolve({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" });
                 })
@@ -315,7 +315,7 @@ describe('User Routes', () => {
 
     describe('/authenticate user route', () => {
         describe('error cases', () => {
-            it("it should return a response with success property false and msg User doesn't exist if the username is wrong", async() => {
+            it('it should return a response with success property false and msg "User doesn\'t exist" if the username is wrong', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "User doesn't exist" });
                 })
@@ -326,7 +326,7 @@ describe('User Routes', () => {
                 expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
                 expect(spySend.calledOnceWith({ success: false, msg: "User doesn't exist" })).to.be.true;
             });
-            it("it should return a response with success property false and msg Wrong Credentials if the password is wrong  and email is confirmed", async() => {
+            it('it should return a response with success property false and msg Wrong Credentials if the email is confirmed and the password is wrong', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "Wrong Credentials" });
                 })
@@ -337,7 +337,7 @@ describe('User Routes', () => {
                 expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
                 expect(spySend.calledOnceWith({ success: false, msg: "Wrong Credentials" })).to.be.true;
             });
-            it("should return a response with success property false and msg please confirm your email if the user hasn't confirmed his email", async() => {
+            it('should return a response with success property false and msg please "confirm your email", if the user hasn\'t confirmed his email', async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "please confirm your email" });
                 })
@@ -350,7 +350,7 @@ describe('User Routes', () => {
             });
         });
         describe('success cases', () => {
-            it("it should return a response with success property true and a token property with the token if the user has confirmed his/her email", async() => {
+            it("it should return a response with success property true and a token property with the token, if the user has confirmed his/her email", async() => {
                 const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: true, token: "JWT " + "sampleToken" });
                 })
