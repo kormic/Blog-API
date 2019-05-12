@@ -52,20 +52,6 @@ class UserService implements IUserService {
         return this.userRepository.setProfileImageUrl(userId, profileImageUrl);
     }
 
-    //Implementation with callback instead promise
-    // public insertUserCallback(user: User, callback) {
-    //     bcrypt.genSalt(10, (err, salt) => {
-    //         if (err) throw err;
-    //         bcrypt.hash(user.password, salt, (err, hash) => {
-    //             if (err) throw err;
-    //             user.password = hash;
-    //             this.userRepository.insertUser(user).then(result => {
-    //                 callback(result);
-    //             });
-    //         });
-    //     });
-    // }
-
     public setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
         return this.userRepository.setConfirmedEmail(userId, confirmed);
     }
