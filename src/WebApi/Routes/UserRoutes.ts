@@ -51,7 +51,6 @@ export class UserRoute {
 
             res.redirect(response);
         } catch (err) {
-            console.log(err);
             return res.send('<h1>Confirmation failed...</h1>')
         }
     }
