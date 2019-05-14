@@ -7,6 +7,7 @@ const TYPES = {
     IUserService: Symbol.for('IUserService'),
     IUserRepository: Symbol.for('IUserRepository'),
     INodeMailerWrapper: Symbol.for('INodeMailerWrapper'),
+    JWT: Symbol.for('JWT')
 };
 
 export default TYPES;

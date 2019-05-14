@@ -1,13 +1,17 @@
-import * as jwt from 'jsonwebtoken';
 import config = require('config');
 import User from '../../../Domain/Models/User/User';
 import IUserService from '../../../Application.Services/User/IUserService';
 import { Request, Response } from 'express';
 
-export async function handleAuthenticateRequest(req: Request, res: Response, userService: IUserService): Promise<{ success: boolean, msg?: string, token?: string }> {
+export async function handleAuthenticateRequest(
+        req: Request, 
+        res: Response, 
+        userService: IUserService, 
+        jwt
+    ): Promise<{ success: boolean, msg?: string, token?: string }> {
     const username = req.body.username;
     const password = req.body.password;
-
+        
     const user: User = await userService.getByUsername(username);
 
     if(!user) {
@@ -20,9 +24,15 @@ export async function handleAuthenticateRequest(req: Request, res: Response, use
     
     const isMatch = userService.comparePassword(password, user.password);
     if (isMatch) {
-        const token = jwt.sign({ "Id": user.Id }, config['secret'], {
-            expiresIn: 604800 //1 week
-        });
+        const token = jwt.sign(
+                { 
+                    Id: user.Id 
+                },
+                config['secret'], 
+                {
+                    expiresIn: 604800 //1 week
+                }
+            );
         return {
             success: true,
             token: 'JWT ' + token
