@@ -1,4 +1,5 @@
 import { Container } from "inversify";
+import * as jwt from 'jsonwebtoken';
 
 import TYPES from './Types';
 
@@ -31,6 +32,7 @@ export function CreateContainer(): Container {
     container.bind<IUserService>(TYPES.IUserService).to(UserService);
     container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
     container.bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper).toConstantValue(new NodeMailerWrapper(MailOptions));
+    container.bind<any>(TYPES.JWT).toConstantValue(jwt);
 
     return container;
 }

@@ -23,7 +23,10 @@ import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
 @controller('/users')
 export class UserRoute {
     
-    constructor(@inject(TYPES.IUserService) private userService: IUserService, @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: INodeMailerWrapper) {
+    constructor(
+        @inject(TYPES.IUserService) private userService: IUserService, 
+        @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: INodeMailerWrapper,
+        @inject(TYPES.JWT) private jwt: any) {
     }
 
     @httpGet('/', passport.authenticate('jwt', { session: false }))
@@ -51,7 +54,6 @@ export class UserRoute {
 
             res.redirect(response);
         } catch (err) {
-            console.log(err);
             return res.send('<h1>Confirmation failed...</h1>')
         }
     }
@@ -90,7 +92,7 @@ export class UserRoute {
     @httpPost('/authenticate')
     async authenticateUser(req: Request, res: Response) {
         try {
-            const response = await handleAuthenticateRequest(req, res, this.userService);
+            const response = await handleAuthenticateRequest(req, res, this.userService, this.jwt);
 
             res.send(response);
         } catch (err) {

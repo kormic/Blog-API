@@ -9,6 +9,7 @@ import TYPES from "../../Helpers/DI/Types";
 import * as UserHandlers from "../../WebApi/Controllers/UserController";
 import { UserRoute } from '../../WebApi/Routes/UserRoutes';
 
+import { UserServiceMOCK } from '../Mocks/UserServiceMock';
 import IUserService from "../../Application.Services/User/IUserService";
 import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
 
@@ -17,7 +18,6 @@ import Role from '../../Domain/Models/Role/Role';
 import MailOptions from '../../Domain/Dtos/MailOptionsDTO';
 import ProfileUserResponseDTO from "../../Domain/Dtos/User/ProfileUserResponseDTO";
 import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
-
 
 function createTestUser(): User {
     return new User(
@@ -72,37 +72,6 @@ class NodeMailerWrapperDouble implements INodeMailerWrapper {
     sendEmail(mailOptions: MailOptions) {}
 }
 
-@injectable()
-class UserServiceMOCK implements IUserService {
-    getAll(): Promise<any> {
-        throw new Error("Method not implemented.");
-    }    
-    getById(id: number): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-    getByUsername(username: string): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-    getByEmail(email: string): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-    getUserByPostId(postId: number): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-    insertUser(user: RegisterUserDTO): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-    setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
-        throw new Error("Method not implemented.");
-    }
-    setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
-        throw new Error("Method not implemented.");
-    }
-    comparePassword(candidatePassword: string, hash: string): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-}
-
 describe('User Routes', () => {
     let userService: IUserService;
     let nodeMailerWrapper: INodeMailerWrapper;
@@ -124,9 +93,11 @@ describe('User Routes', () => {
         } as express.Request;
         container = new Container();
         container.bind<IUserService>(TYPES.IUserService).to(UserServiceMOCK);
+        container.bind<any>(TYPES.JWT).toConstantValue({ sign: () => {}});
+        const jwt = container.get(TYPES.JWT);
         userService = container.get(TYPES.IUserService);
         nodeMailerWrapper = new NodeMailerWrapperDouble();
-        userRoute = new UserRoute(userService, nodeMailerWrapper);
+        userRoute = new UserRoute(userService, nodeMailerWrapper, jwt);
         done();
     });
 
