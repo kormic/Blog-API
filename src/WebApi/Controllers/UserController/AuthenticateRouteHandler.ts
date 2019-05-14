@@ -22,7 +22,7 @@ export async function handleAuthenticateRequest(
         return { success: false, msg: "Please confirm your email" };
     }
     
-    const isMatch = userService.comparePassword(password, user.password);
+    const isMatch = await userService.comparePassword(password, user.password);
     if (isMatch) {
         const token = jwt.sign(
                 { 
