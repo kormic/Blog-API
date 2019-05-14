@@ -3,12 +3,12 @@ import * as sinon from 'sinon';
 import * as chai from 'chai';
 const expect = chai.expect;
 
-import { handleAuthenticateRequest} from '../../WebApi/Controllers/UserController/index';
-import IUserService from '../../Application.Services/User/IUserService';
-import { UserServiceMOCK } from '../Mocks/UserServiceMock';
+import { handleAuthenticateRequest} from '../../../WebApi/Controllers/UserController/index';
+import IUserService from '../../../Application.Services/User/IUserService';
+import { UserServiceMOCK } from '../../Mocks/UserServiceMock';
 
-import User from '../../Domain/Models/User/User';
-import Role from '../../Domain/Models/Role/Role';
+import User from '../../../Domain/Models/User/User';
+import Role from '../../../Domain/Models/Role/Role';
 
 function createTestUser(): User {
     return new User(
