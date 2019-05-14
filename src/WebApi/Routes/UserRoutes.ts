@@ -50,7 +50,7 @@ export class UserRoute {
     @httpGet('/confirmEmail/:token')
     async confirmEmail(req: Request, res: Response) {
         try {
-            const response = await handleConfirmEmailRequest(req, res, this.userService);
+            const response = await handleConfirmEmailRequest(req, res, this.userService, this.jwt);
 
             res.redirect(response);
         } catch (err) {

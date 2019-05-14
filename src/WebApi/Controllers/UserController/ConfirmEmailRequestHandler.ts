@@ -1,9 +1,8 @@
-import * as jwt from 'jsonwebtoken';
 import IUserService from '../../../Application.Services/User/IUserService';
 import { Request, Response } from 'express';
 let config = require('config');
 
-export async function handleConfirmEmailRequest(req: Request, res: Response, userService: IUserService): Promise<string> {
+export async function handleConfirmEmailRequest(req: Request, res: Response, userService: IUserService, jwt: any): Promise<string> {
     const verified = jwt.verify(req.params.token, config.confirmEmailSecret)
     const userId = verified.Id;
 

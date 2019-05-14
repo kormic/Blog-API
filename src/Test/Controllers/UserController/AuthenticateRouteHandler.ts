@@ -31,7 +31,7 @@ function createTestUser(): User {
 describe('AuthenticateRouteHandler', () => {
     let request: express.Request;
     let response: express.Response;
-    let userService: IUserService
+    let userService: IUserService;
     const success = {
         success: true,
         token: 'JWT ' + 'demo token'
