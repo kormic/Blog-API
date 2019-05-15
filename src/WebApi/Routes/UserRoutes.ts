@@ -74,7 +74,9 @@ export class UserRoute {
     @httpGet('/:id', passport.authenticate('jwt', { session: false }))
     async getUserById(req: Request, res: Response) {
         try {
-            await handleGetUserById(req, res, this.userService);
+            const response = await handleGetUserById(req, res, this.userService);
+
+            res.send(response);
         } catch (err) {
             return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }

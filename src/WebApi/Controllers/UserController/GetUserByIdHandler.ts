@@ -5,5 +5,5 @@ import { Response, Request } from "express";
 export async function handleGetUserById(req: Request, res: Response, userService: IUserService) {        
     const user = await userService.getById(req.params.id);
 
-    return res.send(User.toProfileResponse(user));
+    return User.toProfileResponse(user);
 }

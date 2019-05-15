@@ -117,6 +117,21 @@ describe('User Routes', () => {
         });
     });
 
+    describe('/:id route', () => {
+        it('should return a response with the matching user\'s profile response', async() => {
+            const testUser1 = createTestUser();
+            const stubHandler = sinon.stub(UserHandlers, "handleGetUserById").callsFake(() => {
+                return Promise.resolve(User.toProfileResponse(testUser1));
+            })
+            const spySend = sinon.spy(response, "send");
+            const execute = await userRoute.getUserById(request, response);
+
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
+            expect(spySend.calledOnceWith(User.toProfileResponse(testUser1))).to.be.true;
+        });
+    });
+
     describe('/byPostId route', () => {
         it('should return a response with success property true and user property with the user\'s profile if a user has been found by the handler', async() => {
             const user = createTestUser();
