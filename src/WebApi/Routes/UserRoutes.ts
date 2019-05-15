@@ -30,9 +30,11 @@ export class UserRoute {
     }
 
     @httpGet('/', passport.authenticate('jwt', { session: false }))
-    async getAllUsers(req: Request, res: Response, next: NextFunction) {
+    async getAllUsers(req: Request, res: Response) {
         try {
-            await handleGetAllUsersRequest(req, res, this.userService);
+            const response = await handleGetAllUsersRequest(req, res, this.userService);
+
+            res.send(response)
         } catch (err) {
             return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
