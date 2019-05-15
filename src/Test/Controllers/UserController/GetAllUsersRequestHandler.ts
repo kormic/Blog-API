@@ -46,7 +46,7 @@ describe('GetAllUsersRequestHandler', () => {
         userService = new UserServiceMOCK();
     });
 
-    it('should return a promise with the users profile response object', async() => {
+    it('should return a promise with an array with all the user profiles response object', async() => {
         const testUser1 = createTestUserWithId(1);
         const testUser2 = createTestUserWithId(2);
         const testUsers = [testUser1, testUser2];
