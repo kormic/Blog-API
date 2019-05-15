@@ -2,7 +2,6 @@ import * as express from'express';
 import * as sinon from 'sinon';
 import * as chai from 'chai';
 const expect = chai.expect;
-const config = require('config');
 
 import { handleGetUserById } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -28,7 +27,7 @@ function createTestUserWithId(id: number): User {
     )
 }
 
-describe('GetAllUsersRequestHandler', () => {
+describe('GetUserByIdRequestHandler', () => {
     let request: express.Request;
     let response: express.Response;
     let userService: IUserService;
