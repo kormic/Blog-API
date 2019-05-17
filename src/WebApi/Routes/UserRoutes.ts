@@ -26,8 +26,10 @@ export class UserRoute {
     constructor(
         @inject(TYPES.IUserService) private userService: IUserService, 
         @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: INodeMailerWrapper,
-        @inject(TYPES.JWT) private jwt: any) {
-    }
+        @inject(TYPES.JWT) private jwt: any,
+        @inject(TYPES.MulterFactory) private multerFactory,
+        @inject(TYPES.StorageOptions) private storageOptions
+    ) {}
 
     @httpGet('/', passport.authenticate('jwt', { session: false }))
     async getAllUsers(req: Request, res: Response) {
@@ -117,7 +119,7 @@ export class UserRoute {
 
     @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
     async uploadImage(req: Request, res: Response) {
-        const response = await handleUploadProfileImageRequest(req, res, this.userService);
+        const response = await handleUploadProfileImageRequest(req, res, this.userService, this.multerFactory, this.storageOptions);
 
         res.send(response);
     }

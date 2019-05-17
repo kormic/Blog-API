@@ -1,5 +1,6 @@
 import { Container } from "inversify";
 import * as jwt from 'jsonwebtoken';
+import { multerFactory, storageOptions } from '../../Helpers/Multer/config';
 
 import TYPES from './Types';
 
@@ -33,6 +34,8 @@ export function CreateContainer(): Container {
     container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
     container.bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper).toConstantValue(new NodeMailerWrapper(MailOptions));
     container.bind<any>(TYPES.JWT).toConstantValue(jwt);
-
+    container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
+    container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);
+    
     return container;
 }
