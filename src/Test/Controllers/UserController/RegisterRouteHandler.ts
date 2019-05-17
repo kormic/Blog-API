@@ -36,7 +36,7 @@ function createRegisterUserDTO(): RegisterUserDTO {
         first_name: "first_name",
         last_name: "last_name",
         email: "test@test.com",
-        username: "test name",
+        username: "test username",
         password: "test pass",
         job_desc: "test job_desc",
         address: "test address",
@@ -72,7 +72,7 @@ function createRegisterUserDTOWithInvalidPassword(): RegisterUserDTO {
 
 class NodeMailerWrapperDouble implements INodeMailerWrapper {
     getTransporter(): any { return null; }
-    sendEmail(mailOptions: MailOptions) {}
+    sendEmail(mailOptions: MailOptions) { return 'email' }
 }
 
 describe('GetUserByPostIdRequestHandler', () => {
@@ -81,25 +81,60 @@ describe('GetUserByPostIdRequestHandler', () => {
     let userService: IUserService;
     let nodeMailerWrapperDouble: INodeMailerWrapper;
     const jwt = {
-        sign: () => { return { Id: 1 } }
+        sign: (obj1:any, secret:string, obj2:any) => 'token'
     }
+    
+    beforeEach(() => {
+        response = {
+            send: (body?: any) => {},
+            json: (body?: any) => {},
+            redirect: (body?: any) => {},
+            status: (body?: any) => {}
+        } as express.Response;
+        request = {
+            get: (name: string) => {},
+            params: {},
+            body: {}
+        } as express.Request;
+        userService = new UserServiceMOCK();
+        nodeMailerWrapperDouble = new NodeMailerWrapperDouble();
+    });
+
+    describe('success cases', () => {
+        it('should return an object with success property set to true and msg property set to "This email already exists"', async() => {
+            request.body = createRegisterUserDTO();
+            const testUser = createTestUser();
+            const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
+            const stubGetByEmail = sinon.stub(userService, "getByEmail").callsFake(() => Promise.resolve(null));
+            const stubInsertUser = sinon.stub(userService, "insertUser").callsFake(() => Promise.resolve({ insertId: testUser.Id }));
+            const token = jwt.sign({}, '', {});
+            const mailOptions: MailOptions = {
+                from: '"KomicGR" <info@komic.gr>',
+                to: 'test@test.com',
+                subject: "Confirmation Email",
+                text: "Please confirm your email by clicking the link",
+                html: `<p>Please confirm your email by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/token>link</a></p><i>This link will be active for 24 hours</i>`
+            }
+
+            const stubSendEmail = sinon.stub(nodeMailerWrapperDouble, "sendEmail").callsFake((mailOptions: MailOptions) => {});
+
+            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
+            const registerResponse = await handler;
+            stubGetByUsername.restore();
+            stubGetByEmail.restore();
+            stubInsertUser.restore();
+            stubSendEmail.restore();
+
+            expect(handler).to.be.instanceOf(Promise);
+            expect(registerResponse).to.deep.equal({ success: true, msg: "User registered", userId: testUser.Id });
+            expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
+            expect(stubGetByEmail.calledOnceWith(request.body.email)).to.be.true;
+            expect(stubInsertUser.calledOnceWith(request.body)).to.be.true;
+            expect(stubSendEmail.calledOnceWith(mailOptions)).to.be.true;
+        });
+    });
 
     describe('error cases', () => {
-        beforeEach(() => {
-            response = {
-                send: (body?: any) => {},
-                json: (body?: any) => {},
-                redirect: (body?: any) => {},
-                status: (body?: any) => {}
-            } as express.Response;
-            request = {
-                get: (name: string) => {},
-                params: {},
-                body: {}
-            } as express.Request;
-            userService = new UserServiceMOCK();
-            nodeMailerWrapperDouble = new NodeMailerWrapperDouble();
-        });
     
         it('should return an object with success property set to false and msg property set to "Username must have at least 3 characters."', async() => {
             const spyGetByUsername = sinon.spy(userService, "getByUsername");
