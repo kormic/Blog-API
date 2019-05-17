@@ -28,7 +28,8 @@ export class UserRoute {
         @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: INodeMailerWrapper,
         @inject(TYPES.JWT) private jwt: any,
         @inject(TYPES.MulterFactory) private multerFactory,
-        @inject(TYPES.StorageOptions) private storageOptions
+        @inject(TYPES.StorageOptions) private storageOptions,
+        @inject(TYPES.PromisifyMulter) private promisifyMulter
     ) {}
 
     @httpGet('/', passport.authenticate('jwt', { session: false }))
@@ -119,7 +120,7 @@ export class UserRoute {
 
     @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
     async uploadImage(req: Request, res: Response) {
-        const response = await handleUploadProfileImageRequest(req, res, this.userService, this.multerFactory, this.storageOptions);
+        const response = await handleUploadProfileImageRequest(req, res, this.userService, this.multerFactory, this.storageOptions, this.promisifyMulter);
 
         res.send(response);
     }

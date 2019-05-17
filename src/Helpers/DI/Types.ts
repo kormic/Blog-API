@@ -9,7 +9,8 @@ const TYPES = {
     INodeMailerWrapper: Symbol.for('INodeMailerWrapper'),
     JWT: Symbol.for('JWT'),
     MulterFactory: Symbol.for('MulterFactory'),
-    StorageOptions: Symbol.for('StorageOptions')
+    StorageOptions: Symbol.for('StorageOptions'),
+    PromisifyMulter: Symbol.for('PromisifyMulter')
 };
 
 export default TYPES;

@@ -1,6 +1,6 @@
 import { Container } from "inversify";
 import * as jwt from 'jsonwebtoken';
-import { multerFactory, storageOptions } from '../../Helpers/Multer/config';
+import { multerFactory, storageOptions } from '../Multer/Config';
 
 import TYPES from './Types';
 
@@ -21,6 +21,7 @@ import IUserService from "../../Application.Services/User/IUserService";
 import UserService from "../../Application.Services/User/UserService";
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
 import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepository";
+import { promisifyMulter } from "../../Helpers/Multer/PromisifyMulter";
 
 export function CreateContainer(): Container {
     const container = new Container();
@@ -36,6 +37,7 @@ export function CreateContainer(): Container {
     container.bind<any>(TYPES.JWT).toConstantValue(jwt);
     container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
     container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);
+    container.bind<any>(TYPES.PromisifyMulter).toConstantValue(promisifyMulter);
     
     return container;
 }

@@ -97,7 +97,7 @@ describe('User Routes', () => {
         const jwt = container.get(TYPES.JWT);
         userService = container.get(TYPES.IUserService);
         nodeMailerWrapper = new NodeMailerWrapperDouble();
-        userRoute = new UserRoute(userService, nodeMailerWrapper, jwt, {}, {});
+        userRoute = new UserRoute(userService, nodeMailerWrapper, jwt, {}, {}, {});
         done();
     });
 
@@ -296,7 +296,7 @@ describe('User Routes', () => {
                 const execute = await userRoute.uploadImage(request, response);
                 
                 stubHandler.restore();
-                expect(stubHandler.calledOnceWith(request, response, userService, {}, {})).to.be.true;
+                expect(stubHandler.calledOnceWithExactly(request, response, userService, {}, {}, {})).to.be.true;
                 expect(spySend.calledOnceWith({ success: true, msg: "Profile Image added succesfully" })).to.be.true;
             });
         });
@@ -309,7 +309,7 @@ describe('User Routes', () => {
                 const execute = await userRoute.uploadImage(request, response);
                 
                 stubHandler.restore();
-                expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
+                expect(stubHandler.calledOnceWithExactly(request, response, userService, {}, {}, {})).to.be.true;
                 expect(spySend.calledOnceWith({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" })).to.be.true;
             });
         });
