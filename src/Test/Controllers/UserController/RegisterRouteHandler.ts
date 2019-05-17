@@ -80,6 +80,9 @@ describe('GetUserByPostIdRequestHandler', () => {
     let response: express.Response;
     let userService: IUserService;
     let nodeMailerWrapperDouble: INodeMailerWrapper;
+    const jwt = {
+        sign: () => { return { Id: 1 } }
+    }
 
     describe('error cases', () => {
         beforeEach(() => {
@@ -105,7 +108,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
             request.body = createRegisterUserDTOWithInvalidUsername();
 
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble)
+            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             spyGetByUsername.restore();
             spyGetByEmail.restore();
@@ -126,7 +129,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
             request.body = createRegisterUserDTOWithInvalidPassword();
 
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble)
+            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             spyGetByUsername.restore();
             spyGetByEmail.restore();
@@ -147,7 +150,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble)
+            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             stubGetByUsername.restore();
             spyGetByEmail.restore();
@@ -168,7 +171,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             const stubGetByEmail = sinon.stub(userService, "getByEmail").callsFake(() => Promise.resolve(testUser));
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble)
+            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             stubGetByUsername.restore();
             stubGetByEmail.restore();

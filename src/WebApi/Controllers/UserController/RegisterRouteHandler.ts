@@ -1,4 +1,3 @@
-import * as jwt from 'jsonwebtoken';
 import config = require('config');
 import RegisterUserDTO from '../../../Domain/Dtos/User/RegisterUserDTO';
 import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
@@ -8,7 +7,7 @@ import { Response, Request } from "express";
 
 
 export async function handleRegisterRequest(
-        req: Request, res: Response, userService: IUserService, nodeMailerWrapper: INodeMailerWrapper
+        req: Request, res: Response, userService: IUserService, nodeMailerWrapper: INodeMailerWrapper, jwt
     ): Promise<{ success: boolean, msg: string, userId?: number }> {
         const newUser = <RegisterUserDTO>req.body;
         

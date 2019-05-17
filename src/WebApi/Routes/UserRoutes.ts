@@ -85,7 +85,7 @@ export class UserRoute {
     @httpPost('/register')
     async registerUser(req: Request, res: Response) {
         try {
-            const response = await handleRegisterRequest(req, res, this.userService, this.nodeMailerWrapper);
+            const response = await handleRegisterRequest(req, res, this.userService, this.nodeMailerWrapper, this.jwt);
 
             res.send(response);
         } catch (err) {
