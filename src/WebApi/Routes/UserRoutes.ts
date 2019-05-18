@@ -14,7 +14,6 @@ import {
 
 import { Request, Response } from 'express';
 import { controller, httpPost, httpGet } from 'inversify-express-utils';
-import { NextFunction } from 'express-serve-static-core';
 import { inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
 import IUserService from '../../Application.Services/User/IUserService';
