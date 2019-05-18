@@ -2,7 +2,7 @@ import { Request } from "express";
 import * as multer from "multer";
 
 export const storageOptions = {
-    destination: 'uploads/',
+    destination: 'uploads/profile-images/',
     filename: function (req: Request, file: { originalname: string }, callback: Function) {
         callback(null, 'profile.'+ file.originalname.split('.')[1]);
     }
