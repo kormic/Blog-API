@@ -44,7 +44,7 @@ describe('AddCategoryHandler', () => {
         categoryService = new CategoryServiceMOCK();
     });
 
-    it('should return a promise with an object with property success set to true and msg "Category added"', async() => {
+    it('should return a promise with an object with property success set to true and msg "Category added" if the user has the appropriate role', async() => {
         const categoryToAdd: AddCategoryDTO = {
             Name: 'Test category',
             Description: 'Test description'
