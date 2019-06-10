@@ -8,7 +8,7 @@ export async function handleAddCategory(req: Request, res: Response, categorySer
     const newCategory = <AddCategoryDTO>req.body;
     const user: User = req.user;
 
-    if(user.role.toString() === Role[Role.Human]) {
+    if(Role[user.role.toString()] === Role[Role.Human]) {
         return { success: false, msg: 'You are not authorized for this action' };
     }
     
