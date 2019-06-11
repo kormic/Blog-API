@@ -45,7 +45,7 @@ describe('AuthenticateRouteHandler', () => {
     }
     const testUser = createTestUser();
 
-    describe('succes cases', () => {
+    describe('success cases', () => {
         beforeEach(() => {
             response = {
                 send: (body?: any) => {},
@@ -64,7 +64,7 @@ describe('AuthenticateRouteHandler', () => {
             userService = new UserServiceMOCK();
             request.body.username = testUser.username;
             request.body.password = testUser.password;
-        })
+        });
     
         it('should return an object with success property true and a token property with the jwt token', async() => {
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => {
