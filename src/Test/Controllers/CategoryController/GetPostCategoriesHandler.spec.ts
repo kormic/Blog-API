@@ -6,7 +6,7 @@ const expect = chai.expect;
 import { handleGetPostCategories } from '../../../WebApi/Controllers/CategoryController/index';
 
 import ICategoryService from "../../../Application.Services/Category/ICategoryService";
-import { CategoryServiceMOCK } from "../../Mocks/CategoryService";
+import { CategoryServiceMOCK } from "../../Mocks/CategoryServiceMock";
 import Category from "../../../Domain/Models/Category/Category";
 
 describe('GetPostsCategoriesHandler', () => {

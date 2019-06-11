@@ -6,7 +6,7 @@ const expect = chai.expect;
 import { handleAddCategory } from '../../../WebApi/Controllers/CategoryController/index';
 import AddCategoryDTO from "../../../Domain/Dtos/Category/AddCategoryDTO";
 import ICategoryService from "../../../Application.Services/Category/ICategoryService";
-import { CategoryServiceMOCK } from "../../Mocks/CategoryService";
+import { CategoryServiceMOCK } from "../../Mocks/CategoryServiceMock";
 import User from "../../../Domain/Models/User/User";
 import Role from "../../../Domain/Models/Role/Role";
 
