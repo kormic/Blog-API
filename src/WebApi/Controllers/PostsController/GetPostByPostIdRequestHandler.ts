@@ -8,5 +8,5 @@ import Post from "../../../Domain/Models/Post/Post";
 export async function handleGetPostByPostId(req: Request, res: Response, postService: IPostService): Promise<{ post: PostResponseDTO }> {        
         const post = await postService.getPostByPostId(req.params.postId);
 
-        return {post: Post.toPostResponse(post)};
+        return { post: Post.toPostResponse(post) };
 }
