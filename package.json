@@ -4,7 +4,7 @@
   "description": "TechWebsite",
   "main": "app.js",
   "scripts": {
-    "test": "export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
+    "test": "gulp && export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
     "start": "export NODE_ENV=dev && export BACKEND_URL=http://localhost:3000 && export APPLICATION_URL=http://localhost:4200 && tsc -p ./tsconfig.json && node dist/app.js",
     "win": "set NODE_ENV=dev && tsc && node app"
   },
@@ -46,6 +46,8 @@
     "@types/sinon": "^4.3.3",
     "chai": "^4.2.0",
     "chai-http": "4.2.1",
+    "del": "^4.1.1",
+    "gulp": "^4.0.2",
     "mocha": "^5.2.0",
     "sinon": "^4.5.0"
   }
