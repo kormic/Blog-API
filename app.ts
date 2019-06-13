@@ -5,7 +5,7 @@ import * as express from "express"
 import * as bodyParser from 'body-parser';
 import * as cors from 'cors';
 import * as passport from 'passport';
-import { passportFactory } from './config/passport';
+import { passportFactory } from './src/Helpers/Passport/passport';
 import UserRepository from "./src/DataAccess/Sql/Repositories/User/UserRepository";
 import UnitOfWork from "./src/UnitOfWork/UnitOfWork";
 

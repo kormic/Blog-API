@@ -1,8 +1,8 @@
 import { ExtractJwt, Strategy as JwtStrategy, StrategyOptions } from 'passport-jwt';
 import config = require('config');
 import { PassportStatic } from 'passport';
-import User from '../src/Domain/Models/User/User';
-import IUserRepository from '../src/DataAccess/Sql/Repositories/User/IUserRepository';
+import User from '../../Domain/Models/User/User';
+import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
 
 export const passportFactory = (userRepository: IUserRepository) => (passport: PassportStatic) => {
     let extractJwt = ExtractJwt;
