@@ -59,7 +59,6 @@ class App {
         passportStrategy(passport);
     }
 
-    // Configure Web API endpoints.
     private setRoutes(app: express.Application): void {
         app.get('/', (req, res) => {
             res.send('Komic gr api v0.2.0');

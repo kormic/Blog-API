@@ -10,6 +10,9 @@
 # Gulpfile
 !gulpfile.js
 
+# Compiled
+dist
+
 # IDEs and editors
 /.idea
 .project
