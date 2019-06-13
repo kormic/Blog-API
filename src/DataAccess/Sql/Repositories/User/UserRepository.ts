@@ -67,7 +67,6 @@ class UserRepository implements IUserRepository {
             .then(query => this.uow.query(query))
             .then((result) => this.getById(result[0]['user_id']))
             .catch((errorFromSql) => { 
-                this.uow.rollback(); 
                 throw errorFromSql; 
             }) 
     }
