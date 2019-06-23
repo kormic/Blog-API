@@ -1,38 +1,37 @@
 import IUnitOfWork from './IUnitOfWork'
-import { injectable } from 'inversify';
-import UnitOfWorkFactory from './UnitOfWorkFactory';
+import { injectable, inject } from 'inversify';
 import * as mysql from 'promise-mysql';
 import { Query, QueryOptions } from 'mysql';
+import TYPES from '../Helpers/DI/Types';
 
 @injectable()
 class UnitOfWork implements IUnitOfWork {
     private connection?: mysql.PoolConnection;
 
-    constructor() { }
+    constructor(@inject(TYPES.Pool) private pool: mysql.Pool) { }
     
     async beginTransaction() {
-        this.connection = await UnitOfWorkFactory.create();
+        this.connection = await this.pool.getConnection();
 
         return this.connection.beginTransaction();
     }
 
 	async query(sql: string | Query | QueryOptions) {
-        if (this.connection === undefined) {
-            this.connection = await UnitOfWorkFactory.create();
-        }
-
-        return this.connection.query(sql);
+        return this.pool.query(sql);
     }
     
     async rollback() {
+        this.connection!.release();
         return this.connection!.rollback();
     }
 
-	async complete() {
-        return this.connection!.commit();
+	async complete(): Promise<void> {
+        const complete = await this.connection!.commit();
+
+        return this.release();
     }
 
-    async release() {
+    release() {
         this.connection!.release();
     }
     

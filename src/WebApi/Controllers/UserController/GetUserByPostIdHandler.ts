@@ -5,6 +5,6 @@ import ProfileUserResponseDTO from "../../../Domain/Dtos/User/ProfileUserRespons
 
 export async function handelGetUserByPostId(req: Request, res: Response, userService: IUserService): Promise<{ success: boolean, user: ProfileUserResponseDTO }> {        
     const user = await userService.getUserByPostId(req.params.postId);
-                
+
     return { success: true, user: User.toProfileResponse(user) };
 }

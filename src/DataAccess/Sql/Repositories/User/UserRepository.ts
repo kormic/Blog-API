@@ -16,11 +16,7 @@ class UserRepository implements IUserRepository {
         var inserts = [];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql).then(result => {
-            this.uow.release();
-            
-            return <User[]>result;
-        });
+        return this.uow.query(sql).then(result => <User[]>result);
     }
 
     getById(id: number): Promise<User> {
@@ -28,11 +24,7 @@ class UserRepository implements IUserRepository {
         var inserts = [id];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql).then(result => {
-            this.uow.release();
-
-            return <User>result[0];
-        });
+        return this.uow.query(sql).then(result => <User>result[0]);
     }
 
     getByUsername(username: string): Promise<User> {
@@ -40,10 +32,8 @@ class UserRepository implements IUserRepository {
         var inserts = [username];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql).then(result => {
-            this.uow.release();
-            return <User>result[0];
-        }).catch(err => {
+        return this.uow.query(sql).then(result => <User>result[0])
+        .catch(err => {
             throw err;
         });
     }
@@ -53,20 +43,30 @@ class UserRepository implements IUserRepository {
         var inserts = [email];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql).then(result => {
-            this.uow.release();
-            return <User>result[0];
-        }).catch(err => {
+        return this.uow.query(sql).then(result => <User>result[0])
+        .catch(err => {
             throw err;
         });
     }
 
-    getUserByPostId(postId: number): Promise<any> {
+    getUserByPostId(postId: number): Promise<User> {
         return this.uow.beginTransaction()
             .then(() => this.getPostUserIdQuery(postId))
             .then(query => this.uow.query(query))
-            .then((result) => this.getById(result[0]['user_id']))
-            .catch((errorFromSql) => { 
+            .then((result) => {
+                let sql = `SELECT * FROM users WHERE id=? limit 1`;
+                let inserts = [result[0]['user_id']];
+                sql = mysql.format(sql, inserts);
+
+                return this.uow.query(sql);
+            })
+            .then((result => {
+                this.uow.complete();
+
+                return <User>result[0];
+            }))
+            .catch((errorFromSql) => {
+                this.uow.rollback();
                 throw errorFromSql; 
             }) 
     }
@@ -78,10 +78,8 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
-            .then(result => {
-                this.uow.release();
-                return result;
-            }).catch(err => {
+            .then(result => result)
+            .catch(err => {
                 throw err;
             });
     }
@@ -92,10 +90,8 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
-            .then(result => {
-                this.uow.release();
-                return true;
-            }).catch(err => {
+            .then(result => true)
+            .catch(err => {
                 throw false;
             });
     }
@@ -106,10 +102,8 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
-            .then(result => {
-                this.uow.release();
-                return true;
-            }).catch(err => {
+            .then(result => true)
+            .catch(err => {
                 throw false;
             });
     }

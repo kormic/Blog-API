@@ -15,11 +15,7 @@ class CategoryRepository implements ICategoryRepository {
         let sql = "INSERT INTO Categories (Name, Description) values(?,?)";
         let inserts = [newCategory.Name, newCategory.Description];
         sql = mysql.format(sql, inserts);
-        return this.uow.query(sql).then(result => {
-            this.uow.release();
-
-            return result;
-        });
+        return this.uow.query(sql).then(result => result);
     }
 
     setPostCategory(postId: number, categoryId: number): Promise<any> {
@@ -28,11 +24,8 @@ class CategoryRepository implements ICategoryRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
-            .then(result => {
-                this.uow.release();
-
-                return result;
-            }).catch(err => {
+            .then(result => result)
+            .catch(err => {
                 throw err;
             });
     }
@@ -43,11 +36,8 @@ class CategoryRepository implements ICategoryRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
-            .then(result => {
-                this.uow.release();
-                
-                return <Category[]>result;
-            }).catch(err => {
+            .then(result => <Category[]>result)
+            .catch(err => {
                 console.log(err);
                 throw err;
             });

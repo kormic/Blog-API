@@ -1,6 +1,8 @@
 import { Container } from "inversify";
 import * as jwt from 'jsonwebtoken';
 import { multerFactory, storageOptions } from '../Multer/Config';
+import * as mysql from 'promise-mysql';
+import * as webconfig from '../../config.json';
 
 import TYPES from './Types';
 
@@ -23,9 +25,30 @@ import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserReposit
 import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepository";
 import { promisifyMulter } from "../../Helpers/Multer/PromisifyMulter";
 
+const pool: mysql.Pool = mysql.createPool({
+    host            : webconfig.db.host, 
+    user            : webconfig.db.user, 
+    password        : webconfig.db.password, 
+    database        : webconfig.db.database,
+    connectionLimit: 5
+});
+
+// pool.on('acquire', function (connection) {
+//     console.log('Connection %d acquired', connection.threadId);
+// });
+
+// pool.on('connection', function (connection) {
+//     connection.query('SET SESSION auto_increment_increment=1')
+// });
+
+// pool.on('release', (connection) => {
+//     console.log('Connection %d released', connection.threadId);
+// });    
+
 export function CreateContainer(): Container {
     const container = new Container();
 
+    container.bind<mysql.Pool>(TYPES.Pool).toConstantValue(pool);
     container.bind<IUnitOfWork>(TYPES.IUnitOfWork).to(UnitOfWork);
     container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryService);
     container.bind<ICategoryRepository>(TYPES.ICategoryRepository).to(CategoryRepository);

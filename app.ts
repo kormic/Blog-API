@@ -1,29 +1,29 @@
 import "reflect-metadata";
 import { InversifyExpressServer } from "inversify-express-utils";
+import { Container } from "inversify";
 import { CreateContainer } from './src/Helpers/DI/DI';
+import TYPES from "./src/Helpers/DI/Types";
 import * as express from "express"
 import * as bodyParser from 'body-parser';
 import * as cors from 'cors';
 import * as passport from 'passport';
 import { passportFactory } from './src/Helpers/Passport/passport';
-import UserRepository from "./src/DataAccess/Sql/Repositories/User/UserRepository";
-import UnitOfWork from "./src/UnitOfWork/UnitOfWork";
 
 import "./src/WebApi/Routes/UserRoutes";
 import "./src/WebApi/Routes/PostRoutes";
 import "./src/WebApi/Routes/CategoryRoutes";
 
 const port = process.env.PORT || 3000;
-const passportStrategy = passportFactory(new UserRepository(new UnitOfWork()));
 
 class App {
     public server: InversifyExpressServer;
 
     constructor() {
-        this.server = new InversifyExpressServer(CreateContainer());
+        const container = CreateContainer()
+        this.server = new InversifyExpressServer(container);
         this.server.setConfig((app: express.Application) => {
             this.coreMiddleware(app);
-            this.passportMiddleware(app);
+            this.passportMiddleware(app, container);
             this.setRoutes(app);
           });
 
@@ -53,9 +53,10 @@ class App {
         app.use('/images', express.static(__dirname +'/src/Assets/Images'));
     }
 
-    private passportMiddleware(app: express.Application) {
+    private passportMiddleware(app: express.Application, container: Container) {
         app.use(passport.initialize());
         app.use(passport.session());
+        const passportStrategy = passportFactory(container.get(TYPES.IUserRepository));
         passportStrategy(passport);
     }
 

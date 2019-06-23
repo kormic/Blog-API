@@ -1,4 +1,5 @@
 const TYPES = {
+    Pool: Symbol.for('Pool'),
     IUnitOfWork: Symbol.for('IUnitOfWork'),
     ICategoryService: Symbol.for('ICategoryService'),
     ICategoryRepository: Symbol.for('ICategoryRepository'),

@@ -16,11 +16,7 @@ class PostRepository implements IPostRepository {
         let sql = "SELECT p.id, p.title, p.short_body, p.body, p.likes, p.user_id, pC.Category_id AS categoryId FROM posts p LEFT JOIN Posts_Categories pC ON p.id = pC.Post_id WHERE `id` = ? limit 1";
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
-        return this.uow.query(sql).then(result => {
-            this.uow.release();
-
-            return <Post>result[0];
-        });
+        return this.uow.query(sql).then(result => <Post>result[0]);
     }
 
     getPostsByUserId(userId: number): Promise<Post[]> {
@@ -40,10 +36,9 @@ class PostRepository implements IPostRepository {
                     GROUP BY p.id`;
         let inserts = [userId];
         sql = mysql.format(sql, inserts);
+
         return this.uow.query(sql).then(result => {
             let posts = <Post[]>result;
-            
-            this.uow.release();
 
             return posts;
         });
@@ -62,8 +57,6 @@ class PostRepository implements IPostRepository {
         sql = mysql.format(sql, []);
         return this.uow.query(sql).then(result => {
             let posts = <Post[]>result;
-
-            this.uow.release();
 
             return posts;
         });
@@ -91,7 +84,6 @@ class PostRepository implements IPostRepository {
 
         return this.uow.query(sql).then(result => {
             let posts = <Post[]>result;
-            this.uow.release();
 
             return posts;
         });
@@ -105,19 +97,21 @@ class PostRepository implements IPostRepository {
             .then(sql => this.uow.query(sql)) 
             .then((result) => { 
                 insertPostResult = result 
-                return this.updatePostCategories(newPost, result); 
+
+                return this.getUpdatePostCategoriesSqlQuery(newPost, result); 
             }) 
             .then((sqlToSetPostCategory) => this.uow.query(sqlToSetPostCategory)) 
-            .then(() => this.uow.complete().then(() => {
-                this.uow.release();
+            .then(() => {
+                this.uow.complete();
 
-                return insertPostResult
-            }))
+                return insertPostResult;
+            })
             .catch((errorFromSql) => {
-                this.uow.rollback().catch(error => {
-                    console.log(error);
-                    throw error
-                });
+                this.uow.rollback()
+                    .catch(error => {
+                        console.log(error);
+                        throw error
+                    });
             }) 
     }
 
@@ -128,11 +122,10 @@ class PostRepository implements IPostRepository {
 
         return this.uow.beginTransaction()
                 .then(() => this.uow.query(sql))
-                .then(() => this.uow.complete())
                 .then((result) => {
-                    this.uow.release();
+                    this.uow.complete();
 
-                    return result
+                    return result;
                 })
                 .catch(err => {
                     this.uow.rollback();
@@ -147,8 +140,6 @@ class PostRepository implements IPostRepository {
 
         return this.uow.query(sql)
             .then(result => {
-                this.uow.release();
-
                 if(result.length === 0 || !result[0].Like)
                     return false
                 return true;
@@ -166,10 +157,8 @@ class PostRepository implements IPostRepository {
                 .then(() => this.uow.query(sql))
                 .then((result) => {
                     this.uow.complete();
-                    this.uow.release();
-                    
-                    return result[0]['COUNT(*)'];
-                })
+
+                    return result[0]['COUNT(*)']})
                 .catch(err => {
                     this.uow.rollback();
                     throw err;
@@ -183,7 +172,7 @@ class PostRepository implements IPostRepository {
         return sql; 
     } 
  
-    private updatePostCategories(newPost, result): string { 
+    private getUpdatePostCategoriesSqlQuery(newPost, result): string { 
         let postId = result.insertId; 
  
         if(newPost.categoryId == -1){ 
