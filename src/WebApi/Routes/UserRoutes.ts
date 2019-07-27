@@ -132,7 +132,7 @@ export class UserRoute {
 
             res.send(response);
         } catch (err) {
-            return res.send('<h1>Confirmation failed...</h1>')
+            return res.status(500).send(err);
         }
     }
 }
