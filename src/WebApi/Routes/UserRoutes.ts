@@ -9,7 +9,8 @@ import {
     handleUploadProfileImageUrlRequest,
     handleUploadProfileImageRequest,
     handelGetUserByPostId,
-    handleConfirmEmailRequest
+    handleConfirmEmailRequest,
+    handleSendEmailRequest
 } from '../Controllers/UserController/index';
 
 import { Request, Response } from 'express';
@@ -122,5 +123,16 @@ export class UserRoute {
         const response = await handleUploadProfileImageRequest(req, res, this.userService, this.multerFactory, this.storageOptions, this.promisifyMulter);
 
         res.send(response);
+    }
+
+    @httpGet('/sendEmail')
+    async sendEmail(req: Request, res: Response) {
+        try {
+            const response = await handleSendEmailRequest();
+
+            res.send(response);
+        } catch (err) {
+            return res.send('<h1>Confirmation failed...</h1>')
+        }
     }
 }

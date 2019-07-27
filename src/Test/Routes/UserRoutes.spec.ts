@@ -402,6 +402,20 @@ describe('User Routes', () => {
         });
     });
 
+    describe('/sendEmail user route', () => {
+        it('should send an email to the user to restore his/her password', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
+                return Promise.resolve(true);
+            });
+            const spyRedirect = sinon.spy(response, "send");
+            const execute = await userRoute.sendEmail(request, response);
+            
+            stubHandler.restore();
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(spyRedirect.calledOnceWith(true)).to.be.true;
+        });
+    });
+
     describe('/profile user route', () => {
         it("it should return a response with a property user and a value the user\'s profile", () => {
             const testUser = createTestProfileUserResponseDTO();
