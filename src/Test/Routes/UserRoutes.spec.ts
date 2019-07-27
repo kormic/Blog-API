@@ -402,6 +402,46 @@ describe('User Routes', () => {
         });
     });
 
+    describe('/sendEmail user route', () => {
+        it('should send the response with a property success set to true if the handler returns true', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
+                return Promise.resolve(true);
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await userRoute.sendEmail(request, response);
+            
+            stubHandler.restore();
+
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(spySend.calledOnceWith({ success: true})).to.be.true;
+        });
+        it('should send the response with a property success set to false if the handler returns false', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
+                return Promise.resolve(false);
+            });
+            const spySend = sinon.spy(response, "send");
+            const execute = await userRoute.sendEmail(request, response);
+            
+            stubHandler.restore();
+
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(spySend.calledOnceWith({ success: false})).to.be.true;
+        });
+        it('should send a response with status 500 if sending the email failed', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
+            const spySend = sinon.spy(response, "send");
+            const stubStatus = sinon.stub(response, "status").returns(response);
+
+            const execute = await userRoute.sendEmail(request, response);
+            
+            stubHandler.restore();
+            stubStatus.restore();
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(stubStatus.calledOnceWith(500)).to.be.true;
+            expect(spySend.calledOnceWith({ message: "ErrorMessage", stack: "ErrorStackTrace" })).to.be.true;
+        });
+    });
+
     describe('/profile user route', () => {
         it("it should return a response with a property user and a value the user\'s profile", () => {
             const testUser = createTestProfileUserResponseDTO();
