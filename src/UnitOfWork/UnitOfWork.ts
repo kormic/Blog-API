@@ -31,8 +31,12 @@ class UnitOfWork implements IUnitOfWork {
         return this.release();
     }
 
-    release() {
-        this.connection!.release();
+    async release() {
+        try {
+            this.connection!.release();
+        } catch (error) {
+            console.log(error);
+        }
     }
     
     async escape(input: any) {

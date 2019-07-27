@@ -10,9 +10,12 @@ const pool: mysql.Pool = mysql.createPool({
 
 class UnitOfWorkFactory {
 	static async create(): Promise<mysql.PoolConnection> {
-        const poolConnection = await pool.getConnection();
-        
-        return poolConnection;
+        try {
+            const poolConnection = await pool.getConnection();
+            return poolConnection;
+        } catch(err) {
+            throw err;
+        }
     }
 }
 
