@@ -125,12 +125,12 @@ export class UserRoute {
         res.send(response);
     }
 
-    @httpGet('/sendEmail')
+    @httpPost('/sendEmail')
     async sendEmail(req: Request, res: Response) {
         try {
-            const response = await handleSendEmailRequest();
+            const response = await handleSendEmailRequest(req, res, this.userService, this.nodeMailerWrapper, this.jwt);
 
-            res.send(response);
+            res.send({ success: response});
         } catch (err) {
             return res.status(500).send(err);
         }
