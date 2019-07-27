@@ -7,3 +7,4 @@ export { handleUploadProfileImageUrlRequest } from './UploadProfileImageUrlRoute
 export { handleUploadProfileImageRequest } from './UploadProfileImageRouteHandler';
 export { handelGetUserByPostId } from './GetUserByPostIdHandler';
 export { handleConfirmEmailRequest } from './ConfirmEmailRequestHandler';
+export { handleSendEmailRequest } from './SendEmailRequestHandler';
