@@ -68,7 +68,7 @@ describe('SendEmailRequestHandler', () => {
             to: testUser.email,
             subject: "Reset Password",
             text: "Click this link to reset your password",
-            html: `<p>You can reset your password by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/restorePassword/${token}>link</a></p><i>This link will be active for 5 minutes</i>`
+            html: `<p>You can reset your password by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/restorePassword/${token}'>link</a></p><i>This link will be active for 5 minutes</i>`
         }
 
         const stubGetByEmail = sinon.stub(userServiceDouble, "getByEmail").callsFake(() => Promise.resolve(testUser));
