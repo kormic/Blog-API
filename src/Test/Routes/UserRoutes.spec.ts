@@ -402,6 +402,21 @@ describe('User Routes', () => {
         });
     });
 
+    describe('/profile user route', () => {
+        it("it should return a response with a property user and a value the user\'s profile", () => {
+            const testUser = createTestProfileUserResponseDTO();
+            const stubHandler = sinon.stub(UserHandlers, "handleProfileRequest").callsFake(() => {
+                return { user: testUser };
+            })
+            const spySend = sinon.spy(response, "send");
+            userRoute.getUserProfile(request, response);
+            
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response)).to.be.true;
+            expect(spySend.calledOnceWith({ user: testUser })).to.be.true;
+        });
+    });
+
     describe('/sendEmail user route', () => {
         it('should send the response with a property success set to true if the handler returns true', async() => {
             const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
@@ -442,18 +457,33 @@ describe('User Routes', () => {
         });
     });
 
-    describe('/profile user route', () => {
-        it("it should return a response with a property user and a value the user\'s profile", () => {
-            const testUser = createTestProfileUserResponseDTO();
-            const stubHandler = sinon.stub(UserHandlers, "handleProfileRequest").callsFake(() => {
-                return { user: testUser };
-            })
-            const spySend = sinon.spy(response, "send");
-            userRoute.getUserProfile(request, response);
+    describe('/resetEmail user route', () => {
+        it('should redirect the user to the login page if the handler returns true', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
+                return Promise.resolve(true);
+            });
+            const spyRedirect = sinon.spy(response, "redirect");
+            const execute = await userRoute.resetPassword(request, response);
             
             stubHandler.restore();
-            expect(stubHandler.calledOnceWith(request, response)).to.be.true;
-            expect(spySend.calledOnceWith({ user: testUser })).to.be.true;
+
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(spyRedirect.calledOnceWith('http://www.komic.gr/login')).to.be.true;
+        });
+
+        it('should send a response with status 500 if resetting the password failed', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
+            const spyRedirect = sinon.spy(response, "redirect");
+            const spySend = sinon.spy(response, "send");
+            const stubStatus = sinon.stub(response, "status").returns(response);
+            const execute = await userRoute.resetPassword(request, response);
+            
+            stubHandler.restore();
+
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(spyRedirect.calledOnceWith('http://www.komic.gr/login')).to.be.false;
+            expect(stubStatus.calledOnceWith(500)).to.be.true;
+            expect(spySend.calledOnceWith({ message: "ErrorMessage", stack: "ErrorStackTrace" })).to.be.true;
         });
     });
 });

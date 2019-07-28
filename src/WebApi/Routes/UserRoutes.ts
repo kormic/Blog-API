@@ -10,7 +10,8 @@ import {
     handleUploadProfileImageRequest,
     handelGetUserByPostId,
     handleConfirmEmailRequest,
-    handleSendEmailRequest
+    handleSendEmailRequest,
+    handleResetPasswordRequest
 } from '../Controllers/UserController/index';
 
 import { Request, Response } from 'express';
@@ -131,6 +132,17 @@ export class UserRoute {
             const response = await handleSendEmailRequest(req, res, this.userService, this.nodeMailerWrapper, this.jwt);
 
             res.send({ success: response});
+        } catch (err) {
+            return res.status(500).send(err);
+        }
+    }
+
+    @httpPost('/resetPassword')
+    async resetPassword(req: Request, res: Response) {
+        try {
+            const response = await handleResetPasswordRequest();
+
+            res.redirect('http://www.komic.gr/login');
         } catch (err) {
             return res.status(500).send(err);
         }

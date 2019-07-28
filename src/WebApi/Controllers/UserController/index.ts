@@ -8,3 +8,4 @@ export { handleUploadProfileImageRequest } from './UploadProfileImageRouteHandle
 export { handelGetUserByPostId } from './GetUserByPostIdHandler';
 export { handleConfirmEmailRequest } from './ConfirmEmailRequestHandler';
 export { handleSendEmailRequest } from './SendEmailRequestHandler';
+export { handleResetPasswordRequest } from './ResetPasswordHandler';
