@@ -10,7 +10,7 @@ export async function handleSendEmailRequest(req: Request, res: Response, userSe
     const user: User = await userService.getByEmail(email);
 
     if (user) {
-        const token = jwt.sign({ "email": user.email }, config['restorePasswordSecret'], {
+        const token = jwt.sign({ "email": user.email }, config['secret'], {
             expiresIn: '5m'
         });
         const mailOptions: MailOptions = {

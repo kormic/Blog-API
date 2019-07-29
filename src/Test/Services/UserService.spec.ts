@@ -3,6 +3,7 @@ import TYPES from "../../Helpers/DI/Types";
 
 import * as sinon from 'sinon';
 import * as chai from 'chai';
+import * as express from'express';
 const expect = chai.expect;
 
 import UserService from '../../Application.Services/User/UserService';
@@ -54,6 +55,9 @@ class UserRepositoryMock implements IUserRepository {
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
         throw new Error("Method not implemented.");
     }
+    updatePassword(userId: number, newPassword: string): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
 }
 
 describe("User Service", () => {
@@ -62,6 +66,7 @@ describe("User Service", () => {
     let container: Container;
     const testUserId1 = 1;
     let user1: User;
+    let request: express.Request;
 
     beforeEach(() => {
         container = new Container();
@@ -69,6 +74,11 @@ describe("User Service", () => {
         userRepositoryMock = container.get(TYPES.IUserRepository);
         userService = new UserService(userRepositoryMock);
         user1 = createTestUserWithId(testUserId1);
+        request = {
+            get: (name: string) => {},
+            params: {},
+            body: {}
+        } as express.Request;
     });
 
     it("should return a Promise with an array of users, when calling getAll", async() => {   
@@ -164,5 +174,19 @@ describe("User Service", () => {
         stubHandler.restore();
         expect(updated).to.be.true;
         expect(stubHandler.calledOnceWith(user1.Id, profileImageUrl)).to.be.true;
+    });
+
+    it("should return a Promise with a boolean, correctly when calling updatePassword", async() => {
+        const newPassword = "newPassword"
+
+        const stubHandler = sinon.stub(userRepositoryMock, "updatePassword").callsFake(() => {
+            return Promise.resolve(true);
+        }); 
+
+        const updated = await userService.updatePassword(user1.Id, newPassword);
+
+        stubHandler.restore();
+        expect(updated).to.be.true;
+        expect(stubHandler.calledOnceWith(user1.Id, newPassword)).to.be.true;
     });
 });

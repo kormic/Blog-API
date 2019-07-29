@@ -33,4 +33,7 @@ export class UserServiceMOCK implements IUserService {
     comparePassword(candidatePassword: string, hash: string): Promise<any> {
         throw new Error("Method not implemented.");
     }
+    updatePassword(userId: number, newPassword: string): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
 }

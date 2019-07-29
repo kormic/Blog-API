@@ -34,6 +34,7 @@ class UserService implements IUserService {
         return this.userRepository.getUserByPostId(postId);
     }
 
+    // TODO: Test this function
     public insertUser(user: RegisterUserDTO): Promise<any> {
         return bcrypt.genSalt(10)
             .then(salt => {
@@ -62,6 +63,10 @@ class UserService implements IUserService {
         }).catch(err => {
             throw err;
         });
+    }
+
+    public updatePassword(userId: number, newPassword: string): Promise<boolean> {
+        return this.userRepository.updatePassword(userId, newPassword);
     }
 }
 

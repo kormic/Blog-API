@@ -137,10 +137,10 @@ export class UserRoute {
         }
     }
 
-    @httpPost('/resetPassword')
+    @httpPost('/resetPassword', passport.authenticate('jwt', { session: false }))
     async resetPassword(req: Request, res: Response) {
         try {
-            const response = await handleResetPasswordRequest();
+            const response = await handleResetPasswordRequest(req, res, this.userService);
 
             res.redirect('http://www.komic.gr/login');
         } catch (err) {

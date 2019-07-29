@@ -5,6 +5,7 @@ import RegisterUserDTO from '../../../../Domain/Dtos/User/RegisterUserDTO';
 import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { injectable, inject } from 'inversify';
 import TYPES from '../../../../Helpers/DI/Types';
+import { genSalt, hash } from 'bcryptjs';
 
 @injectable()
 class UserRepository implements IUserRepository {
@@ -106,6 +107,19 @@ class UserRepository implements IUserRepository {
             .catch(err => {
                 throw false;
             });
+    }
+
+    async updatePassword(userId: number, newPassword: string): Promise<boolean> {
+        // TODO: Move the encryption of the password in the user service
+        const salt = await genSalt(10);
+        const hashKey = await hash(newPassword, salt);
+        let sql = `UPDATE users SET password = ?  WHERE Id = ?`;
+        var inserts = [hashKey,userId];
+        sql = mysql.format(sql, inserts);
+
+        const result = await this.uow.query(sql)
+
+        return result;
     }
 
     private getPostUserIdQuery(postId: number): string {

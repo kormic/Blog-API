@@ -9,6 +9,7 @@ interface IUserRepository {
     insertUser(user: RegisterUserDTO): Promise<any>;
     setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean>;
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean>;
+    updatePassword(userId: number, newPassword: string): Promise<boolean>;
 }
 
 export default IUserRepository;

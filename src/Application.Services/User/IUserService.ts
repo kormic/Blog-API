@@ -12,6 +12,7 @@ interface IUserService {
     // insertUserCallback(user: User, callback: Function);
     setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean>;
     comparePassword(candidatePassword: string, hash: string): Promise<any>;
+    updatePassword(userId: number, newPassword: string): Promise<boolean>;
 }
 
 export default IUserService;

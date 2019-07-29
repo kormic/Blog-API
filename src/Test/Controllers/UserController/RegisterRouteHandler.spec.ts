@@ -157,7 +157,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
             expect(spySendEmail.calledOnce).to.be.false;
         });
-        it('should return an object with success property set to false and msg property set to "Password must have at least 3 characters."', async() => {
+        it('should return an object with success property set to false and msg property set to "Password must have at least 8 characters."', async() => {
             const spyGetByUsername = sinon.spy(userService, "getByUsername");
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
             const spyInsertUser = sinon.spy(userService, "insertUser");
