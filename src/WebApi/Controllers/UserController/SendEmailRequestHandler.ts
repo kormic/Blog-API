@@ -18,7 +18,7 @@ export async function handleSendEmailRequest(req: Request, res: Response, userSe
             to: user.email,
             subject: "Reset Password",
             text: "Click this link to reset your password",
-            html: `<p>You can reset your password by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/resetPassword/${token}'>link</a></p><i>This link will be active for 5 minutes</i>`
+            html: `<p>You can reset your password by clicking this <a href='${process.env.APPLICATION_URL || 'https://www.komic.gr'}/resetPassword/${token}'>link</a></p><i>This link will be active for 5 minutes</i>`
         }
         
         nodeMailerWrapper.sendEmail(mailOptions);

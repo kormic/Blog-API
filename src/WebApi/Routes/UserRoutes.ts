@@ -142,7 +142,7 @@ export class UserRoute {
         try {
             const response = await handleResetPasswordRequest(req, res, this.userService);
 
-            res.redirect('http://www.komic.gr/login');
+            res.send({ success: response });
         } catch (err) {
             return res.status(500).send(err);
         }

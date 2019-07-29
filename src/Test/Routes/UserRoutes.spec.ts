@@ -457,23 +457,35 @@ describe('User Routes', () => {
         });
     });
 
-    describe('/resetEmail user route', () => {
-        it('should redirect the user to the login page if the handler returns true', async() => {
+    describe('/resetPassword user route', () => {
+        it('should return a response with a property success set to true if the handler returns true', async() => {
             const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
                 return Promise.resolve(true);
             });
-            const spyRedirect = sinon.spy(response, "redirect");
+            const spyRedirect = sinon.spy(response, "send");
             const execute = await userRoute.resetPassword(request, response);
             
             stubHandler.restore();
 
             expect(stubHandler.calledOnce).to.be.true;
-            expect(spyRedirect.calledOnceWith('http://www.komic.gr/login')).to.be.true;
+            expect(spyRedirect.calledOnceWith({ success: true })).to.be.true;
+        });
+
+        it('should return a response with a property success set to false the user to the login page if the handler returns false', async() => {
+            const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
+                return Promise.resolve(false);
+            });
+            const spyRedirect = sinon.spy(response, "send");
+            const execute = await userRoute.resetPassword(request, response);
+            
+            stubHandler.restore();
+
+            expect(stubHandler.calledOnce).to.be.true;
+            expect(spyRedirect.calledOnceWith({ success: false })).to.be.true;
         });
 
         it('should send a response with status 500 if resetting the password failed', async() => {
             const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
-            const spyRedirect = sinon.spy(response, "redirect");
             const spySend = sinon.spy(response, "send");
             const stubStatus = sinon.stub(response, "status").returns(response);
             const execute = await userRoute.resetPassword(request, response);
@@ -481,7 +493,6 @@ describe('User Routes', () => {
             stubHandler.restore();
 
             expect(stubHandler.calledOnce).to.be.true;
-            expect(spyRedirect.calledOnceWith('http://www.komic.gr/login')).to.be.false;
             expect(stubStatus.calledOnceWith(500)).to.be.true;
             expect(spySend.calledOnceWith({ message: "ErrorMessage", stack: "ErrorStackTrace" })).to.be.true;
         });
