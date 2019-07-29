@@ -93,6 +93,15 @@
     color: #FFF;
 }
 
+.forgot {
+    font-size: 0.8rem;
+}
+
+.forgot-link {
+    font-style: italic;
+    font-size: 0.8rem;
+}
+
 @media only screen and (max-width: 796px) {
     .nb-register {
         max-width: 100%;;

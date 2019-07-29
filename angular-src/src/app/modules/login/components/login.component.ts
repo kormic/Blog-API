@@ -14,7 +14,7 @@ import { AuthService, UserService } from 'app/services';
 export class LoginComponent implements OnInit {
 
   $loading: Observable<boolean>;
-  username: String;
+  username: string;
   email: string;
   password: String;
 

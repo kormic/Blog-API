@@ -6,6 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './components/login.component';
 import { FlashMessagesModule } from 'angular2-flash-messages';
 import { LoaderModule } from '../loader/loader.module';
+import { ForgotComponent } from './components/forgot/forgot.component';
+import { ResetPasswordComponent } from './components/reset-password/reset-password.component';
 
 @NgModule({
   imports: [
@@ -15,6 +17,6 @@ import { LoaderModule } from '../loader/loader.module';
     FlashMessagesModule, 
     LoaderModule
   ],
-  declarations: [LoginComponent]
+  declarations: [LoginComponent, ForgotComponent, ResetPasswordComponent]
 })
 export class LoginModule { }
