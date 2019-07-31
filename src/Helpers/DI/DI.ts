@@ -24,7 +24,7 @@ import UserService from "../../Application.Services/User/UserService";
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
 import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepository";
 import { promisifyMulter } from "../../Helpers/Multer/PromisifyMulter";
-import BcryptService from "Helpers/Bcryptjs/BcryptService";
+import BcryptService from "../../Helpers/Bcryptjs/BcryptService";
 
 const pool: mysql.Pool = mysql.createPool({
     host            : webconfig.db.host, 
