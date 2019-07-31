@@ -5,13 +5,16 @@ import RegisterUserDTO from '../../../../Domain/Dtos/User/RegisterUserDTO';
 import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { injectable, inject } from 'inversify';
 import TYPES from '../../../../Helpers/DI/Types';
-import { genSalt, hash } from 'bcryptjs';
 import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
+import BcryptService from '../../../../Helpers/Bcryptjs/BcryptService';
 
 @injectable()
 class UserRepository implements IUserRepository {
 
-    constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) { }
+    constructor(
+        @inject(TYPES.IUnitOfWork) private uow: IUnitOfWork,
+        @inject(TYPES.BcryptService) private bcryptService: BcryptService
+    ) { }
 
     getAll(): Promise<User[]> {
         let sql = "SELECT * FROM users";
@@ -110,8 +113,8 @@ class UserRepository implements IUserRepository {
 
     async updatePassword(userId: number, newPassword: string): Promise<boolean> {
         // TODO: Move the encryption of the password in the user service
-        const salt = await genSalt(10);
-        const hashKey = await hash(newPassword, salt);
+        const salt = await BcryptService.generateSalt(10);
+        const hashKey = await BcryptService.createHashKey(newPassword, salt);
         let sql = `UPDATE users SET password = ?  WHERE Id = ?`;
         var inserts = [hashKey,userId];
         sql = mysql.format(sql, inserts);
