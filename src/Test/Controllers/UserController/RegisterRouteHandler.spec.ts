@@ -101,7 +101,7 @@ describe('GetUserByPostIdRequestHandler', () => {
     });
 
     describe('success cases', () => {
-        it('should return an object with success property set to true and msg property set to "This email already exists"', async() => {
+        it('should return an object with success property set to true and msg property set to "User registered"', async() => {
             request.body = createRegisterUserDTO();
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
@@ -113,7 +113,7 @@ describe('GetUserByPostIdRequestHandler', () => {
                 to: 'test@test.com',
                 subject: "Confirmation Email",
                 text: "Please confirm your email by clicking the link",
-                html: `<p>Please confirm your email by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/token>link</a></p><i>This link will be active for 24 hours</i>`
+                html: `<p>Please confirm your email by clicking this <a href="${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/${token}">link</a></p><i>This link will be active for 24 hours</i>`
             }
 
             const stubSendEmail = sinon.stub(nodeMailerWrapperDouble, "sendEmail").callsFake((mailOptions: MailOptions) => {});

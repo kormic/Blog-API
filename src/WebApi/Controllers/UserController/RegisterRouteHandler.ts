@@ -35,7 +35,7 @@ export async function handleRegisterRequest(
                     to: newUser.email,
                     subject: "Confirmation Email",
                     text: "Please confirm your email by clicking the link",
-                    html: `<p>Please confirm your email by clicking this <a href='${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/${token}>link</a></p><i>This link will be active for 24 hours</i>`
+                    html: `<p>Please confirm your email by clicking this <a href="${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/${token}">link</a></p><i>This link will be active for 24 hours</i>`
                 }
 
                 nodeMailerWrapper.sendEmail(mailOptions);
