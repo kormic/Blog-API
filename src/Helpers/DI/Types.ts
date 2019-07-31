@@ -11,7 +11,8 @@ const TYPES = {
     JWT: Symbol.for('JWT'),
     MulterFactory: Symbol.for('MulterFactory'),
     StorageOptions: Symbol.for('StorageOptions'),
-    PromisifyMulter: Symbol.for('PromisifyMulter')
+    PromisifyMulter: Symbol.for('PromisifyMulter'),
+    BcryptService: Symbol.for('BcryptService')
 };
 
 export default TYPES;

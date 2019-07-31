@@ -24,6 +24,7 @@ import UserService from "../../Application.Services/User/UserService";
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
 import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepository";
 import { promisifyMulter } from "../../Helpers/Multer/PromisifyMulter";
+import BcryptService from "Helpers/Bcryptjs/BcryptService";
 
 const pool: mysql.Pool = mysql.createPool({
     host            : webconfig.db.host, 
@@ -61,6 +62,7 @@ export function CreateContainer(): Container {
     container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
     container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);
     container.bind<any>(TYPES.PromisifyMulter).toConstantValue(promisifyMulter);
+    container.bind<BcryptService>(TYPES.BcryptService).toConstantValue(BcryptService);
     
     return container;
 }

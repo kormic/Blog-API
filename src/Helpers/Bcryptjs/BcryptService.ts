@@ -1,6 +1,7 @@
 import { genSalt, hash, compare } from 'bcryptjs';
+import { injectable } from 'inversify';
 
-
+@injectable()
 class BcryptService {
     static async generateSalt(rounds?: number): Promise<string> {
         const salt = await genSalt(rounds);
