@@ -1,7 +1,7 @@
 import { injectable, inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
 
-import * as bcrypt from 'bcryptjs';
+import { genSalt, hash, compare } from 'bcryptjs';
 
 import IUserService from './IUserService';
 import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
@@ -35,18 +35,14 @@ class UserService implements IUserService {
     }
 
     // TODO: Test this function
-    public insertUser(user: RegisterUserDTO): Promise<any> {
-        return bcrypt.genSalt(10)
-            .then(salt => {
-                return bcrypt.hash(user.password, salt);
-            })
-            .then(hash => {
-                user.password = hash;
-                return this.userRepository.insertUser(user);
-            })
-            .catch(err => {
-                throw err;
-            });
+    public async insertUser(user: RegisterUserDTO): Promise<any> {
+        const salt = await genSalt(10);
+        const hashKey = await hash(user.password, salt);
+        user.password = hashKey;
+
+        const insertResult = await this.userRepository.insertUser(user);
+
+        return insertResult;
     }
 
     public setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
@@ -57,12 +53,10 @@ class UserService implements IUserService {
         return this.userRepository.setConfirmedEmail(userId, confirmed);
     }
 
-    public comparePassword(candidatePassword: string, hash: string): Promise<any> {
-        return bcrypt.compare(candidatePassword, hash).then(isMatch => {
-            return isMatch
-        }).catch(err => {
-            throw err;
-        });
+    public async comparePassword(candidatePassword: string, hash: string): Promise<any> {
+        const isMatch = await compare(candidatePassword, hash);
+
+        return isMatch;
     }
 
     public updatePassword(userId: number, newPassword: string): Promise<boolean> {
