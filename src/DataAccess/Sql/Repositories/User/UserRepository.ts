@@ -6,6 +6,7 @@ import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { injectable, inject } from 'inversify';
 import TYPES from '../../../../Helpers/DI/Types';
 import { genSalt, hash } from 'bcryptjs';
+import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
 
 @injectable()
 class UserRepository implements IUserRepository {
@@ -72,17 +73,15 @@ class UserRepository implements IUserRepository {
             }) 
     }
 
-    insertUser(user: RegisterUserDTO): Promise<any> {
+    async insertUser(user: RegisterUserDTO): Promise<QueryResponse> {
         let sql = `INSERT INTO users (first_name, last_name, email, username, password, job_desc, address, mobile, registration_date, confirmed)
         values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
         let inserts = [user.first_name, user.last_name, user.email, user.username, user.password, user.job_desc, user.address, user.mobile, new Date(), false];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.query(sql)
-            .then(result => result)
-            .catch(err => {
-                throw err;
-            });
+        const result = await this.uow.query(sql);
+
+        return result;
     }
 
     setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {

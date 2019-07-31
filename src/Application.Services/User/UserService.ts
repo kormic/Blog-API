@@ -8,6 +8,7 @@ import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserReposit
 
 import User from '../../Domain/Models/User/User';
 import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
+import { QueryResponse } from '../../Domain/Dtos/QueryResponse';
 
 @injectable()
 class UserService implements IUserService {
@@ -35,7 +36,7 @@ class UserService implements IUserService {
     }
 
     // TODO: Test this function
-    public async insertUser(user: RegisterUserDTO): Promise<any> {
+    public async insertUser(user: RegisterUserDTO): Promise<QueryResponse> {
         const salt = await genSalt(10);
         const hashKey = await hash(user.password, salt);
         user.password = hashKey;
