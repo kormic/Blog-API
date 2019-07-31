@@ -27,9 +27,7 @@ export class PostService {
     }
 
     getAllPosts(): Observable<Post[]> {
-      let authToken = this.httpParent.getToken();
-      let headers = new HttpHeaders({"Authorization": authToken});
-      return this.httpParent.getRequest(`posts`, headers).map(res => <Post[]>(<PostsResponseDTO>res).posts);
+      return this.httpParent.getRequest(`posts`).map(res => <Post[]>(<PostsResponseDTO>res).posts);
     }
 
     getPostsByCategory(categoryId:number, offset: number = 0, limit: number = 6): Observable<Post[]> {

@@ -22,7 +22,7 @@ export class PostRoute {
     
     constructor(@inject(TYPES.IPostService) private postService: IPostService) { }
 
-    @httpGet('/', passport.authenticate('jwt', { session: false }))
+    @httpGet('/')
     async getAllPosts(req: Request, res: Response) {
         try {
             const response = await handleGetAllPosts(req, res, this.postService);
