@@ -22,10 +22,21 @@ export class PostRoute {
     
     constructor(@inject(TYPES.IPostService) private postService: IPostService) { }
 
-    @httpGet('/')
-    async getAllPosts(req: Request, res: Response) {
+    // @httpGet('/')
+    // async getAllPosts(req: Request, res: Response) {
+    //     try {
+    //         const response = await handleGetAllPosts(req, res, this.postService);
+
+    //         res.send(response);
+    //     } catch (err) {
+    //         res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+    //     }
+    // }
+
+    @httpGet('')
+    async getPostByCategoryId(req: Request, res: Response) {
         try {
-            const response = await handleGetAllPosts(req, res, this.postService);
+            const response = await handleGetPostsByCategoryId(req, res, this.postService);
 
             res.send(response);
         } catch (err) {
@@ -59,17 +70,6 @@ export class PostRoute {
     async getPostsByUserId(req: Request, res: Response) {
         try {
             const response = await handleGetPostsByUserId(req, res, this.postService);
-
-            res.send(response);
-        } catch (err) {
-            res.send({ errorMessage: err.message, errorStackTrace: err.stack });
-        }
-    }
-
-    @httpGet('/category/:categoryId/')
-    async getPostByCategoryId(req: Request, res: Response) {
-        try {
-            const response = await handleGetPostsByCategoryId(req, res, this.postService);
 
             res.send(response);
         } catch (err) {

@@ -112,7 +112,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, postID: testPost.id, msg: "Post added" })).to.be.true; 
         });
-        it('should return a response with property posts with the user\'s posts, filtered by his/her id', async() => {
+        it('should return a response with a key posts and as value the user\'s posts, filtered by his/her id', async() => {
             const userPosts = [createTestPost(), createAnotherTestPost()];
             const postsResponse = Post.toPostArrayResponse(userPosts);
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostsByUserId").callsFake(() => {
@@ -125,20 +125,20 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
         });
-        it('should return a response with property posts with all the posts', async() => {
-            const userPosts = [createTestPost(), createAnotherTestPost()];
-            const postsResponse = Post.toPostArrayResponse(userPosts);
-            const stubHandler = sinon.stub(PostHandlers, "handleGetAllPosts").callsFake(() => {
-                return Promise.resolve({ posts: postsResponse });
-            });
-            const spySend = sinon.spy(response, "send");
-            const execute = await postRoute.getAllPosts(request, response);
+        // it('should return a response a key posts and as value all the posts', async() => {
+        //     const userPosts = [createTestPost(), createAnotherTestPost()];
+        //     const postsResponse = Post.toPostArrayResponse(userPosts);
+        //     const stubHandler = sinon.stub(PostHandlers, "handleGetAllPosts").callsFake(() => {
+        //         return Promise.resolve({ posts: postsResponse });
+        //     });
+        //     const spySend = sinon.spy(response, "send");
+        //     const execute = await postRoute.getAllPosts(request, response);
 
-            stubHandler.restore();
-            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
-            expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
-        });
-        it('should return a response with property post with a post, filtered by its id', async() => {
+        //     stubHandler.restore();
+        //     expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+        //     expect(spySend.calledOnceWith({ posts: postsResponse })).to.be.true;
+        // });
+        it('should return a response with a key post and as value the post with the matching id', async() => {
             const testPost = createTestPost();
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostByPostId").callsFake(() => {
                 return Promise.resolve({ post: Post.toPostResponse(testPost) });
@@ -150,7 +150,7 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ post: Post.toPostResponse(testPost) })).to.be.true;
         });
-        it('should return a response with property posts with the posts, filtered by a category id', async() => {
+        it('should return a response with a key posts and as value the posts filtered by a category id', async() => {
             const userPosts = [createTestPost(), createAnotherTestPost()];
             const stubHandler = sinon.stub(PostHandlers, "handleGetPostsByCategoryId").callsFake(() => {
                 return Promise.resolve({ posts: Post.toPostArrayResponse(userPosts) });
