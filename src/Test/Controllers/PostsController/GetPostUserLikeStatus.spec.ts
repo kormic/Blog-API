@@ -30,7 +30,7 @@ describe('GetPostUserLikeStatus', () => {
 
     it('should return an object with like property set to true when requesting a user\'s post that he\/she already liked', async() => {
         const userId = 1;
-        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, userId, '2019/06/01', 'path/to/image', 1);
+        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, userId, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1);
         request.user.id = dummyPost.user_id;
         request.params.postId = dummyPost.id;
         const stubAGetPostUserLikeStatus = sinon.stub(postService, "getIfUserLikesPostByPostId").callsFake((userId: number, postId: number) => Promise.resolve(true));

@@ -14,7 +14,8 @@ function createTestPost(): Post {
         0,
         1,
         createdAt.toLocaleString(),
-        "testImageurl"
+        "testImageurl",
+        "/profile-images/26/profile.png"
     );
 };
 
@@ -27,7 +28,8 @@ function createTestPostWithNoUserId(): Post {
         0,
         0,
         createdAt.toLocaleString(),
-        "testImageurl"
+        "testImageurl",
+        "/profile-images/26/profile.png"
     );
 };
 
@@ -40,7 +42,8 @@ function createTestPostWithNoTitle(): Post {
         0,
         1,
         createdAt.toLocaleString(),
-        "testImageurl"
+        "testImageurl",
+        "/profile-images/26/profile.png"
     );
 };
 
@@ -53,7 +56,8 @@ function createTestPostWithNoBody(): Post {
         0,
         1,
         createdAt.toLocaleString(),
-        "testImageurl"
+        "testImageurl",
+        "/profile-images/26/profile.png"
     );
 };
 
@@ -66,7 +70,8 @@ function createTestPostOnlyWithTitleAndBody(): Post {
         0,
         1,
         createdAt.toLocaleString(),
-        "testImageurl"
+        "testImageurl",
+        "/profile-images/26/profile.png"
     );
 };
 
@@ -79,6 +84,21 @@ function createTestPostWithNoImageUrl(): Post {
         0,
         1,
         createdAt.toLocaleString(),
+        "",
+        "/profile-images/26/profile.png"
+    );
+};
+
+function createTestPostWithNoUserProfileImageUrl(): Post {
+    return new Post(
+        3,
+        "Test post title",
+        "Test short body",
+        "Test body",
+        0,
+        1,
+        createdAt.toLocaleString(),
+        "testImageUrl",
         ""
     );
 };
@@ -100,6 +120,10 @@ describe('Post model', () => {
         expect(createTestPostWithNoImageUrl).to.throw("A post should have an image url");
     });
 
+    it('should throw an error if the post\'s user profileImageUrl is empty', () => {
+        expect(createTestPostWithNoUserProfileImageUrl).to.throw("A post should have the user's image url");
+    });
+
     it('should create a post with 0 likes and a short body created by the 20 first characters of body, if the short body and likes are null', () => {
         let post = createTestPostOnlyWithTitleAndBody();
         expect(post.likes).to.equal(0);
@@ -113,4 +137,6 @@ describe('Post model', () => {
     it('should have a static function to convert Post to PostArrayResponseDTO', () => {
         expect(Post.toPostArrayResponse).to.be.a('function');
     });
+
+    it.skip('should convert a Post to a PostResponse correctly');
 });

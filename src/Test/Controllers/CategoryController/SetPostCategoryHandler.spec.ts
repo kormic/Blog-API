@@ -40,7 +40,7 @@ describe('SetPostCategoryHandler', () => {
             Post_id: 1,
             Category_id: 1
         }
-        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, 1, '2019/06/01', 'path/to/image', 1);
+        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, 1, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1);
         const postService = new PostServiceMOCK()
         const stubSetPostCategory = sinon.stub(categoryService, "setPostCategory").callsFake((postId: number, categoryId: number) => Promise.resolve(true));
         const stubGetPostByPostId = sinon.stub(postService, "getPostByPostId").callsFake((postId: number) => Promise.resolve(dummyPost));
@@ -63,7 +63,7 @@ describe('SetPostCategoryHandler', () => {
             Post_id: 1,
             Category_id: 1
         }
-        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, 1, '2019/06/01', 'path/to/image', 1);
+        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, 1, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1);
         const anotherUserId = 2
         const postService = new PostServiceMOCK()
         const stubSetPostCategory = sinon.stub(categoryService, "setPostCategory").callsFake((postId: number, categoryId: number) => Promise.resolve(true));

@@ -6,6 +6,7 @@ interface PostResponseDTO {
     likes: number,
     createdAt: string,
     imageUrl: string,
+    profileImageUrl: string,
     categoryId?: number
 }
 

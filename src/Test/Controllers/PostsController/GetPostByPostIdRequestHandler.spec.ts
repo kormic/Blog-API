@@ -28,7 +28,7 @@ describe('GetPostByPostIdRequestHandler', () => {
     });
 
     it('should return an object with a post property and as value the post response', async() => {
-        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, 1, '2019/06/01', 'path/to/image', 1);
+        const dummyPost = new Post(1, 'test title', 'test short_body','test body', 0, 1, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1);
         const stubGetPostByPostId = sinon.stub(postService, "getPostByPostId").callsFake((postId: number) => Promise.resolve(dummyPost));
         request.params.postId = dummyPost.id;
         const handler = handleGetPostByPostId(request, response, postService);

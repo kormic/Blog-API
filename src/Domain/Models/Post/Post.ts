@@ -11,6 +11,7 @@ class Post {
         public user_id: number,
         public createdAt: string,
         public imageUrl: string,
+        public profileImageUrl: string,
         public categoryId?: number
     ) {
         if(!title)
@@ -24,6 +25,9 @@ class Post {
 
         if(!imageUrl)
             throw new Error("A post should have an image url");
+        
+        if(!profileImageUrl)
+            throw new Error("A post should have the user's image url");
 
         if(!likes)
             this.likes = 0;
@@ -41,7 +45,8 @@ class Post {
             likes: post.likes,
             createdAt: post.createdAt,
             imageUrl: post.imageUrl,
-            categoryId: post.categoryId || -1
+            categoryId: post.categoryId || -1,
+            profileImageUrl: post.profileImageUrl
         }
     }
 

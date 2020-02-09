@@ -30,7 +30,7 @@ class App {
         const serverInstance = this.server.build();
 
         serverInstance.listen(port, () => {
-            console.log(`Komic.gr api v0.2.0 running on port: ${port}`);
+            console.log(`Komic.gr api v1.0.0 running on port: ${port}`);
         });
     }
 
@@ -39,7 +39,7 @@ class App {
             allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Accept", "X-Access-Token", "Authorization"],
             credentials: true,
             methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
-            origin: process.env.APPLICATION_URL || "https://www.komic.gr",
+            origin: process.env.APPLICATION_URL,
             preflightContinue: false
             };
         app.use(cors(options));

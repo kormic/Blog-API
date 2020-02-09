@@ -5,36 +5,46 @@ import AddPostDTO from '../../../../Domain/Dtos/Post/AddPostDTO';
 import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { inject, injectable } from 'inversify';
 import TYPES from '../../../../Helpers/DI/Types';
+import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
 
 @injectable()
 class PostRepository implements IPostRepository {
 
     constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) { }
 
-    getPostByPostId(postId: number): Promise<Post> {
+    async getPostByPostId(postId: number): Promise<Post> {
         // let sql = "SELECT * FROM posts WHERE `id` = ? limit 1";
-        let sql = "SELECT p.id, p.title, p.short_body, p.body, p.likes, p.user_id, pC.Category_id AS categoryId FROM posts p LEFT JOIN Posts_Categories pC ON p.id = pC.Post_id WHERE `id` = ? limit 1";
+        let sql = `
+            SELECT 
+                p.id, p.title, p.short_body, p.body, SUM(ul.like) As likes, p.user_id, pC.Category_id AS categoryId 
+            FROM posts p 
+            LEFT JOIN User_Likes ul ON p.id = ul.Post_id
+            LEFT JOIN Posts_Categories pC ON p.id = pC.Post_id 
+            WHERE id = ? 
+            limit 1`;
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
-        return this.uow.query(sql).then(result => <Post>result[0]);
+        const result = await this.uow.query(sql);
+        
+        return result[0];
     }
 
-    getPostsByUserId(userId: number): Promise<Post[]> {
-        // let sql = "SELECT * FROM posts WHERE `user_id`=?";
-        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, COUNT(ul.`Like`) FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE p.user_id = ? GROUP BY p.id;";
-        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, COUNT(ul.`Like`) FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE ul.`Like` IS TRUE GROUP BY p.id";
-        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.`Like`) AS likes FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id GROUP BY p.id"
-        // let sql = "SELECT p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes FROM posts p LEFT JOIN User_Likes ul ON p.id = ul.Post_id WHERE p.user_id = ? GROUP BY p.id";
+    getPostsByUserId(userId: number, offset?: number, limit?: number): Promise<Post[]> {
+        const defaultOffset = offset || 0;
+        const defaultLimit = limit || 6;
+
         let sql =  `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.imageUrl, pc.Category_id As categoryId 
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.createdAt, p.imageUrl, pc.Category_id As categoryId 
                     FROM posts p 
                     LEFT JOIN User_Likes ul 
                     ON p.id = ul.Post_id
                     LEFT JOIN Posts_Categories pc
                     ON pc.Post_id = p.id
                     WHERE p.user_id = ? 
-                    GROUP BY p.id`;
-        let inserts = [userId];
+                    GROUP BY p.id
+                    LIMIT ?
+                    OFFSET ?`;
+        let inserts = [userId, defaultLimit, defaultOffset];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => {
@@ -63,12 +73,14 @@ class PostRepository implements IPostRepository {
     }
 
     getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
-        let defaultOffset = offset || 0
-        let defaultLimit = limit || 6;
-        
+        const defaultOffset = offset || 0;
+        const defaultLimit = limit || 6;
+
         let sql =  `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.createdAt, p.imageUrl, pc.Category_id As categoryId
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.createdAt, p.imageUrl, pc.Category_id As categoryId, u.profileImageUrl
                     FROM posts p 
+                    LEFT JOIN users u
+                    ON p.user_id = u.Id
                     LEFT JOIN User_Likes ul 
                     ON p.id = ul.Post_id
                     LEFT JOIN Posts_Categories pc
@@ -89,48 +101,75 @@ class PostRepository implements IPostRepository {
         });
     }
 
-    addPost(newPost: AddPostDTO): Promise<any> {
-        let insertPostResult;
+    async addPost(newPost: AddPostDTO): Promise<QueryResponse> {
+        let insertPostResult: any;
 
-        return this.uow.beginTransaction() 
-            .then(() => this.insertPost(newPost))
-            .then(sql => this.uow.query(sql)) 
-            .then((result) => { 
-                insertPostResult = result 
+        try {
+            const transaction = await this.uow.beginTransaction();
+            const sql = this.insertPost(newPost);
+            const result = await this.uow.query(sql);
+            insertPostResult = result;
+            const sqlToSetPostCategory = this.getUpdatePostCategoriesSqlQuery(newPost, result);
+            await this.uow.query(sqlToSetPostCategory);
+            await this.uow.complete();
 
-                return this.getUpdatePostCategoriesSqlQuery(newPost, result); 
-            }) 
-            .then((sqlToSetPostCategory) => this.uow.query(sqlToSetPostCategory)) 
-            .then(() => {
-                this.uow.complete();
+            return insertPostResult;
+        } catch (error) {
+            await this.uow.rollback()
 
-                return insertPostResult;
-            })
-            .catch((errorFromSql) => {
-                this.uow.rollback()
-                    .catch(error => {
-                        console.log(error);
-                        throw error
-                    });
-            }) 
+            throw error;
+        }
+        
+            // this.uow.beginTransaction();
+            // .then(() => this.insertPost(newPost))
+            // .then(sql => this.uow.query(sql)) 
+            // .then((result) => { 
+            //     insertPostResult = result 
+
+            //     return this.getUpdatePostCategoriesSqlQuery(newPost, result); 
+            // }) 
+            // .then((sqlToSetPostCategory) => this.uow.query(sqlToSetPostCategory)) 
+            // .then(() => {
+            //     this.uow.complete();
+
+            //     return insertPostResult;
+            // })
+            // .catch((errorFromSql) => {
+            //     this.uow.rollback()
+            //         .catch(error => {
+            //             console.log(error);
+            //             throw error
+            //         });
+            // }) 
     }
 
-    likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
+    async likePost(userId: number, postId: number, like:boolean): Promise<boolean> {
         let sql = "INSERT INTO `User_Likes` (`User_id`, `Post_id`, `Like`) values(?,?,?) ON DUPLICATE KEY UPDATE `Like` = ?";
         let inserts = [userId, postId, like, like];
         sql = mysql.format(sql, inserts);
 
-        return this.uow.beginTransaction()
-                .then(() => this.uow.query(sql))
-                .then((result) => {
-                    this.uow.complete();
+        try {
+            const transaction = await this.uow.beginTransaction();
+            const result = await this.uow.query(sql);
+            this.uow.complete();
+            
+            return result.affectedRows > 0;
+        } catch (error) {
+            await this.uow.rollback()
+            throw error;
+        }
 
-                    return result;
-                })
-                .catch(err => {
-                    this.uow.rollback();
-                    throw err;
-                });
+        // return this.uow.beginTransaction()
+        //         .then(() => this.uow.query(sql))
+        //         .then((result) => {
+        //             this.uow.complete();
+
+        //             return result;
+        //         })
+        //         .catch(err => {
+        //             this.uow.rollback();
+        //             throw err;
+        //         });
     }
 
     getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {

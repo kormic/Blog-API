@@ -20,6 +20,7 @@ function createTestPost(id: number, userId: number): Post {
         id,
         userId,
         new Date().toLocaleString(),
+        "path/to/profile/image/url",
         "testImageurl",
         1
     )

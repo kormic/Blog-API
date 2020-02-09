@@ -38,7 +38,6 @@ class CategoryRepository implements ICategoryRepository {
         return this.uow.query(sql)
             .then(result => <Category[]>result)
             .catch(err => {
-                console.log(err);
                 throw err;
             });
     }

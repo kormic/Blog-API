@@ -127,7 +127,7 @@ describe("User Service", () => {
         const user: User = await userService.getById(user1.Id);
 
         stubHandler.restore();
-        expect(user1).to.deep.equal(user1)
+        expect(user).to.deep.equal(user1)
         expect(stubHandler.calledOnceWith(testUserId1)).to.be.true;
     });
 

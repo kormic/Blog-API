@@ -10,6 +10,6 @@ export async function handleAddPost(req: Request, res: Response, postService: IP
     }
         
     const result = await postService.addPost(newPost);
-    
+
     return { success: true, postID: result.insertId, msg: "Post added" };
 }

@@ -4,6 +4,7 @@ import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
 import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostRepository";
 import { injectable, inject } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
+import { QueryResponse } from "../../Domain/Dtos/QueryResponse";
 
 @injectable()
 class PostService implements IPostService {
@@ -18,15 +19,15 @@ class PostService implements IPostService {
         return this.postRepository.getPostByPostId(postId);
     }
 
-    getPostsByUserId(userId: number): Promise<Post[]> {
-        return this.postRepository.getPostsByUserId(userId);
+    getPostsByUserId(userId: number, offset?: number, limit?: number): Promise<Post[]> {
+        return this.postRepository.getPostsByUserId(userId, offset, limit);
     }
 
     getPostsByCategoryId(categoryId: number,  offset?: number, limit?: number): Promise<Post[]> {
         return this.postRepository.getPostsByCategoryId(categoryId,  offset, limit);
     }
 
-    addPost(newPost: AddPostDTO): Promise<any> {
+    addPost(newPost: AddPostDTO): Promise<QueryResponse> {
         return this.postRepository.addPost(newPost);
     }
 

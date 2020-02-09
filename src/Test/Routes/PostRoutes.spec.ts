@@ -27,6 +27,7 @@ function createTestPost(): Post {
         0,
         1,
         new Date().toLocaleString(),
+        "path/to/profile/image/url",
         "testImageurl",
         1
     )
@@ -41,6 +42,7 @@ function createAnotherTestPost(): Post {
         0,
         2,
         new Date().toLocaleString(),
+        "path/to/profile/image/url",
         "testImageurl",
         2
     )

@@ -35,7 +35,7 @@ export async function handleAuthenticateRequest(
             );
         return {
             success: true,
-            token: 'JWT ' + token
+            token: token
         };
     } else {
         return { success: false, msg: "Wrong Credentials" };

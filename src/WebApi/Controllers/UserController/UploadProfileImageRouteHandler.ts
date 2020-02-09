@@ -23,7 +23,6 @@ export async function handleUploadProfileImageRequest(
 
             return { success: updated, msg: "Profile Image added succesfully" };
         } catch(err) {
-            console.log(err);
             return { errorMessage: err.message, errorStackTrace: err.stack };
         }
 }

@@ -34,7 +34,7 @@ describe('AuthenticateRouteHandler', () => {
     let userService: IUserService;
     const success = {
         success: true,
-        token: 'JWT ' + 'demo token'
+        token: 'demo token'
     };
     const failure = {
         success: false,
