@@ -124,7 +124,7 @@ describe("User Service", () => {
             return Promise.resolve(user1);
         });        
 
-        const user: User = await userService.getById(user1.Id);
+        const user: User = await userService.getById(user1.id);
 
         stubHandler.restore();
         expect(user).to.deep.equal(user1)
@@ -174,11 +174,11 @@ describe("User Service", () => {
             return Promise.resolve(true);
         });       
 
-        const confirmed = await userService.setConfirmedEmail(user1.Id, true);
+        const confirmed = await userService.setConfirmedEmail(user1.id, true);
 
         stubHandler.restore();
         expect(confirmed).to.be.true;
-        expect(stubHandler.calledOnceWith(user1.Id, true)).to.be.true;
+        expect(stubHandler.calledOnceWith(user1.id, true)).to.be.true;
     })
 
     it("should return a Promise with a boolean, correctly when calling setImageUrl", async() => {
@@ -188,11 +188,11 @@ describe("User Service", () => {
             return Promise.resolve(true);
         }); 
 
-        const updated = await userService.setProfileImageUrl(user1.Id, profileImageUrl);
+        const updated = await userService.setProfileImageUrl(user1.id, profileImageUrl);
 
         stubHandler.restore();
         expect(updated).to.be.true;
-        expect(stubHandler.calledOnceWith(user1.Id, profileImageUrl)).to.be.true;
+        expect(stubHandler.calledOnceWith(user1.id, profileImageUrl)).to.be.true;
     });
 
     it("should return a Promise with a boolean, correctly when calling updatePassword", async() => {
@@ -202,11 +202,11 @@ describe("User Service", () => {
             return Promise.resolve(true);
         }); 
 
-        const updated = await userService.updatePassword(user1.Id, newPassword);
+        const updated = await userService.updatePassword(user1.id, newPassword);
 
         stubHandler.restore();
         expect(updated).to.be.true;
-        expect(stubHandler.calledOnceWith(user1.Id, newPassword)).to.be.true;
+        expect(stubHandler.calledOnceWith(user1.id, newPassword)).to.be.true;
     });
 
     it("should return a Promise with a QueryResponse, correctly when calling inserUser", async() => {

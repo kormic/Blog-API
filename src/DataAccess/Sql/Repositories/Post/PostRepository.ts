@@ -16,7 +16,7 @@ class PostRepository implements IPostRepository {
         // let sql = "SELECT * FROM posts WHERE `id` = ? limit 1";
         let sql = `
             SELECT 
-                p.id, p.title, p.short_body, p.body, SUM(ul.like) As likes, p.user_id, pc.category_id AS categoryId 
+                p.id, p.title, p.short_body, p.body, SUM(ul.like) As likes, p.user_id, pc.category_id 
             FROM posts p 
             LEFT JOIN user_likes ul ON p.id = ul.post_id
             LEFT JOIN posts_categories pc ON p.id = pc.post_id 
@@ -34,7 +34,7 @@ class PostRepository implements IPostRepository {
         const defaultLimit = limit || 6;
 
         let sql =  `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.created_at, p.image_url, pc.category_id As categoryId, u.profile_image_url
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.created_at, p.image_url, pc.category_id, u.profile_image_url
                     FROM posts p 
                     LEFT JOIN users u
                     ON p.user_id = u.id
@@ -58,7 +58,7 @@ class PostRepository implements IPostRepository {
 
     getAllPosts(): Promise<Post[]> {
         let sql = `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.created_at, p.image_url, pc.category_id As categoryId
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.created_at, p.image_url, pc.category_id
                     FROM posts p 
                     LEFT JOIN user_likes ul 
                     ON p.id = ul.post_id
@@ -79,7 +79,7 @@ class PostRepository implements IPostRepository {
         const defaultLimit = limit || 6;
 
         let sql =  `SELECT 
-                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.created_at, p.image_url, pc.category_id As categoryId, u.profile_image_url
+                        p.id, p.title, p.short_body, p.body, p.user_id, SUM(ul.Like) As likes, p.created_at, p.image_url, pc.category_id, u.profile_image_url
                     FROM posts p 
                     LEFT JOIN users u
                     ON p.user_id = u.id
@@ -217,12 +217,12 @@ class PostRepository implements IPostRepository {
     private getUpdatePostCategoriesSqlQuery(newPost, result): string { 
         let postId = result.insertId; 
  
-        if(newPost.categoryId == -1){ 
-            newPost.categoryId = 1; 
+        if(newPost.category_id == -1){ 
+            newPost.category_id = 1; 
         } 
  
         let sqlToSetPostCategory = "INSERT INTO `posts_categories` (`post_id`, `category_id`) values(?,?) ON DUPLICATE KEY UPDATE `category_id` = ?"; 
-        let insertsNested = [postId, newPost.categoryId, newPost.categoryId]; 
+        let insertsNested = [postId, newPost.category_id, newPost.category_id]; 
         return sqlToSetPostCategory = mysql.format(sqlToSetPostCategory, insertsNested); 
     } 
 }

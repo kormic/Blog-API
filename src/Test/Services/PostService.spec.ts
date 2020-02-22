@@ -102,7 +102,7 @@ describe("Post Service", () => {
             return Promise.resolve(testPosts);
         });
 
-        const posts = await postService.getPostsByCategoryId(post1.categoryId!);
+        const posts = await postService.getPostsByCategoryId(post1.category_id!);
 
         expect(posts).to.deep.equal(testPosts);
         expect(posts.length).to.equal(testPosts.length);
