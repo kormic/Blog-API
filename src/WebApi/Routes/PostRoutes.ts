@@ -44,7 +44,7 @@ export class PostRoute {
         }
     }
 
-    @httpGet('/like/:postId', passport.authenticate('jwt', { session: false }))
+    @httpGet('/like/:postId')
     async getPostLikeStatus(req: Request, res: Response) {
         try {
             const response = await handleGetPostLikeStatusRequest(req, res, this.postService);
