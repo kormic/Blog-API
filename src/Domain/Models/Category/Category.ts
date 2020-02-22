@@ -1,5 +1,5 @@
 class Category {
-    constructor(public Id: number, public Name: string, public Decription: string){}
+    constructor(public id: number, public name: string, public decription: string){}
 }
 
 export default Category;

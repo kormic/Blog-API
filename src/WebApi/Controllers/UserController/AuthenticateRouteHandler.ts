@@ -26,7 +26,7 @@ export async function handleAuthenticateRequest(
     if (isMatch) {
         const token = jwt.sign(
                 { 
-                    Id: user.Id 
+                    Id: user.id 
                 },
                 config['secret'], 
                 {

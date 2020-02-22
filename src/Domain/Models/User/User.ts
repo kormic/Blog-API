@@ -4,7 +4,7 @@ import ProfileUserResponseDTO from "../../Dtos/User/ProfileUserResponseDTO";
 class User {
 
     constructor(
-        public Id: number,
+        public id: number,
         public role: Role,
         public first_name: string,
         public last_name: string,
@@ -14,7 +14,7 @@ class User {
         public job_desc: string,
         public address: string,
         public mobile: number,
-        public profileImageUrl: string,
+        public profile_image_url: string,
         public registration_date: Date,
         public confirmed: boolean = false
     ) { 
@@ -30,7 +30,7 @@ class User {
 
     static toProfileResponse(user: User): ProfileUserResponseDTO {
         return {
-            id: user.Id,
+            id: user.id,
             role: user.role,
             first_name: user.first_name,
             last_name: user.last_name,
@@ -39,7 +39,7 @@ class User {
             job_desc: user.job_desc,
             address: user.address,
             mobile: user.mobile,
-            profileImageUrl: user.profileImageUrl,
+            profileImageUrl: user.profile_image_url,
             registration_date: user.registration_date.toDateString()
         }
     }
