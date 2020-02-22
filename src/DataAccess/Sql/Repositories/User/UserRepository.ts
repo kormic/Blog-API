@@ -100,7 +100,7 @@ class UserRepository implements IUserRepository {
     }
 
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
-        let sql = `UPDATE users SET profileImageUrl = ?  WHERE Id = ?`;
+        let sql = `UPDATE users SET profile_image_url = ?  WHERE id = ?`;
         var inserts = [profileImageUrl,userId];
         sql = mysql.format(sql, inserts);
 
@@ -115,7 +115,7 @@ class UserRepository implements IUserRepository {
         // TODO: Move the encryption of the password in the user service
         const salt = await BcryptService.generateSalt(10);
         const hashKey = await BcryptService.createHashKey(newPassword, salt);
-        let sql = `UPDATE users SET password = ?  WHERE Id = ?`;
+        let sql = `UPDATE users SET password = ?  WHERE id = ?`;
         var inserts = [hashKey,userId];
         sql = mysql.format(sql, inserts);
 

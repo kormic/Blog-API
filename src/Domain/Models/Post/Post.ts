@@ -9,10 +9,10 @@ class Post {
         public body: string,
         public likes: number,
         public user_id: number,
-        public createdAt: string,
-        public imageUrl: string,
-        public profileImageUrl: string,
-        public categoryId?: number
+        public created_at: string,
+        public image_url: string,
+        public profile_image_url: string,
+        public category_id?: number
     ) {
         if(!title)
             throw new Error("A post should have a title");
@@ -23,10 +23,10 @@ class Post {
         if(!body)
             throw new Error("A post should have a body text");
 
-        if(!imageUrl)
+        if(!image_url)
             throw new Error("A post should have an image url");
         
-        if(!profileImageUrl)
+        if(!profile_image_url)
             throw new Error("A post should have the user's image url");
 
         if(!likes)
@@ -43,10 +43,10 @@ class Post {
             short_body: post.short_body,
             body: post.body,
             likes: post.likes,
-            createdAt: post.createdAt,
-            imageUrl: post.imageUrl,
-            categoryId: post.categoryId || -1,
-            profileImageUrl: post.profileImageUrl
+            createdAt: post.created_at,
+            imageUrl: post.image_url,
+            categoryId: post.category_id || -1,
+            profileImageUrl: post.profile_image_url
         }
     }
 
