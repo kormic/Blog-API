@@ -106,7 +106,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
             const stubGetByEmail = sinon.stub(userService, "getByEmail").callsFake(() => Promise.resolve(null));
-            const stubInsertUser = sinon.stub(userService, "insertUser").callsFake(() => Promise.resolve({ insertId: testUser.Id }));
+            const stubInsertUser = sinon.stub(userService, "insertUser").callsFake(() => Promise.resolve({ insertId: testUser.id }));
             const token = jwt.sign({}, '', {});
             const mailOptions: MailOptions = {
                 from: '"KomicGR" <info@komic.gr>',
@@ -126,7 +126,7 @@ describe('GetUserByPostIdRequestHandler', () => {
             stubSendEmail.restore();
 
             expect(handler).to.be.instanceOf(Promise);
-            expect(registerResponse).to.deep.equal({ success: true, msg: "User registered", userId: testUser.Id });
+            expect(registerResponse).to.deep.equal({ success: true, msg: "User registered", userId: testUser.id });
             expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
             expect(stubGetByEmail.calledOnceWith(request.body.email)).to.be.true;
             expect(stubInsertUser.calledOnceWith(request.body)).to.be.true;

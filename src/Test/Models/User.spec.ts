@@ -108,7 +108,7 @@ describe('User Model', () => {
         expect(profile.job_desc).to.equal(user.job_desc);
         expect(profile.registration_date).to.equal(user.registration_date.toDateString());
         expect(profile.mobile).to.equal(user.mobile);
-        expect(profile.profileImageUrl).to.equal(user.profileImageUrl);
+        expect(profile.profileImageUrl).to.equal(user.profile_image_url);
         expect(profile).not.have.property('password');
     })
 });

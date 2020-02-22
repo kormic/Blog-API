@@ -60,7 +60,7 @@ describe('ResetPasswordRequestHandler', () => {
             stubUservice.restore();
             
             expect(resetResponse).to.deep.equal({ success: true });
-            expect(stubUservice.calledOnceWith(testUser.Id, request.body.newPassword)).to.be.true;
+            expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword)).to.be.true;
         });
     });
 
@@ -77,7 +77,7 @@ describe('ResetPasswordRequestHandler', () => {
             stubUservice.restore();
             
             expect(resetResponse).to.deep.equal({ success: false });
-            expect(stubUservice.calledOnceWith(testUser.Id, request.body.newPassword)).to.be.true;
+            expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword)).to.be.true;
         });
         it('should return an object with success property set to false if the new password is less than 8 characters', async() => {
             const testUser = createTestUser();
@@ -94,7 +94,7 @@ describe('ResetPasswordRequestHandler', () => {
 
                 expect(error).to.be.instanceOf(Error);
                 expect(error.message).to.equal('A password must have at least 8 characters');               
-                expect(stubUservice.calledOnceWith(testUser.Id, request.body.newPassword)).to.be.false;
+                expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword)).to.be.false;
 
             }
         });
