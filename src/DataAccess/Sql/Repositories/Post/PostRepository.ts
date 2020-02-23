@@ -214,15 +214,15 @@ class PostRepository implements IPostRepository {
         return sql; 
     } 
  
-    private getUpdatePostCategoriesSqlQuery(newPost, result): string { 
+    private getUpdatePostCategoriesSqlQuery(newPost: AddPostDTO, result): string { 
         let postId = result.insertId; 
  
-        if(newPost.category_id == -1){ 
-            newPost.category_id = 1; 
+        if(newPost.categoryId == -1){ 
+            newPost.categoryId = 1; 
         } 
- 
+
         let sqlToSetPostCategory = "INSERT INTO `posts_categories` (`post_id`, `category_id`) values(?,?) ON DUPLICATE KEY UPDATE `category_id` = ?"; 
-        let insertsNested = [postId, newPost.category_id, newPost.category_id]; 
+        let insertsNested = [postId, newPost.categoryId, newPost.categoryId]; 
         return sqlToSetPostCategory = mysql.format(sqlToSetPostCategory, insertsNested); 
     } 
 }
