@@ -62,7 +62,7 @@ class App {
 
     private setRoutes(app: express.Application): void {
         app.get('/', (req, res) => {
-            res.send('Komic gr api v0.2.0');
+            res.send('Komic gr api v1.0.0');
         });
     }
 }
