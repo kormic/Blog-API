@@ -1,0 +1,84 @@
+<flash-messages></flash-messages>
+<div *ngIf="user" class="row profile-card-wrapper justify-content-center">
+    <div class="col-10 col-md-8">
+        <h1 class="profile-title">
+            <i class="fa fa-id-card-o" aria-hidden="true"></i> Profile</h1>
+    </div>
+    <div class="col-10 col-md-8 profile-card">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-8 ml-auto mr-auto col-md-3 profile-img-wrapper">
+                    <img src="{{user.profileImageUrl ? ServerInfo.devUrl + user.profileImageUrl : 'assets/images/profile-default.ico'}}" alt="Profile Photo">
+                    <div class="col-12">
+                        <button class="btn btn-block btn-custom btn-upload" (click)="onUploadClick()">
+                            <i class="fa fa-file-image-o" aria-hidden="true"></i> upload</button>
+                    </div>
+                </div>
+                <div class="col-10 ml-auto mr-auto col-md-9">
+                    <div class="row">
+                        <div class="col-12 username-profession-wrapper">
+                            I'm
+                            <span class="username">{{user.username}}</span>
+                            <div class="profession">{{user.job_desc}}</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="row details">
+                                <div class="col-12 col-md-3 label">Name</div>
+                                <div class="col-12 col-md-9 info">{{user.first_name}} {{user.last_name}}</div>
+
+                                <div class="col-12 col-md-3 label">Address</div>
+                                <div class="col-12 col-md-9 info">{{user.address}}</div>
+
+                                <div class="col-12 col-md-3 label">Phone</div>
+                                <div class="col-12 col-md-9 info">{{user.mobile}}</div>
+
+                                <div class="col-12 col-md-3 label">Email</div>
+                                <div class="col-12 col-md-9 info">{{user.email}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 profile-card-socials">
+            <i class="fa fa-facebook-square"></i>
+            <i class="fa fa-twitter-square"></i>
+            <i class="fa fa-linkedin-square"></i>
+            <i class="fa fa-github-square"></i>
+        </div>
+    </div>
+    <!-- <div class="col-10 col-md-6 profile-buttons-wrapper">
+        <button class="btn btn-primary btn-block">
+            <i class="fa fa-download"></i> Download Resume
+        </button>
+        <button class="btn btn-success btn-block">
+            <i class="fa fa-send"></i> Send Friend Request
+        </button>
+    </div> -->
+    <div class="col-12 profile-user-info-wraper">
+        <div class="row text-center">
+            <div class="col-3 col-md-2 ml-auto user-info">
+                <div class="top">
+                    <i class="fa fa-newspaper-o"></i>Posts</div>
+                <div class="bottom">
+                    <i class="fa fa-hashtag"></i>{{this.user.posts?.length}}</div>
+            </div>
+            <div class="col-3 col-md-2 user-info">
+                <div class="top">
+                    <i class="fa fa-users"></i>Friends</div>
+                <div class="bottom">
+                    <i class="fa fa-hashtag"></i> {{user.friends?.length || 0}}</div>
+            </div>
+            <div class="col-3 col-md-2 mr-auto user-info">
+                <div class="top">
+                    <i class="fa fa-id-badge"></i>Role</div>
+                <div class="bottom">
+                    <i class="fa fa-superpowers"></i>{{Role[Role[user.role]]}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <app-set-profile-image-modal [modalVisible]="modalVisible" (updateImage)="setProfileImg($event)"></app-set-profile-image-modal>
+    </div>
+</div>
+<app-loader *ngIf="this.$loading | async"></app-loader>
