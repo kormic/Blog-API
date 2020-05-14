@@ -1,0 +1,22 @@
+<p-dialog header="New Post" [(visible)]="addPostModalService.modalVisible" modal="modal" width="700px" [dismissableMask]="true" modal="true" [responsive]="true">
+    <h5>Set the post's category</h5>
+    <button class="category" [ngClass]="{'category-selected': selectedCategory && category.Id === selectedCategory.Id}" *ngFor="let category of this.categories" (click)="setSelectedCategory(category)">{{category.Name}}</button>
+    <span class="ui-float-label post-title">
+        <input id="float-input" type="text" pInputText [(ngModel)]="postTitle">
+        <label for="float-input">Enter the title of your post</label>
+    </span>
+    <span class="ui-float-label post-description">
+        <textarea type="text" pInputTextarea [(ngModel)]="postShortBody"></textarea>
+        <label for="float-input">Enter a small description...</label>
+    </span>
+    <div class="images-scrollbar">
+        <div *ngFor="let postImageUrlOption of postImageUrlOptions" class="post-image-selection-wrapper" (click)="selectedImage = postImageUrlOption">
+            <div *ngIf="selectedImage === postImageUrlOption" class="selected-image"></div>
+            <img class="post-image-selection" [src]="ServerInfo.mediaUrl + postImageUrlOption" alt="demo">
+        </div>
+    </div>
+    <p-editor appendTo="body" [(ngModel)]="postHtml" [style]="{'height':'750px', 'width':'700px'}"></p-editor>
+    <p-footer>
+        <button type="button" class="btn btn-block btn-custom add-post-button" icon="fa-upload-circle" (click)="uploadPost()">Upload</button>
+    </p-footer>
+</p-dialog>

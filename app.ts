@@ -1,70 +1,123 @@
-import "reflect-metadata";
-import { InversifyExpressServer } from "inversify-express-utils";
-import { Container } from "inversify";
-import { CreateContainer } from './src/Helpers/DI/DI';
-import TYPES from "./src/Helpers/DI/Types";
-import * as express from "express"
-import * as bodyParser from 'body-parser';
-import * as cors from 'cors';
 import * as passport from 'passport';
-import { passportFactory } from './src/Helpers/Passport/passport';
+import passportStrategy = require('./config/passport');
+import * as UserRoutes from './src/routes/UserRoutes';
+import * as PostRoutes from './src/routes/PostRoutes';
+import * as CategoryRoutes from './src/routes/CategoryRoutes';
+import UnitOfWorkFactory from './config/unitOfWork/UnitOfWorkFactory';
+import IUnitOfWork from './config/unitOfWork/IUnitOfWork';
 
-import "./src/WebApi/Routes/UserRoutes";
-import "./src/WebApi/Routes/PostRoutes";
-import "./src/WebApi/Routes/CategoryRoutes";
+import ServerCore from './server-core';
+import { getRoute, isRegisterRoute } from './src/infrastructure/index';
+import RouteUrl from './src/models/domain/RouteUrl';
 
-const port = process.env.PORT || 3000;
+import * as multer from 'multer';
 
-class App {
-    public server: InversifyExpressServer;
+import { UserController } from './src/Controllers/UserController/UserController';
+import { PostsController } from './src/Controllers/PostsController/PostsController'
+import { CategoryController } from './src/Controllers/CategoryController/CategoryController';
+import NodeMailerWrapper from './src/infrastructure/NodeMailerWrapper';
 
+// Creates and configures an ExpressJS web server.
+class AppServer extends ServerCore {
+
+    private multerOptions: multer.Options = {};
+    private storageOptions: multer.DiskStorageOptions = {};
+
+    //Run configuration methods on the Express instance.
     constructor() {
-        const container = CreateContainer()
-        this.server = new InversifyExpressServer(container);
-        this.server.setConfig((app: express.Application) => {
-            this.coreMiddleware(app);
-            this.passportMiddleware(app, container);
-            this.setRoutes(app);
-          });
+        super();
+        this.passportMiddleware();
+        this.repositoryPatternMiddleware();
+        this.setRoutes();
+    }
 
-        const serverInstance = this.server.build();
+    private passportMiddleware() {
+        this.app.use(passport.initialize());
+        this.app.use(passport.session());
+        passportStrategy(passport)
+    }
 
-        serverInstance.listen(port, () => {
-            console.log(`Komic.gr api v1.0.0 running on port: ${port}`);
+    private repositoryPatternMiddleware() {
+        // release connection on finish
+        this.app.use((req, res, next) => {
+            function release() {
+                if (req['uow']) {
+                    req['uow'].connection.release();
+                }
+            }
+            res.on("finish", release);
+            res.on("close", release);
+            next();
+        });
+
+        // uow per-request
+        this.app.use((req, res, next) => {
+            UnitOfWorkFactory.create()
+                .then((uow: IUnitOfWork) => {
+                    req['uow'] = uow;
+                    next();
+                });
+        });
+
+        // repo
+        this.app.use((req, res, next) => {
+            UserController.attachUserRepository(req, res, next);
+            switch (getRoute(<string>req.url)) {
+                // case RouteUrl.Users:
+                //     UserController.attachUserRepository(req, res, next);
+                //     console.log("User Repo");
+                //     break;
+                case RouteUrl.Posts:
+                    PostsController.attachPostRepository(req, res, next);
+                    break;
+                case RouteUrl.Categories:
+                    PostsController.attachPostRepository(req, res, next);
+                    CategoryController.attachCategoryRepository(req, res, next);
+                default:
+                    break;
+            }
+            next();
+        });
+
+        // service
+        this.app.use((req, res, next) => {
+            UserController.attachUserService(req, res);
+            switch (getRoute(<string>req.url)) {
+                case RouteUrl.Users:
+                    if(isRegisterRoute(<string>req.url)) {
+                        NodeMailerWrapper.attachNodeMailerWrapper(req, res);
+                        break;
+                    }
+                //     UserController.attachUserService(req, res);
+                //     console.log("User Service");
+                //     break;
+                case RouteUrl.Posts:
+                    PostsController.attachPostService(req, res);
+                    break;
+                case RouteUrl.Categories:
+                    PostsController.attachPostService(req, res);
+                    CategoryController.attachCategoryService(req, res);
+                default:
+                    break;
+            }
+            next();
         });
     }
 
-    private coreMiddleware(app: express.Application): void {
-        const options:cors.CorsOptions = {
-            allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Accept", "X-Access-Token", "Authorization"],
-            credentials: true,
-            methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
-            origin: process.env.APPLICATION_URL,
-            preflightContinue: false
-            };
-        app.use(cors(options));
-        app.use(bodyParser.urlencoded({ extended: true }));
-        app.use(bodyParser.json({limit: '1.5mb'}),(err, req, res, next) => {
-            if(err)
-                return res.status(err.status).json({errorMessage: err.message, errorStackTrace: err.code});
-            next(); // if it's not a 413, let the default error handling do it. 
-            });
-        app.use(express.static('uploads'));
-        app.use('/images', express.static(__dirname +'/src/Assets/Images'));
-    }
+    // Configure Web API endpoints.
+    private setRoutes(): void {
+        this.app.use('/users', UserRoutes);
+        this.app.use('/posts', PostRoutes);
+        this.app.use('/categories', CategoryRoutes);
 
-    private passportMiddleware(app: express.Application, container: Container) {
-        app.use(passport.initialize());
-        app.use(passport.session());
-        const passportStrategy = passportFactory(container.get(TYPES.IUserRepository));
-        passportStrategy(passport);
-    }
-
-    private setRoutes(app: express.Application): void {
-        app.get('/', (req, res) => {
-            res.send('Komic gr api v1.0.0');
+        this.app.get('/', (req, res) => {
+            res.send('Komic gr api v0.2.0');
         });
+
+        this.app.listen(this.port, () => {
+            console.log('App Server started on port: ' + this.port);
+        })
     }
 }
 
-export default new App();
+export default new AppServer();

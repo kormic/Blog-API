@@ -1,0 +1,92 @@
+:host::ng-deep .ui-dialog-titlebar,
+.ui-dialog-titlebar-close {
+    background: darkslategray;
+    color: white;
+}
+
+:host::ng-deep .ui-dialog-titlebar-icon {
+    color: white;
+}
+
+.post-title {
+    margin-top: 20px;
+}
+
+.post-description {
+    margin-top: 15px;
+}
+
+.post-description>textarea,
+.post-title>input {
+    width: 100%;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+.category {
+    background-color: white;
+    color: darkslategray;
+    padding: 5px 15px;
+    margin-right: 5px;
+    border: 1px solid darkslategray;
+    box-sizing: border-box;
+}
+
+.category-selected {
+    background-color: darkslategray;
+    color: white;
+}
+
+.images-scrollbar {
+    width: 700px;
+    margin: 0px 0px 15px 0px;
+    overflow-x: scroll;
+    white-space: nowrap;
+}
+
+.images-scrollbar img {
+    width: 100%;
+    height: 100px;
+}
+
+.post-image-selection-wrapper {
+    width: 150px;
+    margin: 5px;
+    display: inline-block;
+    overflow: hidden;
+    position: relative;
+}
+
+.post-image-selection-wrapper:first-child {
+    margin-left: 0px;
+}
+
+.post-image-selection-wrapper:last-child {
+    margin-right: 0px;
+}
+
+.post-image-selection {
+    transition: all .6s ease-in-out;
+}
+
+.selected-image {
+    background: rgba(255, 255, 255, 0.5) url('../../../../assets/images/checkmark.png') no-repeat center center;
+    position: absolute;
+    background-size: 50%;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.post-image-selection:hover,
+.selected-image:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
