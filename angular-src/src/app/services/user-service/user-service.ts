@@ -1,7 +1,6 @@
 import { Injectable, isDevMode } from '@angular/core';
 import { HttpParentService } from '../../services/http-parent/http-parent.service';
 import 'rxjs/add/operator/map';
-import { ServerInfo } from '../../shared/serverInfo';
 import { User } from '../../model/index';
 import { Observable } from 'rxjs/Observable';
 import { HttpHeaders } from '@angular/common/http';
@@ -48,7 +47,7 @@ export class UserService {
       username: credentials.username,
       password: credentials.password
     }
-    
+
     return this.httpParent.getRequest("users/profile", headers).map(res => (<ProfileResponseDTO>res).user);
   }
 
@@ -75,8 +74,15 @@ export class UserService {
     return this.httpParent.postRequest("users/uploadImage", formData, headers);
   }
 
-}
+  sendEmail(email: string): Observable<{ success: boolean }> {
+    return <Observable<{ success: boolean }>>this.httpParent.postRequest("users/sendEmail", { email });
+  }
 
+  resetPassword(resetToken: string, password: string): Observable<{ success: boolean }> {
+    const headers: HttpHeaders = new HttpHeaders({'Authorization': "JWT " + resetToken});
+    return <Observable<{ success: boolean }>>this.httpParent.postRequest("users/resetPassword", { newPassword: password }, headers);
+  }
+}
 
 interface Credentials {
   username: String,

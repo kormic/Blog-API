@@ -1,4 +1,3 @@
-import { ServerInfo } from '../../shared/serverInfo';
 import { Injectable, isDevMode } from '@angular/core';
 import 'rxjs/add/operator/map';
 import { tokenNotExpired } from 'angular2-jwt';
@@ -6,6 +5,7 @@ import { HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
 import { LoginResponseDTO } from '../../model/dto/LoginResponseDTO';
 import { HttpParentService } from '../http-parent/http-parent.service';
+import { environment } from 'environments/environment';
 
 @Injectable()
 export class AuthService {
@@ -23,11 +23,7 @@ export class AuthService {
       password: credentials.password
     }
 
-    if (isDevMode()) {
-      return this.httpParent.postRequest("users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
-    } else {
-      return this.httpParent.postRequest("users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
-    }
+    return this.httpParent.postRequest("users/authenticate", body, this.headers).map(res => <LoginResponseDTO>res);
   }
 
   storeToken(token: string) {

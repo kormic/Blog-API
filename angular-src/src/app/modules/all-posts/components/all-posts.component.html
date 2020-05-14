@@ -1,0 +1,23 @@
+<h2>All Posts</h2>
+<div class="content">
+  <div class="row posts-wrapper">
+      <div *ngFor="let post of posts | slice:start:end"  [routerLink]="['/post/',post.id]" class="col-10 ml-auto mr-auto col-md-4 post" [routerLink]="['post',post.id]">
+          <div class="post-title">
+              {{post.title}}
+          </div>
+          <div class="post-img">
+              <img src="{{mediaUrl + (post.imageUrl ? post.imageUrl : 'Angular2-825x510.png')}}" alt="">
+              <div class="post-date-wrapper"><span class="post-date">{{post.createdAt | date}}</span></div>
+          </div>
+          <div class="post-footer">
+              <span><i class="fa fa-thumbs-o-up"></i> {{post.likes ? post.likes : 0}}</span>
+              <i class="fa fa-heart-o"></i>
+          </div>
+      </div>
+  </div>
+  <hr class="col-6 ml-auto mr-auto">
+    <div class="col-12">
+        <p-paginator rows="6" [totalRecords]="this.posts?.length" [rowsPerPageOptions]="[standarRows * 1, standarRows  * 2]" (onPageChange)="paginate($event)"></p-paginator>
+    </div>
+</div>
+<app-loader *ngIf="this.$loading | async"></app-loader>
