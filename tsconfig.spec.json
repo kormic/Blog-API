@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "outDir": "tests",
+        "baseUrl": "tests",
+        "types": ["reflect-metadata", "mocha"]
+    },
+    "include": [
+        "src/Test"
+    ]
+    ,
+    "exclude": [
+        "node_modules",
+        "angular-src",
+    ]
+}

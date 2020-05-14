@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpParentService } from '../http-parent/http-parent.service';
 import 'rxjs/add/operator/map';
-import { ServerInfo } from '../../shared/serverInfo';
 import { Observable } from 'rxjs/Observable';
 import { HttpHeaders } from '@angular/common/http';
 import { CategoriesResponseDTO } from '../../model/dto/CategoriesResponseDTO';
