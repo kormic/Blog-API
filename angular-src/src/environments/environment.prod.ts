@@ -1,3 +1,5 @@
 export const environment = {
-  production: true
+  production: true,
+  url: "http://api.komic.gr/",
+  mediaUrl: "http://api.komic.gr/images/"
 };

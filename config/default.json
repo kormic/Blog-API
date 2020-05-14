@@ -1,4 +1,5 @@
 {
     "secret": "@reallyBigSecret",
-    "confirmEmailSecret": "@notherReallyBigSecrete"
+    "confirmEmailSecret": "@notherReallyBigSecrete",
+    "restorePasswordSecret": "s0m@nyS3cretsId0ntKn0wHoW2h@ndl3th3m!@#$"
 }

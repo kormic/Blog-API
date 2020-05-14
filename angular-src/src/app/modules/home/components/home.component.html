@@ -1,0 +1,36 @@
+<div class="content">
+    <ul class="list-inline menu">
+        <div class="row">
+            <li 
+                *ngFor="let category of categories;let i = index;"
+                class="category col-3" 
+                [ngClass]="{'active' : categoryIsActive(category), 'ml-auto': i < 1,'mr-auto': i == categories?.length - 1}" 
+                (click)="categorySelected(category)">
+                {{category.Name}}
+            </li>
+        </div>
+    </ul>
+    <div class="row posts-wrapper">
+        <div *ngFor="let post of posts" class="col-10 ml-auto mr-auto col-md-4 post" [routerLink]="['post',post.id]">
+            <div class="post-title">
+                {{post.title}}
+            </div>
+            <div class="post-img">
+                <img src="{{mediaUrl + (post.imageUrl ? post.imageUrl : 'Angular2-825x510.png')}}" alt="">
+                <div class="post-date-wrapper"><span class="post-date">{{post.createdAt | date}}</span></div>
+            </div>
+            <!-- <div class="post-body">
+                {{post.short_body}}
+            </div> -->
+            <div class="post-footer">
+                <span><i class="fa fa-thumbs-o-up"></i> {{post.likes ? post.likes : 0}}</span>
+                <i class="fa fa-heart-o"></i>
+            </div>
+        </div>
+    </div>
+    <div class="row view-all-posts-btn-wrapper">
+        <button type="button" class="btn btn-warning" (click)="getAllPosts()">View all the posts</button>
+    </div>
+    <hr class="col-6 ml-auto mr-auto">
+</div>
+<app-loader *ngIf="this.$loading | async"></app-loader>
