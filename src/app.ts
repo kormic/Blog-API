@@ -1,17 +1,17 @@
 import "reflect-metadata";
 import { InversifyExpressServer } from "inversify-express-utils";
 import { Container } from "inversify";
-import { CreateContainer } from './src/Helpers/DI/DI';
-import TYPES from "./src/Helpers/DI/Types";
+import { CreateContainer } from './Helpers/DI/DI';
+import TYPES from "./Helpers/DI/Types";
 import * as express from "express"
 import * as bodyParser from 'body-parser';
 import * as cors from 'cors';
 import * as passport from 'passport';
-import { passportFactory } from './src/Helpers/Passport/passport';
+import { passportFactory } from './Helpers/Passport/passport';
 
-import "./src/WebApi/Routes/UserRoutes";
-import "./src/WebApi/Routes/PostRoutes";
-import "./src/WebApi/Routes/CategoryRoutes";
+import "./WebApi/Routes/UserRoutes";
+import "./WebApi/Routes/PostRoutes";
+import "./WebApi/Routes/CategoryRoutes";
 
 const port = process.env.PORT || 3000;
 
