@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "dev": "webpack --mode development",
-    "test": "gulp && export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
+    "test": "gulp && export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive"
   },
   "repository": {
     "type": "git",
