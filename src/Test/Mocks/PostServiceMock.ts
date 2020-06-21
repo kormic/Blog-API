@@ -31,4 +31,7 @@ export class PostServiceMOCK implements IPostService {
     getNumberOfPostLikes(postId: number): Promise<number> {
         throw new Error("Method not implemented.");
     }
+    deletePostById(userId: number, postId: number): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
 }
