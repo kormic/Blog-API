@@ -8,11 +8,12 @@ import {
     handleSetLikeRequest, 
     handleGetPostLikeStatusRequest, 
     handleGetPostLikesRequest, 
-    handleGetPostsByCategoryId 
+    handleGetPostsByCategoryId, 
+    handleDeletePostRequest
 } from '../Controllers/PostsController/index';
 
 import { Request, Response } from 'express';
-import { controller, httpPost, httpGet } from 'inversify-express-utils';
+import { controller, httpPost, httpGet, httpDelete } from 'inversify-express-utils';
 import { inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
 import IPostService from '../../Application.Services/Post/IPostService';
@@ -103,6 +104,17 @@ export class PostRoute {
     async addPost(req: Request, res: Response) {
         try {
             const response = await handleAddPost(req, res, this.postService);
+
+            res.send(response);
+        } catch (err) {
+            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
+
+    @httpDelete('/:postId',  passport.authenticate('jwt', { session: false }))
+    async deletePostById(req: Request, res: Response) {
+        try {
+            const response = await handleDeletePostRequest(req, res, this.postService);
 
             res.send(response);
         } catch (err) {

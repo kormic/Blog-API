@@ -11,6 +11,7 @@ interface IPostRepository {
     likePost(userId: number, postId: number, like:boolean): Promise<boolean>;
     getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean>;
     getNumberOfPostLikes(postId: number): Promise<number>;
+    deletePostByPostId(postId: number): Promise<boolean>;
 }
 
 export default IPostRepository;

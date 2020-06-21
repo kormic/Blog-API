@@ -6,3 +6,4 @@ export { handleGetPostsByCategoryId } from './GetPostsByCategoryIdRequestHandler
 export { handleSetLikeRequest } from './SetLikeRequestHandler';
 export { handleGetPostLikeStatusRequest } from './GetPostUserLikeStatus';
 export { handleGetPostLikesRequest } from './GetPostLikesRequestHandler';
+export { handleDeletePostRequest } from './DeletePostRequestHandler';

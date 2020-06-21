@@ -207,6 +207,23 @@ class PostRepository implements IPostRepository {
                 });
     }
 
+    async deletePostByPostId(postId: number): Promise<boolean> {
+        let sql = "DELETE FROM `posts` WHERE id = ?";
+        let inserts = [postId];
+        sql = mysql.format(sql, inserts);
+
+        try {
+            await this.uow.beginTransaction();
+            const result = await this.uow.query(sql);
+    
+            this.uow.complete();
+
+            return true
+        } catch (error) {
+            return false;
+        }    
+    }
+
     private insertPost(newPost: AddPostDTO): string { 
         let sql = "INSERT INTO posts (title, short_body, body, likes, user_id, created_at, image_url) values(?,?,?,?,?,?,?)"; 
         let inserts = [newPost.title, newPost.short_body, newPost.body, 0, newPost.user_id, newPost.createdAt, newPost.imageUrl]; 

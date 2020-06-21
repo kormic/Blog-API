@@ -11,6 +11,7 @@ interface IPostService {
     likePost(userId: number, postId: number, like: boolean): Promise<boolean>;
     getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean>;
     getNumberOfPostLikes(postId: number): Promise<number>;
+    deletePostById(userId: number, postId: number): Promise<boolean>;
 }
 
 export default IPostService;

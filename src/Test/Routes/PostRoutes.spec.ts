@@ -13,6 +13,8 @@ import { PostRoute } from '../../WebApi/Routes/PostRoutes';
 import IUserService from '../../Application.Services/User/IUserService';
 import IPostService from '../../Application.Services/Post/IPostService';
 
+import { PostServiceMOCK } from '../Mocks/PostServiceMock';
+
 import Post from '../../Domain/Models/Post/Post';
 import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
@@ -46,34 +48,6 @@ function createAnotherTestPost(): Post {
         "testImageurl",
         2
     )
-}
-
-@injectable()
-class PostServiceMOCK implements IPostService {
-    getAllPosts(): Promise<Post[]> {
-        throw new Error("Method not implemented.");
-    }    
-    getPostByPostId(postId: number): Promise<Post> {
-        throw new Error("Method not implemented.");
-    }
-    getPostsByUserId(userId: number): Promise<Post[]> {
-        throw new Error("Method not implemented.");
-    }
-    getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
-        throw new Error("Method not implemented.");
-    }
-    addPost(newPost: AddPostDTO): Promise<any> {
-        throw new Error("Method not implemented.");
-    }
-    likePost(userId: number, postId: number, like: boolean): Promise<boolean> {
-        throw new Error("Method not implemented.");
-    }
-    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
-        throw new Error("Method not implemented.");
-    }
-    getNumberOfPostLikes(postId: number): Promise<number> {
-        throw new Error("Method not implemented.");
-    }
 }
 
 describe('Post routes', () => {
@@ -201,9 +175,21 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ likes: 50 })).to.be.true;
         });
+        it('should return a response with the id of the deleted post when deleting a post', async () => {
+            const deletedPostId = 1;
+            const stubHandler = sinon.stub(PostHandlers, "handleDeletePostRequest").callsFake(() => {
+                return Promise.resolve({ success: true, id: deletedPostId})
+            })
+            const spySend = sinon.spy(response, "send");
+            await postRoute.deletePostById(request, response);
+
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ success: true, id: deletedPostId })).to.be.true;
+        })
     });
     describe('error cases', () => {
-        it('should return a response with success property false and msg Required fields are missing, if fields are missing from the request', async() => {
+        it('should return a response with msg Required fields are missing and the stack trace, if fields are missing from the request', async() => {
             const stubHandler = sinon.stub(PostHandlers, "handleAddPost").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
             const spySend = sinon.spy(response, "send");
             const execute = await postRoute.addPost(request, response)
@@ -211,6 +197,15 @@ describe('Post routes', () => {
             stubHandler.restore();
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" })).to.be.true; 
+        });
+        it('should return a response with msg Unable to delete post Unable to delete post when the deletion fails', async () => {
+            const stubHandler = sinon.stub(PostHandlers, "handleDeletePostRequest").throws({ message: "Unable to delete post", stack: "ErrorStackTrace" });
+            const spySend = sinon.spy(response, "send");
+            await postRoute.deletePostById(request, response)
+
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ errorMessage: "Unable to delete post", errorStackTrace: "ErrorStackTrace" })).to.be.true; 
         });
     });
 });

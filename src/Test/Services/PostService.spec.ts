@@ -52,6 +52,9 @@ class PostRepositoryMock implements IPostRepository {
     getNumberOfPostLikes(postId: number): Promise<number> {
         throw new Error("Method not implemented.");
     }
+    deletePostByPostId(postId: number): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
 }
 
 describe("Post Service", () => {

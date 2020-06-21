@@ -42,6 +42,11 @@ class PostService implements IPostService {
     getNumberOfPostLikes(postId: number): Promise<number> {
         return this.postRepository.getNumberOfPostLikes(postId);
     }
-}
+
+    deletePostById(userId: number, postId: number): Promise<boolean> {
+        return this.postRepository.deletePostByPostId(postId);
+    }
+}    
+
 
 export default PostService;
