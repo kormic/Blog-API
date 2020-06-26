@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "dev": "webpack --mode development",
-    "test": "gulp && export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
+    "test": "gulp && export NODE_ENV=test && export confirmEmailSecret=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
     "db-up": "node node_modules/db-migrate/bin/db-migrate up",
     "db-down": "node node_modules/db-migrate/bin/db-migrate down"
   },
