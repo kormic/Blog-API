@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS users_favourites, user_likes, posts_categories, posts_tags, categories, tags, posts, users;

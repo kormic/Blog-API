@@ -5,7 +5,9 @@
   "main": "app.js",
   "scripts": {
     "dev": "webpack --mode development",
-    "test": "gulp && export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive"
+    "test": "gulp && export NODE_ENV=test && tsc -p ./tsconfig.spec.json && mocha tests --require reflect-metadata/Reflect --recursive",
+    "db-up": "node node_modules/db-migrate/bin/db-migrate up",
+    "db-down": "node node_modules/db-migrate/bin/db-migrate down"
   },
   "repository": {
     "type": "git",
@@ -47,6 +49,8 @@
     "@types/sinon": "^4.3.3",
     "chai": "^4.2.0",
     "chai-http": "4.2.1",
+    "db-migrate": "^0.11.11",
+    "db-migrate-mysql": "^2.1.1",
     "del": "^4.1.1",
     "dotenv-webpack": "^1.8.0",
     "gulp": "^4.0.2",

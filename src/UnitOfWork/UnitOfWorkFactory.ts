@@ -1,22 +1,21 @@
-import * as mysql from 'promise-mysql';
-import * as webconfig from '../config.json';
+import * as mysql from "promise-mysql";
 
 const pool: mysql.Pool = mysql.createPool({
-    host            : webconfig.db.host, 
-    user            : webconfig.db.user, 
-    password        : webconfig.db.password, 
-    database        : webconfig.db.database
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
 });
 
 class UnitOfWorkFactory {
-	static async create(): Promise<mysql.PoolConnection> {
-        try {
-            const poolConnection = await pool.getConnection();
-            return poolConnection;
-        } catch(err) {
-            throw err;
-        }
+  static async create(): Promise<mysql.PoolConnection> {
+    try {
+      const poolConnection = await pool.getConnection();
+      return poolConnection;
+    } catch (err) {
+      throw err;
     }
+  }
 }
 
 export default UnitOfWorkFactory;
