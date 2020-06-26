@@ -1,13 +1,12 @@
 import { Container } from "inversify";
-import * as jwt from 'jsonwebtoken';
-import { multerFactory, storageOptions } from '../Multer/Config';
-import * as mysql from 'promise-mysql';
-import * as webconfig from '../../config.json';
+import * as jwt from "jsonwebtoken";
+import { multerFactory, storageOptions } from "../Multer/Config";
+import * as mysql from "promise-mysql";
 
-import TYPES from './Types';
+import TYPES from "./Types";
 
 import IUnitOfWork from "../../UnitOfWork/IUnitOfWork";
-import UnitOfWork from '../../UnitOfWork/UnitOfWork';
+import UnitOfWork from "../../UnitOfWork/UnitOfWork";
 import ICategoryService from "../../Application.Services/Category/ICategoryService";
 import CategoryService from "../../Application.Services/Category/CategoryService";
 import ICategoryRepository from "../../DataAccess/Sql/Repositories/Category/ICategoryRepository";
@@ -26,12 +25,13 @@ import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepositor
 import { promisifyMulter } from "../../Helpers/Multer/PromisifyMulter";
 import BcryptService from "../../Helpers/Bcryptjs/BcryptService";
 
+// TODO: Move this to a file. It exists also in UnitOfWorkFactory.ts
 const pool: mysql.Pool = mysql.createPool({
-    host            : webconfig.db.host, 
-    user            : webconfig.db.user, 
-    password        : webconfig.db.password, 
-    database        : webconfig.db.database,
-    connectionLimit: 5
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
+  connectionLimit: 5,
 });
 
 // pool.on('acquire', function (connection) {
@@ -44,25 +44,31 @@ const pool: mysql.Pool = mysql.createPool({
 
 // pool.on('release', (connection) => {
 //     console.log('Connection %d released', connection.threadId);
-// });    
+// });
 
 export function CreateContainer(): Container {
-    const container = new Container();
+  const container = new Container();
 
-    container.bind<mysql.Pool>(TYPES.Pool).toConstantValue(pool);
-    container.bind<IUnitOfWork>(TYPES.IUnitOfWork).to(UnitOfWork);
-    container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryService);
-    container.bind<ICategoryRepository>(TYPES.ICategoryRepository).to(CategoryRepository);
-    container.bind<IPostService>(TYPES.IPostService).to(PostService);
-    container.bind<IPostRepository>(TYPES.IPostRepository).to(PostRepository);
-    container.bind<IUserService>(TYPES.IUserService).to(UserService);
-    container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
-    container.bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper).toConstantValue(new NodeMailerWrapper(MailOptions));
-    container.bind<any>(TYPES.JWT).toConstantValue(jwt);
-    container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
-    container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);
-    container.bind<any>(TYPES.PromisifyMulter).toConstantValue(promisifyMulter);
-    container.bind<BcryptService>(TYPES.BcryptService).toConstantValue(BcryptService);
-    
-    return container;
+  container.bind<mysql.Pool>(TYPES.Pool).toConstantValue(pool);
+  container.bind<IUnitOfWork>(TYPES.IUnitOfWork).to(UnitOfWork);
+  container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryService);
+  container
+    .bind<ICategoryRepository>(TYPES.ICategoryRepository)
+    .to(CategoryRepository);
+  container.bind<IPostService>(TYPES.IPostService).to(PostService);
+  container.bind<IPostRepository>(TYPES.IPostRepository).to(PostRepository);
+  container.bind<IUserService>(TYPES.IUserService).to(UserService);
+  container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
+  container
+    .bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper)
+    .toConstantValue(new NodeMailerWrapper(MailOptions));
+  container.bind<any>(TYPES.JWT).toConstantValue(jwt);
+  container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
+  container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);
+  container.bind<any>(TYPES.PromisifyMulter).toConstantValue(promisifyMulter);
+  container
+    .bind<BcryptService>(TYPES.BcryptService)
+    .toConstantValue(BcryptService);
+
+  return container;
 }
