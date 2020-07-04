@@ -9,11 +9,12 @@ import {
     handleGetPostLikeStatusRequest, 
     handleGetPostLikesRequest, 
     handleGetPostsByCategoryId, 
-    handleDeletePostRequest
+    handleDeletePostRequest,
+    handleEditPost
 } from '../Controllers/PostsController/index';
 
 import { Request, Response } from 'express';
-import { controller, httpPost, httpGet, httpDelete } from 'inversify-express-utils';
+import { controller, httpPost, httpGet, httpDelete, httpPut } from 'inversify-express-utils';
 import { inject } from 'inversify';
 import TYPES from '../../Helpers/DI/Types';
 import IPostService from '../../Application.Services/Post/IPostService';
@@ -97,6 +98,17 @@ export class PostRoute {
             res.send(response);
         } catch (err) {
             return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+        }
+    }
+
+    @httpPut('/:postId', passport.authenticate('jwt', { session: false }))
+    async editPostWithId(req: Request, res: Response) {
+        try {
+            const postId = await handleEditPost(req, res, this.postService);
+
+            res.send({ postId });
+        } catch (err) {
+            return res.send({ errorMessage: err.message });
         }
     }
 

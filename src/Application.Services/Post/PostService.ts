@@ -5,6 +5,7 @@ import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostReposit
 import { injectable, inject } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
 import { QueryResponse } from "../../Domain/Dtos/QueryResponse";
+import EditPostDTO from "../../Domain/Dtos/Post/EditPostDTO";
 
 @injectable()
 class PostService implements IPostService {
@@ -45,6 +46,11 @@ class PostService implements IPostService {
 
     deletePostById(userId: number, postId: number): Promise<boolean> {
         return this.postRepository.deletePostByPostId(postId);
+    
+    }
+    
+    editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
+        return this.postRepository.editPost(postId, editPostDTO);
     }
 }    
 

@@ -1,6 +1,7 @@
 import Post from "../../../../Domain/Models/Post/Post";
 import AddPostDTO from "../../../../Domain/Dtos/Post/AddPostDTO";
 import { QueryResponse } from "../../../../Domain/Dtos/QueryResponse";
+import EditPostDTO from "../../../../Domain/Dtos/Post/EditPostDTO";
 
 interface IPostRepository {
     getAllPosts(): Promise<Post[]>;
@@ -12,6 +13,7 @@ interface IPostRepository {
     getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean>;
     getNumberOfPostLikes(postId: number): Promise<number>;
     deletePostByPostId(postId: number): Promise<boolean>;
+    editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }>;
 }
 
 export default IPostRepository;
