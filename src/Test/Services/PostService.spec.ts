@@ -10,6 +10,7 @@ import IPostRepository from '../../DataAccess/Sql/Repositories/Post/IPostReposit
 
 import Post from "../../Domain/Models/Post/Post";
 import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
+import EditPostDTO from '../../Domain/Dtos/Post/EditPostDTO';
 
 function createTestPost(id: number, userId: number): Post {
     return new Post(
@@ -53,6 +54,9 @@ class PostRepositoryMock implements IPostRepository {
         throw new Error("Method not implemented.");
     }
     deletePostByPostId(postId: number): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
         throw new Error("Method not implemented.");
     }
 }
@@ -166,5 +170,24 @@ describe("Post Service", () => {
 
         expect(stubHandler.calledOnceWith(testPostId1)).to.be.true;
         expect(response).to.be.equal(5);
+    });
+
+    it("should return a Promise with an object with a property id and value the post's id, when calling editPost", async () => {
+        const testEditPostDTO: EditPostDTO = {
+            title: "Test Add title",
+            short_body: "Test Add short",
+            body: "Test Add body",
+            imageUrl: 'testImageUrl', 
+            categoryId: -1 
+        }
+
+        const stubHandler = sinon.stub(postRepositoryMock, "editPost").callsFake(() => {
+            return Promise.resolve({ id: 1});
+        });
+
+        const response = await postService.editPost(1, testEditPostDTO);
+
+        expect(stubHandler.calledOnceWith(1, testEditPostDTO)).to.be.true;
+        expect(response).to.deep.equal({ id: 1 });
     });
 });

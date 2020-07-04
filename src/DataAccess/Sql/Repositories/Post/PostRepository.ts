@@ -6,6 +6,7 @@ import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { inject, injectable } from 'inversify';
 import TYPES from '../../../../Helpers/DI/Types';
 import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
+import EditPostDTO from 'Domain/Dtos/Post/EditPostDTO';
 
 @injectable()
 class PostRepository implements IPostRepository {
@@ -25,8 +26,12 @@ class PostRepository implements IPostRepository {
         let inserts = [postId];
         sql = mysql.format(sql, inserts);
         const result = await this.uow.query(sql);
-        
-        return result[0];
+
+        if (Boolean(result[0].id)) {
+            return result[0];
+        }
+
+        throw new Error('Post doesn\'t exist');
     }
 
     getPostsByUserId(userId: number, offset?: number, limit?: number): Promise<Post[]> {
@@ -214,13 +219,34 @@ class PostRepository implements IPostRepository {
 
         try {
             await this.uow.beginTransaction();
-            const result = await this.uow.query(sql);
-    
+            await this.uow.query(sql);
+
             this.uow.complete();
 
             return true
         } catch (error) {
             return false;
+        }    
+    }
+
+    async editPost(postId, editPostDTO: EditPostDTO): Promise<{ id: number }> {
+        let sql = "UPDATE posts SET title = ?, short_body = ?, body = ?, image_url = ?  WHERE id = ?"
+        const inserts = [editPostDTO.title, editPostDTO.short_body, editPostDTO.body, editPostDTO.imageUrl, postId];
+        let updatePostsCategoriesSql = "UPDATE posts_categories SET category_id = ? WHERE post_id = ?"
+        const updatePostsCategoriesInserts = [editPostDTO.categoryId, postId];
+        sql = mysql.format(sql, inserts);
+        updatePostsCategoriesSql = mysql.format(updatePostsCategoriesSql, updatePostsCategoriesInserts);
+
+        try {
+            await this.uow.beginTransaction();
+            await this.uow.query(sql);
+            await this.uow.query(updatePostsCategoriesSql);
+            
+            this.uow.complete();
+
+            return { id: postId };
+        } catch (error) {
+            throw error;
         }    
     }
 

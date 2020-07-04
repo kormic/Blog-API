@@ -187,6 +187,17 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, id: deletedPostId })).to.be.true;
         })
+        it('should return a response with a key postId and as value the post id when editing a post succeeds', async () => {
+            const stubHandler = sinon.stub(PostHandlers, "handleEditPost").callsFake(() => {
+                return Promise.resolve(1);
+            });
+            const spySend = sinon.spy(response, "send");
+            await postRoute.editPostWithId(request, response);
+
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ postId: 1 })).to.be.true;
+        })
     });
     describe('error cases', () => {
         it('should return a response with msg Required fields are missing and the stack trace, if fields are missing from the request', async() => {
@@ -207,5 +218,25 @@ describe('Post routes', () => {
             expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
             expect(spySend.calledOnceWith({ errorMessage: "Unable to delete post", errorStackTrace: "ErrorStackTrace" })).to.be.true; 
         });
-    });
+        it('should return a response with msg "Post doesn\'t exist", if the post doesn\'t exist', async () => {
+                const stubHandler = sinon.stub(PostHandlers, "handleEditPost").throws({ message: "Post doesn\'t exist"});
+                const spySend = sinon.spy(response, "send");
+                
+                await postRoute.editPostWithId(request, response);
+
+                stubHandler.restore();
+                expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+                expect(spySend.calledOnceWith({ errorMessage: "Post doesn\'t exist" })).to.be.true;
+            });
+        it('should return a response with msg "You are not authorized to edit this post', async () => {
+            const stubHandler = sinon.stub(PostHandlers, "handleEditPost").throws({ message: "You are not authorized to edit this post"});
+            const spySend = sinon.spy(response, "send");
+            
+            await postRoute.editPostWithId(request, response);
+
+            stubHandler.restore();
+            expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
+            expect(spySend.calledOnceWith({ errorMessage: "You are not authorized to edit this post" })).to.be.true;
+            });
+        });
 });
