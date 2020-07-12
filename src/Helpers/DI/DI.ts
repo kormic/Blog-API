@@ -22,6 +22,10 @@ import IUserService from "../../Application.Services/User/IUserService";
 import UserService from "../../Application.Services/User/UserService";
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
 import UserRepository from "../../DataAccess/Sql/Repositories/User/UserRepository";
+import ITagService from "../../Application.Services/Tag/ITagService";
+import TagService from "../../Application.Services/Tag/TagService";
+import ITagRepository from "../../DataAccess/Sql/Repositories/Tag/ITagRepository";
+import TagRepository from "../../DataAccess/Sql/Repositories/Tag/TagRepository";
 import { promisifyMulter } from "../../Helpers/Multer/PromisifyMulter";
 import BcryptService from "../../Helpers/Bcryptjs/BcryptService";
 
@@ -59,6 +63,8 @@ export function CreateContainer(): Container {
   container.bind<IPostRepository>(TYPES.IPostRepository).to(PostRepository);
   container.bind<IUserService>(TYPES.IUserService).to(UserService);
   container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
+  container.bind<ITagService>(TYPES.ITagService).to(TagService);
+  container.bind<ITagRepository>(TYPES.ITagRepository).to(TagRepository);
   container
     .bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper)
     .toConstantValue(new NodeMailerWrapper(MailOptions));
