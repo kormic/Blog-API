@@ -17,7 +17,7 @@ class User {
         public profile_image_url: string,
         public registration_date: Date,
         public confirmed: boolean = false
-    ) { 
+    ) {
         if (!username)
             throw new Error("Username cannot be empty");
 
@@ -39,14 +39,14 @@ class User {
             job_desc: user.job_desc,
             address: user.address,
             mobile: user.mobile,
-            profileImageUrl: user.profile_image_url,
+            profile_image_url: user.profile_image_url,
             registration_date: user.registration_date.toDateString()
         }
     }
 
     static toProfileResponseArray(users: User[]): ProfileUserResponseDTO[] {
         let profiles: ProfileUserResponseDTO[] = [];
-        for(let user of users) {
+        for (let user of users) {
             profiles.push(User.toProfileResponse(user));
         }
         return profiles;

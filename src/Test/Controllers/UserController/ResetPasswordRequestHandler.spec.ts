@@ -1,6 +1,6 @@
-import * as express from'express';
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import { Request, Response } from 'express';
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import IUserService from "../../../Application.Services/User/IUserService";
@@ -27,65 +27,49 @@ function createTestUser(): User {
 }
 
 describe('ResetPasswordRequestHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+    let request: Partial<Request> = {};
+    let response: Response;
     let userService: IUserService;
+    const testUser = createTestUser();
 
     beforeEach(() => {
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
         request = {
-            get: (name: string) => {},
-            params: {},
             body: {},
-            user: {}
-        } as express.Request;
+            userFromPassport: testUser
+        }
         userService = new UserServiceMOCK();
     });
 
     describe('success cases', () => {
-        it('should return an object with success property set to true', async() => {
-            const testUser = createTestUser();
-            request.user = User.toProfileResponse(testUser);
+        it('should return an object with success property set to true', async () => {
             request.body.newPassword = 'newPassword';
-
             const stubUservice = sinon.stub(userService, "updatePassword").returns(Promise.resolve(true))
-            const handler = handleResetPasswordRequest(request, response, userService);
+            const handler = handleResetPasswordRequest(request as Request, response, userService);
             const resetResponse = await handler;
 
             stubUservice.restore();
-            
+
             expect(resetResponse).to.deep.equal({ success: true });
             expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword)).to.be.true;
         });
     });
 
     describe('error cases', () => {
-        it('should return an object with success property set to false if the user service returns false', async() => {
-            const testUser = createTestUser();
-            request.user = User.toProfileResponse(testUser);
+        it('should return an object with success property set to false if the user service returns false', async () => {
             request.body.newPassword = 'newPassword';
-
             const stubUservice = sinon.stub(userService, "updatePassword").returns(Promise.resolve(false))
-            const handler = handleResetPasswordRequest(request, response, userService);
+            const handler = handleResetPasswordRequest(request as Request, response, userService);
             const resetResponse = await handler;
 
             stubUservice.restore();
-            
+
             expect(resetResponse).to.deep.equal({ success: false });
             expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword)).to.be.true;
         });
-        it('should return an object with success property set to false if the new password is less than 8 characters', async() => {
-            const testUser = createTestUser();
-            request.user = User.toProfileResponse(testUser);
+        it('should return an object with success property set to false if the new password is less than 8 characters', async () => {
             request.body.newPassword = 'new';
-
             const stubUservice = sinon.stub(userService, "updatePassword").returns(Promise.resolve(false))
-            const handler = handleResetPasswordRequest(request, response, userService);
+            const handler = handleResetPasswordRequest(request as Request, response, userService);
 
             try {
                 await handler;
@@ -93,7 +77,7 @@ describe('ResetPasswordRequestHandler', () => {
                 stubUservice.restore();
 
                 expect(error).to.be.instanceOf(Error);
-                expect(error.message).to.equal('A password must have at least 8 characters');               
+                expect(error.message).to.equal('A password must have at least 8 characters');
                 expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword)).to.be.false;
 
             }

@@ -1,6 +1,6 @@
-import * as express from "express";
-import * as sinon from "sinon";
-import * as chai from "chai";
+import { Request, Response } from "express";
+import sinon from "sinon";
+import chai from "chai";
 const expect = chai.expect;
 
 import { handleConfirmEmailRequest } from "../../../WebApi/Controllers/UserController/index";
@@ -8,8 +8,8 @@ import IUserService from "../../../Application.Services/User/IUserService";
 import { UserServiceMOCK } from "../../Mocks/UserServiceMock";
 
 describe("ConfirmEmailRequestHandler", () => {
-  let request: express.Request;
-  let response: express.Response;
+  let request: Partial<Request>;
+  let response: Partial<Response>;
   let userService: IUserService;
   const token = "test token";
   const jwt = {
@@ -18,18 +18,11 @@ describe("ConfirmEmailRequestHandler", () => {
     },
   };
   beforeEach(() => {
-    response = {
-      send: (body?: any) => {},
-      json: (body?: any) => {},
-      redirect: (body?: any) => {},
-      status: (body?: any) => {},
-    } as express.Response;
     request = {
-      get: (name: string) => {},
       params: {
         token,
       },
-    } as express.Request;
+    };
     userService = new UserServiceMOCK();
   });
 
@@ -39,8 +32,8 @@ describe("ConfirmEmailRequestHandler", () => {
       .callsFake(() => Promise.resolve(true));
     const spyVerify = sinon.spy(jwt, "verify");
     const handler = handleConfirmEmailRequest(
-      request,
-      response,
+      request as Request,
+      response as Response,
       userService,
       jwt
     );
@@ -60,8 +53,8 @@ describe("ConfirmEmailRequestHandler", () => {
       .callsFake(() => Promise.resolve(false));
     const spyVerify = sinon.spy(jwt, "verify");
     const handler = handleConfirmEmailRequest(
-      request,
-      response,
+      request as Request,
+      response as Response,
       userService,
       jwt
     );

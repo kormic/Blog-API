@@ -1,6 +1,6 @@
-import * as express from "express";
-import * as sinon from "sinon";
-import * as chai from "chai";
+import { Request, Response } from "express";
+import sinon from "sinon";
+import chai from "chai";
 const expect = chai.expect;
 
 import { handleGetAllUsersRequest } from "../../../WebApi/Controllers/UserController/index";
@@ -28,20 +28,10 @@ function createTestUserWithId(id: number): User {
 }
 
 describe("GetAllUsersRequestHandler", () => {
-  let request: express.Request;
-  let response: express.Response;
+  let request: Request;
+  let response: Response;
   let userService: IUserService;
   beforeEach(() => {
-    response = {
-      send: (body?: any) => {},
-      json: (body?: any) => {},
-      redirect: (body?: any) => {},
-      status: (body?: any) => {},
-    } as express.Response;
-    request = {
-      get: (name: string) => {},
-      params: {},
-    } as express.Request;
     userService = new UserServiceMOCK();
   });
 

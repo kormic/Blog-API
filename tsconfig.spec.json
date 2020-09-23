@@ -1,14 +1,14 @@
 {
-    "extends": "./tsconfig.base.json",
+    "extends": "./tsconfig.json",
     "compilerOptions": {
+        "allowJs": false,
+        "sourceMap": false,
         "outDir": "tests",
         "baseUrl": "tests",
-        "types": ["reflect-metadata", "mocha"]
     },
     "include": [
         "src/Test"
-    ]
-    ,
+    ],
     "exclude": [
         "node_modules",
         "angular-src",

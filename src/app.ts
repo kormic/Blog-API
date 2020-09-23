@@ -3,10 +3,10 @@ import { InversifyExpressServer } from "inversify-express-utils";
 import { Container } from "inversify";
 import { CreateContainer } from './Helpers/DI/DI';
 import TYPES from "./Helpers/DI/Types";
-import * as express from "express"
-import * as bodyParser from 'body-parser';
-import * as cors from 'cors';
-import * as passport from 'passport';
+import express, { Application } from 'express';
+import { urlencoded, json } from 'body-parser';
+import cors from 'cors';
+import passport from 'passport';
 import { passportFactory } from './Helpers/Passport/passport';
 
 import "./WebApi/Routes/UserRoutes";
@@ -21,11 +21,11 @@ class App {
     constructor() {
         const container = CreateContainer()
         this.server = new InversifyExpressServer(container);
-        this.server.setConfig((app: express.Application) => {
+        this.server.setConfig((app: Application) => {
             this.coreMiddleware(app);
             this.passportMiddleware(app, container);
             this.setRoutes(app);
-          });
+        });
 
         const serverInstance = this.server.build();
 
@@ -34,33 +34,34 @@ class App {
         });
     }
 
-    private coreMiddleware(app: express.Application): void {
-        const options:cors.CorsOptions = {
+    private coreMiddleware(app: Application): void {
+        const options: cors.CorsOptions = {
             allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Accept", "X-Access-Token", "Authorization"],
             credentials: true,
             methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
             origin: process.env.APPLICATION_URL,
             preflightContinue: false
-            };
+        };
+
         app.use(cors(options));
-        app.use(bodyParser.urlencoded({ extended: true }));
-        app.use(bodyParser.json({limit: '1.5mb'}),(err, req, res, next) => {
-            if(err)
-                return res.status(err.status).json({errorMessage: err.message, errorStackTrace: err.code});
+        app.use(urlencoded({ extended: true }));
+        app.use(json({ limit: '1.5mb' }), (err, req, res, next) => {
+            if (err)
+                return res.status(err.status).json({ errorMessage: err.message, errorStackTrace: err.code });
             next(); // if it's not a 413, let the default error handling do it. 
-            });
+        });
         app.use(express.static('uploads'));
-        app.use('/images', express.static(__dirname +'/src/Assets/Images'));
+        app.use('/images', express.static(__dirname + '/src/Assets/Images'));
     }
 
-    private passportMiddleware(app: express.Application, container: Container) {
+    private passportMiddleware(app: Application, container: Container) {
         app.use(passport.initialize());
         app.use(passport.session());
         const passportStrategy = passportFactory(container.get(TYPES.IUserRepository));
         passportStrategy(passport);
     }
 
-    private setRoutes(app: express.Application): void {
+    private setRoutes(app: Application): void {
         app.get('/', (req, res) => {
             res.send('Komic gr api v1.0.0');
         });

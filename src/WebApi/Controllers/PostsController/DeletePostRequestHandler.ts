@@ -6,23 +6,23 @@ export async function handleDeletePostRequest(
   res: Response,
   postService: IPostService
 ): Promise<{ success: boolean; msg: string; postId?: number }> {
-  const post = await postService.getPostByPostId(req.params.postId);
+  const post = await postService.getPostByPostId(+req.params.postId);
 
   if (!Boolean(post)) {
     return { success: false, msg: "Post does not exist" };
   }
 
-  if (post.user_id !== +req.user.id) {
+  if (post.user_id !== +req.userFromPassport.id) {
     return { success: false, msg: "You are not allowed to delete this post" };
   }
 
   const result = await postService.deletePostById(
-    req.user.id,
-    req.params.postId
+    req.userFromPassport.id,
+    +req.params.postId
   );
 
   if (result) {
-    return { success: true, msg: "Post deleted", postId: req.params.postId };
+    return { success: true, msg: "Post deleted", postId: +req.params.postId };
   }
 
   return { success: false, msg: "Something went wrong" };

@@ -1,6 +1,6 @@
-import * as express from'express';
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import { Request, Response } from 'express';
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { handleRegisterRequest } from '../../../WebApi/Controllers/UserController/index';
@@ -75,33 +75,22 @@ class NodeMailerWrapperDouble implements INodeMailerWrapper {
     sendEmail(mailOptions: MailOptions) { return 'email' }
 }
 
-describe('GetUserByPostIdRequestHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+describe('RegisterRouteRequestHandler', () => {
+    let request: Partial<Request> = {};
+    let response: Response;
     let userService: IUserService;
     let nodeMailerWrapperDouble: INodeMailerWrapper;
     const jwt = {
-        sign: (obj1:any, secret:string, obj2:any) => 'token'
+        sign: (obj1: any, secret: string, obj2: any) => 'token'
     }
-    
+
     beforeEach(() => {
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
-        request = {
-            get: (name: string) => {},
-            params: {},
-            body: {}
-        } as express.Request;
         userService = new UserServiceMOCK();
         nodeMailerWrapperDouble = new NodeMailerWrapperDouble();
     });
 
     describe('success cases', () => {
-        it('should return an object with success property set to true and msg property set to "User registered"', async() => {
+        it('should return an object with success property set to true and msg property set to "User registered"', async () => {
             request.body = createRegisterUserDTO();
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
@@ -116,9 +105,9 @@ describe('GetUserByPostIdRequestHandler', () => {
                 html: `<p>Please confirm your email by clicking this <a href="${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/${token}">link</a></p><i>This link will be active for 24 hours</i>`
             }
 
-            const stubSendEmail = sinon.stub(nodeMailerWrapperDouble, "sendEmail").callsFake((mailOptions: MailOptions) => {});
+            const stubSendEmail = sinon.stub(nodeMailerWrapperDouble, "sendEmail").callsFake((mailOptions: MailOptions) => { });
 
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
+            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             stubGetByUsername.restore();
             stubGetByEmail.restore();
@@ -135,15 +124,15 @@ describe('GetUserByPostIdRequestHandler', () => {
     });
 
     describe('error cases', () => {
-    
-        it('should return an object with success property set to false and msg property set to "Username must have at least 3 characters."', async() => {
+
+        it('should return an object with success property set to false and msg property set to "Username must have at least 3 characters."', async () => {
             const spyGetByUsername = sinon.spy(userService, "getByUsername");
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
             request.body = createRegisterUserDTOWithInvalidUsername();
 
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
+            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             spyGetByUsername.restore();
             spyGetByEmail.restore();
@@ -157,14 +146,14 @@ describe('GetUserByPostIdRequestHandler', () => {
             expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
             expect(spySendEmail.calledOnce).to.be.false;
         });
-        it('should return an object with success property set to false and msg property set to "Password must have at least 8 characters."', async() => {
+        it('should return an object with success property set to false and msg property set to "Password must have at least 8 characters."', async () => {
             const spyGetByUsername = sinon.spy(userService, "getByUsername");
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
             request.body = createRegisterUserDTOWithInvalidPassword();
 
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
+            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             spyGetByUsername.restore();
             spyGetByEmail.restore();
@@ -178,14 +167,14 @@ describe('GetUserByPostIdRequestHandler', () => {
             expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
             expect(spySendEmail.calledOnce).to.be.false;
         });
-        it('should return an object with success property set to false and msg property set to "This username already exists"', async() => {
+        it('should return an object with success property set to false and msg property set to "This username already exists"', async () => {
             request.body = createRegisterUserDTO();
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(testUser));
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
+            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             stubGetByUsername.restore();
             spyGetByEmail.restore();
@@ -199,14 +188,14 @@ describe('GetUserByPostIdRequestHandler', () => {
             expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
             expect(spySendEmail.calledOnce).to.be.false;
         });
-        it('should return an object with success property set to false and msg property set to "This email already exists"', async() => {
+        it('should return an object with success property set to false and msg property set to "This email already exists"', async () => {
             request.body = createRegisterUserDTO();
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
             const stubGetByEmail = sinon.stub(userService, "getByEmail").callsFake(() => Promise.resolve(testUser));
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
-            const handler = handleRegisterRequest(request, response, userService, nodeMailerWrapperDouble, jwt)
+            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
             const registerResponse = await handler;
             stubGetByUsername.restore();
             stubGetByEmail.restore();

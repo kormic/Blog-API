@@ -1,6 +1,6 @@
-import * as express from'express';
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import { Request, Response } from 'express';
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { handleGetUserById } from '../../../WebApi/Controllers/UserController/index';
@@ -28,27 +28,22 @@ function createTestUserWithId(id: number): User {
 }
 
 describe('GetUserByIdRequestHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+    let request: Partial<Request> = {};
+    let response: Response;
     let userService: IUserService;
     beforeEach(() => {
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
         request = {
-            get: (name: string) => {},
-            params: {}
-        } as express.Request;
+            params: {
+                id: '1'
+            }
+        }
         userService = new UserServiceMOCK();
     });
 
-    it('should return a promise with an array with all the user profiles response object', async() => {
+    it('should return a promise with an array with all the user profiles response object', async () => {
         const testUser1 = createTestUserWithId(1);
         const stubGetById = sinon.stub(userService, "getById").callsFake(() => Promise.resolve(testUser1));
-        const handler = handleGetUserById(request, response, userService);
+        const handler = handleGetUserById(request as Request, response, userService);
         const user = await handler;
 
         stubGetById.restore();

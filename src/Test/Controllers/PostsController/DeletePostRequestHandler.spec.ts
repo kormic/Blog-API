@@ -1,4 +1,4 @@
-import * as express from "express";
+import { Request, Response } from "express";
 import * as sinon from "sinon";
 import * as chai from "chai";
 const expect = chai.expect;
@@ -6,24 +6,18 @@ const expect = chai.expect;
 import { handleDeletePostRequest } from "../../../WebApi/Controllers/PostsController/index";
 import IPostService from "../../../Application.Services/Post/IPostService";
 import { PostServiceMOCK } from "../../Mocks/PostServiceMock";
+import User from "../../../Domain/Models/User/User";
 
 describe("DeletePostRequestHandler", () => {
-  let request: express.Request;
-  let response: express.Response;
+  let request: Partial<Request>;
+  let response: Partial<Response> = {};
   let postService: IPostService;
 
   beforeEach(() => {
-    response = {
-      send: (body?: any) => {},
-      json: (body?: any) => {},
-      redirect: (body?: any) => {},
-      status: (body?: any) => {},
-    } as express.Response;
     request = {
-      get: (name: string) => {},
       params: {},
-      user: {},
-    } as express.Request;
+      userFromPassport: {} as User,
+    };
     postService = new PostServiceMOCK();
   });
 
@@ -36,9 +30,9 @@ describe("DeletePostRequestHandler", () => {
     const stubGetPostById = sinon
       .stub(postService, "getPostByPostId")
       .callsFake((postId: number) => Promise.resolve({ user_id: userId }));
-    request.user.id = userId;
-    request.params.postId = postId;
-    const handler = handleDeletePostRequest(request, response, postService);
+    request.userFromPassport!.id = userId;
+    request.params!.postId = String(postId);
+    const handler = handleDeletePostRequest(request as Request, response as Response, postService);
     const result = await handler;
 
     stubDeletePost.restore();
@@ -55,8 +49,8 @@ describe("DeletePostRequestHandler", () => {
     const stubGetPostById = sinon
       .stub(postService, "getPostByPostId")
       .callsFake((postId: number) => Promise.resolve(undefined));
-    request.params.id = postId;
-    const handler = handleDeletePostRequest(request, response, postService);
+    request.params!.id = String(postId);
+    const handler = handleDeletePostRequest(request as Request, response as Response, postService);
     const result = await handler;
 
     spyDeletePost.restore();
@@ -70,7 +64,7 @@ describe("DeletePostRequestHandler", () => {
 
   it('should return an object with success property set to false and msg property set to "You are not allowed to delete this post" when the post does not belong to this user', async () => {
     const userId = 1;
-    const postId = 5;
+    const postId = '5';
     const userPostId = 7;
     const stubDeletePost = sinon
       .stub(postService, "deletePostById")
@@ -79,9 +73,9 @@ describe("DeletePostRequestHandler", () => {
       .stub(postService, "getPostByPostId")
       .callsFake((postId: number) => Promise.resolve({ user_id: userPostId }));
 
-    request.user.id = userId;
-    request.params.id = postId;
-    const handler = handleDeletePostRequest(request, response, postService);
+    request.userFromPassport!.id = userId;
+    request.params!.id = postId;
+    const handler = handleDeletePostRequest(request as Request, response as Response, postService);
     const result = await handler;
 
     stubDeletePost.restore();
@@ -94,16 +88,16 @@ describe("DeletePostRequestHandler", () => {
 
   it('should return an object with success property set to false and msg property set to "Something went wrong"', async () => {
     const userId = 1;
-    const postId = 5;
+    const postId = '5';
     const stubDeletePost = sinon
       .stub(postService, "deletePostById")
       .callsFake((userId: number, postId: number) => Promise.resolve(false));
     const stubGetPostById = sinon
       .stub(postService, "getPostByPostId")
       .callsFake((postId: number) => Promise.resolve({ user_id: userId }));
-    request.user.id = userId;
-    request.params.postId = postId;
-    const handler = handleDeletePostRequest(request, response, postService);
+    request.userFromPassport!.id = userId;
+    request.params!.postId = postId;
+    const handler = handleDeletePostRequest(request as Request, response as Response, postService);
     const result = await handler;
 
     stubDeletePost.restore();

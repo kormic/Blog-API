@@ -1,4 +1,4 @@
-import * as passport from "passport";
+import { authenticate } from "passport";
 
 import {
   handleAddPost,
@@ -32,7 +32,7 @@ export class PostRoute {
   constructor(
     @inject(TYPES.IPostService) private postService: IPostService,
     @inject(TYPES.ITagService) private tagService: ITagService
-  ) {}
+  ) { }
 
   // @httpGet('/')
   // async getAllPosts(req: Request, res: Response) {
@@ -104,7 +104,7 @@ export class PostRoute {
     }
   }
 
-  @httpGet("/user/:userId", passport.authenticate("jwt", { session: false }))
+  @httpGet("/user/:userId", authenticate("jwt", { session: false }))
   async getPostsByUserId(req: Request, res: Response) {
     try {
       const response = await handleGetPostsByUserId(req, res, this.postService);
@@ -129,7 +129,7 @@ export class PostRoute {
     }
   }
 
-  @httpPost("/like", passport.authenticate("jwt", { session: false }))
+  @httpPost("/like", authenticate("jwt", { session: false }))
   async likePost(req: Request, res: Response) {
     try {
       const response = await handleSetLikeRequest(req, res, this.postService);
@@ -143,7 +143,7 @@ export class PostRoute {
     }
   }
 
-  @httpPut("/:postId", passport.authenticate("jwt", { session: false }))
+  @httpPut("/:postId", authenticate("jwt", { session: false }))
   async editPostWithId(req: Request, res: Response) {
     try {
       const postId = await handleEditPost(req, res, this.postService);
@@ -154,7 +154,7 @@ export class PostRoute {
     }
   }
 
-  @httpPost("/add", passport.authenticate("jwt", { session: false }))
+  @httpPost("/add", authenticate("jwt", { session: false }))
   async addPost(req: Request, res: Response) {
     try {
       const response = await handleAddPost(req, res, this.postService);
@@ -168,7 +168,7 @@ export class PostRoute {
     }
   }
 
-  @httpDelete("/:postId", passport.authenticate("jwt", { session: false }))
+  @httpDelete("/:postId", authenticate("jwt", { session: false }))
   async deletePostById(req: Request, res: Response) {
     try {
       const response = await handleDeletePostRequest(

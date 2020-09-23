@@ -1,5 +1,5 @@
-import * as express from'express';
-import * as chai from 'chai';
+import { Request, Response } from 'express';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { handleProfileRequest } from '../../../WebApi/Controllers/UserController/index';
@@ -26,25 +26,18 @@ function createTestUserWithId(id: number): User {
 }
 
 describe('ProfileRouteRequestHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+    let request: Partial<Request>;
+    let response: Partial<Response>;
 
     beforeEach(() => {
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
         request = {
-            get: (name: string) => {},
-            user: JSON.stringify(createTestUserWithId(1))
-        } as express.Request;
+            userFromPassport: createTestUserWithId(1)
+        };
     });
 
     it('should return an object with a user property and a value of the profile user response', () => {
-        const profileResponse = handleProfileRequest(request, response);
+        const profileResponse = handleProfileRequest(request as Request, response as Response);
 
-        expect(profileResponse).to.deep.equal({ user: <ProfileUserResponseDTO>request.user});
+        expect(profileResponse).to.deep.equal({ user: <ProfileUserResponseDTO>{ ...request.userFromPassport, registration_date: request.userFromPassport!.registration_date.toString() } });
     });
 });

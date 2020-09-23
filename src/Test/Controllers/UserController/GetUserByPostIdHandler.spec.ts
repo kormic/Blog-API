@@ -1,6 +1,6 @@
-import * as express from'express';
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import { Request, Response } from 'express';
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { handelGetUserByPostId } from '../../../WebApi/Controllers/UserController/index';
@@ -28,29 +28,24 @@ function createTestUser(): User {
 }
 
 describe('GetUserByPostIdRequestHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+    let request: Partial<Request> = {};
+    let response: Response;
     let userService: IUserService;
 
     beforeEach(() => {
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
         request = {
-            get: (name: string) => {},
-            params: {}
-        } as express.Request;
+            params: {
+                postId: '1'
+            }
+        }
         userService = new UserServiceMOCK();
     });
 
-    it('should return an object with success property set to true and user property set to the user profile', async() => {
+    it('should return an object with success property set to true and user property set to the user profile', async () => {
         const testUser = createTestUser();
         const userProfileResponse1 = User.toProfileResponse(testUser);
         const stubGetByPostId = sinon.stub(userService, "getUserByPostId").callsFake(() => Promise.resolve(testUser));
-        const handler = handelGetUserByPostId(request, response, userService);
+        const handler = handelGetUserByPostId(request as Request, response as Response, userService);
         const userProfileResponse = await handler;
 
         stubGetByPostId.restore();

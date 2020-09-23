@@ -3,8 +3,8 @@ import { Request, Response } from "express";
 import Tag from "../../../Domain/Models/Tag/Tag";
 
 export async function handleGetTags(
-  req: Request,
-  res: Response,
+  _: Request,
+  __: Response,
   tagService: ITagService
 ): Promise<Tag[]> {
   const tags = await tagService.getTags();

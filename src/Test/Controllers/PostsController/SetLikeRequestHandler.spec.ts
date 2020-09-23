@@ -1,40 +1,34 @@
-import * as express from "express";
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import { Request, Response } from "express";
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { handleSetLikeRequest } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from "../../../Application.Services/Post/IPostService";
 import { PostServiceMOCK } from "../../Mocks/PostServiceMock";
 import LikePostDTO from "../../../Domain/Dtos/Post/LikePostDTO";
+import User from "../../../Domain/Models/User/User";
 
 describe('SetLikeRequestHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+    let request: Partial<Request>;
+    let response: Response;
     let postService: IPostService;
 
     beforeEach(() => {
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
         request = {
-            get: (name: string) => {},
-            params: {},
-            user: {}
-        } as express.Request;
+            body: {},
+            userFromPassport: {} as User
+        };
         postService = new PostServiceMOCK();
     });
 
-    it('should return an object with a success property set to true and a msg set to "Like set to true for post with post id {postId}" when requesting to like a post', async() => {
+    it('should return an object with a success property set to true and a msg set to "Like set to true for post with post id {postId}" when requesting to like a post', async () => {
         const userId = 1;
         const likePostDto: LikePostDTO = { post_id: 1, like: true };
         const stubLikePost = sinon.stub(postService, "likePost").callsFake((userId: number, postId: number, like: boolean) => Promise.resolve(true));
         request.body = likePostDto;
-        request.user.id = userId;
-        const handler = handleSetLikeRequest(request, response, postService);
+        request.userFromPassport!.id = userId;
+        const handler = handleSetLikeRequest(request as Request, response, postService);
         const result = await handler;
 
         stubLikePost.restore();
