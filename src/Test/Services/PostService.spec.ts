@@ -1,5 +1,5 @@
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { injectable, Container } from "inversify";
@@ -31,7 +31,7 @@ function createTestPost(id: number, userId: number): Post {
 class PostRepositoryMock implements IPostRepository {
     getAllPosts(): Promise<Post[]> {
         throw new Error("Method not implemented.");
-    }    
+    }
     getPostByPostId(postId: number): Promise<Post> {
         throw new Error("Method not implemented.");
     }
@@ -82,7 +82,7 @@ describe("Post Service", () => {
         postService = new PostService(postRepositoryMock);
     });
 
-    it("should return a Promise with a posts array, when calling getPostsByUserId", async() => {
+    it("should return a Promise with a posts array, when calling getPostsByUserId", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getPostsByUserId").callsFake(() => {
             return Promise.resolve(testPosts);
         });
@@ -93,7 +93,7 @@ describe("Post Service", () => {
         expect(posts.length).to.equal(testPosts.length);
     });
 
-    it('should return a Promise with a posts array, when calling getAllPosts', async() => {
+    it('should return a Promise with a posts array, when calling getAllPosts', async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getAllPosts").callsFake(() => {
             return Promise.resolve(testPosts);
         });
@@ -104,7 +104,7 @@ describe("Post Service", () => {
         expect(posts.length).to.equal(testPosts.length);
     })
 
-    it("should return a Promise with a posts array, when calling getPostsByCategoryId", async() => {
+    it("should return a Promise with a posts array, when calling getPostsByCategoryId", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getPostsByCategoryId").callsFake(() => {
             return Promise.resolve(testPosts);
         });
@@ -116,15 +116,15 @@ describe("Post Service", () => {
     });
 
 
-    it("should return a Promise with an object { result: string}, when calling addPost", async() => {
+    it("should return a Promise with an object { result: string}, when calling addPost", async () => {
         const testAddPostDTO: AddPostDTO = {
             user_id: testUserId1,
             title: "Test Add title",
             short_body: "Test Add short",
             body: "Test Add body",
             createdAt: new Date().toLocaleString(),
-            imageUrl: 'testImageUrl', 
-            categoryId: -1 
+            imageUrl: 'testImageUrl',
+            categoryId: -1
         }
 
         const stubHandler = sinon.stub(postRepositoryMock, "addPost").callsFake(() => {
@@ -137,7 +137,7 @@ describe("Post Service", () => {
         expect(response).to.deep.equal(successResultFromPromise);
     });
 
-    it("should return a Promise with a boolean, when setting the user\s post like field", async() => {
+    it("should return a Promise with a boolean, when setting the user\s post like field", async () => {
         const like = true
 
         const stubHandler = sinon.stub(postRepositoryMock, "likePost").callsFake(() => {
@@ -150,7 +150,7 @@ describe("Post Service", () => {
         expect(response).to.deep.equal(like);
     });
 
-    it("should retrun a Promise with a boolean, when getting the user\s post like status", async() => {
+    it("should retrun a Promise with a boolean, when getting the user\s post like status", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getIfUserLikesPostByPostId").callsFake(() => {
             return Promise.resolve(true);
         });
@@ -161,7 +161,7 @@ describe("Post Service", () => {
         expect(response).to.be.true;
     });
 
-    it("should retrun a Promise with a number, when getting the post's likes", async() => {
+    it("should retrun a Promise with a number, when getting the post's likes", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getNumberOfPostLikes").callsFake(() => {
             return Promise.resolve(5);
         });
@@ -177,12 +177,12 @@ describe("Post Service", () => {
             title: "Test Add title",
             short_body: "Test Add short",
             body: "Test Add body",
-            imageUrl: 'testImageUrl', 
-            categoryId: -1 
+            imageUrl: 'testImageUrl',
+            categoryId: -1
         }
 
         const stubHandler = sinon.stub(postRepositoryMock, "editPost").callsFake(() => {
-            return Promise.resolve({ id: 1});
+            return Promise.resolve({ id: 1 });
         });
 
         const response = await postService.editPost(1, testEditPostDTO);

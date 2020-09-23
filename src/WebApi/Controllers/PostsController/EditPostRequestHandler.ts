@@ -8,10 +8,10 @@ export async function handleEditPost(
     postService: IPostService
 ): Promise<number> {
     const editPostDTO = req.body as EditPostDTO;
-    const postId = req.params.postId;
+    const postId = +req.params.postId;
     const { user_id: userId } = await postService.getPostByPostId(postId);
 
-    if (req.user.id !== userId) {
+    if (req.userFromPassport.id !== userId) {
         throw new Error("You are not authorized to edit this post");
     }
 
@@ -19,7 +19,7 @@ export async function handleEditPost(
         throw new Error("Required fields are missing");
     };
 
-    const result = await postService.editPost(postId, editPostDTO);
+    const result = await postService.editPost(+postId, editPostDTO);
 
     return result.id;
 }

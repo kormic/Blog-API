@@ -1,11 +1,11 @@
-import * as passport from 'passport';
+import { authenticate } from 'passport';
 
-import { 
-    handleRegisterRequest, 
-    handleAuthenticateRequest, 
-    handleProfileRequest, 
-    handleGetAllUsersRequest, 
-    handleGetUserById, 
+import {
+    handleRegisterRequest,
+    handleAuthenticateRequest,
+    handleProfileRequest,
+    handleGetAllUsersRequest,
+    handleGetUserById,
     handleUploadProfileImageUrlRequest,
     handleUploadProfileImageRequest,
     handelGetUserByPostId,
@@ -23,33 +23,34 @@ import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
 
 @controller('/users')
 export class UserRoute {
-    
+
     constructor(
-        @inject(TYPES.IUserService) private userService: IUserService, 
+        @inject(TYPES.IUserService) private userService: IUserService,
         @inject(TYPES.INodeMailerWrapper) private nodeMailerWrapper: INodeMailerWrapper,
         @inject(TYPES.JWT) private jwt: any,
         @inject(TYPES.MulterFactory) private multerFactory,
         @inject(TYPES.StorageOptions) private storageOptions,
         @inject(TYPES.PromisifyMulter) private promisifyMulter
-    ) {}
+    ) { }
 
-    @httpGet('/', passport.authenticate('jwt', { session: false }))
+    @httpGet('/', authenticate('jwt', { session: false }))
     async getAllUsers(req: Request, res: Response) {
         try {
             const response = await handleGetAllUsersRequest(req, res, this.userService);
 
             res.send(response)
         } catch (err) {
+            console.log(err);
             return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
         }
     }
 
 
 
-    @httpGet('/profile', passport.authenticate('jwt', { session: false }))
+    @httpGet('/profile', authenticate('jwt', { session: false }))
     getUserProfile(req: Request, res: Response) {
         const response = handleProfileRequest(req, res);
-        
+
         res.send(response);
     }
 
@@ -60,6 +61,7 @@ export class UserRoute {
 
             res.redirect(response);
         } catch (err) {
+            console.log(err);
             return res.send('<h1>Confirmation failed...</h1>')
         }
     }
@@ -75,7 +77,7 @@ export class UserRoute {
         }
     }
 
-    @httpGet('/:id', passport.authenticate('jwt', { session: false }))
+    @httpGet('/:id', authenticate('jwt', { session: false }))
     async getUserById(req: Request, res: Response) {
         try {
             const response = await handleGetUserById(req, res, this.userService);
@@ -108,7 +110,7 @@ export class UserRoute {
         }
     }
 
-    @httpPost('/uploadProfileImageUrl', passport.authenticate('jwt', { session: false }))
+    @httpPost('/uploadProfileImageUrl', authenticate('jwt', { session: false }))
     async uploadProfileImageUrl(req: Request, res: Response) {
         try {
             const response = await handleUploadProfileImageUrlRequest(req, res, this.userService);
@@ -119,7 +121,7 @@ export class UserRoute {
         }
     }
 
-    @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
+    @httpPost('/uploadImage', authenticate('jwt', { session: false }))
     async uploadImage(req: Request, res: Response) {
         const response = await handleUploadProfileImageRequest(req, res, this.userService, this.multerFactory, this.storageOptions, this.promisifyMulter);
 
@@ -131,18 +133,18 @@ export class UserRoute {
         try {
             const response = await handleSendEmailRequest(req, res, this.userService, this.nodeMailerWrapper, this.jwt);
 
-            res.send({ success: response});
+            res.send({ success: response });
         } catch (err) {
             return res.status(500).send(err);
         }
     }
 
-    @httpPost('/resetPassword', passport.authenticate('jwt', { session: false }))
+    @httpPost('/resetPassword', authenticate('jwt', { session: false }))
     async resetPassword(req: Request, res: Response) {
         try {
             const response = await handleResetPasswordRequest(req, res, this.userService);
 
-            res.send({ success: response });
+            res.send(response);
         } catch (err) {
             return res.status(500).send(err);
         }

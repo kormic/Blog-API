@@ -1,6 +1,6 @@
-import * as express from "express";
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import { Request, Response } from "express";
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { handleAddCategory } from '../../../WebApi/Controllers/CategoryController/index';
@@ -11,8 +11,8 @@ import User from "../../../Domain/Models/User/User";
 import Role from "../../../Domain/Models/Role/Role";
 
 describe('AddCategoryHandler', () => {
-    let request: express.Request;
-    let response: express.Response;
+    let request: Partial<Request>;
+    let response: Response;
     let categoryService: ICategoryService;
 
     beforeEach(() => {
@@ -30,27 +30,20 @@ describe('AddCategoryHandler', () => {
             "http://www.someurl.com",
             new Date()
         )
-        response = {
-            send: (body?: any) => {},
-            json: (body?: any) => {},
-            redirect: (body?: any) => {},
-            status: (body?: any) => {}
-        } as express.Response;
         request = {
-            get: (name: string) => {},
-            user: user,
+            userFromPassport: user,
             params: {}
-        } as express.Request;
+        }
         categoryService = new CategoryServiceMOCK();
     });
 
-    it('should return a promise with an object with property success set to true and msg "Category added" if the user has the appropriate role', async() => {
+    it('should return a promise with an object with property success set to true and msg "Category added" if the user has the appropriate role', async () => {
         const categoryToAdd: AddCategoryDTO = {
             Name: 'Test category',
             Description: 'Test description'
         };
         const stubAddCategory = sinon.stub(categoryService, "addCategory").callsFake(() => Promise.resolve());
-        const handler = handleAddCategory(request, response, categoryService)
+        const handler = handleAddCategory(request as Request, response, categoryService)
         const added = await handler;
 
         stubAddCategory.restore()
@@ -58,14 +51,14 @@ describe('AddCategoryHandler', () => {
         expect(added).to.deep.equal({ success: true, msg: "Category added" });
     });
 
-    it('should return a promise with an object with property success set to false and msg "You are not authorized for this action" when the user has the role of human', async() => {
+    it('should return a promise with an object with property success set to false and msg "You are not authorized for this action" when the user has the role of human', async () => {
         const categoryToAdd: AddCategoryDTO = {
             Name: 'Test category',
             Description: 'Test description'
         };
-        (request.user as User).role = Role.Human;
+        request.userFromPassport!.role = Role.Human;
         const stubAddCategory = sinon.stub(categoryService, "addCategory").callsFake(() => Promise.resolve());
-        const handler = handleAddCategory(request, response, categoryService)
+        const handler = handleAddCategory(request as Request, response, categoryService)
         const added = await handler;
 
         stubAddCategory.restore()

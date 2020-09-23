@@ -1,6 +1,6 @@
-import * as express from "express";
-import * as sinon from "sinon";
-import * as chai from "chai";
+import { Request, Response } from "express";
+import sinon from "sinon";
+import chai from "chai";
 const expect = chai.expect;
 
 import { handleSendEmailRequest } from "../../../WebApi/Controllers/UserController/index";
@@ -15,7 +15,7 @@ class NodeMailerWrapperDouble implements INodeMailerWrapper {
   getTransporter(): any {
     return null;
   }
-  sendEmail(mailOptions: MailOptions) {}
+  sendEmail(mailOptions: MailOptions) { }
 }
 
 function createTestUser(): User {
@@ -36,8 +36,8 @@ function createTestUser(): User {
 }
 
 describe("SendEmailRequestHandler", () => {
-  let request: express.Request;
-  let response: express.Response;
+  let request: Partial<Request>;
+  let response: Response;
   let userServiceDouble: IUserService;
   let nodeMailerWrapperDouble: INodeMailerWrapper;
   const jwt = {
@@ -45,16 +45,9 @@ describe("SendEmailRequestHandler", () => {
   };
 
   beforeEach(() => {
-    response = {
-      send: (body?: any) => {},
-      json: (body?: any) => {},
-      redirect: (body?: any) => {},
-      status: (body?: any) => {},
-    } as express.Response;
     request = {
-      get: (name: string) => {},
-      body: {},
-    } as express.Request;
+      body: {}
+    }
     nodeMailerWrapperDouble = new NodeMailerWrapperDouble();
     userServiceDouble = new UserServiceMOCK();
   });
@@ -69,9 +62,8 @@ describe("SendEmailRequestHandler", () => {
       to: testUser.email,
       subject: "Reset Password",
       text: "Click this link to reset your password",
-      html: `<p>You can reset your password by clicking this <a href='${
-        process.env.APPLICATION_URL || "https://www.komic.gr"
-      }/resetPassword/${token}'>link</a></p><i>This link will be active for 5 minutes</i>`,
+      html: `<p>You can reset your password by clicking this <a href='${process.env.APPLICATION_URL || "https://www.komic.gr"
+        }/resetPassword/${token}'>link</a></p><i>This link will be active for 5 minutes</i>`,
     };
 
     const stubGetByEmail = sinon
@@ -79,11 +71,11 @@ describe("SendEmailRequestHandler", () => {
       .callsFake(() => Promise.resolve(testUser));
     const stubSendEmail = sinon
       .stub(nodeMailerWrapperDouble, "sendEmail")
-      .callsFake(() => {});
+      .callsFake(() => { });
     const spyJWT = sinon.spy(jwt, "sign");
 
     const handler = handleSendEmailRequest(
-      request,
+      request as Request,
       response,
       userServiceDouble,
       nodeMailerWrapperDouble,
@@ -113,7 +105,7 @@ describe("SendEmailRequestHandler", () => {
     const spyJWT = sinon.spy(jwt, "sign");
 
     const handler = handleSendEmailRequest(
-      request,
+      request as Request,
       response,
       userServiceDouble,
       nodeMailerWrapperDouble,
@@ -145,7 +137,7 @@ describe("SendEmailRequestHandler", () => {
     const spyJWT = sinon.spy(jwt, "sign");
 
     const handler = handleSendEmailRequest(
-      request,
+      request as Request,
       response,
       userServiceDouble,
       nodeMailerWrapperDouble,

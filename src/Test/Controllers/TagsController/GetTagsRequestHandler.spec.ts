@@ -1,4 +1,4 @@
-import * as express from "express";
+import { Request, Response } from "express";
 import * as sinon from "sinon";
 import * as chai from "chai";
 const expect = chai.expect;
@@ -6,24 +6,13 @@ const expect = chai.expect;
 import { handleGetTags } from "../../../WebApi/Controllers/TagsController";
 import ITagService from "../../../Application.Services/Tag/ITagService";
 import { TagServiceMOCK } from "../../Mocks/TagServiceMock";
-import { mock } from "sinon";
 
-describe("GetTagstRequestHandler", () => {
-  let request: express.Request;
-  let response: express.Response;
+describe("GetTagsRequestHandler", () => {
+  let request: Request;
+  let response: Response;
   let tagService: ITagService;
 
   beforeEach(() => {
-    response = {
-      send: (body?: any) => {},
-      json: (body?: any) => {},
-      redirect: (body?: any) => {},
-      status: (body?: any) => {},
-    } as express.Response;
-    request = {
-      get: (name: string) => {},
-      params: {},
-    } as express.Request;
     tagService = new TagServiceMOCK();
   });
 
@@ -35,7 +24,7 @@ describe("GetTagstRequestHandler", () => {
     const stubGetTags = sinon
       .stub(tagService, "getTags")
       .callsFake(() => Promise.resolve(mockedTags));
-    const handler = handleGetTags(request, response, tagService);
+    const handler = handleGetTags(request as Request, response as Response, tagService);
     const result = await handler;
 
     stubGetTags.restore();

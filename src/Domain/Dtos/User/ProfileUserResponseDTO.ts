@@ -10,7 +10,7 @@ interface ProfileUserResponseDTO {
     job_desc: string,
     address: string,
     mobile: number,
-    profileImageUrl: string,
+    profile_image_url: string,
     registration_date: string
 }
 
