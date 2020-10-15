@@ -23,7 +23,7 @@ describe('GetPostLikesRequestHandler', () => {
         const postId = '1';
         const noOfLikes = 5;
         const stubGetNumberOfPostLikes = sinon.stub(postService, "getNumberOfPostLikes").callsFake((postId: number) => Promise.resolve(noOfLikes));
-        request.params.postId = postId;
+        request.params!.postId = postId;
         const handler = handleGetPostLikesRequest(request as Request, response as Response, postService);
         const result = await handler;
 

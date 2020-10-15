@@ -17,8 +17,8 @@ describe('GetPostsByUserIdRequestHandler', () => {
         request = {
             params: {},
             query: {
-                offset: 0,
-                limit: 5
+                offset: '0',
+                limit: '5'
             }
         };
         postService = new PostServiceMOCK();
@@ -31,7 +31,7 @@ describe('GetPostsByUserIdRequestHandler', () => {
         ]
         const userId = String(dummyPosts[0].user_id);
         const stubGetPostsByUserId = sinon.stub(postService, "getPostsByUserId").callsFake((userId: number) => Promise.resolve(dummyPosts));
-        request.params.userId = userId;
+        request.params!.userId = userId;
         const handler = handleGetPostsByUserId(request as Request, response as Response, postService);
         const result = await handler;
 

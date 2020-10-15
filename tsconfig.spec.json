@@ -4,13 +4,13 @@
         "allowJs": false,
         "sourceMap": false,
         "outDir": "tests",
-        "baseUrl": "tests",
+        "baseUrl": "tests"
     },
     "include": [
         "src/Test"
     ],
     "exclude": [
         "node_modules",
-        "angular-src",
+        "angular-src"
     ]
 }
