@@ -26,7 +26,7 @@ describe('GetPostUserLikeStatus', () => {
         const userId = 1;
         const dummyPost = new Post(1, 'test title', 'test short_body', 'test body', 0, userId, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1);
         request.userFromPassport!.id = dummyPost.user_id;
-        request.params.postId = String(dummyPost.id);
+        request.params!.postId = String(dummyPost.id);
         const stubAGetPostUserLikeStatus = sinon.stub(postService, "getIfUserLikesPostByPostId").callsFake((userId: number, postId: number) => Promise.resolve(true));
         const handler = handleGetPostLikeStatusRequest(request as Request, response as Response, postService);
         const result = await handler;

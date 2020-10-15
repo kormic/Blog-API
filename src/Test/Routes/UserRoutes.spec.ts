@@ -7,7 +7,7 @@ import { Container, injectable } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
 
 import * as UserHandlers from "../../WebApi/Controllers/UserController";
-import { UserRoute } from '../../WebApi/Routes/UserRoutes';
+import { UserRoute } from '../../WebApi/Routes/User/UserRoutes';
 
 import { UserServiceMOCK } from '../Mocks/UserServiceMock';
 import IUserService from "../../Application.Services/User/IUserService";

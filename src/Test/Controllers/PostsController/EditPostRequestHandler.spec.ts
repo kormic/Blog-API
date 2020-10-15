@@ -30,13 +30,13 @@ describe('EditPostRequestHandler', () => {
             categoryId: 1
         }
         request.body = editPosttDTO;
-        request.params!.postId = 1;
+        request.params!.postId = '1';
         const stubEditPost = sinon.stub(postService, "editPost").callsFake(() => Promise.resolve({ id: 1 }));
 
         const handler = handleEditPost(request as Request, response as Response, postService);
         const id = await handler;
 
-        expect(id).equal(request.params!.postId);
+        expect(id).equal(+request.params!.postId);
         stubEditPost.restore();
     });
     it('should return an object with id property set to the edited post id, when post is updated successfuly', async () => {
@@ -48,16 +48,16 @@ describe('EditPostRequestHandler', () => {
             imageUrl: 'path_to_image_url',
             categoryId: 1
         }
-        request.params!.postId = 1;
+        request.params!.postId = '1';
         request.body = editPosttDTO;
         const stubEditPost = sinon.spy(postService, "editPost");
         const handler = handleEditPost(request as Request, response as Response, postService);
         const id = await handler;
 
         stubEditPost.restore();
-        expect(stubEditPost.calledOnceWith(request.params!.postId, editPosttDTO)).to.be.true;
+        expect(stubEditPost.calledOnceWith(+request.params!.postId, editPosttDTO)).to.be.true;
         expect(handler).to.be.instanceOf(Promise);
-        expect(id).equal(request.params!.postId);
+        expect(id).equal(+request.params!.postId);
     });
     it('should throw an error with message "Failed to update post", if the post fails to be updated', async () => {
         const editPosttDTO: EditPostDTO = {

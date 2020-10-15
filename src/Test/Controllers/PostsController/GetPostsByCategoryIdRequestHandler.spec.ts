@@ -27,9 +27,9 @@ describe('GetPostsByCategoryIdRequestHandler', () => {
         ]
         const categoryId = String(dummyPosts[0].category_id);
         const stubGetPostsByCategoryId = sinon.stub(postService, "getPostsByCategoryId").callsFake((categoryId: number) => Promise.resolve(dummyPosts));
-        request.query.categoryId = categoryId;
-        request.query.offset = '0';
-        request.query.limit = '5';
+        request.query!.categoryId = categoryId;
+        request.query!.offset = '0';
+        request.query!.limit = '5';
         const handler = handleGetPostsByCategoryId(request as Request, response as Response, postService);
         const result = await handler;
 

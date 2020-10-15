@@ -8,8 +8,10 @@ import { urlencoded, json } from 'body-parser';
 import cors from 'cors';
 import passport from 'passport';
 import { passportFactory } from './Helpers/Passport/passport';
+import swaggerUI from 'swagger-ui-express';
+import { swaggerDocument } from './swagger';
 
-import "./WebApi/Routes/UserRoutes";
+import "./WebApi/Routes/User/UserRoutes";
 import "./WebApi/Routes/PostRoutes";
 import "./WebApi/Routes/CategoryRoutes";
 
@@ -24,6 +26,7 @@ class App {
         this.server.setConfig((app: Application) => {
             this.coreMiddleware(app);
             this.passportMiddleware(app, container);
+            app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerDocument));
             this.setRoutes(app);
         });
 
@@ -63,7 +66,7 @@ class App {
 
     private setRoutes(app: Application): void {
         app.get('/', (req, res) => {
-            res.send('Komic gr api v1.0.0');
+            res.redirect('/api-docs');
         });
     }
 }

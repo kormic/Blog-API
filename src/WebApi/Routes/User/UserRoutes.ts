@@ -12,14 +12,14 @@ import {
     handleConfirmEmailRequest,
     handleSendEmailRequest,
     handleResetPasswordRequest
-} from '../Controllers/UserController/index';
+} from '../../Controllers/UserController/index';
 
 import { Request, Response } from 'express';
 import { controller, httpPost, httpGet } from 'inversify-express-utils';
 import { inject } from 'inversify';
-import TYPES from '../../Helpers/DI/Types';
-import IUserService from '../../Application.Services/User/IUserService';
-import INodeMailerWrapper from '../../Helpers/NodeMailer/INodeMailerWrapper';
+import TYPES from '../../../Helpers/DI/Types';
+import IUserService from '../../../Application.Services/User/IUserService';
+import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
 
 @controller('/users')
 export class UserRoute {
