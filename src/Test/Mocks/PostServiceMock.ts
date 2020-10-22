@@ -53,4 +53,7 @@ export class PostServiceMOCK implements IPostService {
   editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
     return Promise.resolve({ id: 1 });
   }
+  setPostAsUserFavourite(postId: number, userId: number): Promise<{ postId: number }> {
+    return Promise.resolve({ postId: 1 });
+  }
 }

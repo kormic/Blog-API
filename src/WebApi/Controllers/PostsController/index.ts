@@ -8,3 +8,4 @@ export { handleGetPostLikeStatusRequest } from './GetPostUserLikeStatus';
 export { handleGetPostLikesRequest } from './GetPostLikesRequestHandler';
 export { handleDeletePostRequest } from './DeletePostRequestHandler';
 export { handleEditPost } from './EditPostRequestHandler';
+export { handleSetPostAsUserFavourite } from './SetPostAsUserFavouriteHandler';

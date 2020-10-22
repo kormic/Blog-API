@@ -11,6 +11,7 @@ import {
   handleGetPostsByCategoryId,
   handleDeletePostRequest,
   handleEditPost,
+  handleSetPostAsUserFavourite
 } from "../Controllers/PostsController";
 import { handleGetTags } from "../Controllers/TagsController";
 
@@ -139,6 +140,19 @@ export class PostRoute {
       return res.send({
         errorMessage: err.message,
         errorStackTrace: err.stack,
+      });
+    }
+  }
+
+  @httpPost("/user/favourites", authenticate("jwt", { session: false }))
+  async setPostAsUserFavourite(req: Request, res: Response) {
+    try {
+      const response = await handleSetPostAsUserFavourite(+req.body.postId, +req.userFromPassport.id, this.postService);
+
+      res.send(response);
+    } catch (err) {
+      return res.send({
+        errorMessage: err.message
       });
     }
   }
