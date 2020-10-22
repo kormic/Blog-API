@@ -59,6 +59,9 @@ class PostRepositoryMock implements IPostRepository {
     editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
         throw new Error("Method not implemented.");
     }
+    setPostAsUserFavourite(postId: number, userId: number): Promise<{ postId: number }> {
+        throw new Error("Method not implemented.");
+    }
 }
 
 describe("Post Service", () => {
@@ -188,6 +191,17 @@ describe("Post Service", () => {
         const response = await postService.editPost(1, testEditPostDTO);
 
         expect(stubHandler.calledOnceWith(1, testEditPostDTO)).to.be.true;
+        expect(response).to.deep.equal({ id: 1 });
+    });
+
+    it("should return a Promise with an object with a property id and value the post's id, when successfully calling editPost", async () => {
+        const stubHandler = sinon.stub(postRepositoryMock, "setPostAsUserFavourite").callsFake(() => {
+            return Promise.resolve({ id: 1 });
+        });
+
+        const response = await postService.setPostAsUserFavourite(1, 100);
+
+        expect(stubHandler.calledOnceWith(1, 100)).to.be.true;
         expect(response).to.deep.equal({ id: 1 });
     });
 });

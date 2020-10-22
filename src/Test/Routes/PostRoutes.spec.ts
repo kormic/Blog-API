@@ -22,6 +22,7 @@ import RegisterUserDTO from "../../Domain/Dtos/User/RegisterUserDTO";
 import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
 import LikePostDTO from "../../Domain/Dtos/Post/LikePostDTO";
 import ITagService from "../../Application.Services/Tag/ITagService";
+import User from '../../Domain/Models/User/User';
 
 function createTestPost(): Post {
   return new Post(
@@ -58,10 +59,11 @@ describe('Post routes', () => {
   let postService: IPostService;
   let tagService: ITagService = new TagServiceMOCK();
   let container: Container;
-  let request: Request;
+  let request: Partial<Request>;
   let response: Partial<Response>;
 
   beforeEach((done) => {
+    request = {} as Request;
     response = {
       send: () => ({} as Response)
     }
@@ -81,7 +83,7 @@ describe('Post routes', () => {
         return Promise.resolve({ success: true, postID: testPost.id, msg: "Post added" });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.addPost(request, response as Response)
+      const execute = await postRoute.addPost(request as Request, response as Response)
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response as Response, postService)).to.be.true;
@@ -94,7 +96,7 @@ describe('Post routes', () => {
         return Promise.resolve({ posts: postsResponse });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.getPostsByUserId(request, response as Response);
+      const execute = await postRoute.getPostsByUserId(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -119,7 +121,7 @@ describe('Post routes', () => {
         return Promise.resolve({ post: Post.toPostResponse(testPost) });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.getPostById(request, response as Response);
+      const execute = await postRoute.getPostById(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -131,7 +133,7 @@ describe('Post routes', () => {
         return Promise.resolve({ posts: Post.toPostArrayResponse(userPosts) });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.getPostByCategoryId(request, response as Response);
+      const execute = await postRoute.getPostByCategoryId(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -146,7 +148,7 @@ describe('Post routes', () => {
         return Promise.resolve({ success: true, msg: `Like set to ${likePostDTO.like} for post with post id ${likePostDTO.post_id}` });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.likePost(request, response as Response);
+      const execute = await postRoute.likePost(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -157,7 +159,7 @@ describe('Post routes', () => {
         return Promise.resolve({ like: true });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.getPostLikeStatus(request, response as Response);
+      const execute = await postRoute.getPostLikeStatus(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -168,7 +170,7 @@ describe('Post routes', () => {
         return Promise.resolve({ likes: 50 });
       });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.getPostLikes(request, response as Response);
+      const execute = await postRoute.getPostLikes(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -180,22 +182,37 @@ describe('Post routes', () => {
         return Promise.resolve({ success: true, id: deletedPostId })
       })
       const spySend = sinon.spy(response, "send");
-      await postRoute.deletePostById(request, response as Response);
+      await postRoute.deletePostById(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
       expect(spySend.calledOnceWith({ success: true, id: deletedPostId })).to.be.true;
-    })
+    });
+
     it('should return a response with a key postId and as value the post id when editing a post succeeds', async () => {
       const stubHandler = sinon.stub(PostHandlers, "handleEditPost").callsFake(() => {
         return Promise.resolve(1);
       });
       const spySend = sinon.spy(response, "send");
-      await postRoute.editPostWithId(request, response as Response);
+      await postRoute.editPostWithId(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
       expect(spySend.calledOnceWith({ postId: 1 })).to.be.true;
+    });
+
+    it('should return a response with a key postId and as value the post id when setting a post as user\'s favourite', async () => {
+      request.body = { postId: 100 };
+      request.userFromPassport = { id: 1 } as User;
+      const stubHandler = sinon.stub(PostHandlers, "handleSetPostAsUserFavourite").callsFake(() => {
+        return Promise.resolve({ postId: 100 });
+      });
+      const spySend = sinon.spy(response, "send");
+      await postRoute.setPostAsUserFavourite(request as Request, response as Response);
+
+      stubHandler.restore();
+      expect(stubHandler.calledOnceWith(100, 1, postService)).to.be.true;
+      expect(spySend.calledOnceWith({ postId: 100 })).to.be.true;
     })
 
     it("should return a response with a key tags and as value all the available tags", async () => {
@@ -209,7 +226,7 @@ describe('Post routes', () => {
           return Promise.resolve(mockedTags);
         });
       const spySend = sinon.spy(response, "send");
-      await postRoute.getTags(request, response as Response);
+      await postRoute.getTags(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, tagService)).to.be
@@ -222,7 +239,7 @@ describe('Post routes', () => {
     it('should return a response with msg Required fields are missing and the stack trace, if fields are missing from the request', async () => {
       const stubHandler = sinon.stub(PostHandlers, "handleAddPost").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
       const spySend = sinon.spy(response, "send");
-      const execute = await postRoute.addPost(request, response as Response)
+      const execute = await postRoute.addPost(request as Request, response as Response)
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -231,7 +248,7 @@ describe('Post routes', () => {
     it('should return a response with msg Unable to delete post Unable to delete post when the deletion fails', async () => {
       const stubHandler = sinon.stub(PostHandlers, "handleDeletePostRequest").throws({ message: "Unable to delete post", stack: "ErrorStackTrace" });
       const spySend = sinon.spy(response, "send");
-      await postRoute.deletePostById(request, response as Response)
+      await postRoute.deletePostById(request as Request, response as Response)
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
@@ -241,27 +258,43 @@ describe('Post routes', () => {
       const stubHandler = sinon.stub(PostHandlers, "handleEditPost").throws({ message: "Post doesn\'t exist" });
       const spySend = sinon.spy(response, "send");
 
-      await postRoute.editPostWithId(request, response as Response);
+      await postRoute.editPostWithId(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
       expect(spySend.calledOnceWith({ errorMessage: "Post doesn\'t exist" })).to.be.true;
     });
+
     it('should return a response with msg "You are not authorized to edit this post', async () => {
       const stubHandler = sinon.stub(PostHandlers, "handleEditPost").throws({ message: "You are not authorized to edit this post" });
       const spySend = sinon.spy(response, "send");
 
-      await postRoute.editPostWithId(request, response as Response);
+      await postRoute.editPostWithId(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
       expect(spySend.calledOnceWith({ errorMessage: "You are not authorized to edit this post" })).to.be.true;
     });
+
+    it('should return a response with error msg "Setting the post as favourite failed', async () => {
+      request.body = { postId: 100 };
+      request.userFromPassport = { id: 1 } as User;
+      const stubHandler = sinon.stub(PostHandlers, "handleSetPostAsUserFavourite").throws({ message: "Setting the post as favourite failed" });
+      const spySend = sinon.spy(response, "send");
+
+      await postRoute.setPostAsUserFavourite(request as Request, response as Response);
+
+      stubHandler.restore();
+      spySend.restore();
+      expect(stubHandler.calledOnceWith(100, 1, postService)).to.be.true;
+      expect(spySend.calledOnceWith({ errorMessage: "Setting the post as favourite failed" })).to.be.true;
+    });
+
     it('should return a response with msg "Something went wrong", if the handler throws an error', async () => {
       const stubHandler = sinon.stub(TagHandlers, "handleGetTags").throws();
       const spySend = sinon.spy(response, "send");
 
-      await postRoute.getTags(request, response as Response);
+      await postRoute.getTags(request as Request, response as Response);
 
       stubHandler.restore();
       expect(stubHandler.calledOnceWith(request, response, tagService)).to.be

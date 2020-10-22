@@ -24,8 +24,8 @@ class PostService implements IPostService {
         return this.postRepository.getPostsByUserId(userId, offset, limit);
     }
 
-    getPostsByCategoryId(categoryId: number,  offset?: number, limit?: number): Promise<Post[]> {
-        return this.postRepository.getPostsByCategoryId(categoryId,  offset, limit);
+    getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
+        return this.postRepository.getPostsByCategoryId(categoryId, offset, limit);
     }
 
     addPost(newPost: AddPostDTO): Promise<QueryResponse> {
@@ -36,7 +36,7 @@ class PostService implements IPostService {
         return this.postRepository.likePost(userId, postId, like);
     }
 
-    getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean> {
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
         return this.postRepository.getIfUserLikesPostByPostId(userId, postId);
     }
 
@@ -46,13 +46,17 @@ class PostService implements IPostService {
 
     deletePostById(userId: number, postId: number): Promise<boolean> {
         return this.postRepository.deletePostByPostId(postId);
-    
+
     }
-    
+
     editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
         return this.postRepository.editPost(postId, editPostDTO);
     }
-}    
+
+    setPostAsUserFavourite(postId: number, userId: number): Promise<{ postId: number }> {
+        return this.postRepository.setPostAsUserFavourite(postId, userId);
+    }
+}
 
 
 export default PostService;
