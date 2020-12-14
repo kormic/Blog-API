@@ -6,7 +6,7 @@ import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { inject, injectable } from 'inversify';
 import TYPES from '../../../../Helpers/DI/Types';
 import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
-import EditPostDTO from 'Domain/Dtos/Post/EditPostDTO';
+import EditPostDTO from '../../../../Domain/Dtos/Post/EditPostDTO';
 
 @injectable()
 class PostRepository implements IPostRepository {
