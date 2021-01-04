@@ -14,10 +14,9 @@ class PostRepository implements IPostRepository {
     constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) { }
 
     async getPostByPostId(postId: number): Promise<Post> {
-        // let sql = "SELECT * FROM posts WHERE `id` = ? limit 1";
         let sql = `
             SELECT 
-                p.id, p.title, p.short_body, p.body, SUM(ul.like) As likes, p.user_id, pc.category_id 
+                p.id, p.title, p.short_body, p.body, SUM(ul.like) As likes, p.user_id, p.created_at, p.image_url, pc.category_id 
             FROM posts p 
             LEFT JOIN user_likes ul ON p.id = ul.post_id
             LEFT JOIN posts_categories pc ON p.id = pc.post_id 

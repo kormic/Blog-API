@@ -40,13 +40,14 @@ class Post {
         return {
             id: post.id,
             title: post.title,
+            user_id: post.user_id,
             short_body: post.short_body,
             body: post.body,
             likes: post.likes,
             createdAt: post.created_at,
             imageUrl: post.image_url,
             categoryId: post.category_id || -1,
-            profileImageUrl: post.profile_image_url
+            profileImageUrl: post.profile_image_url // For now this is only used when all the posts are requested
         }
     }
 
