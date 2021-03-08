@@ -50,4 +50,4 @@ uploads/
 //Angular compiled Files
 public/
 
-.env
+.env*

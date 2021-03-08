@@ -16,13 +16,15 @@ import "./WebApi/Routes/PostRoutes";
 import "./WebApi/Routes/CategoryRoutes";
 
 const port = process.env.PORT || 3000;
+const currentApiVersion = 'v1';
+const rootPath = `/api/${currentApiVersion}`;
 
 class App {
     public server: InversifyExpressServer;
 
     constructor() {
         const container = CreateContainer()
-        this.server = new InversifyExpressServer(container);
+        this.server = new InversifyExpressServer(container, null, { rootPath: rootPath });
         this.server.setConfig((app: Application) => {
             this.coreMiddleware(app);
             this.passportMiddleware(app, container);
@@ -53,7 +55,7 @@ class App {
                 return res.status(err.status).json({ errorMessage: err.message, errorStackTrace: err.code });
             next(); // if it's not a 413, let the default error handling do it. 
         });
-        app.use(express.static('uploads'));
+        app.use(rootPath, express.static('uploads'));
         app.use('/images', express.static(__dirname + '/src/Assets/Images'));
     }
 
