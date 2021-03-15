@@ -16,6 +16,9 @@
 # Webpack config
 !webpack.config.js
 
+# Mocha configuration
+!.mocharc.js
+
 # Compiled
 dist
 

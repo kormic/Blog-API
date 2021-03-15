@@ -38,6 +38,10 @@ describe('UploadProfileImageRouteHandler', () => {
         multerStub.callCount = 0;
     });
 
+    afterEach(() => {
+        multerStub.restore();
+    });
+
     describe('success cases', () => {
         it('should return an object with success property true and msg "Profile Image added succesfully"', async () => {
             const storageOptionsClone = Object.assign({}, storageOptions);

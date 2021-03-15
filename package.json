@@ -5,7 +5,8 @@
   "main": "app.js",
   "scripts": {
     "dev": "webpack --mode development",
-    "test": "gulp && export NODE_ENV=test && export confirmEmailSecret=test && tsc -p ./tsconfig.spec.json && ./node_modules/mocha/bin/mocha tests --require reflect-metadata/Reflect --recursive",
+    "test": "./node_modules/mocha/bin/mocha",
+    "test:gulp": "gulp && export NODE_ENV=test && export confirmEmailSecret=test && tsc -p ./tsconfig.spec.json && ./node_modules/mocha/bin/mocha tests --require reflect-metadata/Reflect --recursive",
     "db-up": "node node_modules/db-migrate/bin/db-migrate up",
     "db-down": "node node_modules/db-migrate/bin/db-migrate down"
   },
@@ -57,10 +58,11 @@
     "del": "^4.1.1",
     "dotenv-webpack": "^1.8.0",
     "gulp": "^4.0.2",
-    "mocha": "^5.2.0",
+    "mocha": "^6.2.3",
     "nodemon-webpack-plugin": "^4.3.1",
     "sinon": "^4.5.0",
     "ts-loader": "^7.0.4",
+    "ts-node": "^9.1.1",
     "typescript": "3.8.3",
     "webpack": "^4.43.0",
     "webpack-cli": "^3.3.11",
