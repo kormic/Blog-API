@@ -12,17 +12,19 @@ import {
   handleConfirmEmailRequest,
   handleSendEmailRequest,
   handleResetPasswordRequest,
-} from "../../Controllers/UserController/index";
+} from "../../../Controllers/UserController/index";
 
 import { Request, Response } from "express";
 import { controller, httpPost, httpGet } from "inversify-express-utils";
 import { inject } from "inversify";
-import TYPES from "../../../Helpers/DI/Types";
-import IUserService from "../../../Application.Services/User/IUserService";
-import INodeMailerWrapper from "../../../Helpers/NodeMailer/INodeMailerWrapper";
+import TYPES from "../../../../Helpers/DI/Types";
+import IUserService from "../../../../Application.Services/User/IUserService";
+import INodeMailerWrapper from "../../../../Helpers/NodeMailer/INodeMailerWrapper";
+import { handleError } from "../utils";
+import { ROUTES } from "../../../../../config/constants";
 
-@controller("/users")
-export class UserRoute {
+@controller(`/${ROUTES.API_VERSION.V1}/users`)
+export class UserRouteV1 {
   constructor(
     @inject(TYPES.IUserService) private userService: IUserService,
     @inject(TYPES.INodeMailerWrapper)
@@ -31,7 +33,7 @@ export class UserRoute {
     @inject(TYPES.MulterFactory) private multerFactory,
     @inject(TYPES.StorageOptions) private storageOptions,
     @inject(TYPES.PromisifyMulter) private promisifyMulter
-  ) {}
+  ) { }
 
   @httpGet("/", authenticate("jwt", { session: false }))
   async getAllUsers(req: Request, res: Response) {
@@ -44,10 +46,7 @@ export class UserRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res);
     }
   }
 
@@ -70,7 +69,7 @@ export class UserRoute {
 
       res.redirect(response);
     } catch (err) {
-      return res.send("<h1>Confirmation failed...</h1>");
+      return res.status(400).send("<h1>Confirmation failed...</h1>");
     }
   }
 
@@ -79,9 +78,9 @@ export class UserRoute {
     try {
       const response = await handelGetUserByPostId(req, res, this.userService);
 
-      res.send(response);
+      res.status(200).send(response);
     } catch (err) {
-      res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+      return handleError(err, res);
     }
   }
 
@@ -92,10 +91,7 @@ export class UserRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res);
     }
   }
 
@@ -110,12 +106,9 @@ export class UserRoute {
         this.jwt
       );
 
-      res.send(response);
+      res.status(201).send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res);
     }
   }
 
@@ -131,9 +124,7 @@ export class UserRoute {
 
       res.send(response);
     } catch (err) {
-      return res
-        .status(500)
-        .send({ errorMessage: err.message, errorStackTrace: err.stack });
+      return handleError(err, res);
     }
   }
 
@@ -148,24 +139,30 @@ export class UserRoute {
 
       res.send(response);
     } catch (err) {
-      res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+      return handleError(err, res);
     }
   }
 
   @httpPost("/uploadImage", authenticate("jwt", { session: false }))
   async uploadImage(req: Request, res: Response) {
-    const response = await handleUploadProfileImageRequest(
-      req,
-      res,
-      this.userService,
-      this.multerFactory,
-      this.storageOptions,
-      this.promisifyMulter
-    );
+    try {
+      const response = await handleUploadProfileImageRequest(
+        req,
+        res,
+        this.userService,
+        this.multerFactory,
+        this.storageOptions,
+        this.promisifyMulter
+      );
 
-    res.send(response);
+      res.send(response);
+    } catch (error) {
+      handleError(error, res)
+    }
   }
 
+  // TODO: This endpoint should be renamed to something more specific.
+  // It sends the email to reset the user's password
   @httpPost("/sendEmail")
   async sendEmail(req: Request, res: Response) {
     try {
@@ -183,6 +180,7 @@ export class UserRoute {
     }
   }
 
+  // TODO: This endpoint should probably be a PUT request
   @httpPost("/resetPassword", authenticate("jwt", { session: false }))
   async resetPassword(req: Request, res: Response) {
     try {

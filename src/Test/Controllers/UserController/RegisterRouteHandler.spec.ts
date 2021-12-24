@@ -124,7 +124,6 @@ describe('RegisterRouteRequestHandler', () => {
     });
 
     describe('error cases', () => {
-
         it('should return an object with success property set to false and msg property set to "Username must have at least 3 characters."', async () => {
             const spyGetByUsername = sinon.spy(userService, "getByUsername");
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
@@ -167,47 +166,55 @@ describe('RegisterRouteRequestHandler', () => {
             expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
             expect(spySendEmail.calledOnce).to.be.false;
         });
-        it('should return an object with success property set to false and msg property set to "This username already exists"', async () => {
+        it('should throw an error with a message "This username already exists"', async () => {
             request.body = createRegisterUserDTO();
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(testUser));
             const spyGetByEmail = sinon.spy(userService, "getByEmail");
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
-            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
-            const registerResponse = await handler;
+
+            try {
+                await handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
+                expect.fail("Expected to throw Error (This username already exists)");
+            } catch (error) {
+                expect(error).to.deep.equal({ message: "This username already exists" });
+                expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
+                expect(spyGetByEmail.calledOnceWith(request.body.email)).to.be.false;
+                expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
+                expect(spySendEmail.calledOnce).to.be.false;
+            }
+
             stubGetByUsername.restore();
             spyGetByEmail.restore();
             spyInsertUser.restore();
             spySendEmail.restore();
 
-            expect(handler).to.be.instanceOf(Promise);
-            expect(registerResponse).to.deep.equal({ success: false, msg: "This username already exists" });
-            expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
-            expect(spyGetByEmail.calledOnceWith(request.body.email)).to.be.false;
-            expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
-            expect(spySendEmail.calledOnce).to.be.false;
         });
-        it('should return an object with success property set to false and msg property set to "This email already exists"', async () => {
+        it('should throw an error with message "This email already exists"', async () => {
             request.body = createRegisterUserDTO();
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
             const stubGetByEmail = sinon.stub(userService, "getByEmail").callsFake(() => Promise.resolve(testUser));
             const spyInsertUser = sinon.spy(userService, "insertUser");
             const spySendEmail = sinon.spy(nodeMailerWrapperDouble, "sendEmail");
-            const handler = handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
-            const registerResponse = await handler;
+
+            try {
+                await handleRegisterRequest(request as Request, response, userService, nodeMailerWrapperDouble, jwt)
+                expect.fail("Expected to throw Error (This email already exists)");
+            } catch (error) {
+                expect(error).to.deep.equal({ message: "This email already exists" });
+                expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
+                expect(stubGetByEmail.calledOnceWith(request.body.email)).to.be.true;
+                expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
+                expect(spySendEmail.calledOnce).to.be.false;
+            }
+
             stubGetByUsername.restore();
             stubGetByEmail.restore();
             spyInsertUser.restore();
             spySendEmail.restore();
 
-            expect(handler).to.be.instanceOf(Promise);
-            expect(registerResponse).to.deep.equal({ success: false, msg: "This email already exists" });
-            expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
-            expect(stubGetByEmail.calledOnceWith(request.body.email)).to.be.true;
-            expect(spyInsertUser.calledOnceWith(request.body)).to.be.false;
-            expect(spySendEmail.calledOnce).to.be.false;
         });
     });
 });

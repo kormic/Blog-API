@@ -51,18 +51,21 @@ describe('AddCategoryHandler', () => {
         expect(added).to.deep.equal({ success: true, msg: "Category added" });
     });
 
-    it('should return a promise with an object with property success set to false and msg "You are not authorized for this action" when the user has the role of human', async () => {
+    it('should throw an error with the message "You are not authorized for this action" when the user has the role of human', async () => {
         const categoryToAdd: AddCategoryDTO = {
             Name: 'Test category',
             Description: 'Test description'
         };
         request.userFromPassport!.role = Role.Human;
         const stubAddCategory = sinon.stub(categoryService, "addCategory").callsFake(() => Promise.resolve());
-        const handler = handleAddCategory(request as Request, response, categoryService)
-        const added = await handler;
+
+        try {
+            await handleAddCategory(request as Request, response, categoryService)
+            expect.fail('Expected to fail with Error (You are not authorized for this action)')
+        } catch (error) {
+            expect(error).to.deep.equal({ message: "You are not authorized for this action" });
+        }
 
         stubAddCategory.restore()
-        expect(handler).to.be.instanceOf(Promise);
-        expect(added).to.deep.equal({ success: false, msg: "You are not authorized for this action" });
     });
 })

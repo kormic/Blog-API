@@ -9,15 +9,12 @@ import cors from 'cors';
 import passport from 'passport';
 import { passportFactory } from './Helpers/Passport/passport';
 import swaggerUI from 'swagger-ui-express';
-import { swaggerDocument } from './swagger';
+import { apiV1, apiV2 } from './swagger';
 
-import "./WebApi/Routes/User/UserRoutes";
-import "./WebApi/Routes/PostRoutes";
-import "./WebApi/Routes/CategoryRoutes";
+import "./WebApi/Routes";
 
 const port = process.env.PORT || 3000;
-const currentApiVersion = 'v1';
-const rootPath = `/api/${currentApiVersion}`;
+const rootPath = `/api`;
 
 class App {
     public server: InversifyExpressServer;
@@ -28,7 +25,8 @@ class App {
         this.server.setConfig((app: Application) => {
             this.coreMiddleware(app);
             this.passportMiddleware(app, container);
-            app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerDocument));
+            app.use('/api-docs/v1', swaggerUI.serve, swaggerUI.setup(apiV1));
+            app.use('/api-docs/v2', swaggerUI.serve, swaggerUI.setup(apiV2));
             this.setRoutes(app);
         });
 
@@ -68,7 +66,7 @@ class App {
 
     private setRoutes(app: Application): void {
         app.get('/', (req, res) => {
-            res.redirect('/api-docs');
+            res.redirect('/api-docs/v1');
         });
     }
 }

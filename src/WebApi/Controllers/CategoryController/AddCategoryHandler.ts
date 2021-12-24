@@ -8,10 +8,10 @@ export async function handleAddCategory(req: Request, res: Response, categorySer
     const user = req.userFromPassport;
 
     if (Role[user.role.toString()] === Role[Role.Human]) {
-        return { success: false, msg: 'You are not authorized for this action' };
+        throw { message: 'You are not authorized for this action' };
     }
 
-    const result = await categoryService.addCategory(newCategory)
+    await categoryService.addCategory(newCategory)
 
     return { success: true, msg: "Category added" };
 }
