@@ -14,8 +14,6 @@ describe('GetAllPostsRequestHandler', () => {
     let postService: IPostService;
 
     beforeEach(() => {
-
-
         postService = new PostServiceMOCK();
     });
 

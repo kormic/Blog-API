@@ -16,7 +16,7 @@ interface ProfileUserResponseDTO {
 
 export default ProfileUserResponseDTO;
 
-export const ProfileUserDefinition = {
+export const ProfileUserComponent = {
     type: "object",
     properties: {
         id: {

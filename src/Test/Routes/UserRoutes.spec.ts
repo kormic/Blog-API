@@ -7,7 +7,8 @@ import { Container, injectable } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
 
 import * as UserHandlers from "../../WebApi/Controllers/UserController";
-import { UserRoute } from '../../WebApi/Routes/User/UserRoutes';
+import { UserRouteV1 } from '../../WebApi/Routes/v1/User/UserRoutes';
+import * as ErrorHandler from "../../WebApi/Routes/v1/utils";
 
 import { UserServiceMOCK } from '../Mocks/UserServiceMock';
 import IUserService from "../../Application.Services/User/IUserService";
@@ -76,31 +77,37 @@ describe('User Routes', () => {
     let userService: IUserService;
     let nodeMailerWrapper: INodeMailerWrapper;
     let jwt: () => {};
-    let userRoute: UserRoute;
+    let userRoute: UserRouteV1;
     let container: Container;
     let request: Partial<Request> = {};
     let response: Partial<Response> = {
         send: (body?: any) => body,
-        status: () => ({} as Response),
+        status: (code?: number) => response as Response,
         redirect: () => { }
     };
+    let sandbox: sinon.SinonSandbox;
 
     beforeEach(() => {
+        sandbox = sinon.createSandbox();
         container = new Container();
         container.bind<IUserService>(TYPES.IUserService).to(UserServiceMOCK);
         container.bind<any>(TYPES.JWT).toConstantValue({ sign: () => { } });
         jwt = container.get(TYPES.JWT);
         userService = container.get(TYPES.IUserService);
         nodeMailerWrapper = new NodeMailerWrapperDouble();
-        userRoute = new UserRoute(userService, nodeMailerWrapper, jwt, {}, {}, {});
+        userRoute = new UserRouteV1(userService, nodeMailerWrapper, jwt, {}, {}, {});
     });
+
+    afterEach(() => {
+        sandbox.restore();
+    })
 
     describe('/ route', () => {
         it('should return a response with an array with each user\'s profile response', async () => {
             const user1 = createTestUser();
             const testUsers = [user1]
-            const stubHandler = sinon.stub(UserHandlers, "handleGetAllUsersRequest").callsFake(() => Promise.resolve(User.toProfileResponseArray(testUsers)));
-            const spySend = sinon.spy(response, "send");
+            const stubHandler = sandbox.stub(UserHandlers, "handleGetAllUsersRequest").callsFake(() => Promise.resolve(User.toProfileResponseArray(testUsers)));
+            const spySend = sandbox.spy(response, "send");
 
             await userRoute.getAllUsers(request as Request, response as Response);
 
@@ -114,11 +121,12 @@ describe('User Routes', () => {
     describe('/:id route', () => {
         it('should return a response with the matching user\'s profile response', async () => {
             const testUser1 = createTestUser();
-            const stubHandler = sinon.stub(UserHandlers, "handleGetUserById").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleGetUserById").callsFake(() => {
                 return Promise.resolve(User.toProfileResponse(testUser1));
             })
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.getUserById(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
+
+            await userRoute.getUserById(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();
@@ -130,86 +138,40 @@ describe('User Routes', () => {
     describe('/byPostId route', () => {
         it('should return a response with success property true and user property with the user\'s profile if a user has been found by the handler', async () => {
             const user = createTestUser();
-            const stubHandler = sinon.stub(UserHandlers, "handelGetUserByPostId").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handelGetUserByPostId").callsFake(() => {
                 return Promise.resolve({ success: true, user: User.toProfileResponse(user) });
             })
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.getUserByPostId(request as Request, response as Response);
+            const stubSend = sandbox.stub(response, "send");
 
-            stubHandler.restore();
-            spySend.restore();
-            expect(stubHandler.calledOnceWith(request as Request, response as Response, userService)).to.be.true;
-            expect(spySend.calledOnceWith({ success: true, user: User.toProfileResponse(user) })).to.be.true;
+            await userRoute.getUserByPostId(request as Request, response as Response);
+
+            expect(stubSend.calledOnceWith({ success: true, user: User.toProfileResponse(user) })).to.be.true;
         });
     });
 
     describe('/register route', () => {
         describe('error cases', () => {
-            it('should return a response with success property false and msg Username must have at least 3 characters, if the username in the request is less than 3 characters', async () => {
-                const registerUserDTO = createRegisterUserDTO();
-                const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
-                    return Promise.resolve({ success: false, msg: "Username must have at least 3 characters" });
-                })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.registerUser(request as Request, response as Response);
+            it('should handle the error when the registration fails', async () => {
+                const error = {
+                    errorMessage: 'error',
+                    stack: 'errorStack'
+                }
+                sandbox.stub(UserHandlers, "handleRegisterRequest").throws(error);
+                const stubHandleError = sandbox.stub(ErrorHandler, "handleError");
 
-                stubHandler.restore();
-                spySend.restore();
-                expect(stubHandler.calledOnceWith(request as Request, response as Response, userService)).to.be.true;
-                expect(spySend.calledOnceWith({ success: false, msg: "Username must have at least 3 characters" })).to.be.true;
-            });
-            it('should return a response with success property false and msg password must have have at least 8 characters, if the password in the request is less than 8 characters', async () => {
-                const registerUserDTO = createRegisterUserDTO();
-                const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
-                    return Promise.resolve({ success: false, msg: "password must have have at least 8 characters" });
-                })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.registerUser(request as Request, response as Response);
+                await userRoute.registerUser(request as Request, response as Response);
 
-                stubHandler.restore();
-                spySend.restore();
-                expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
-                expect(spySend.calledOnceWith({ success: false, msg: "password must have have at least 8 characters" })).to.be.true;
-            });
-            it('it should return a response with success property false and msg property username exists, if the username already exists', async () => {
-                const registerUserDTO = createRegisterUserDTO();
-                const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
-                    return Promise.resolve({ success: false, msg: "username exists" });
-                })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.registerUser(request as Request, response as Response);
-
-                stubHandler.restore();
-                spySend.restore();
-                expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
-                expect(spySend.calledOnceWith({ success: false, msg: "username exists" })).to.be.true;
-            });
-            it('it should return a response with success property false and msg property email exists, if the email already exists', async () => {
-                const registerUserDTO = createRegisterUserDTO();
-                const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
-                    return Promise.resolve({ success: false, msg: "email exists" });
-                })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.registerUser(request as Request, response as Response);
-
-                stubHandler.restore();
-                spySend.restore();
-                expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
-                expect(spySend.calledOnceWith({ success: false, msg: "email exists" })).to.be.true;
+                expect(stubHandleError.calledOnceWith(error, response)).to.be.true;
             });
         });
         describe('success cases', () => {
             it('should return a response with success property true and msg "User registered" and the insertId as userId, when the registration is succeeded', async () => {
-                const registerUserDTO = createRegisterUserDTO();
-                const stubHandler = sinon.stub(UserHandlers, "handleRegisterRequest").callsFake(() => {
-                    return Promise.resolve({ success: true, msg: "User registered", insertId: 1 });
-                })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.registerUser(request as Request, response as Response);
+                sandbox.stub(UserHandlers, "handleRegisterRequest").resolves({ success: true, msg: "User registered", insertId: 1 });
+                const spySend = sandbox.spy(response, "send");
 
-                stubHandler.restore();
-                spySend.restore();
-                expect(stubHandler.calledOnceWith(request, response, userService)).to.be.true;
+                await userRoute.registerUser(request as Request, response as Response);
+
+
                 expect(spySend.calledOnceWith({ success: true, msg: "User registered", insertId: 1 })).to.be.true;
 
             });
@@ -261,11 +223,12 @@ describe('User Routes', () => {
     describe('/uploadProfileImageUrl route', () => {
         describe('success cases', () => {
             it('should return the response with success property true and and msg "Profile Image Url added successfully", when setting the img url successfuly', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageUrlRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleUploadProfileImageUrlRequest").callsFake(() => {
                     return Promise.resolve({ success: true, msg: "Profile Image Url added succesfully" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.uploadProfileImageUrl(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.uploadProfileImageUrl(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -275,11 +238,12 @@ describe('User Routes', () => {
         });
         describe('error cases', () => {
             it('should return the response with success property false and and msg "profile image url is not set", if the user\'s profile image url is not set', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageUrlRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleUploadProfileImageUrlRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "profile image url is not set" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.uploadProfileImageUrl(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.uploadProfileImageUrl(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -292,11 +256,12 @@ describe('User Routes', () => {
     describe('/uploadImage route', () => {
         describe('success cases', () => {
             it('should return the response with success property true and and msg "Profile Image added succesfully", if the user\'s profile image and the path to the db are set succesfully', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
                     return Promise.resolve({ success: true, msg: "Profile Image added succesfully" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.uploadImage(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.uploadImage(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -306,11 +271,12 @@ describe('User Routes', () => {
         });
         describe('error cases', () => {
             it('should return the response with the errrorMessage property and the errorStackTace, if the user\'s image url uploads fails', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleUploadProfileImageRequest").callsFake(() => {
                     return Promise.resolve({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.uploadImage(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.uploadImage(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -323,11 +289,12 @@ describe('User Routes', () => {
     describe('/authenticate user route', () => {
         describe('error cases', () => {
             it('it should return a response with success property false and msg "User doesn\'t exist" if the username is wrong', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "User doesn't exist" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.authenticateUser(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.authenticateUser(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -335,11 +302,12 @@ describe('User Routes', () => {
                 expect(spySend.calledOnceWith({ success: false, msg: "User doesn't exist" })).to.be.true;
             });
             it('it should return a response with success property false and msg Wrong Credentials if the email is confirmed and the password is wrong', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "Wrong Credentials" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.authenticateUser(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.authenticateUser(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -347,11 +315,12 @@ describe('User Routes', () => {
                 expect(spySend.calledOnceWith({ success: false, msg: "Wrong Credentials" })).to.be.true;
             });
             it('should return a response with success property false and msg please "confirm your email", if the user hasn\'t confirmed his email', async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: false, msg: "please confirm your email" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.authenticateUser(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.authenticateUser(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -361,11 +330,12 @@ describe('User Routes', () => {
         });
         describe('success cases', () => {
             it("it should return a response with success property true and a token property with the token, if the user has confirmed his/her email", async () => {
-                const stubHandler = sinon.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
+                const stubHandler = sandbox.stub(UserHandlers, "handleAuthenticateRequest").callsFake(() => {
                     return Promise.resolve({ success: true, token: "JWT " + "sampleToken" });
                 })
-                const spySend = sinon.spy(response, "send");
-                const execute = await userRoute.authenticateUser(request as Request, response as Response);
+                const spySend = sandbox.spy(response, "send");
+
+                await userRoute.authenticateUser(request as Request, response as Response);
 
                 stubHandler.restore();
                 spySend.restore();
@@ -377,11 +347,12 @@ describe('User Routes', () => {
 
     describe('/confirmEmail user route', () => {
         it("it should redirect the user if the confirmation is succeeded", async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
                 return Promise.resolve('http://komic.gr');
             })
-            const spyRedirect = sinon.spy(response, "redirect");
-            const execute = await userRoute.confirmEmail(request as Request, response as Response);
+            const spyRedirect = sandbox.spy(response, "redirect");
+
+            await userRoute.confirmEmail(request as Request, response as Response);
 
             stubHandler.restore();
             spyRedirect.restore();
@@ -389,11 +360,12 @@ describe('User Routes', () => {
             expect(spyRedirect.calledOnceWith("http://komic.gr")).to.be.true;
         });
         it("it should send to the user a message 'Confirm update failed' if the confirmation update fails", async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
                 return Promise.resolve('http://komic.gr');
             })
-            const spyRedirect = sinon.spy(response, "redirect");
-            const execute = await userRoute.confirmEmail(request as Request, response as Response);
+            const spyRedirect = sandbox.spy(response, "redirect");
+
+            await userRoute.confirmEmail(request as Request, response as Response);
 
             stubHandler.restore();
             spyRedirect.restore();
@@ -401,11 +373,12 @@ describe('User Routes', () => {
             expect(spyRedirect.calledOnceWith("http://komic.gr")).to.be.true;
         });
         it("it should send to the user a h1 tag with 'Confirmation Failed...' body if the confirmation fails", async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
                 return Promise.reject();
             })
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.confirmEmail(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
+
+            await userRoute.confirmEmail(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();
@@ -417,10 +390,10 @@ describe('User Routes', () => {
     describe('/profile user route', () => {
         it("it should return a response with a property user and a value the user\'s profile", () => {
             const testUser = createTestProfileUserResponseDTO();
-            const stubHandler = sinon.stub(UserHandlers, "handleProfileRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleProfileRequest").callsFake(() => {
                 return { user: testUser };
             })
-            const spySend = sinon.spy(response, "send");
+            const spySend = sandbox.spy(response, "send");
             userRoute.getUserProfile(request as Request, response as Response);
 
             stubHandler.restore();
@@ -432,35 +405,39 @@ describe('User Routes', () => {
 
     describe('/sendEmail user route', () => {
         it('should send the response with a property success set to true if the handler returns true', async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
                 return Promise.resolve(true);
             });
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.sendEmail(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
+
+            await userRoute.sendEmail(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();
             expect(stubHandler.calledOnce).to.be.true;
             expect(spySend.calledOnceWith({ success: true })).to.be.true;
         });
+
         it('should send the response with a property success set to false if the handler returns false', async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleSendEmailRequest").callsFake(() => {
                 return Promise.resolve(false);
             });
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.sendEmail(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
+
+            await userRoute.sendEmail(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();
             expect(stubHandler.calledOnce).to.be.true;
             expect(spySend.calledOnceWith({ success: false })).to.be.true;
         });
-        it('should send a response with status 500 if sending the email failed', async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleSendEmailRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
-            const spySend = sinon.spy(response, "send");
-            const stubStatus = sinon.stub(response, "status").returns(response);
 
-            const execute = await userRoute.sendEmail(request as Request, response as Response);
+        it('should send a response with status 500 if sending the email failed', async () => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleSendEmailRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
+            const spySend = sandbox.spy(response, "send");
+            const stubStatus = sandbox.stub(response, "status").returns(response);
+
+            await userRoute.sendEmail(request as Request, response as Response);
 
             stubHandler.restore();
             stubStatus.restore();
@@ -473,11 +450,12 @@ describe('User Routes', () => {
 
     describe('/resetPassword user route', () => {
         it('should return a response with a property success set to true if the handler returns true', async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
                 return Promise.resolve({ success: true });
             });
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.resetPassword(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
+
+            await userRoute.resetPassword(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();
@@ -486,11 +464,12 @@ describe('User Routes', () => {
         });
 
         it('should return a response with a property success set to false if the handler returns false', async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
+            const stubHandler = sandbox.stub(UserHandlers, "handleResetPasswordRequest").callsFake(() => {
                 return Promise.resolve({ success: false });
             });
-            const spySend = sinon.spy(response, "send");
-            const execute = await userRoute.resetPassword(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
+
+            await userRoute.resetPassword(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();
@@ -499,10 +478,11 @@ describe('User Routes', () => {
         });
 
         it('should send a response with status 500 if resetting the password failed', async () => {
-            const stubHandler = sinon.stub(UserHandlers, "handleResetPasswordRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
-            const spySend = sinon.spy(response, "send");
-            const stubStatus = sinon.stub(response, "status").returns(response);
-            const execute = await userRoute.resetPassword(request as Request, response as Response);
+            const stubHandler = sandbox.stub(UserHandlers, "handleResetPasswordRequest").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
+            const spySend = sandbox.spy(response, "send");
+            const stubStatus = sandbox.stub(response, "status").returns(response);
+
+            await userRoute.resetPassword(request as Request, response as Response);
 
             stubHandler.restore();
             spySend.restore();

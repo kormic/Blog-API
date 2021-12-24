@@ -12,8 +12,8 @@ import {
   handleDeletePostRequest,
   handleEditPost,
   handleSetPostAsUserFavourite
-} from "../Controllers/PostsController";
-import { handleGetTags } from "../Controllers/TagsController";
+} from "../../Controllers/PostsController";
+import { handleGetTags } from "../../Controllers/TagsController";
 
 import { Request, Response } from "express";
 import {
@@ -24,11 +24,13 @@ import {
   httpPut,
 } from "inversify-express-utils";
 import { inject } from "inversify";
-import TYPES from "../../Helpers/DI/Types";
-import IPostService from "../../Application.Services/Post/IPostService";
-import ITagService from "../../Application.Services/Tag/ITagService";
+import TYPES from "../../../Helpers/DI/Types";
+import IPostService from "../../../Application.Services/Post/IPostService";
+import ITagService from "../../../Application.Services/Tag/ITagService";
+import { handleError } from "./utils";
+import { ROUTES } from "../../../../config/constants";
 
-@controller("/posts")
+@controller(`/${ROUTES.API_VERSION.V1}/posts`)
 export class PostRoute {
   constructor(
     @inject(TYPES.IPostService) private postService: IPostService,
@@ -42,7 +44,7 @@ export class PostRoute {
 
   //         res.send(response);
   //     } catch (err) {
-  //         res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+  //         return handleError(err, res)
   //     }
   // }
 
@@ -57,7 +59,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+      return handleError(err, res)
     }
   }
 
@@ -83,10 +85,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res)
     }
   }
 
@@ -101,7 +100,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+      return handleError(err, res)
     }
   }
 
@@ -112,7 +111,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+      return handleError(err, res)
     }
   }
 
@@ -123,10 +122,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res)
     }
   }
 
@@ -137,10 +133,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res)
     }
   }
 
@@ -151,9 +144,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message
-      });
+      return handleError(err, res)
     }
   }
 
@@ -164,7 +155,7 @@ export class PostRoute {
 
       res.send({ postId });
     } catch (err) {
-      return res.send({ errorMessage: err.message });
+      return handleError(err, res)
     }
   }
 
@@ -175,10 +166,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res)
     }
   }
 
@@ -193,10 +181,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return res.send({
-        errorMessage: err.message,
-        errorStackTrace: err.stack,
-      });
+      return handleError(err, res)
     }
   }
 }

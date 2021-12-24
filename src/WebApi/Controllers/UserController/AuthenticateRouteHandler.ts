@@ -14,14 +14,15 @@ export async function handleAuthenticateRequest(
   const user: User = await userService.getByUsername(username);
 
   if (!user) {
-    return { success: false, msg: "User doesn't exist" };
+    throw { message: "User doesn't exist" };
   }
 
   if (user && !user.confirmed) {
-    return { success: false, msg: "Please confirm your email" };
+    throw { message: "Please confirm your email" };
   }
 
   const isMatch = await userService.comparePassword(password, user.password);
+
   if (isMatch) {
     const token = jwt.sign(
       {
@@ -37,6 +38,6 @@ export async function handleAuthenticateRequest(
       token: token,
     };
   } else {
-    return { success: false, msg: "Wrong Credentials" };
+    throw { message: "Wrong Credentials" };
   }
 }

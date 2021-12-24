@@ -1,14 +1,16 @@
 import { authenticate } from 'passport';
 
-import { handleAddCategory, handleSetPostCategory, handleGetPostCategories } from '../Controllers/CategoryController/index';
+import { handleAddCategory, handleSetPostCategory, handleGetPostCategories } from '../../Controllers/CategoryController/index';
 import { httpPost, httpGet, controller } from 'inversify-express-utils';
 import { Request, Response } from 'express';
 import { inject } from 'inversify';
-import TYPES from '../../Helpers/DI/Types';
-import ICategoryService from '../../Application.Services/Category/ICategoryService';
-import IPostService from '../../Application.Services/Post/IPostService';
+import TYPES from '../../../Helpers/DI/Types';
+import ICategoryService from '../../../Application.Services/Category/ICategoryService';
+import IPostService from '../../../Application.Services/Post/IPostService';
+import { handleError } from './utils';
+import { ROUTES } from '../../../../config/constants';
 
-@controller('/categories')
+@controller(`/${ROUTES.API_VERSION.V1}/categories`)
 export class CategoryRoute {
 
     constructor(
@@ -23,7 +25,7 @@ export class CategoryRoute {
 
             res.send(response);
         } catch (err) {
-            return res.json({ errorMessage: err.message, errorStackTrace: err.stack });
+            return handleError(err, res)
         }
     }
 
@@ -34,7 +36,7 @@ export class CategoryRoute {
 
             res.send(response);
         } catch (err) {
-            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+            return handleError(err, res)
         }
     }
 
@@ -45,7 +47,7 @@ export class CategoryRoute {
 
             res.send(response);
         } catch (err) {
-            return res.send({ errorMessage: err.message, errorStackTrace: err.stack });
+            return handleError(err, res)
         }
     }
 }

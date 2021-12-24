@@ -118,7 +118,6 @@ describe("Post Service", () => {
         expect(posts.length).to.equal(testPosts.length);
     });
 
-
     it("should return a Promise with an object { result: string}, when calling addPost", async () => {
         const testAddPostDTO: AddPostDTO = {
             user_id: testUserId1,

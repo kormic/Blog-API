@@ -7,7 +7,8 @@ import { Container, injectable } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
 
 import * as CategoryHandlers from '../../WebApi/Controllers/CategoryController';
-import { CategoryRoute } from '../../WebApi/Routes/CategoryRoutes';
+import { CategoryRoute } from '../../WebApi/Routes/v1/CategoryRoutes';
+import * as ErrorHandler from '../../WebApi/Routes/v1/utils';
 
 import ICategoryService from '../../Application.Services/Category/ICategoryService';
 import IPostService from '../../Application.Services/Post/IPostService';
@@ -37,12 +38,15 @@ describe('Category routes', () => {
     let container: Container;
     let request: Partial<Request> = {};
     let response: Partial<Response>;
-
+    let sandbox: sinon.SinonSandbox;
 
     beforeEach((done) => {
+        sandbox = sinon.sandbox.create();
         response = {
-            send: () => ({} as Response)
-        }
+            send: (body?: any) => body,
+            status: () => ({} as Response),
+            redirect: () => { }
+        };
         container = new Container();
         container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryServiceMOCK);
         container.bind<IPostService>(TYPES.IPostService).to(PostServiceMOCK);
@@ -52,26 +56,30 @@ describe('Category routes', () => {
         done();
     });
 
+    afterEach(() => {
+        sandbox.restore();
+    })
+
     describe('success cases', () => {
         it('should return a response with success property true and msg "Category added", when adding a category succeeds', async () => {
-            const stubHandler = sinon.stub(CategoryHandlers, "handleAddCategory").callsFake(() => {
+            const stubHandler = sandbox.stub(CategoryHandlers, "handleAddCategory").callsFake(() => {
                 return Promise.resolve({ success: true, msg: "Category Added" });
             })
-            const spySend = sinon.spy(response, "send");
-            const execute = await categoryRoute.addCategory(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
 
-            stubHandler.restore();
+            await categoryRoute.addCategory(request as Request, response as Response);
+
             expect(stubHandler.calledOnceWith(request, response, categoryService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, msg: "Category Added" })).to.be.true;
         });
         it('should return a response with success property true and msg "Category set", when setting a category succeeds', async () => {
-            const stubHandler = sinon.stub(CategoryHandlers, "handleSetPostCategory").callsFake(() => {
+            const stubHandler = sandbox.stub(CategoryHandlers, "handleSetPostCategory").callsFake(() => {
                 return Promise.resolve({ success: true, msg: "Category set" });
             })
-            const spySend = sinon.spy(response, "send");
-            const execute = await categoryRoute.setCategoryToPost(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
 
-            stubHandler.restore();
+            await categoryRoute.setCategoryToPost(request as Request, response as Response);
+
             expect(stubHandler.calledOnceWith(request as Request, response, categoryService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, msg: "Category set" })).to.be.true;
         });
@@ -81,37 +89,25 @@ describe('Category routes', () => {
                 new Category(2, "2", "2222"),
                 new Category(3, "3", "3333")
             ];
-            const stubHandler = sinon.stub(CategoryHandlers, "handleGetPostCategories").callsFake(() => {
+            const stubHandler = sandbox.stub(CategoryHandlers, "handleGetPostCategories").callsFake(() => {
                 return Promise.resolve({ success: true, categories: testCategories });
             });
-            const spySend = sinon.spy(response, "send");
-            const execute = await categoryRoute.getPostCategories(request as Request, response as Response);
+            const spySend = sandbox.spy(response, "send");
 
-            stubHandler.restore();
+            await categoryRoute.getPostCategories(request as Request, response as Response);
+
             expect(stubHandler.calledOnceWith(request as Request, response, categoryService)).to.be.true;
             expect(spySend.calledOnceWith({ success: true, categories: testCategories })).to.be.true;
         });
     });
     describe('error cases', () => {
-        it('should return a response with a success property false and msg "You are not authorized for this action", when a user that has the role Human tries to add a category', async () => {
-            const stubHandler = sinon.stub(CategoryHandlers, "handleSetPostCategory").callsFake(() => {
-                return Promise.resolve({ success: false, msg: "You are not authorized for this action" });
-            })
-            const spySend = sinon.spy(response, "send");
-            const execute = await categoryRoute.setCategoryToPost(request as Request, response as Response);
+        it('should handle the error "You are not authorized for this action", when a user with the role Human tries to add a category', async () => {
+            sandbox.stub(CategoryHandlers, "handleSetPostCategory").throws({ message: "You are not authorized for this action" });
+            const stubHandleError = sandbox.stub(ErrorHandler, "handleError");
 
-            stubHandler.restore();
-            expect(stubHandler.calledOnceWith(request as Request, response, categoryService)).to.be.true;
-            expect(spySend.calledOnceWith({ success: false, msg: "You are not authorized for this action" })).to.be.true;
-        });
-        it('should return a resopnse with an errorMessage property and the errorStackTrace, when a user tries to set the category of a post and the service fails to set it', async () => {
-            const stubHandler = sinon.stub(CategoryHandlers, "handleSetPostCategory").throws({ message: "ErrorMessage", stack: "ErrorStackTrace" });
-            const spySend = sinon.spy(response, "send");
-            const execute = await categoryRoute.setCategoryToPost(request as Request, response as Response);
+            await categoryRoute.setCategoryToPost(request as Request, response as Response);
 
-            stubHandler.restore();
-            expect(stubHandler.calledOnceWith(request as Request, response, categoryService, postService)).to.be.true;
-            expect(spySend.calledOnceWith({ errorMessage: "ErrorMessage", errorStackTrace: "ErrorStackTrace" })).to.be.true;
+            expect(stubHandleError.calledOnceWith({ message: "You are not authorized for this action" }, response)).to.be.true;
         });
     });
 });

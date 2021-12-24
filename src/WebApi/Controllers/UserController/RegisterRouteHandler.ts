@@ -46,9 +46,9 @@ export async function handleRegisterRequest(
             };
 
         } else {
-            return { success: false, msg: "This email already exists" };
+            throw { message: "This email already exists" };
         }
     } else {
-        return { success: false, msg: "This username already exists" };
+        throw { message: "This username already exists" };
     }
 }

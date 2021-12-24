@@ -1,6 +1,8 @@
-import { UsersDefinitions, UsersPaths } from './WebApi/Routes/User/UserRoutes.docs';
+import { ROUTES } from '../config/constants';
+import { UsersComponents as UsersComponentsV1, UsersPaths as UsersPathsV1 } from './WebApi/Routes/v1/User/UserRoutes.docs';
+import { UsersComponents as UsersComponentsV2, UsersPaths as UsersPathsV2 } from './WebApi/Routes/v2/User/UserRoutes.docs';
 
-export const swaggerDocument = {
+const swaggerDocument = {
     openapi: '3.0.1',
     info: {
         version: '1.0.0',
@@ -16,21 +18,6 @@ export const swaggerDocument = {
             name: 'MIT'
         }
     },
-    servers: [{
-        url: "{protocol}://{host}:{port}",
-        variables: {
-            host: {
-                default: "localhost"
-            },
-            protocol: {
-                enum: ["http", "https"],
-                default: "http"
-            },
-            port: {
-                default: 3000
-            }
-        }
-    }],
     components: {
         securitySchemes: {
             bearerAuth: {
@@ -40,11 +27,52 @@ export const swaggerDocument = {
                 description: 'Auth token prefixed with JWT'
             }
         },
-    },
+    }
+}
+
+const getServers = (apiVersion: string) => [{
+    url: "{protocol}://{host}:{port}/api/{version}",
+    variables: {
+        host: {
+            default: "localhost"
+        },
+        protocol: {
+            enum: ["http", "https"],
+            default: "http"
+        },
+        port: {
+            default: 3000
+        },
+        version: {
+            default: apiVersion
+        }
+    }
+}]
+
+const apiV1 = {
+    ...swaggerDocument,
+    servers: getServers(ROUTES.API_VERSION.V1),
     paths: {
-        ...UsersPaths
+        ...UsersPathsV1
     },
-    definitions: {
-        ...UsersDefinitions
+    components: {
+        ...swaggerDocument.components,
+        ...UsersComponentsV1
     },
+}
+
+const apiV2 = {
+    ...swaggerDocument,
+    servers: getServers(ROUTES.API_VERSION.V2),
+    paths: {
+        ...UsersPathsV2
+    },
+    components: {
+        ...swaggerDocument.components,
+        ...UsersComponentsV2
+    },
+}
+export {
+    apiV1,
+    apiV2
 }

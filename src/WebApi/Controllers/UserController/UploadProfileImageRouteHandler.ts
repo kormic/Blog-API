@@ -15,14 +15,11 @@ export async function handleUploadProfileImageRequest(
     storageOptionsClone.destination = (storageOptions.destination! as String).concat(String(req.userFromPassport.id)).concat('/');
     const createMulterInstance = multerFactory(storageOptionsClone);
 
-    try {
-        const uploadPromise = await promisifyMulter(createMulterInstance().single('userFile'), req, res);
-        const profileImageUrl = '/profile-images/' + req.userFromPassport.id + '/profile.' + req.file.originalname.split('.')[1];
+    await promisifyMulter(createMulterInstance().single('userFile'), req, res);
 
-        const updated = await userService.setProfileImageUrl(req.userFromPassport.id, profileImageUrl);
+    const profileImageUrl = '/profile-images/' + req.userFromPassport.id + '/profile.' + req.file.originalname.split('.')[1];
 
-        return { success: updated, msg: "Profile Image added succesfully" };
-    } catch (err) {
-        return { errorMessage: err.message, errorStackTrace: err.stack };
-    }
+    const updated = await userService.setProfileImageUrl(req.userFromPassport.id, profileImageUrl);
+
+    return { success: updated, msg: "Profile Image added succesfully" };
 }
