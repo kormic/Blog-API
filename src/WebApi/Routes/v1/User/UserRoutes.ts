@@ -21,7 +21,7 @@ import TYPES from "../../../../Helpers/DI/Types";
 import IUserService from "../../../../Application.Services/User/IUserService";
 import INodeMailerWrapper from "../../../../Helpers/NodeMailer/INodeMailerWrapper";
 import { handleError } from "../utils";
-import { ROUTES } from "../../../../../config/constants";
+import { ROUTES } from "../../../../constants";
 
 @controller(`/${ROUTES.API_VERSION.V1}/users`)
 export class UserRouteV1 {

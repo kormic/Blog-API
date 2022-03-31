@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { controller, httpGet } from "inversify-express-utils";
-import { ROUTES } from "../../../../../config/constants";
+import { ROUTES } from "../../../../constants";
 import Role from "../../../../Domain/Models/Role/Role";
 import ProfileUserResponseDTO from "../../../../Domain/Dtos/User/ProfileUserResponseDTO";
 

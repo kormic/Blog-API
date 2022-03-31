@@ -3,7 +3,6 @@ import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
 import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
 import IUserService from '../../../Application.Services/User/IUserService';
 import User from '../../../Domain/Models/User/User';
-let config = require('config');
 
 // TODO: This handler sends the email to reset the user's password
 // so it should be renamed to be more specific.
@@ -12,7 +11,7 @@ export async function handleSendEmailRequest(req: Request, res: Response, userSe
     const user: User = await userService.getByEmail(email);
 
     if (user) {
-        const token = jwt.sign({ "email": user.email }, config['secret'], {
+        const token = jwt.sign({ "email": user.email }, process.env.secret, {
             expiresIn: '5m'
         });
 
