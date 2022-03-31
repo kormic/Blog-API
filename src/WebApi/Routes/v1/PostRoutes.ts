@@ -3,7 +3,6 @@ import { authenticate } from "passport";
 import {
   handleAddPost,
   handleGetPostsByUserId,
-  handleGetAllPosts,
   handleGetPostByPostId,
   handleSetLikeRequest,
   handleGetPostLikeStatusRequest,
@@ -28,7 +27,7 @@ import TYPES from "../../../Helpers/DI/Types";
 import IPostService from "../../../Application.Services/Post/IPostService";
 import ITagService from "../../../Application.Services/Tag/ITagService";
 import { handleError } from "./utils";
-import { ROUTES } from "../../../../config/constants";
+import { ROUTES } from "../../../constants";
 
 @controller(`/${ROUTES.API_VERSION.V1}/posts`)
 export class PostRoute {

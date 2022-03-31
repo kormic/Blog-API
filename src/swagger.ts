@@ -1,4 +1,4 @@
-import { ROUTES } from '../config/constants';
+import { ROUTES } from './constants';
 import { UsersComponents as UsersComponentsV1, UsersPaths as UsersPathsV1 } from './WebApi/Routes/v1/User/UserRoutes.docs';
 import { UsersComponents as UsersComponentsV2, UsersPaths as UsersPathsV2 } from './WebApi/Routes/v2/User/UserRoutes.docs';
 

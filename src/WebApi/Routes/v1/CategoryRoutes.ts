@@ -8,7 +8,7 @@ import TYPES from '../../../Helpers/DI/Types';
 import ICategoryService from '../../../Application.Services/Category/ICategoryService';
 import IPostService from '../../../Application.Services/Post/IPostService';
 import { handleError } from './utils';
-import { ROUTES } from '../../../../config/constants';
+import { ROUTES } from '../../../constants';
 
 @controller(`/${ROUTES.API_VERSION.V1}/categories`)
 export class CategoryRoute {
