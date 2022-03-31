@@ -38,9 +38,9 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => <User>result[0])
-        .catch(err => {
-            throw err;
-        });
+            .catch(err => {
+                throw err;
+            });
     }
 
     getByEmail(email: string): Promise<User> {
@@ -49,9 +49,9 @@ class UserRepository implements IUserRepository {
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql).then(result => <User>result[0])
-        .catch(err => {
-            throw err;
-        });
+            .catch(err => {
+                throw err;
+            });
     }
 
     getUserByPostId(postId: number): Promise<User> {
@@ -66,14 +66,14 @@ class UserRepository implements IUserRepository {
                 return this.uow.query(sql);
             })
             .then((result => {
-                this.uow.complete();
+                this.uow.commit();
 
                 return <User>result[0];
             }))
             .catch((errorFromSql) => {
                 this.uow.rollback();
-                throw errorFromSql; 
-            }) 
+                throw errorFromSql;
+            })
     }
 
     async insertUser(user: RegisterUserDTO): Promise<QueryResponse> {
@@ -89,7 +89,7 @@ class UserRepository implements IUserRepository {
 
     setConfirmedEmail(userId: number, confirmed: boolean): Promise<boolean> {
         let sql = `UPDATE users SET confirmed = ?  WHERE Id = ?`;
-        var inserts = [confirmed,userId];
+        var inserts = [confirmed, userId];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
@@ -101,7 +101,7 @@ class UserRepository implements IUserRepository {
 
     setProfileImageUrl(userId: number, profileImageUrl: string): Promise<boolean> {
         let sql = `UPDATE users SET profile_image_url = ?  WHERE id = ?`;
-        var inserts = [profileImageUrl,userId];
+        var inserts = [profileImageUrl, userId];
         sql = mysql.format(sql, inserts);
 
         return this.uow.query(sql)
@@ -116,7 +116,7 @@ class UserRepository implements IUserRepository {
         const salt = await BcryptService.generateSalt(10);
         const hashKey = await BcryptService.createHashKey(newPassword, salt);
         let sql = `UPDATE users SET password = ?  WHERE id = ?`;
-        var inserts = [hashKey,userId];
+        var inserts = [hashKey, userId];
         sql = mysql.format(sql, inserts);
 
         const result = await this.uow.query(sql)

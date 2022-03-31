@@ -19,41 +19,10 @@ import { PostServiceMOCK } from "../Mocks/PostServiceMock";
 import { TagServiceMOCK } from "../Mocks/TagServiceMock";
 
 import Post from "../../Domain/Models/Post/Post";
-import RegisterUserDTO from "../../Domain/Dtos/User/RegisterUserDTO";
-import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
 import LikePostDTO from "../../Domain/Dtos/Post/LikePostDTO";
 import ITagService from "../../Application.Services/Tag/ITagService";
 import User from '../../Domain/Models/User/User';
-
-function createTestPost(): Post {
-  return new Post(
-    1,
-    "test post title",
-    "short body test",
-    "full body test",
-    0,
-    1,
-    new Date().toLocaleString(),
-    "path/to/profile/image/url",
-    "testImageurl",
-    1
-  );
-}
-
-function createAnotherTestPost(): Post {
-  return new Post(
-    2,
-    "test post title 2",
-    "short body test 2",
-    "full body test 2",
-    0,
-    2,
-    new Date().toLocaleString(),
-    "path/to/profile/image/url",
-    "testImageurl",
-    2
-  );
-}
+import { createTestPost } from '../Helpers/postUtils';
 
 describe('Post routes', () => {
   let postRoute: PostRoute;
@@ -99,7 +68,7 @@ describe('Post routes', () => {
       expect(spySend.calledOnceWith({ success: true, postID: testPost.id, msg: "Post added" })).to.be.true;
     });
     it('should return a response with a key posts and as value the user\'s posts, filtered by his/her id', async () => {
-      const userPosts = [createTestPost(), createAnotherTestPost()];
+      const userPosts = [createTestPost(), createTestPost(2, 2, [], 2)];
       const postsResponse = Post.toPostArrayResponse(userPosts);
       const stubHandler = sandbox.stub(PostHandlers, "handleGetPostsByUserId").callsFake(() => {
         return Promise.resolve({ posts: postsResponse });
@@ -138,8 +107,9 @@ describe('Post routes', () => {
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be.true;
       expect(spySend.calledOnceWith({ post: Post.toPostResponse(testPost) })).to.be.true;
     });
+
     it('should return a response with a key posts and as value the posts filtered by a category id', async () => {
-      const userPosts = [createTestPost(), createAnotherTestPost()];
+      const userPosts = [createTestPost(), createTestPost(2, 2, [], 2)];
       const stubHandler = sandbox.stub(PostHandlers, "handleGetPostsByCategoryId").callsFake(() => {
         return Promise.resolve({ posts: Post.toPostArrayResponse(userPosts) });
       });

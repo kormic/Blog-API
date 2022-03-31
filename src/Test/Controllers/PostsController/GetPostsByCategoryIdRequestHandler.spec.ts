@@ -7,6 +7,7 @@ import { handleGetPostsByCategoryId } from '../../../WebApi/Controllers/PostsCon
 import IPostService from "../../../Application.Services/Post/IPostService";
 import { PostServiceMOCK } from "../../Mocks/PostServiceMock";
 import Post from "../../../Domain/Models/Post/Post";
+import { createTestPost } from "../../Helpers/postUtils";
 
 describe('GetPostsByCategoryIdRequestHandler', () => {
     let request: Partial<Request> = {};
@@ -22,8 +23,8 @@ describe('GetPostsByCategoryIdRequestHandler', () => {
 
     it('should return an object with a post property and as value the post response', async () => {
         const dummyPosts = [
-            new Post(1, 'test title', 'test short_body', 'test body', 0, 1, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1),
-            new Post(2, 'test title 2', 'test short_body 2', 'test body 2', 0, 1, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1)
+            createTestPost(),
+            createTestPost(2, 1, [], 1),
         ]
         const categoryId = String(dummyPosts[0].category_id);
         const stubGetPostsByCategoryId = sinon.stub(postService, "getPostsByCategoryId").callsFake((categoryId: number) => Promise.resolve(dummyPosts));

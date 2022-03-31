@@ -9,24 +9,24 @@ class UnitOfWork implements IUnitOfWork {
     private connection?: mysql.PoolConnection;
 
     constructor(@inject(TYPES.Pool) private pool: mysql.Pool) { }
-    
+
     async beginTransaction() {
         this.connection = await this.pool.getConnection();
 
         return this.connection.beginTransaction();
     }
 
-	async query(sql: string | Query | QueryOptions) {
+    async query(sql: string | Query | QueryOptions) {
         return this.pool.query(sql);
     }
-    
+
     async rollback() {
         this.connection!.release();
         return this.connection!.rollback();
     }
 
-	async complete(): Promise<void> {
-        const complete = await this.connection!.commit();
+    async commit(): Promise<void> {
+        await this.connection!.commit();
 
         return this.release();
     }
@@ -38,7 +38,7 @@ class UnitOfWork implements IUnitOfWork {
             console.log(error);
         }
     }
-    
+
     async escape(input: any) {
         return this.connection!.escape(input);
     }

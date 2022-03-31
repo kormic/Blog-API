@@ -7,6 +7,7 @@ import { handleGetPostsByUserId } from '../../../WebApi/Controllers/PostsControl
 import IPostService from "../../../Application.Services/Post/IPostService";
 import { PostServiceMOCK } from "../../Mocks/PostServiceMock";
 import Post from "../../../Domain/Models/Post/Post";
+import { createTestPost } from "../../Helpers/postUtils";
 
 describe('GetPostsByUserIdRequestHandler', () => {
     let request: Partial<Request> = {};
@@ -26,8 +27,8 @@ describe('GetPostsByUserIdRequestHandler', () => {
 
     it('should return an object with a posts property and as value the posts array response when requesting the posts of a user by his/her id', async () => {
         const dummyPosts = [
-            new Post(1, 'test title', 'test short_body', 'test body', 0, 1, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1),
-            new Post(2, 'test title', 'test short_body', 'test body', 0, 2, '2019/06/01', "path/to/profile/image/url", 'path/to/image', 1)
+            createTestPost(),
+            createTestPost(2, 2, [], 1),
         ]
         const userId = String(dummyPosts[0].user_id);
         const stubGetPostsByUserId = sinon.stub(postService, "getPostsByUserId").callsFake((userId: number) => Promise.resolve(dummyPosts));

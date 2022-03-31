@@ -8,5 +8,5 @@
     "sourceMap": false
   },
   "include": ["src/Test"],
-  "exclude": ["node_modules", "angular-src"]
+  "exclude": ["node_modules"]
 }
