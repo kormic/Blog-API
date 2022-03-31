@@ -1,3 +1,5 @@
+import Tag from "../../Models/Tag/Tag";
+
 interface PostResponseDTO {
     id: number,
     title: string,
@@ -8,6 +10,7 @@ interface PostResponseDTO {
     createdAt: string,
     imageUrl: string,
     profileImageUrl: string,
+    tags: Tag[],
     categoryId?: number
 }
 

@@ -1,7 +1,10 @@
 import PostResponseDTO from "../../Dtos/Post/PostResponseDTO";
+import Tag from "../Tag/Tag";
 
 class Post {
 
+    // TODO: Improve this constructor in order to improve the
+    // instantiation of a post
     constructor(
         public id: number,
         public title: string,
@@ -12,29 +15,30 @@ class Post {
         public created_at: string,
         public image_url: string,
         public profile_image_url: string,
+        public tags: Tag[] = [],
         public category_id?: number
     ) {
-        if(!title)
+        if (!title)
             throw new Error("A post should have a title");
 
-        if(!user_id)
+        if (!user_id)
             throw new Error("A post should have a user id");
 
-        if(!body)
+        if (!body)
             throw new Error("A post should have a body text");
 
-        if(!image_url)
+        if (!image_url)
             throw new Error("A post should have an image url");
-        
-        if(!profile_image_url)
+
+        if (!profile_image_url)
             throw new Error("A post should have the user's image url");
 
-        if(!likes)
+        if (!likes)
             this.likes = 0;
 
-        if(!short_body)
-            this.short_body = this.body.substring(0,20); 
-     }
+        if (!short_body)
+            this.short_body = this.body.substring(0, 20);
+    }
 
     static toPostResponse(post: Post): PostResponseDTO {
         return {
@@ -46,13 +50,13 @@ class Post {
             likes: post.likes,
             createdAt: post.created_at,
             imageUrl: post.image_url,
+            tags: post.tags,
             categoryId: post.category_id || -1,
             profileImageUrl: post.profile_image_url // For now this is only used when all the posts are requested
         }
     }
 
     static toPostArrayResponse(posts: Post[]): PostResponseDTO[] {
-
         let postResponsesArray: PostResponseDTO[] = [];
 
         for (let post of posts) {
@@ -61,6 +65,20 @@ class Post {
 
         return postResponsesArray;
     }
+
+    static createPostFromQueryResult = (result: { id: string, title: string, short_body: string, body: string, likes: string, user_id: string, created_at: string, image_url: string, profile_image_url: string, tags: string, category_id: string }) => new Post(
+        +result.id,
+        result.title,
+        result.short_body,
+        result.body,
+        +result.likes,
+        +result.user_id,
+        result.created_at,
+        result.image_url,
+        result.profile_image_url,
+        Tag.createTagsFromQueryResult(result.tags),
+        +result.category_id
+    );
 }
 
 export default Post;

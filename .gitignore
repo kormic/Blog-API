@@ -21,6 +21,7 @@
 
 # Compiled
 dist
+build
 
 # IDEs and editors
 /.idea

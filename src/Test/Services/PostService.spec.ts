@@ -11,21 +11,8 @@ import IPostRepository from '../../DataAccess/Sql/Repositories/Post/IPostReposit
 import Post from "../../Domain/Models/Post/Post";
 import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
 import EditPostDTO from '../../Domain/Dtos/Post/EditPostDTO';
+import { createTestPost } from '../Helpers/postUtils';
 
-function createTestPost(id: number, userId: number): Post {
-    return new Post(
-        id,
-        "Test Post Title",
-        "Test Post short body",
-        "test Post body",
-        id,
-        userId,
-        new Date().toLocaleString(),
-        "path/to/profile/image/url",
-        "testImageurl",
-        1
-    )
-}
 
 @injectable()
 class PostRepositoryMock implements IPostRepository {

@@ -13,7 +13,7 @@ import { apiV1, apiV2 } from './swagger';
 
 import "./WebApi/Routes";
 
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3001;
 const rootPath = `/api`;
 
 class App {
