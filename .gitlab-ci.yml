@@ -1,0 +1,18 @@
+image: node:14.1-alpine
+
+stages:
+  - test
+
+# This folder is cached between builds
+# https://docs.gitlab.com/ee/ci/yaml/index.html#cache
+cache:
+  paths:
+    - node_modules/
+
+unit_tests:
+  stage: test
+  script:
+    - echo "Installing dependencies"
+    - yarn
+    - echo "Running unit tests"
+    - yarn test --watch false
