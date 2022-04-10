@@ -4,9 +4,9 @@
     "files": true
   },
   "compilerOptions": {
+    "rootDir": "./src/Test",
     "allowJs": false,
     "sourceMap": false
   },
-  "include": ["src/Test"],
-  "exclude": ["node_modules"]
+  "include": ["**/*.spec.ts"]
 }

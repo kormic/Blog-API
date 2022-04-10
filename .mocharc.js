@@ -10,6 +10,6 @@ module.exports = {
   spec: "src/Test",
   require: ["reflect-metadata/Reflect", "ts-node/register"],
   watch: true,
-  "watch-files": ["lib/**/*.js", "src/Test/**/*.ts"],
+  "watch-files": ["src/Test/**/*.spec.ts"],
   recursive: true,
 };
