@@ -4,7 +4,8 @@
   "description": "TechWebsite",
   "main": "app.js",
   "scripts": {
-    "dev": "webpack --mode development",
+    "build": "webpack --progress --config config/webpack.prod.js",
+    "dev": "webpack --progress --config config/webpack.dev.js",
     "test": "./node_modules/mocha/bin/mocha",
     "test:gulp": "gulp && export NODE_ENV=test && export confirmEmailSecret=test && tsc -p ./tsconfig.spec.json && ./node_modules/mocha/bin/mocha tests --require reflect-metadata/Reflect --recursive",
     "db-up": "node node_modules/db-migrate/bin/db-migrate up",
@@ -52,6 +53,8 @@
     "@types/swagger-ui-express": "^4.1.2",
     "chai": "^4.2.0",
     "chai-http": "4.2.1",
+    "clean-webpack-plugin": "^4.0.0",
+    "copy-webpack-plugin": "~6.4.0",
     "db-migrate": "^0.11.11",
     "db-migrate-mysql": "^2.1.1",
     "del": "^4.1.1",
@@ -65,6 +68,7 @@
     "typescript": "3.8.3",
     "webpack": "^4.43.0",
     "webpack-cli": "^3.3.11",
+    "webpack-merge": "^5.8.0",
     "webpack-node-externals": "^1.7.2"
   }
 }
