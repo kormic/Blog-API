@@ -11,7 +11,7 @@ module.exports = {
         test: /\.tsx?$/,
         loader: "ts-loader",
         options: {
-          configFile: "tsconfig.dev.json", // TODO: split tsconfig to prod - dev
+          configFile: "tsconfig.json",
         },
       },
     ],

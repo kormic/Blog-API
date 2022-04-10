@@ -7,11 +7,13 @@ npm-debug.log
 # Generated JS
 **/*.js
 **/*.map
+# These two might be redundant
 /src/**/*.js
 /src/**/*.map
 
 # Compiled
-build
+dist/
+build/
 
 # IDEs and editors
 /.idea
