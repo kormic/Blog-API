@@ -6,13 +6,13 @@ const swaggerDocument = {
     openapi: '3.0.1',
     info: {
         version: '1.0.0',
-        title: 'KomicGR API Documentation',
-        description: 'This is the documentation for the komicGR API',
+        title: 'Blog Api Documentation',
+        description: 'This is the documentation for the Blog Api',
         termsOfService: '',
         contact: {
-            name: 'Michael Kornelakis',
-            email: 'kornelakism@gmail.com',
-            url: 'https://komic.gr'
+            name: process.env.SWAGGER_CONTACT_NAME,
+            email: process.env.SWAGGER_CONTACT_MAIL,
+            url: process.env.APPLICATION_URL
         },
         license: {
             name: 'MIT'

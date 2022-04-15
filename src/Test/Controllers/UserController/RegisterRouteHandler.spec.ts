@@ -13,6 +13,7 @@ import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
 import RegisterUserDTO from '../../../Domain/Dtos/User/RegisterUserDTO';
 import User from '../../../Domain/Models/User/User';
 import Role from '../../../Domain/Models/Role/Role';
+import { getConfirmationMailOptions } from '../../../WebApi/Controllers/UserController/RegisterRouteHandler';
 
 function createTestUser(): User {
     return new User(
@@ -80,8 +81,9 @@ describe('RegisterRouteRequestHandler', () => {
     let response: Response;
     let userService: IUserService;
     let nodeMailerWrapperDouble: INodeMailerWrapper;
+    const token = "token";
     const jwt = {
-        sign: (obj1: any, secret: string, obj2: any) => 'token'
+        sign: (obj1: any, secret: string, obj2: any) => token
     }
 
     beforeEach(() => {
@@ -91,19 +93,12 @@ describe('RegisterRouteRequestHandler', () => {
 
     describe('success cases', () => {
         it('should return an object with success property set to true and msg property set to "User registered"', async () => {
-            request.body = createRegisterUserDTO();
+            const newUser = createRegisterUserDTO();
+            request.body = newUser;
             const testUser = createTestUser();
             const stubGetByUsername = sinon.stub(userService, "getByUsername").callsFake(() => Promise.resolve(null));
             const stubGetByEmail = sinon.stub(userService, "getByEmail").callsFake(() => Promise.resolve(null));
             const stubInsertUser = sinon.stub(userService, "insertUser").callsFake(() => Promise.resolve({ insertId: testUser.id }));
-            const token = jwt.sign({}, '', {});
-            const mailOptions: MailOptions = {
-                from: '"KomicGR" <info@komic.gr>',
-                to: 'test@test.com',
-                subject: "Confirmation Email",
-                text: "Please confirm your email by clicking the link",
-                html: `<p>Please confirm your email by clicking this <a href="${process.env.BACKEND_URL || 'http://api.komic.gr'}/users/confirmEmail/${token}">link</a></p><i>This link will be active for 24 hours</i>`
-            }
 
             const stubSendEmail = sinon.stub(nodeMailerWrapperDouble, "sendEmail").callsFake((mailOptions: MailOptions) => { });
 
@@ -119,7 +114,7 @@ describe('RegisterRouteRequestHandler', () => {
             expect(stubGetByUsername.calledOnceWith(request.body.username)).to.be.true;
             expect(stubGetByEmail.calledOnceWith(request.body.email)).to.be.true;
             expect(stubInsertUser.calledOnceWith(request.body)).to.be.true;
-            expect(stubSendEmail.calledOnceWith(mailOptions)).to.be.true;
+            expect(stubSendEmail.calledOnceWith(getConfirmationMailOptions(newUser, token))).to.be.true;
         });
     });
 

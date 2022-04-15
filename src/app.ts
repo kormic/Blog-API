@@ -16,6 +16,7 @@ import "./WebApi/Routes";
 const port = process.env.PORT || 3001;
 const rootPath = `/api`;
 
+const isDev = process.env.NODE_ENV === 'dev';
 class App {
     public server: InversifyExpressServer;
 
@@ -25,15 +26,17 @@ class App {
         this.server.setConfig((app: Application) => {
             this.coreMiddleware(app);
             this.passportMiddleware(app, container);
-            app.use('/api-docs/v1', swaggerUI.serve, swaggerUI.setup(apiV1));
-            app.use('/api-docs/v2', swaggerUI.serve, swaggerUI.setup(apiV2));
+            if (isDev) {
+                app.use('/api-docs/v1', swaggerUI.serve, swaggerUI.setup(apiV1));
+                app.use('/api-docs/v2', swaggerUI.serve, swaggerUI.setup(apiV2));
+            }
             this.setRoutes(app);
         });
 
         const serverInstance = this.server.build();
 
         serverInstance.listen(port, () => {
-            console.log(`Komic.gr api v1.0.0 running on port: ${port}`);
+            console.log(`Blog api v1.0.0 running on port: ${port}`);
         });
     }
 
@@ -65,8 +68,12 @@ class App {
     }
 
     private setRoutes(app: Application): void {
-        app.get('/', (req, res) => {
-            res.redirect('/api-docs/v1');
+        app.get('/', (_, res) => {
+            if (isDev) {
+                res.redirect('/api-docs/v1');
+            } else {
+                res.send('BLOG API')
+            }
         });
     }
 }

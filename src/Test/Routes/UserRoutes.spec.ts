@@ -348,7 +348,7 @@ describe('User Routes', () => {
     describe('/confirmEmail user route', () => {
         it("it should redirect the user if the confirmation is succeeded", async () => {
             const stubHandler = sandbox.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
-                return Promise.resolve('http://komic.gr');
+                return Promise.resolve(process.env.APPLICATION_URL);
             })
             const spyRedirect = sandbox.spy(response, "redirect");
 
@@ -357,11 +357,11 @@ describe('User Routes', () => {
             stubHandler.restore();
             spyRedirect.restore();
             expect(stubHandler.calledOnceWith(request as Request, response as Response, userService, jwt)).to.be.true;
-            expect(spyRedirect.calledOnceWith("http://komic.gr")).to.be.true;
+            expect(spyRedirect.calledOnceWith(process.env.APPLICATION_URL)).to.be.true;
         });
         it("it should send to the user a message 'Confirm update failed' if the confirmation update fails", async () => {
             const stubHandler = sandbox.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {
-                return Promise.resolve('http://komic.gr');
+                return Promise.resolve(process.env.APPLICATION_URL);
             })
             const spyRedirect = sandbox.spy(response, "redirect");
 
@@ -370,7 +370,7 @@ describe('User Routes', () => {
             stubHandler.restore();
             spyRedirect.restore();
             expect(stubHandler.calledOnceWith(request as Request, response as Response, userService, jwt)).to.be.true;
-            expect(spyRedirect.calledOnceWith("http://komic.gr")).to.be.true;
+            expect(spyRedirect.calledOnceWith(process.env.APPLICATION_URL)).to.be.true;
         });
         it("it should send to the user a h1 tag with 'Confirmation Failed...' body if the confirmation fails", async () => {
             const stubHandler = sandbox.stub(UserHandlers, "handleConfirmEmailRequest").callsFake(() => {

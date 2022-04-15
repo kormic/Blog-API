@@ -13,8 +13,8 @@ export async function handleConfirmEmailRequest(
   const confirm = await userService.setConfirmedEmail(userId, true);
 
   if (confirm) {
-    return "http://www.komic.gr";
+    return process.env.APPLICATION_URL ?? '';
   } else {
-    return "http://www.komic.gr/whoops";
+    return process.env.APPLICATION_ERROR_PAGE ?? '';
   }
 }
