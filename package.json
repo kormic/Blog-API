@@ -1,7 +1,7 @@
 {
-  "name": "komicgr",
+  "name": "blog-api",
   "version": "1.0.0",
-  "description": "TechWebsite",
+  "description": "A REST api written in TypeScript using NodeJS and Express to be consumed by blogs with some social friendly features",
   "main": "app.js",
   "scripts": {
     "build": "webpack --progress --config config/webpack.prod.js",

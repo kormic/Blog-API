@@ -17,7 +17,7 @@ import PostRepository from "../../DataAccess/Sql/Repositories/Post/PostRepositor
 import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostRepository";
 import NodeMailerWrapper from "../../Helpers/NodeMailer/NodeMailerWrapper";
 import INodeMailerWrapper from "../../Helpers/NodeMailer/INodeMailerWrapper";
-import * as MailOptions from "../../Assets/mailOptions.json";
+import { getMailOptions } from "../../Assets/mailOptions";
 import IUserService from "../../Application.Services/User/IUserService";
 import UserService from "../../Application.Services/User/UserService";
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
@@ -67,7 +67,7 @@ export function CreateContainer(): Container {
   container.bind<ITagRepository>(TYPES.ITagRepository).to(TagRepository);
   container
     .bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper)
-    .toConstantValue(new NodeMailerWrapper(MailOptions));
+    .toConstantValue(new NodeMailerWrapper(getMailOptions()));
   container.bind<any>(TYPES.JWT).toConstantValue(jwt);
   container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
   container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);

@@ -10,6 +10,7 @@ import IUserService from "../../../Application.Services/User/IUserService";
 import { UserServiceMOCK } from "../../Mocks/UserServiceMock";
 import User from "../../../Domain/Models/User/User";
 import Role from "../../../Domain/Models/Role/Role";
+import { getResetMailOptions } from "../../..//WebApi/Controllers/UserController/SendEmailRequestHandler";
 
 class NodeMailerWrapperDouble implements INodeMailerWrapper {
   getTransporter(): any {
@@ -40,8 +41,9 @@ describe("SendEmailRequestHandler", () => {
   let response: Response;
   let userServiceDouble: IUserService;
   let nodeMailerWrapperDouble: INodeMailerWrapper;
+  const token = "token";
   const jwt = {
-    sign: (obj1: any, secret: string, obj2: any) => "token",
+    sign: (obj1: any, secret: string, obj2: any) => token,
   };
 
   beforeEach(() => {
@@ -55,16 +57,6 @@ describe("SendEmailRequestHandler", () => {
   it("should return true if the mail has been sent successfully", async () => {
     const testUser = createTestUser();
     request.body.email = testUser.email;
-    const token = jwt.sign({}, "", {});
-
-    const mailOptions: MailOptions = {
-      from: '"KomicGR" <info@komic.gr>',
-      to: testUser.email,
-      subject: "Reset Password",
-      text: "Click this link to reset your password",
-      html: `<p>You can reset your password by clicking this <a href='${process.env.APPLICATION_URL || "https://www.komic.gr"
-        }/resetPassword/${token}'>link</a></p><i>This link will be active for 5 minutes</i>`,
-    };
 
     const stubGetByEmail = sinon
       .stub(userServiceDouble, "getByEmail")
@@ -93,7 +85,7 @@ describe("SendEmailRequestHandler", () => {
     expect(spyJWT.calledBefore(stubSendEmail)).to.be.true;
     expect(spyJWT.calledOnce).to.be.true;
     expect(stubSendEmail.calledAfter(stubGetByEmail)).to.be.true;
-    expect(stubSendEmail.calledOnceWith(mailOptions)).to.be.true;
+    expect(stubSendEmail.calledOnceWith(getResetMailOptions(testUser.email, token))).to.be.true;
   });
   it("should throw an error if the user service throws an error", async () => {
     request.body.email = "arandom@email.com";

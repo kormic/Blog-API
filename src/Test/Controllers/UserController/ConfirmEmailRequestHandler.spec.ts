@@ -24,9 +24,16 @@ describe("ConfirmEmailRequestHandler", () => {
       },
     };
     userService = new UserServiceMOCK();
+    process.env.APPLICATION_URL = 'demo_url';
+    process.env.APPLICATION_ERROR_PAGE = 'demo_error_page';
   });
 
-  it("should return a promise with a value of http://www.komic.gr, if the email is successfuly confirmed", async () => {
+  afterEach(() => {
+    delete process.env.APPLICATION_URL;
+    delete process.env.APPLICATION_ERROR_PAGE;
+  })
+
+  it("should return a promise with a value of " + process.env.APPLICATION_URL ?? '' + ", if the email is successfuly confirmed", async () => {
     const stubConfirmEmail = sinon
       .stub(userService, "setConfirmedEmail")
       .callsFake(() => Promise.resolve(true));
@@ -45,9 +52,9 @@ describe("ConfirmEmailRequestHandler", () => {
     expect(stubConfirmEmail.calledOnceWith(jwt.verify()["Id"])).to.be.true;
     expect(spyVerify.calledOnceWith(token, process.env.confirmEmailSecret)).to
       .be.true;
-    expect(url).to.equal("http://www.komic.gr");
+    expect(url).to.equal(process.env.APPLICATION_URL);
   });
-  it("should return a promise with a value of http://www.komic.gr/whoops, if the email is not confirmed", async () => {
+  it("should return a promise with a value of " + process.env.APPLICATION_ERROR_PAGE ?? '' + ", if the email is not confirmed", async () => {
     const stubConfirmEmail = sinon
       .stub(userService, "setConfirmedEmail")
       .callsFake(() => Promise.resolve(false));
@@ -66,6 +73,6 @@ describe("ConfirmEmailRequestHandler", () => {
     expect(stubConfirmEmail.calledOnceWith(jwt.verify()["Id"])).to.be.true;
     expect(spyVerify.calledOnceWith(token, process.env.confirmEmailSecret)).to
       .be.true;
-    expect(url).to.equal("http://www.komic.gr/whoops");
+    expect(url).to.equal(process.env.APPLICATION_ERROR_PAGE);
   });
 });
