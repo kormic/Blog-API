@@ -17,7 +17,7 @@ import PostRepository from "../../DataAccess/Sql/Repositories/Post/PostRepositor
 import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostRepository";
 import NodeMailerWrapper from "../../Helpers/NodeMailer/NodeMailerWrapper";
 import INodeMailerWrapper from "../../Helpers/NodeMailer/INodeMailerWrapper";
-import { getMailOptions } from "../../Assets/mailOptions";
+import { getMailOptions } from "../mailOptions";
 import IUserService from "../../Application.Services/User/IUserService";
 import UserService from "../../Application.Services/User/UserService";
 import IUserRepository from "../../DataAccess/Sql/Repositories/User/IUserRepository";
