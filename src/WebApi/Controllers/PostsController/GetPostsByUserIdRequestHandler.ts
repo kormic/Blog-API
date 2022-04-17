@@ -6,7 +6,7 @@ import Post from "../../../Domain/Models/Post/Post";
 import PostResponseDTO from "../../../Domain/Dtos/Post/PostResponseDTO";
 
 export async function handleGetPostsByUserId(req: Request, res: Response, postService: IPostService): Promise<{ posts: PostResponseDTO[] }> {
-    const posts = await postService.getPostsByUserId(req.params.userId, +req.query.offset, +req.query.limit);
+    const posts = await postService.getPostsByUserId(+req.params.userId, +req.query.offset!, +req.query.limit!);
 
     return { posts: Post.toPostArrayResponse(posts) };
 }

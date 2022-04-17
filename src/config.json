@@ -1,8 +1,0 @@
-{
-    "db": {
-        "host": "localhost",
-        "user": "komic",
-        "password": "komic@komicgr",
-        "database": "komicgr"
-    }
-}

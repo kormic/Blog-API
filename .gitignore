@@ -1,20 +1,19 @@
-# dependencies
+# npm packages
 /node_modules
+
+# NPM log
+npm-debug.log
 
 # Generated JS
 **/*.js
 **/*.map
+# These two might be redundant
 /src/**/*.js
 /src/**/*.map
 
-# Gulpfile
-!gulpfile.js
-
-# Webpack config
-!webpack.config.js
-
 # Compiled
-dist
+dist/
+build/
 
 # IDEs and editors
 /.idea
@@ -38,13 +37,21 @@ angular-src/.idea
 Thumbs.db
 .directory
 
-//NPM log
-npm-debug.log
-
-//Uploads
+# Uploads directory
 uploads/
 
-//Angular compiled Files
+# Angular compiled Files -- deprecated
 public/
 
-.env
+# Environmental Variables (dotenv)
+.env*
+
+# Include Section
+# Config 
+!config/*
+
+# Migrations
+!migrations/*
+
+# Mocha configuration
+!.mocharc.js

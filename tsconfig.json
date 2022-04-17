@@ -1,17 +1,22 @@
 {
-    "extends": "./tsconfig.base.json",
-    "compilerOptions": {
-        "outDir": "dist",
-        "baseUrl": "src",
-        "types": ["reflect-metadata", "mocha"]
-    },
-    "include": [
-        "**/*.ts"
-    ]
-    ,
-    "exclude": [
-        "node_modules",
-        "angular-src",
-        "src/Test"
-    ]
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "target": "es6",
+    "module": "commonjs",
+    "allowJs": true,
+    "sourceMap": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "moduleResolution": "node",
+    "typeRoots": ["src/@types"],
+    "types": ["reflect-metadata", "mocha"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["src/**/*.ts"]
 }

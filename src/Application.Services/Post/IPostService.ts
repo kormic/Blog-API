@@ -1,6 +1,7 @@
 import Post from "../../Domain/Models/Post/Post";
 import AddPostDTO from "../../Domain/Dtos/Post/AddPostDTO";
 import { QueryResponse } from "../../Domain/Dtos/QueryResponse";
+import EditPostDTO from "../../Domain/Dtos/Post/EditPostDTO";
 
 interface IPostService {
     getAllPosts(): Promise<Post[]>;
@@ -9,8 +10,11 @@ interface IPostService {
     getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]>;
     addPost(newPost: AddPostDTO): Promise<QueryResponse>;
     likePost(userId: number, postId: number, like: boolean): Promise<boolean>;
-    getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean>;
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean>;
     getNumberOfPostLikes(postId: number): Promise<number>;
+    deletePostById(userId: number, postId: number): Promise<boolean>;
+    editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }>;
+    setPostAsUserFavourite(postId: number, userId: number): Promise<{ postId: number }>;
 }
 
 export default IPostService;

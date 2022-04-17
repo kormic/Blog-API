@@ -1,5 +1,5 @@
-import * as sinon from 'sinon';
-import * as chai from 'chai';
+import sinon from 'sinon';
+import chai from 'chai';
 const expect = chai.expect;
 
 import { injectable, Container } from "inversify";
@@ -10,27 +10,15 @@ import IPostRepository from '../../DataAccess/Sql/Repositories/Post/IPostReposit
 
 import Post from "../../Domain/Models/Post/Post";
 import AddPostDTO from '../../Domain/Dtos/Post/AddPostDTO';
+import EditPostDTO from '../../Domain/Dtos/Post/EditPostDTO';
+import { createTestPost } from '../Helpers/postUtils';
 
-function createTestPost(id: number, userId: number): Post {
-    return new Post(
-        id,
-        "Test Post Title",
-        "Test Post short body",
-        "test Post body",
-        id,
-        userId,
-        new Date().toLocaleString(),
-        "path/to/profile/image/url",
-        "testImageurl",
-        1
-    )
-}
 
 @injectable()
 class PostRepositoryMock implements IPostRepository {
     getAllPosts(): Promise<Post[]> {
         throw new Error("Method not implemented.");
-    }    
+    }
     getPostByPostId(postId: number): Promise<Post> {
         throw new Error("Method not implemented.");
     }
@@ -50,6 +38,15 @@ class PostRepositoryMock implements IPostRepository {
         throw new Error("Method not implemented.");
     }
     getNumberOfPostLikes(postId: number): Promise<number> {
+        throw new Error("Method not implemented.");
+    }
+    deletePostByPostId(postId: number): Promise<boolean> {
+        throw new Error("Method not implemented.");
+    }
+    editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
+        throw new Error("Method not implemented.");
+    }
+    setPostAsUserFavourite(postId: number, userId: number): Promise<{ postId: number }> {
         throw new Error("Method not implemented.");
     }
 }
@@ -75,7 +72,7 @@ describe("Post Service", () => {
         postService = new PostService(postRepositoryMock);
     });
 
-    it("should return a Promise with a posts array, when calling getPostsByUserId", async() => {
+    it("should return a Promise with a posts array, when calling getPostsByUserId", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getPostsByUserId").callsFake(() => {
             return Promise.resolve(testPosts);
         });
@@ -86,7 +83,7 @@ describe("Post Service", () => {
         expect(posts.length).to.equal(testPosts.length);
     });
 
-    it('should return a Promise with a posts array, when calling getAllPosts', async() => {
+    it('should return a Promise with a posts array, when calling getAllPosts', async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getAllPosts").callsFake(() => {
             return Promise.resolve(testPosts);
         });
@@ -97,7 +94,7 @@ describe("Post Service", () => {
         expect(posts.length).to.equal(testPosts.length);
     })
 
-    it("should return a Promise with a posts array, when calling getPostsByCategoryId", async() => {
+    it("should return a Promise with a posts array, when calling getPostsByCategoryId", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getPostsByCategoryId").callsFake(() => {
             return Promise.resolve(testPosts);
         });
@@ -108,16 +105,15 @@ describe("Post Service", () => {
         expect(posts.length).to.equal(testPosts.length);
     });
 
-
-    it("should return a Promise with an object { result: string}, when calling addPost", async() => {
+    it("should return a Promise with an object { result: string}, when calling addPost", async () => {
         const testAddPostDTO: AddPostDTO = {
             user_id: testUserId1,
             title: "Test Add title",
             short_body: "Test Add short",
             body: "Test Add body",
             createdAt: new Date().toLocaleString(),
-            imageUrl: 'testImageUrl', 
-            categoryId: -1 
+            imageUrl: 'testImageUrl',
+            categoryId: -1
         }
 
         const stubHandler = sinon.stub(postRepositoryMock, "addPost").callsFake(() => {
@@ -130,7 +126,7 @@ describe("Post Service", () => {
         expect(response).to.deep.equal(successResultFromPromise);
     });
 
-    it("should return a Promise with a boolean, when setting the user\s post like field", async() => {
+    it("should return a Promise with a boolean, when setting the user\s post like field", async () => {
         const like = true
 
         const stubHandler = sinon.stub(postRepositoryMock, "likePost").callsFake(() => {
@@ -143,7 +139,7 @@ describe("Post Service", () => {
         expect(response).to.deep.equal(like);
     });
 
-    it("should retrun a Promise with a boolean, when getting the user\s post like status", async() => {
+    it("should retrun a Promise with a boolean, when getting the user\s post like status", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getIfUserLikesPostByPostId").callsFake(() => {
             return Promise.resolve(true);
         });
@@ -154,7 +150,7 @@ describe("Post Service", () => {
         expect(response).to.be.true;
     });
 
-    it("should retrun a Promise with a number, when getting the post's likes", async() => {
+    it("should retrun a Promise with a number, when getting the post's likes", async () => {
         const stubHandler = sinon.stub(postRepositoryMock, "getNumberOfPostLikes").callsFake(() => {
             return Promise.resolve(5);
         });
@@ -163,5 +159,35 @@ describe("Post Service", () => {
 
         expect(stubHandler.calledOnceWith(testPostId1)).to.be.true;
         expect(response).to.be.equal(5);
+    });
+
+    it("should return a Promise with an object with a property id and value the post's id, when calling editPost", async () => {
+        const testEditPostDTO: EditPostDTO = {
+            title: "Test Add title",
+            short_body: "Test Add short",
+            body: "Test Add body",
+            imageUrl: 'testImageUrl',
+            categoryId: -1
+        }
+
+        const stubHandler = sinon.stub(postRepositoryMock, "editPost").callsFake(() => {
+            return Promise.resolve({ id: 1 });
+        });
+
+        const response = await postService.editPost(1, testEditPostDTO);
+
+        expect(stubHandler.calledOnceWith(1, testEditPostDTO)).to.be.true;
+        expect(response).to.deep.equal({ id: 1 });
+    });
+
+    it("should return a Promise with an object with a property id and value the post's id, when successfully calling editPost", async () => {
+        const stubHandler = sinon.stub(postRepositoryMock, "setPostAsUserFavourite").callsFake(() => {
+            return Promise.resolve({ id: 1 });
+        });
+
+        const response = await postService.setPostAsUserFavourite(1, 100);
+
+        expect(stubHandler.calledOnceWith(1, 100)).to.be.true;
+        expect(response).to.deep.equal({ id: 1 });
     });
 });

@@ -7,20 +7,20 @@ import ProfileUserResponseDTO from '../../Domain/Dtos/User/ProfileUserResponseDT
 import Role from "../../Domain/Models/Role/Role";
 
 function createTestUser(): User {
-        return new User(
-            1,
-            Role.Human,
-            "Test User First Name",
-            "Test User Last Name",
-            "test@test.com",
-            "TestUsername",
-            "Test Password",
-            "Test Job description",
-            "Test address",
-            1234567890,
-            "http://www.someurl.com",
-            new Date()
-        )
+    return new User(
+        1,
+        Role.Human,
+        "Test User First Name",
+        "Test User Last Name",
+        "test@test.com",
+        "TestUsername",
+        "Test Password",
+        "Test Job description",
+        "Test address",
+        1234567890,
+        "http://www.someurl.com",
+        new Date()
+    )
 }
 
 function createTestUserWithNoUsername(): User {
@@ -108,7 +108,7 @@ describe('User Model', () => {
         expect(profile.job_desc).to.equal(user.job_desc);
         expect(profile.registration_date).to.equal(user.registration_date.toDateString());
         expect(profile.mobile).to.equal(user.mobile);
-        expect(profile.profileImageUrl).to.equal(user.profile_image_url);
+        expect(profile.profile_image_url).to.equal(user.profile_image_url);
         expect(profile).not.have.property('password');
     })
 });

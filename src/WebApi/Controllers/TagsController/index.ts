@@ -1,0 +1,1 @@
+export { handleGetTags } from "./GetTagsRequestHandler";

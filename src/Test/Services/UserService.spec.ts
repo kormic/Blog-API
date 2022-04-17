@@ -1,9 +1,9 @@
 import { injectable, Container } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
 
-import * as sinon from 'sinon';
-import * as chai from 'chai';
-import * as express from'express';
+import sinon from 'sinon';
+import chai from 'chai';
+import { Request, Response } from 'express';
 const expect = chai.expect;
 
 import UserService from '../../Application.Services/User/UserService';
@@ -49,7 +49,7 @@ function createRegisterUserDTO(): RegisterUserDTO {
 class UserRepositoryMock implements IUserRepository {
     getAll(): Promise<any> {
         throw new Error("Method not implemented.");
-    }    
+    }
     getById(id: number): Promise<any> {
         throw new Error("Method not implemented.");
     }
@@ -83,7 +83,7 @@ describe("User Service", () => {
     let container: Container;
     const testUserId1 = 1;
     let user1: User;
-    let request: express.Request;
+    let request: Request;
 
     beforeEach(() => {
         container = new Container();
@@ -93,14 +93,9 @@ describe("User Service", () => {
         bcryptService = container.get(TYPES.BcryptService);
         userService = new UserService(userRepositoryMock, bcryptService);
         user1 = createTestUserWithId(testUserId1);
-        request = {
-            get: (name: string) => {},
-            params: {},
-            body: {}
-        } as express.Request;
     });
 
-    it("should return a Promise with an array of users, when calling getAll", async() => {   
+    it("should return a Promise with an array of users, when calling getAll", async () => {
         const testUserId2 = 2;
         const user2 = createTestUserWithId(testUserId2);
         const testUsers = [user1, user2];
@@ -119,10 +114,10 @@ describe("User Service", () => {
         // Maybe test if then and catch are functions to test if it is actually a promise
     });
 
-    it("should return a Promise with an array of users, when calling getById", async() => {
+    it("should return a Promise with an array of users, when calling getById", async () => {
         const stubHandler = sinon.stub(userRepositoryMock, "getById").callsFake(() => {
             return Promise.resolve(user1);
-        });        
+        });
 
         const user: User = await userService.getById(user1.id);
 
@@ -131,12 +126,12 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(testUserId1)).to.be.true;
     });
 
-    it("should return a Promise with a user, when calling getUserByPostId", async() => {
+    it("should return a Promise with a user, when calling getUserByPostId", async () => {
         const demoPostId = 1;
 
         const stubHandler = sinon.stub(userRepositoryMock, "getUserByPostId").callsFake(() => {
             return Promise.resolve(user1);
-        });              
+        });
 
         const user = await userService.getUserByPostId(demoPostId);
 
@@ -145,10 +140,10 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(demoPostId)).to.be.true;
     });
 
-    it("should return a Promise with a user, when calling getByUsername", async() => {
+    it("should return a Promise with a user, when calling getByUsername", async () => {
         const stubHandler = sinon.stub(userRepositoryMock, "getByUsername").callsFake(() => {
             return Promise.resolve(user1);
-        });              
+        });
 
         const user = await userService.getByUsername(user1.username);
 
@@ -157,10 +152,10 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.username)).to.be.true;
     });
 
-    it("should return a Promise with a user, when calling getByEmail", async() => {
+    it("should return a Promise with a user, when calling getByEmail", async () => {
         const stubHandler = sinon.stub(userRepositoryMock, "getByEmail").callsFake(() => {
             return Promise.resolve(user1);
-        });              
+        });
 
         const user = await userService.getByEmail(user1.email);
 
@@ -169,10 +164,10 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.email)).to.be.true;
     });
 
-    it('should return a Promise with a boolean, when calling setConfirmedEMail', async() => {
+    it('should return a Promise with a boolean, when calling setConfirmedEMail', async () => {
         const stubHandler = sinon.stub(userRepositoryMock, "setConfirmedEmail").callsFake(() => {
             return Promise.resolve(true);
-        });       
+        });
 
         const confirmed = await userService.setConfirmedEmail(user1.id, true);
 
@@ -181,12 +176,12 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.id, true)).to.be.true;
     })
 
-    it("should return a Promise with a boolean, correctly when calling setImageUrl", async() => {
+    it("should return a Promise with a boolean, correctly when calling setImageUrl", async () => {
         const profileImageUrl = "http://www.someurl.com";
 
         const stubHandler = sinon.stub(userRepositoryMock, "setProfileImageUrl").callsFake(() => {
             return Promise.resolve(true);
-        }); 
+        });
 
         const updated = await userService.setProfileImageUrl(user1.id, profileImageUrl);
 
@@ -195,12 +190,12 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.id, profileImageUrl)).to.be.true;
     });
 
-    it("should return a Promise with a boolean, correctly when calling updatePassword", async() => {
+    it("should return a Promise with a boolean, correctly when calling updatePassword", async () => {
         const newPassword = "newPassword"
 
         const stubHandler = sinon.stub(userRepositoryMock, "updatePassword").callsFake(() => {
             return Promise.resolve(true);
-        }); 
+        });
 
         const updated = await userService.updatePassword(user1.id, newPassword);
 
@@ -209,7 +204,7 @@ describe("User Service", () => {
         expect(stubHandler.calledOnceWith(user1.id, newPassword)).to.be.true;
     });
 
-    it("should return a Promise with a QueryResponse, correctly when calling inserUser", async() => {
+    it("should return a Promise with a QueryResponse, correctly when calling inserUser", async () => {
         const registerUserDto = createRegisterUserDTO();
         const notHashedPassword = registerUserDto.password;
         const queryResponse: QueryResponse = {
@@ -220,7 +215,7 @@ describe("User Service", () => {
             warningCount: 0,
             message: '',
             protocol41: true,
-            changedRows: 1 
+            changedRows: 1
         }
         const salt = 'salt';
         const hashkey = 'hashkey';
@@ -230,7 +225,7 @@ describe("User Service", () => {
         });
         const stubSalt = sinon.stub(BcryptService, "generateSalt").returns(Promise.resolve(salt));
         const stubHash = sinon.stub(BcryptService, "createHashKey").returns(Promise.resolve(hashkey));
-        
+
         const inserted = await userService.insertUser(registerUserDto);
 
         stubHandler.restore();
@@ -243,12 +238,12 @@ describe("User Service", () => {
         expect(registerUserDto.password).to.not.equal(notHashedPassword);
     });
 
-    it("should return a Promise with a value of true, when calling comparePassword", async() => {
+    it("should return a Promise with a value of true, when calling comparePassword", async () => {
         const password = "password";
         const hashKey = "hashKey";
 
         const stubCompare = sinon.stub(BcryptService, "comparePassword").returns(Promise.resolve(true));
-        
+
         const isMatch = await userService.comparePassword(password, hashKey);
 
         stubCompare.restore();
@@ -256,12 +251,12 @@ describe("User Service", () => {
         expect(isMatch).to.equal(true);
     });
 
-    it("should return a Promise with a value of false, when calling comparePassword", async() => {
+    it("should return a Promise with a value of false, when calling comparePassword", async () => {
         const password = "password";
         const hashKey = "hashKey";
 
         const stubCompare = sinon.stub(BcryptService, "comparePassword").returns(Promise.resolve(false));
-        
+
         const isMatch = await userService.comparePassword(password, hashKey);
 
         stubCompare.restore();

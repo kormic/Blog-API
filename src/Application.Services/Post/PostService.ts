@@ -5,6 +5,7 @@ import IPostRepository from "../../DataAccess/Sql/Repositories/Post/IPostReposit
 import { injectable, inject } from "inversify";
 import TYPES from "../../Helpers/DI/Types";
 import { QueryResponse } from "../../Domain/Dtos/QueryResponse";
+import EditPostDTO from "../../Domain/Dtos/Post/EditPostDTO";
 
 @injectable()
 class PostService implements IPostService {
@@ -23,8 +24,8 @@ class PostService implements IPostService {
         return this.postRepository.getPostsByUserId(userId, offset, limit);
     }
 
-    getPostsByCategoryId(categoryId: number,  offset?: number, limit?: number): Promise<Post[]> {
-        return this.postRepository.getPostsByCategoryId(categoryId,  offset, limit);
+    getPostsByCategoryId(categoryId: number, offset?: number, limit?: number): Promise<Post[]> {
+        return this.postRepository.getPostsByCategoryId(categoryId, offset, limit);
     }
 
     addPost(newPost: AddPostDTO): Promise<QueryResponse> {
@@ -35,13 +36,27 @@ class PostService implements IPostService {
         return this.postRepository.likePost(userId, postId, like);
     }
 
-    getIfUserLikesPostByPostId(userId: number, postId:number): Promise<boolean> {
+    getIfUserLikesPostByPostId(userId: number, postId: number): Promise<boolean> {
         return this.postRepository.getIfUserLikesPostByPostId(userId, postId);
     }
 
     getNumberOfPostLikes(postId: number): Promise<number> {
         return this.postRepository.getNumberOfPostLikes(postId);
     }
+
+    deletePostById(userId: number, postId: number): Promise<boolean> {
+        return this.postRepository.deletePostByPostId(postId);
+
+    }
+
+    editPost(postId: number, editPostDTO: EditPostDTO): Promise<{ id: number }> {
+        return this.postRepository.editPost(postId, editPostDTO);
+    }
+
+    setPostAsUserFavourite(postId: number, userId: number): Promise<{ postId: number }> {
+        return this.postRepository.setPostAsUserFavourite(postId, userId);
+    }
 }
+
 
 export default PostService;
