@@ -9,7 +9,8 @@
     "test": "./node_modules/mocha/bin/mocha",
     "test:gulp": "gulp && export NODE_ENV=test && export confirmEmailSecret=test && tsc -p ./tsconfig.spec.json && ./node_modules/mocha/bin/mocha tests --require reflect-metadata/Reflect --recursive",
     "db-up": "node node_modules/db-migrate/bin/db-migrate up",
-    "db-down": "node node_modules/db-migrate/bin/db-migrate down"
+    "db-down": "node node_modules/db-migrate/bin/db-migrate down",
+    "prepare": "husky install"
   },
   "repository": {
     "type": "git",
@@ -51,6 +52,8 @@
     "@types/reflect-metadata": "^0.1.0",
     "@types/sinon": "^4.3.3",
     "@types/swagger-ui-express": "^4.1.2",
+    "@typescript-eslint/eslint-plugin": "^5.20.0",
+    "@typescript-eslint/parser": "^5.20.0",
     "chai": "^4.2.0",
     "chai-http": "4.2.1",
     "clean-webpack-plugin": "^4.0.0",
@@ -59,9 +62,15 @@
     "db-migrate-mysql": "^2.1.1",
     "del": "^4.1.1",
     "dotenv-webpack": "^1.8.0",
+    "eslint": "^8.14.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.0.0",
     "gulp": "^4.0.2",
+    "husky": ">=6",
+    "lint-staged": ">=10",
     "mocha": "^6.2.3",
     "nodemon-webpack-plugin": "^4.3.1",
+    "prettier": "^2.6.2",
     "sinon": "^4.5.0",
     "ts-loader": "^7.0.4",
     "ts-node": "^9.1.1",
@@ -70,5 +79,11 @@
     "webpack-cli": "^3.3.11",
     "webpack-merge": "^5.8.0",
     "webpack-node-externals": "^1.7.2"
+  },
+  "lint-staged": {
+    "*.{js,ts}": [
+      "eslint --cache --fix --cache-location ./node_modules/.cache/.eslintcache",
+      "prettier --write"
+    ]
   }
 }
