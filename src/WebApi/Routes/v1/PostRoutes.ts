@@ -1,4 +1,13 @@
-import { authenticate } from "passport";
+import passport from 'passport';
+import { Request, Response } from 'express';
+import {
+  controller,
+  httpPost,
+  httpGet,
+  httpDelete,
+  httpPut
+} from 'inversify-express-utils';
+import { inject } from 'inversify';
 
 import {
   handleAddPost,
@@ -11,30 +20,20 @@ import {
   handleDeletePostRequest,
   handleEditPost,
   handleSetPostAsUserFavourite
-} from "../../Controllers/PostsController";
-import { handleGetTags } from "../../Controllers/TagsController";
-
-import { Request, Response } from "express";
-import {
-  controller,
-  httpPost,
-  httpGet,
-  httpDelete,
-  httpPut,
-} from "inversify-express-utils";
-import { inject } from "inversify";
-import TYPES from "../../../Helpers/DI/Types";
-import IPostService from "../../../Application.Services/Post/IPostService";
-import ITagService from "../../../Application.Services/Tag/ITagService";
-import { handleError } from "./utils";
-import { ROUTES } from "../../../constants";
+} from '../../Controllers/PostsController';
+import { handleGetTags } from '../../Controllers/TagsController';
+import TYPES from '../../../Helpers/DI/Types';
+import IPostService from '../../../Application.Services/Post/IPostService';
+import ITagService from '../../../Application.Services/Tag/ITagService';
+import { handleError } from './utils';
+import { ROUTES } from '../../../constants';
 
 @controller(`/${ROUTES.API_VERSION.V1}/posts`)
 export class PostRoute {
   constructor(
     @inject(TYPES.IPostService) private postService: IPostService,
     @inject(TYPES.ITagService) private tagService: ITagService
-  ) { }
+  ) {}
 
   // @httpGet('/')
   // async getAllPosts(req: Request, res: Response) {
@@ -47,7 +46,7 @@ export class PostRoute {
   //     }
   // }
 
-  @httpGet("")
+  @httpGet('')
   async getPostByCategoryId(req: Request, res: Response) {
     try {
       const response = await handleGetPostsByCategoryId(
@@ -58,22 +57,22 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpGet("/tags")
+  @httpGet('/tags')
   async getTags(req: Request, res: Response) {
     try {
       const response = await handleGetTags(req, res, this.tagService);
 
       res.send({ tags: response });
     } catch (err) {
-      res.send({ errorMessage: "Something went wrong when retrieving tags" });
+      res.send({ errorMessage: 'Something went wrong when retrieving tags' });
     }
   }
 
-  @httpGet("/like/:postId")
+  @httpGet('/like/:postId')
   async getPostLikeStatus(req: Request, res: Response) {
     try {
       const response = await handleGetPostLikeStatusRequest(
@@ -84,11 +83,11 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpGet("/likes/:postId")
+  @httpGet('/likes/:postId')
   async getPostLikes(req: Request, res: Response) {
     try {
       const response = await handleGetPostLikesRequest(
@@ -99,77 +98,84 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpGet("/user/:userId", authenticate("jwt", { session: false }))
+  @httpGet('/user/:userId', passport.authenticate('jwt', { session: false }))
   async getPostsByUserId(req: Request, res: Response) {
     try {
       const response = await handleGetPostsByUserId(req, res, this.postService);
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpGet("/:postId")
+  @httpGet('/:postId')
   async getPostById(req: Request, res: Response) {
     try {
       const response = await handleGetPostByPostId(req, res, this.postService);
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpPost("/like", authenticate("jwt", { session: false }))
+  @httpPost('/like', passport.authenticate('jwt', { session: false }))
   async likePost(req: Request, res: Response) {
     try {
       const response = await handleSetLikeRequest(req, res, this.postService);
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpPost("/user/favourites", authenticate("jwt", { session: false }))
+  @httpPost(
+    '/user/favourites',
+    passport.authenticate('jwt', { session: false })
+  )
   async setPostAsUserFavourite(req: Request, res: Response) {
     try {
-      const response = await handleSetPostAsUserFavourite(+req.body.postId, +req.userFromPassport.id, this.postService);
+      const response = await handleSetPostAsUserFavourite(
+        +req.body.postId,
+        +req.userFromPassport.id,
+        this.postService
+      );
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpPut("/:postId", authenticate("jwt", { session: false }))
+  @httpPut('/:postId', passport.authenticate('jwt', { session: false }))
   async editPostWithId(req: Request, res: Response) {
     try {
       const postId = await handleEditPost(req, res, this.postService);
 
       res.send({ postId });
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpPost("/add", authenticate("jwt", { session: false }))
+  @httpPost('/add', passport.authenticate('jwt', { session: false }))
   async addPost(req: Request, res: Response) {
     try {
       const response = await handleAddPost(req, res, this.postService);
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 
-  @httpDelete("/:postId", authenticate("jwt", { session: false }))
+  @httpDelete('/:postId', passport.authenticate('jwt', { session: false }))
   async deletePostById(req: Request, res: Response) {
     try {
       const response = await handleDeletePostRequest(
@@ -180,7 +186,7 @@ export class PostRoute {
 
       res.send(response);
     } catch (err) {
-      return handleError(err, res)
+      return handleError(err, res);
     }
   }
 }

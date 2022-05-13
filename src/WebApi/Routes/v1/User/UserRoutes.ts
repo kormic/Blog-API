@@ -1,4 +1,7 @@
-import { authenticate } from "passport";
+import passport from 'passport';
+import { Request, Response } from 'express';
+import { controller, httpPost, httpGet } from 'inversify-express-utils';
+import { inject } from 'inversify';
 
 import {
   handleRegisterRequest,
@@ -11,17 +14,13 @@ import {
   handelGetUserByPostId,
   handleConfirmEmailRequest,
   handleSendEmailRequest,
-  handleResetPasswordRequest,
-} from "../../../Controllers/UserController/index";
-
-import { Request, Response } from "express";
-import { controller, httpPost, httpGet } from "inversify-express-utils";
-import { inject } from "inversify";
-import TYPES from "../../../../Helpers/DI/Types";
-import IUserService from "../../../../Application.Services/User/IUserService";
-import INodeMailerWrapper from "../../../../Helpers/NodeMailer/INodeMailerWrapper";
-import { handleError } from "../utils";
-import { ROUTES } from "../../../../constants";
+  handleResetPasswordRequest
+} from '../../../Controllers/UserController';
+import TYPES from '../../../../Helpers/DI/Types';
+import IUserService from '../../../../Application.Services/User/IUserService';
+import INodeMailerWrapper from '../../../../Helpers/NodeMailer/INodeMailerWrapper';
+import { handleError } from '../utils';
+import { ROUTES } from '../../../../constants';
 
 @controller(`/${ROUTES.API_VERSION.V1}/users`)
 export class UserRouteV1 {
@@ -29,13 +28,13 @@ export class UserRouteV1 {
     @inject(TYPES.IUserService) private userService: IUserService,
     @inject(TYPES.INodeMailerWrapper)
     private nodeMailerWrapper: INodeMailerWrapper,
-    @inject(TYPES.JWT) private jwt: any,
+    @inject(TYPES.JWT) private jwt: unknown,
     @inject(TYPES.MulterFactory) private multerFactory,
     @inject(TYPES.StorageOptions) private storageOptions,
     @inject(TYPES.PromisifyMulter) private promisifyMulter
-  ) { }
+  ) {}
 
-  @httpGet("/", authenticate("jwt", { session: false }))
+  @httpGet('/', passport.authenticate('jwt', { session: false }))
   async getAllUsers(req: Request, res: Response) {
     try {
       const response = await handleGetAllUsersRequest(
@@ -50,14 +49,14 @@ export class UserRouteV1 {
     }
   }
 
-  @httpGet("/profile", authenticate("jwt", { session: false }))
+  @httpGet('/profile', passport.authenticate('jwt', { session: false }))
   getUserProfile(req: Request, res: Response) {
     const response = handleProfileRequest(req, res);
 
     res.send(response);
   }
 
-  @httpGet("/confirmEmail/:token")
+  @httpGet('/confirmEmail/:token')
   async confirmEmail(req: Request, res: Response) {
     try {
       const response = await handleConfirmEmailRequest(
@@ -69,11 +68,11 @@ export class UserRouteV1 {
 
       res.redirect(response);
     } catch (err) {
-      return res.status(400).send("<h1>Confirmation failed...</h1>");
+      return res.status(400).send('<h1>Confirmation failed...</h1>');
     }
   }
 
-  @httpGet("/byPostId/:postId")
+  @httpGet('/byPostId/:postId')
   async getUserByPostId(req: Request, res: Response) {
     try {
       const response = await handelGetUserByPostId(req, res, this.userService);
@@ -84,7 +83,7 @@ export class UserRouteV1 {
     }
   }
 
-  @httpGet("/:id", authenticate("jwt", { session: false }))
+  @httpGet('/:id', passport.authenticate('jwt', { session: false }))
   async getUserById(req: Request, res: Response) {
     try {
       const response = await handleGetUserById(req, res, this.userService);
@@ -95,7 +94,7 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost("/register")
+  @httpPost('/register')
   async registerUser(req: Request, res: Response) {
     try {
       const response = await handleRegisterRequest(
@@ -112,7 +111,7 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost("/authenticate")
+  @httpPost('/authenticate')
   async authenticateUser(req: Request, res: Response) {
     try {
       const response = await handleAuthenticateRequest(
@@ -128,7 +127,10 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost("/uploadProfileImageUrl", authenticate("jwt", { session: false }))
+  @httpPost(
+    '/uploadProfileImageUrl',
+    passport.authenticate('jwt', { session: false })
+  )
   async uploadProfileImageUrl(req: Request, res: Response) {
     try {
       const response = await handleUploadProfileImageUrlRequest(
@@ -143,7 +145,7 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost("/uploadImage", authenticate("jwt", { session: false }))
+  @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
   async uploadImage(req: Request, res: Response) {
     try {
       const response = await handleUploadProfileImageRequest(
@@ -157,13 +159,13 @@ export class UserRouteV1 {
 
       res.send(response);
     } catch (error) {
-      handleError(error, res)
+      handleError(error, res);
     }
   }
 
   // TODO: This endpoint should be renamed to something more specific.
   // It sends the email to reset the user's password
-  @httpPost("/sendEmail")
+  @httpPost('/sendEmail')
   async sendEmail(req: Request, res: Response) {
     try {
       const response = await handleSendEmailRequest(
@@ -181,7 +183,7 @@ export class UserRouteV1 {
   }
 
   // TODO: This endpoint should probably be a PUT request
-  @httpPost("/resetPassword", authenticate("jwt", { session: false }))
+  @httpPost('/resetPassword', passport.authenticate('jwt', { session: false }))
   async resetPassword(req: Request, res: Response) {
     try {
       const response = await handleResetPasswordRequest(
@@ -196,4 +198,3 @@ export class UserRouteV1 {
     }
   }
 }
-

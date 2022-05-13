@@ -45,6 +45,7 @@ Features will be documented soon
 - Create a `.env` file at the root of the project and copy the following with your own values(remember to remove also the brackets)
 
 ```
+    # DB CONFIGURATION
     DB_HOST={database_host}
     DB_USER={database_user}
     DB_PASS={database_password}
@@ -52,6 +53,7 @@ Features will be documented soon
     secret={jwt_secret}
     confirmEmailSecret={confirm_email_secret}
 
+    # SWAGGER CONTACT INFO
     SWAGGER_CONTACT_NAME={contact_name}
     SWAGGER_CONTACT_MAIL={contact_email}
 
@@ -78,7 +80,11 @@ Features will be documented soon
     # TO A USER BY EMAIL
     APPLICATION_URL={client_url}
 
-    # OPTIONAL
+    # A SECRET FOR EXPRESS SESSION
+    EXPRESS_SESSION_SECRET={your_secret}
+
+    # OPTIONAL, IF THIS IS NOT PROVIDED
+    # IT WILL RUN ON PORT 3001
     PORT={the_port_where_the_api_will_run}
 ```
 
