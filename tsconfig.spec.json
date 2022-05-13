@@ -6,7 +6,8 @@
   "compilerOptions": {
     "rootDir": "./src/Test",
     "allowJs": false,
-    "sourceMap": false
+    "sourceMap": false,
+    "useUnknownInCatchVariables": false
   },
   "include": ["**/*.spec.ts"]
 }
