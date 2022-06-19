@@ -45,6 +45,7 @@ public/
 
 # Environmental Variables (dotenv)
 .env*
+!.env.local.example
 
 # Include Section
 # Config 

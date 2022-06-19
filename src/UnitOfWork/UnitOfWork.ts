@@ -28,15 +28,11 @@ class UnitOfWork implements IUnitOfWork {
   }
 
   async rollback() {
-    this.connection?.release();
-
     return this.transaction?.rollback();
   }
 
   async commit(): Promise<void> {
     await this.transaction?.commit();
-
-    return this.release();
   }
 
   async release() {
