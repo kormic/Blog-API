@@ -42,7 +42,9 @@ describe('Post routes', () => {
     request = {} as Request;
     response = {
       send: (body?) => body,
-      status: () => ({} as Response),
+      status: function () {
+        return this as Response;
+      },
       redirect: () => {
         // Empty body
       }
@@ -72,6 +74,7 @@ describe('Post routes', () => {
             msg: 'Post added'
           });
         });
+      const spyStatus = sandbox.spy(response, 'status');
       const spySend = sandbox.spy(response, 'send');
 
       await postRoute.addPost(request as Request, response as Response);
@@ -79,6 +82,7 @@ describe('Post routes', () => {
       expect(
         stubHandler.calledOnceWith(request, response as Response, postService)
       ).to.be.true;
+      expect(spyStatus.calledOnceWith(201)).to.be.true;
       expect(
         spySend.calledOnceWith({
           success: true,

@@ -169,7 +169,7 @@ export class PostRoute {
     try {
       const response = await handleAddPost(req, res, this.postService);
 
-      res.send(response);
+      res.status(201).send(response);
     } catch (err) {
       return handleError(err, res);
     }
