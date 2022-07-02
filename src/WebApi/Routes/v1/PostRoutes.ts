@@ -27,11 +27,14 @@ import IPostService from '../../../Application.Services/Post/IPostService';
 import ITagService from '../../../Application.Services/Tag/ITagService';
 import { handleError } from './utils';
 import { ROUTES } from '../../../constants';
+import IAuthorizationService from '../../../Application.Services/Authorization/IAuthorizationService';
 
 @controller(`/${ROUTES.API_VERSION.V1}/posts`)
 export class PostRoute {
   constructor(
     @inject(TYPES.IPostService) private postService: IPostService,
+    @inject(TYPES.IAuthorizationService)
+    private authorizationService: IAuthorizationService,
     @inject(TYPES.ITagService) private tagService: ITagService
   ) {}
 
@@ -167,7 +170,11 @@ export class PostRoute {
   @httpPost('/add', passport.authenticate('jwt', { session: false }))
   async addPost(req: Request, res: Response) {
     try {
-      const response = await handleAddPost(req, res, this.postService);
+      const response = await handleAddPost(
+        req,
+        this.postService,
+        this.authorizationService
+      );
 
       res.status(201).send(response);
     } catch (err) {

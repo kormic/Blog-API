@@ -1,7 +1,7 @@
-enum Role  {
-    Human = 0,
-    SuperHuman,
-    God
+enum Role {
+  Human = 'Human',
+  SuperHuman = 'SuperHuman',
+  God = 'God'
 }
 
-export default Role
+export default Role;

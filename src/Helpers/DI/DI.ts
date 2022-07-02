@@ -24,6 +24,8 @@ import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserReposit
 import UserRepository from '../../DataAccess/Sql/Repositories/User/UserRepository';
 import ITagService from '../../Application.Services/Tag/ITagService';
 import TagService from '../../Application.Services/Tag/TagService';
+import { AuthorizationService } from '../../Application.Services/Authorization/AuthorizationService';
+import IAuthorizationService from '../../Application.Services/Authorization/IAuthorizationService';
 import ITagRepository from '../../DataAccess/Sql/Repositories/Tag/ITagRepository';
 import TagRepository from '../../DataAccess/Sql/Repositories/Tag/TagRepository';
 import { promisifyMulter } from '../../Helpers/Multer/PromisifyMulter';
@@ -56,6 +58,9 @@ export function CreateContainer(): Container {
   container.bind<IPostService>(TYPES.IPostService).to(PostService);
   container.bind<IPostRepository>(TYPES.IPostRepository).to(PostRepository);
   container.bind<IUserService>(TYPES.IUserService).to(UserService);
+  container
+    .bind<IAuthorizationService>(TYPES.IAuthorizationService)
+    .to(AuthorizationService);
   container.bind<IUserRepository>(TYPES.IUserRepository).to(UserRepository);
   container.bind<ITagService>(TYPES.ITagService).to(TagService);
   container.bind<ITagRepository>(TYPES.ITagRepository).to(TagRepository);
