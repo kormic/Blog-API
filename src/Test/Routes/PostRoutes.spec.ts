@@ -27,10 +27,14 @@ import * as GetPostLikesRequestHandler from '../../WebApi/Controllers/PostsContr
 import * as GetPostUserLikeStatus from '../../WebApi/Controllers/PostsController/GetPostUserLikeStatus';
 import * as SetLikeRequestHandler from '../../WebApi/Controllers/PostsController/SetLikeRequestHandler';
 import * as SetPostAsUserFavouriteHandler from '../../WebApi/Controllers/PostsController/SetPostAsUserFavouriteHandler';
+import IAuthorizationService from '../../Application.Services/Authorization/IAuthorizationService';
+import { AuthorizationServiceMOCK } from '../Mocks/AuthorizationService';
 
 describe('Post routes', () => {
   let postRoute: PostRoute;
   let postService: IPostService;
+  const authorizationService: IAuthorizationService =
+    new AuthorizationServiceMOCK();
   const tagService: ITagService = new TagServiceMOCK();
   let container: Container;
   let request: Partial<Request>;
@@ -54,7 +58,7 @@ describe('Post routes', () => {
     container.bind<ITagService>(TYPES.ITagService).to(TagServiceMOCK);
 
     postService = container.get(TYPES.IPostService);
-    postRoute = new PostRoute(postService, tagService);
+    postRoute = new PostRoute(postService, authorizationService, tagService);
     done();
   });
 
@@ -79,9 +83,7 @@ describe('Post routes', () => {
 
       await postRoute.addPost(request as Request, response as Response);
 
-      expect(
-        stubHandler.calledOnceWith(request, response as Response, postService)
-      ).to.be.true;
+      expect(stubHandler.calledOnceWith(request, postService)).to.be.true;
       expect(spyStatus.calledOnceWith(201)).to.be.true;
       expect(
         spySend.calledOnceWith({
