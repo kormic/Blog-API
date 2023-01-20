@@ -24,7 +24,7 @@ export const passportFactory =
             .getByEmail(jwt_payload.email)
             .then((user: User) => {
               if (user) {
-                req.userFromPassport = { ...user };
+                req.user = { ...user };
 
                 return done(null, User.toProfileResponse(user));
               } else {
@@ -39,7 +39,7 @@ export const passportFactory =
             .getById(jwt_payload.Id)
             .then((user: User) => {
               if (user) {
-                req.userFromPassport = { ...user };
+                req.user = { ...user };
 
                 return done(null, User.toProfileResponse(user));
               } else {

@@ -1,21 +1,31 @@
-import SetCategoryDTO from "../../../Domain/Dtos/Category/SetCategoryDTO";
-import IPostService from "../../../Application.Services/Post/IPostService";
-import ICategoryService from "../../../Application.Services/Category/ICategoryService";
-import { Request, Response } from "express";
-import Role from "../../../Domain/Models/Role/Role";
+import { Response } from 'express';
 
-export async function handleSetPostCategory(req: Request, res: Response, categoryService: ICategoryService, postService: IPostService): Promise<{ success: boolean, msg: string }> {
-    const setCategoryDTO = <SetCategoryDTO>req.body;
-    const post = await postService.getPostByPostId(setCategoryDTO.Post_id);
+import SetCategoryDTO from '../../../Domain/Dtos/Category/SetCategoryDTO';
+import ICategoryService from '../../../Application.Services/Category/ICategoryService';
+import IPostService from '../../../Application.Services/Post/IPostService';
+import Role from '../../../Domain/Models/Role/Role';
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
-    if (post.user_id != req.userFromPassport.id) {
-        throw { message: 'You are not allowed to set this post\'s category' };
-    }
+export async function handleSetPostCategory(
+  req: AuthenticatedRequest,
+  res: Response,
+  categoryService: ICategoryService,
+  postService: IPostService
+): Promise<{ success: boolean; msg: string }> {
+  const setCategoryDTO = <SetCategoryDTO>req.body;
+  const post = await postService.getPostByPostId(setCategoryDTO.Post_id);
 
-    if (req.userFromPassport.role === Role.Human) {
-        throw { message: "You are not authorized for this action" }
-    }
+  if (post.user_id != req.user.id) {
+    throw { message: "You are not allowed to set this post's category" };
+  }
 
-    await categoryService.setPostCategory(setCategoryDTO.Post_id, setCategoryDTO.Category_id);
-    return { success: true, msg: 'Post Category Set' };
+  if (req.user.role === Role.Human) {
+    throw { message: 'You are not authorized for this action' };
+  }
+
+  await categoryService.setPostCategory(
+    setCategoryDTO.Post_id,
+    setCategoryDTO.Category_id
+  );
+  return { success: true, msg: 'Post Category Set' };
 }

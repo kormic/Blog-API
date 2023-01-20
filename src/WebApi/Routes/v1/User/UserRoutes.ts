@@ -1,5 +1,5 @@
 import passport from 'passport';
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { controller, httpPost, httpGet } from 'inversify-express-utils';
 import { inject } from 'inversify';
 
@@ -21,6 +21,7 @@ import IUserService from '../../../../Application.Services/User/IUserService';
 import INodeMailerWrapper from '../../../../Helpers/NodeMailer/INodeMailerWrapper';
 import { handleError } from '../utils';
 import { ROUTES } from '../../../../constants';
+import { AuthenticatedRequest } from '../../../../Domain/Models/User/AuthenticatedRequest';
 
 @controller(`/${ROUTES.API_VERSION.V1}/users`)
 export class UserRouteV1 {
@@ -35,7 +36,7 @@ export class UserRouteV1 {
   ) {}
 
   @httpGet('/', passport.authenticate('jwt', { session: false }))
-  async getAllUsers(req: Request, res: Response) {
+  async getAllUsers(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleGetAllUsersRequest(
         req,
@@ -50,14 +51,14 @@ export class UserRouteV1 {
   }
 
   @httpGet('/profile', passport.authenticate('jwt', { session: false }))
-  getUserProfile(req: Request, res: Response) {
+  getUserProfile(req: AuthenticatedRequest, res: Response) {
     const response = handleProfileRequest(req, res);
 
     res.send(response);
   }
 
   @httpGet('/confirmEmail/:token')
-  async confirmEmail(req: Request, res: Response) {
+  async confirmEmail(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleConfirmEmailRequest(
         req,
@@ -73,7 +74,7 @@ export class UserRouteV1 {
   }
 
   @httpGet('/byPostId/:postId')
-  async getUserByPostId(req: Request, res: Response) {
+  async getUserByPostId(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handelGetUserByPostId(req, res, this.userService);
 
@@ -84,7 +85,7 @@ export class UserRouteV1 {
   }
 
   @httpGet('/:id', passport.authenticate('jwt', { session: false }))
-  async getUserById(req: Request, res: Response) {
+  async getUserById(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleGetUserById(req, res, this.userService);
 
@@ -95,7 +96,7 @@ export class UserRouteV1 {
   }
 
   @httpPost('/register')
-  async registerUser(req: Request, res: Response) {
+  async registerUser(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleRegisterRequest(
         req,
@@ -112,7 +113,7 @@ export class UserRouteV1 {
   }
 
   @httpPost('/authenticate')
-  async authenticateUser(req: Request, res: Response) {
+  async authenticateUser(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleAuthenticateRequest(
         req,
@@ -131,7 +132,7 @@ export class UserRouteV1 {
     '/uploadProfileImageUrl',
     passport.authenticate('jwt', { session: false })
   )
-  async uploadProfileImageUrl(req: Request, res: Response) {
+  async uploadProfileImageUrl(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleUploadProfileImageUrlRequest(
         req,
@@ -146,7 +147,7 @@ export class UserRouteV1 {
   }
 
   @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
-  async uploadImage(req: Request, res: Response) {
+  async uploadImage(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleUploadProfileImageRequest(
         req,
@@ -166,7 +167,7 @@ export class UserRouteV1 {
   // TODO: This endpoint should be renamed to something more specific.
   // It sends the email to reset the user's password
   @httpPost('/sendEmail')
-  async sendEmail(req: Request, res: Response) {
+  async sendEmail(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleSendEmailRequest(
         req,
@@ -184,7 +185,7 @@ export class UserRouteV1 {
 
   // TODO: This endpoint should probably be a PUT request
   @httpPost('/resetPassword', passport.authenticate('jwt', { session: false }))
-  async resetPassword(req: Request, res: Response) {
+  async resetPassword(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleResetPasswordRequest(
         req,

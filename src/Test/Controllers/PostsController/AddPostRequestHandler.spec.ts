@@ -1,4 +1,3 @@
-import { Request } from 'express';
 import { stub, spy } from 'sinon';
 import chai from 'chai';
 const { expect } = chai;
@@ -8,9 +7,10 @@ import IPostService from '../../../Application.Services/Post/IPostService';
 import { PostServiceMOCK } from '../../Mocks/PostServiceMock';
 import AddPostDTO from '../../../Domain/Dtos/Post/AddPostDTO';
 import { AuthorizationServiceMOCK } from '../../Mocks/AuthorizationService';
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 describe('AddPostRequestHandler', () => {
-  const request: Partial<Request> = {};
+  const request: Partial<AuthenticatedRequest> = {};
   const authorizationService = new AuthorizationServiceMOCK();
   let postService: IPostService;
 
@@ -34,7 +34,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => false);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -74,7 +74,7 @@ describe('AddPostRequestHandler', () => {
     ).callsFake(() => true);
 
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -104,7 +104,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => true);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -136,7 +136,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => true);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -168,7 +168,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => true);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -200,7 +200,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => true);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -232,7 +232,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => true);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );
@@ -265,7 +265,7 @@ describe('AddPostRequestHandler', () => {
       'getCanAddPost'
     ).callsFake(() => true);
     const handler = handleAddPost(
-      request as Request,
+      request as AuthenticatedRequest,
       postService,
       authorizationService
     );

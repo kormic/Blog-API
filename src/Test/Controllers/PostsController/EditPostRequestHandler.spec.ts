@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import sinon from 'sinon';
 import chai from 'chai';
 const expect = chai.expect;
@@ -8,15 +8,16 @@ import IPostService from '../../../Application.Services/Post/IPostService';
 import { PostServiceMOCK } from '../../Mocks/PostServiceMock';
 import EditPostDTO from '../../../Domain/Dtos/Post/EditPostDTO';
 import User from '../../../Domain/Models/User/User';
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 describe('EditPostRequestHandler', () => {
-  let request: Partial<Request>;
+  let request: Partial<AuthenticatedRequest>;
   const response: Partial<Response> = {};
   let postService: IPostService;
 
   beforeEach(() => {
     request = {
-      userFromPassport: { id: 15 } as User,
+      user: { id: 15 } as User,
       params: {}
     };
     postService = new PostServiceMOCK();
@@ -36,7 +37,7 @@ describe('EditPostRequestHandler', () => {
       .callsFake(() => Promise.resolve({ id: 1 }));
 
     const handler = handleEditPost(
-      request as Request,
+      request as AuthenticatedRequest,
       response as Response,
       postService
     );
@@ -57,7 +58,7 @@ describe('EditPostRequestHandler', () => {
     request.body = editPosttDTO;
     const stubEditPost = sinon.spy(postService, 'editPost');
     const handler = handleEditPost(
-      request as Request,
+      request as AuthenticatedRequest,
       response as Response,
       postService
     );
@@ -83,7 +84,7 @@ describe('EditPostRequestHandler', () => {
       .stub(postService, 'editPost')
       .callsFake(() => Promise.reject(new Error('Failed to update post')));
     const handler = handleEditPost(
-      request as Request,
+      request as AuthenticatedRequest,
       response as Response,
       postService
     );
@@ -111,7 +112,7 @@ describe('EditPostRequestHandler', () => {
     request.body = editPosttDTO;
     const stubEditPost = sinon.stub(postService, 'editPost');
     const handler = handleEditPost(
-      request as Request,
+      request as AuthenticatedRequest,
       response as Response,
       postService
     );
@@ -134,7 +135,7 @@ describe('EditPostRequestHandler', () => {
       .stub(postService, 'getPostByPostId')
       .callsFake(() => Promise.reject(new Error("Post doesn't exist")));
     const handler = handleEditPost(
-      request as Request,
+      request as AuthenticatedRequest,
       response as Response,
       postService
     );
@@ -160,7 +161,7 @@ describe('EditPostRequestHandler', () => {
         Promise.reject(new Error('You are not authorized to edit this post'))
       );
     const handler = handleEditPost(
-      request as Request,
+      request as AuthenticatedRequest,
       response as Response,
       postService
     );

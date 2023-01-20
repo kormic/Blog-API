@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { Container } from 'inversify';
 import sinon from 'sinon';
 import chai from 'chai';
@@ -29,6 +29,7 @@ import * as SetLikeRequestHandler from '../../WebApi/Controllers/PostsController
 import * as SetPostAsUserFavouriteHandler from '../../WebApi/Controllers/PostsController/SetPostAsUserFavouriteHandler';
 import IAuthorizationService from '../../Application.Services/Authorization/IAuthorizationService';
 import { AuthorizationServiceMOCK } from '../Mocks/AuthorizationService';
+import { AuthenticatedRequest } from '../../Domain/Models/User/AuthenticatedRequest';
 
 describe('Post routes', () => {
   let postRoute: PostRoute;
@@ -37,13 +38,13 @@ describe('Post routes', () => {
     new AuthorizationServiceMOCK();
   const tagService: ITagService = new TagServiceMOCK();
   let container: Container;
-  let request: Partial<Request>;
+  let request: Partial<AuthenticatedRequest>;
   let response: Partial<Response>;
   let sandbox: sinon.SinonSandbox;
 
   beforeEach((done) => {
     sandbox = sinon.sandbox.create();
-    request = {} as Request;
+    request = {} as AuthenticatedRequest;
     response = {
       send: (body?) => body,
       status: function () {
@@ -81,7 +82,10 @@ describe('Post routes', () => {
       const spyStatus = sandbox.spy(response, 'status');
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.addPost(request as Request, response as Response);
+      await postRoute.addPost(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, postService)).to.be.true;
       expect(spyStatus.calledOnceWith(201)).to.be.true;
@@ -104,7 +108,7 @@ describe('Post routes', () => {
       const spySend = sandbox.spy(response, 'send');
 
       await postRoute.getPostsByUserId(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
@@ -136,7 +140,10 @@ describe('Post routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.getPostById(request as Request, response as Response);
+      await postRoute.getPostById(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be
         .true;
@@ -156,7 +163,7 @@ describe('Post routes', () => {
       const spySend = sandbox.spy(response, 'send');
 
       await postRoute.getPostByCategoryId(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
@@ -182,7 +189,10 @@ describe('Post routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.likePost(request as Request, response as Response);
+      await postRoute.likePost(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be
         .true;
@@ -203,7 +213,7 @@ describe('Post routes', () => {
       const spySend = sandbox.spy(response, 'send');
 
       await postRoute.getPostLikeStatus(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
@@ -220,7 +230,10 @@ describe('Post routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.getPostLikes(request as Request, response as Response);
+      await postRoute.getPostLikes(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be
         .true;
@@ -236,7 +249,10 @@ describe('Post routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.deletePostById(request as Request, response as Response);
+      await postRoute.deletePostById(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be
         .true;
@@ -252,7 +268,10 @@ describe('Post routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.editPostWithId(request as Request, response as Response);
+      await postRoute.editPostWithId(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, postService)).to.be
         .true;
@@ -261,7 +280,7 @@ describe('Post routes', () => {
 
     it("should return a response with a key postId and as value the post id when setting a post as user's favourite", async () => {
       request.body = { postId: 100 };
-      request.userFromPassport = { id: 1 } as User;
+      request.user = { id: 1 } as User;
       const stubHandler = sandbox
         .stub(SetPostAsUserFavouriteHandler, 'handleSetPostAsUserFavourite')
         .callsFake(() => {
@@ -270,7 +289,7 @@ describe('Post routes', () => {
       const spySend = sandbox.spy(response, 'send');
 
       await postRoute.setPostAsUserFavourite(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
@@ -289,7 +308,10 @@ describe('Post routes', () => {
           return Promise.resolve(mockedTags);
         });
       const spySend = sandbox.spy(response, 'send');
-      await postRoute.getTags(request as Request, response as Response);
+      await postRoute.getTags(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, tagService)).to.be
         .true;
@@ -304,7 +326,10 @@ describe('Post routes', () => {
         .throws(error);
       const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
 
-      await postRoute.addPost(request as Request, response as Response);
+      await postRoute.addPost(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandleError.calledOnceWith(error, response)).to.be.true;
 
@@ -319,7 +344,10 @@ describe('Post routes', () => {
         .throws(error);
       const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
 
-      await postRoute.deletePostById(request as Request, response as Response);
+      await postRoute.deletePostById(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandleError.calledOnceWith(error)).to.be.true;
 
@@ -333,7 +361,10 @@ describe('Post routes', () => {
         .throws(error);
       const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
 
-      await postRoute.editPostWithId(request as Request, response as Response);
+      await postRoute.editPostWithId(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandleError.calledOnceWith(error)).to.be.true;
 
@@ -343,7 +374,7 @@ describe('Post routes', () => {
 
     it('should handle the error when setting a post as favourite fails', async () => {
       request.body = { postId: 100 };
-      request.userFromPassport = { id: 1 } as User;
+      request.user = { id: 1 } as User;
       const error = { message: 'ErrorMessage', stack: 'ErrorStackTrace' };
       const stubHandler = sandbox
         .stub(SetPostAsUserFavouriteHandler, 'handleSetPostAsUserFavourite')
@@ -351,7 +382,7 @@ describe('Post routes', () => {
       const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
 
       await postRoute.setPostAsUserFavourite(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
@@ -365,7 +396,10 @@ describe('Post routes', () => {
       const stubHandler = sandbox.stub(TagHandlers, 'handleGetTags').throws();
       const spySend = sandbox.spy(response, 'send');
 
-      await postRoute.getTags(request as Request, response as Response);
+      await postRoute.getTags(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, tagService)).to.be
         .true;

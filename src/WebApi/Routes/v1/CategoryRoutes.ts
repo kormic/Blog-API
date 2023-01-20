@@ -1,6 +1,6 @@
 import passport from 'passport';
 import { httpPost, httpGet, controller } from 'inversify-express-utils';
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { inject } from 'inversify';
 
 import {
@@ -13,6 +13,7 @@ import ICategoryService from '../../../Application.Services/Category/ICategorySe
 import IPostService from '../../../Application.Services/Post/IPostService';
 import { handleError } from './utils';
 import { ROUTES } from '../../../constants';
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 @controller(`/${ROUTES.API_VERSION.V1}/categories`)
 export class CategoryRoute {
@@ -22,7 +23,7 @@ export class CategoryRoute {
   ) {}
 
   @httpGet('/')
-  async getPostCategories(req: Request, res: Response) {
+  async getPostCategories(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleGetPostCategories(
         req,
@@ -37,7 +38,7 @@ export class CategoryRoute {
   }
 
   @httpPost('/add', passport.authenticate('jwt', { session: false }))
-  async addCategory(req: Request, res: Response) {
+  async addCategory(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleAddCategory(req, res, this.categoryService);
 
@@ -48,7 +49,7 @@ export class CategoryRoute {
   }
 
   @httpPost('/setToPost', passport.authenticate('jwt', { session: false }))
-  async setCategoryToPost(req: Request, res: Response) {
+  async setCategoryToPost(req: AuthenticatedRequest, res: Response) {
     try {
       const response = await handleSetPostCategory(
         req,
