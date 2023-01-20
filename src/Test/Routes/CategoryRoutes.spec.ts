@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { Container, injectable } from 'inversify';
 import sinon from 'sinon';
 import chai from 'chai';
@@ -14,6 +14,7 @@ import Category from '../../Domain/Models/Category/Category';
 import * as AddCategoryHandler from '../../WebApi/Controllers/CategoryController/AddCategoryHandler';
 import * as GetPostCategoriesHandler from '../../WebApi/Controllers/CategoryController/GetPostCategoriesHandler';
 import * as SetPostCategoryHandler from '../../WebApi/Controllers/CategoryController/SetPostCategoryHandler';
+import { AuthenticatedRequest } from '../../Domain/Models/User/AuthenticatedRequest';
 @injectable()
 class CategoryServiceMOCK implements ICategoryService {
   addCategory(): Promise<unknown> {
@@ -32,7 +33,7 @@ describe('Category routes', () => {
   let postService: IPostService;
   let categoryRoute: CategoryRoute;
   let container: Container;
-  const request: Partial<Request> = {};
+  const request: Partial<AuthenticatedRequest> = {};
   let response: Partial<Response>;
   let sandbox: sinon.SinonSandbox;
 
@@ -69,7 +70,10 @@ describe('Category routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await categoryRoute.addCategory(request as Request, response as Response);
+      await categoryRoute.addCategory(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(stubHandler.calledOnceWith(request, response, categoryService)).to
         .be.true;
@@ -85,13 +89,13 @@ describe('Category routes', () => {
       const spySend = sandbox.spy(response, 'send');
 
       await categoryRoute.setCategoryToPost(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
       expect(
         stubHandler.calledOnceWith(
-          request as Request,
+          request as AuthenticatedRequest,
           response,
           categoryService
         )
@@ -113,13 +117,13 @@ describe('Category routes', () => {
       const spySend = sandbox.spy(response, 'send');
 
       await categoryRoute.getPostCategories(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 
       expect(
         stubHandler.calledOnceWith(
-          request as Request,
+          request as AuthenticatedRequest,
           response,
           categoryService
         )
@@ -137,7 +141,7 @@ describe('Category routes', () => {
       const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
 
       await categoryRoute.setCategoryToPost(
-        request as Request,
+        request as AuthenticatedRequest,
         response as Response
       );
 

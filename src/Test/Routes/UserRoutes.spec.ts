@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { Container, injectable } from 'inversify';
 import sinon from 'sinon';
 import chai from 'chai';
@@ -24,6 +24,7 @@ import * as AuthenticateRouteHandler from '../../WebApi/Controllers/UserControll
 import * as ResetPasswordHandler from '../../WebApi/Controllers/UserController/ResetPasswordHandler';
 import * as SendEmailRequestHandler from '../../WebApi/Controllers/UserController/SendEmailRequestHandler';
 import * as ConfirmEmailRequestHandler from '../../WebApi/Controllers/UserController/ConfirmEmailRequestHandler';
+import { AuthenticatedRequest } from '../../Domain/Models/User/AuthenticatedRequest';
 // import RegisterUserDTO from '../../Domain/Dtos/User/RegisterUserDTO';
 
 function createTestUser(): User {
@@ -89,7 +90,7 @@ describe('User Routes', () => {
   let jwt: () => Record<string, never>;
   let userRoute: UserRouteV1;
   let container: Container;
-  const request: Partial<Request> = {};
+  const request: Partial<AuthenticatedRequest> = {};
   const response: Partial<Response> = {
     send: (body?) => body,
     status: () => response as Response,
@@ -137,7 +138,10 @@ describe('User Routes', () => {
         );
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.getAllUsers(request as Request, response as Response);
+      await userRoute.getAllUsers(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
@@ -158,13 +162,16 @@ describe('User Routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.getUserById(request as Request, response as Response);
+      await userRoute.getUserById(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
       expect(
         stubHandler.calledOnceWith(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response,
           userService
         )
@@ -187,7 +194,10 @@ describe('User Routes', () => {
         });
       const stubSend = sandbox.stub(response, 'send');
 
-      await userRoute.getUserByPostId(request as Request, response as Response);
+      await userRoute.getUserByPostId(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       expect(
         stubSend.calledOnceWith({
@@ -210,7 +220,10 @@ describe('User Routes', () => {
           .throws(error);
         const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
 
-        await userRoute.registerUser(request as Request, response as Response);
+        await userRoute.registerUser(
+          request as AuthenticatedRequest,
+          response as Response
+        );
 
         expect(stubHandleError.calledOnceWith(error, response)).to.be.true;
       });
@@ -222,7 +235,10 @@ describe('User Routes', () => {
           .resolves({ success: true, msg: 'User registered', insertId: 1 });
         const spySend = sandbox.spy(response, 'send');
 
-        await userRoute.registerUser(request as Request, response as Response);
+        await userRoute.registerUser(
+          request as AuthenticatedRequest,
+          response as Response
+        );
 
         expect(
           spySend.calledOnceWith({
@@ -294,7 +310,7 @@ describe('User Routes', () => {
         const spySend = sandbox.spy(response, 'send');
 
         await userRoute.uploadProfileImageUrl(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response
         );
 
@@ -326,7 +342,7 @@ describe('User Routes', () => {
         const spySend = sandbox.spy(response, 'send');
 
         await userRoute.uploadProfileImageUrl(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response
         );
 
@@ -360,7 +376,10 @@ describe('User Routes', () => {
           });
         const spySend = sandbox.spy(response, 'send');
 
-        await userRoute.uploadImage(request as Request, response as Response);
+        await userRoute.uploadImage(
+          request as AuthenticatedRequest,
+          response as Response
+        );
 
         stubHandler.restore();
         spySend.restore();
@@ -397,7 +416,10 @@ describe('User Routes', () => {
           });
         const spySend = sandbox.spy(response, 'send');
 
-        await userRoute.uploadImage(request as Request, response as Response);
+        await userRoute.uploadImage(
+          request as AuthenticatedRequest,
+          response as Response
+        );
 
         stubHandler.restore();
         spySend.restore();
@@ -435,7 +457,7 @@ describe('User Routes', () => {
         const spySend = sandbox.spy(response, 'send');
 
         await userRoute.authenticateUser(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response
         );
 
@@ -459,7 +481,7 @@ describe('User Routes', () => {
         const spySend = sandbox.spy(response, 'send');
 
         await userRoute.authenticateUser(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response
         );
 
@@ -483,7 +505,7 @@ describe('User Routes', () => {
         const spySend = sandbox.spy(response, 'send');
 
         await userRoute.authenticateUser(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response
         );
 
@@ -512,7 +534,7 @@ describe('User Routes', () => {
         const spySend = sandbox.spy(response, 'send');
 
         await userRoute.authenticateUser(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response
         );
 
@@ -539,13 +561,16 @@ describe('User Routes', () => {
         });
       const spyRedirect = sandbox.spy(response, 'redirect');
 
-      await userRoute.confirmEmail(request as Request, response as Response);
+      await userRoute.confirmEmail(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spyRedirect.restore();
       expect(
         stubHandler.calledOnceWith(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response,
           userService,
           jwt
@@ -562,13 +587,16 @@ describe('User Routes', () => {
         });
       const spyRedirect = sandbox.spy(response, 'redirect');
 
-      await userRoute.confirmEmail(request as Request, response as Response);
+      await userRoute.confirmEmail(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spyRedirect.restore();
       expect(
         stubHandler.calledOnceWith(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response,
           userService,
           jwt
@@ -585,13 +613,16 @@ describe('User Routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.confirmEmail(request as Request, response as Response);
+      await userRoute.confirmEmail(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
       expect(
         stubHandler.calledOnceWith(
-          request as Request,
+          request as AuthenticatedRequest,
           response as Response,
           userService,
           jwt
@@ -611,12 +642,18 @@ describe('User Routes', () => {
           return { user: testUser };
         });
       const spySend = sandbox.spy(response, 'send');
-      userRoute.getUserProfile(request as Request, response as Response);
+      userRoute.getUserProfile(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
       expect(
-        stubHandler.calledOnceWith(request as Request, response as Response)
+        stubHandler.calledOnceWith(
+          request as AuthenticatedRequest,
+          response as Response
+        )
       ).to.be.true;
       expect(spySend.calledOnceWith({ user: testUser })).to.be.true;
     });
@@ -631,7 +668,10 @@ describe('User Routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.sendEmail(request as Request, response as Response);
+      await userRoute.sendEmail(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
@@ -647,7 +687,10 @@ describe('User Routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.sendEmail(request as Request, response as Response);
+      await userRoute.sendEmail(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
@@ -662,7 +705,10 @@ describe('User Routes', () => {
       const spySend = sandbox.spy(response, 'send');
       const stubStatus = sandbox.stub(response, 'status').returns(response);
 
-      await userRoute.sendEmail(request as Request, response as Response);
+      await userRoute.sendEmail(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       stubStatus.restore();
@@ -687,7 +733,10 @@ describe('User Routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.resetPassword(request as Request, response as Response);
+      await userRoute.resetPassword(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
@@ -703,7 +752,10 @@ describe('User Routes', () => {
         });
       const spySend = sandbox.spy(response, 'send');
 
-      await userRoute.resetPassword(request as Request, response as Response);
+      await userRoute.resetPassword(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();
@@ -718,7 +770,10 @@ describe('User Routes', () => {
       const spySend = sandbox.spy(response, 'send');
       const stubStatus = sandbox.stub(response, 'status').returns(response);
 
-      await userRoute.resetPassword(request as Request, response as Response);
+      await userRoute.resetPassword(
+        request as AuthenticatedRequest,
+        response as Response
+      );
 
       stubHandler.restore();
       spySend.restore();

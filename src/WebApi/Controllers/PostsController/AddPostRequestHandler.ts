@@ -1,14 +1,14 @@
 import AddPostDTO from '../../../Domain/Dtos/Post/AddPostDTO';
 import IPostService from '../../../Application.Services/Post/IPostService';
-import { Request } from 'express';
 import IAuthorizationService from '../../../Application.Services/Authorization/IAuthorizationService';
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 export async function handleAddPost(
-  req: Request,
+  req: AuthenticatedRequest,
   postService: IPostService,
   authorizationService: IAuthorizationService
 ): Promise<{ success: boolean; postID?: number; msg: string }> {
-  if (authorizationService.getCanAddPost(req.userFromPassport)) {
+  if (authorizationService.getCanAddPost(req.user)) {
     const newPost = <AddPostDTO>req.body;
 
     if (

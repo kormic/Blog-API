@@ -1,9 +1,17 @@
-import IUserService from "../../../Application.Services/User/IUserService";
-import { Response, Request } from "express";
+import { Response } from 'express';
 
-export async function handleUploadProfileImageUrlRequest(req: Request, res: Response, userService: IUserService): Promise<{ success: boolean, msg: string }> {
-    const updated = await userService.setProfileImageUrl(req.userFromPassport.id, req.body.profileImageUrl);
+import { AuthenticatedRequest } from 'src/Domain/Models/User/AuthenticatedRequest';
+import IUserService from '../../../Application.Services/User/IUserService';
 
-    return { success: updated, msg: "Profile Image Url added succesfully" };
+export async function handleUploadProfileImageUrlRequest(
+  req: AuthenticatedRequest,
+  res: Response,
+  userService: IUserService
+): Promise<{ success: boolean; msg: string }> {
+  const updated = await userService.setProfileImageUrl(
+    req.user.id,
+    req.body.profileImageUrl
+  );
 
+  return { success: updated, msg: 'Profile Image Url added succesfully' };
 }

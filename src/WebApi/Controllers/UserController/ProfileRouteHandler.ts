@@ -1,6 +1,16 @@
-import { Request, Response } from "express";
-import ProfileUserResponseDTO from "../../../Domain/Dtos/User/ProfileUserResponseDTO";
+import { Response } from 'express';
 
-export function handleProfileRequest(req: Request, res: Response): { user: ProfileUserResponseDTO } {
-    return { user: { ...req.userFromPassport, registration_date: req.userFromPassport.registration_date.toString() } };
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
+import ProfileUserResponseDTO from '../../../Domain/Dtos/User/ProfileUserResponseDTO';
+
+export function handleProfileRequest(
+  req: AuthenticatedRequest,
+  res: Response
+): { user: ProfileUserResponseDTO } {
+  return {
+    user: {
+      ...req.user,
+      registration_date: req.user.registration_date.toString()
+    }
+  };
 }
