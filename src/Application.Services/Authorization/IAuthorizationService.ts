@@ -1,4 +1,4 @@
-import User from '../../Domain/Models/User/User';
+import User from '@models/User/User';
 
 interface IAuthorizationService {
   getCanAddPost(user: User): boolean;

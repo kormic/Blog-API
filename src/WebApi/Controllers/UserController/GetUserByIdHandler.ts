@@ -1,9 +1,14 @@
-import User from "../../../Domain/Models/User/User";
-import IUserService from "../../../Application.Services/User/IUserService";
-import { Response, Request } from "express";
+import { Response, Request } from 'express';
 
-export async function handleGetUserById(req: Request, res: Response, userService: IUserService) {
-    const user = await userService.getById(+req.params.id);
+import User from '@models/User/User';
+import IUserService from '@services/User/IUserService';
 
-    return User.toProfileResponse(user);
+export async function handleGetUserById(
+  req: Request,
+  _: Response,
+  userService: IUserService
+) {
+  const user = await userService.getById(+req.params.id);
+
+  return User.toProfileResponse(user);
 }

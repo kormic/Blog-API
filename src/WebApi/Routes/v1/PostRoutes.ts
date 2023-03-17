@@ -20,15 +20,15 @@ import {
   handleDeletePostRequest,
   handleEditPost,
   handleSetPostAsUserFavourite
-} from '../../Controllers/PostsController';
-import { handleGetTags } from '../../Controllers/TagsController';
-import TYPES from '../../../Helpers/DI/Types';
-import IPostService from '../../../Application.Services/Post/IPostService';
-import ITagService from '../../../Application.Services/Tag/ITagService';
+} from '@controllers/PostsController';
+import { handleGetTags } from '@controllers/TagsController';
+import TYPES from '@helpers/DI/Types';
+import IPostService from '@services/Post/IPostService';
+import ITagService from '@services/Tag/ITagService';
+import { ROUTES } from '@constants';
+import IAuthorizationService from '@services/Authorization/IAuthorizationService';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 import { handleError } from './utils';
-import { ROUTES } from '../../../constants';
-import IAuthorizationService from '../../../Application.Services/Authorization/IAuthorizationService';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 @controller(`/${ROUTES.API_VERSION.V1}/posts`)
 export class PostRoute {

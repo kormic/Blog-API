@@ -1,10 +1,15 @@
-import User from "../../../Domain/Models/User/User";
-import IUserService from "../../../Application.Services/User/IUserService";
-import { Request, Response } from "express";
-import ProfileUserResponseDTO from "../../../Domain/Dtos/User/ProfileUserResponseDTO";
+import { Request, Response } from 'express';
 
-export async function handelGetUserByPostId(req: Request, res: Response, userService: IUserService): Promise<{ success: boolean, user: ProfileUserResponseDTO }> {
-    const user = await userService.getUserByPostId(+req.params.postId);
+import User from '@models/User/User';
+import IUserService from '@services/User/IUserService';
+import ProfileUserResponseDTO from '@dtos/User/ProfileUserResponseDTO';
 
-    return { success: true, user: User.toProfileResponse(user) };
+export async function handelGetUserByPostId(
+  req: Request,
+  res: Response,
+  userService: IUserService
+): Promise<{ success: boolean; user: ProfileUserResponseDTO }> {
+  const user = await userService.getUserByPostId(+req.params.postId);
+
+  return { success: true, user: User.toProfileResponse(user) };
 }

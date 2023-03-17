@@ -1,8 +1,8 @@
 import { Response } from 'express';
 
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
-import IPostService from '../../../Application.Services/Post/IPostService';
-import LikePostDTO from '../../../Domain/Dtos/Post/LikePostDTO';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import IPostService from '@services/Post/IPostService';
+import LikePostDTO from '@dtos/Post/LikePostDTO';
 
 export async function handleSetLikeRequest(
   req: AuthenticatedRequest,

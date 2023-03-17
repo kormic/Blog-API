@@ -4,10 +4,21 @@
     "files": true
   },
   "compilerOptions": {
-    "rootDir": "./src/Test",
+    "rootDir": ".",
+    "baseUrl": "src",
     "allowJs": false,
     "sourceMap": false,
-    "useUnknownInCatchVariables": false
+    "useUnknownInCatchVariables": false,
+    "paths": {
+      "@routes/*": ["WebApi/Routes/*"],
+      "@models/*": ["Domain/Models/*"],
+      "@dtos/*": ["Domain/Dtos/*"],
+      "@controllers/*": ["WebApi/Controllers/*"],
+      "@services/*": ["Application.Services/*"],
+      "@repos/*": ["DataAccess/Sql/Repositories/*"],
+      "@helpers/*": ["Helpers/*"],
+      "@constants": ["constants"]
+    }
   },
   "include": ["**/*.spec.ts"]
 }

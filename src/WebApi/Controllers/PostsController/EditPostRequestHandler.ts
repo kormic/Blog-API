@@ -1,8 +1,8 @@
 import { Response } from 'express';
 
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
-import IPostService from '../../../Application.Services/Post/IPostService';
-import EditPostDTO from '../../../Domain/Dtos/Post/EditPostDTO';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import IPostService from '@services/Post/IPostService';
+import EditPostDTO from '@dtos/Post/EditPostDTO';
 
 export async function handleEditPost(
   req: AuthenticatedRequest,

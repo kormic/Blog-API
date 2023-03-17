@@ -1,9 +1,9 @@
 import { Response } from 'express';
 
-import AddCategoryDTO from '../../../Domain/Dtos/Category/AddCategoryDTO';
-import Role from '../../../Domain/Models/Role/Role';
-import ICategoryService from '../../../Application.Services/Category/ICategoryService';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
+import AddCategoryDTO from '@dtos/Category/AddCategoryDTO';
+import Role from '@models/Role/Role';
+import ICategoryService from '@services/Category/ICategoryService';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 
 export async function handleAddCategory(
   req: AuthenticatedRequest,
