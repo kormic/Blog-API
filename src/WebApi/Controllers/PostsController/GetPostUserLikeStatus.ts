@@ -1,7 +1,7 @@
 import { Response } from 'express';
 
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
-import IPostService from '../../../Application.Services/Post/IPostService';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import IPostService from '@services/Post/IPostService';
 
 export async function handleGetPostLikeStatusRequest(
   req: AuthenticatedRequest,

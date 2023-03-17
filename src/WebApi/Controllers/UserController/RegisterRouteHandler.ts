@@ -1,8 +1,9 @@
-import RegisterUserDTO from '../../../Domain/Dtos/User/RegisterUserDTO';
-import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
-import IUserService from '../../../Application.Services/User/IUserService';
-import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
 import { Request, Response } from 'express';
+
+import RegisterUserDTO from '@dtos/User/RegisterUserDTO';
+import MailOptions from '@dtos/MailOptionsDTO';
+import IUserService from '@services/User/IUserService';
+import INodeMailerWrapper from '@helpers/NodeMailer/INodeMailerWrapper';
 
 export const getConfirmationMailOptions = (
   user: RegisterUserDTO,
@@ -17,7 +18,7 @@ export const getConfirmationMailOptions = (
 
 export async function handleRegisterRequest(
   req: Request,
-  res: Response,
+  _: Response,
   userService: IUserService,
   nodeMailerWrapper: INodeMailerWrapper,
   jwt

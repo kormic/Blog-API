@@ -1,8 +1,9 @@
-import { injectable, inject } from "inversify";
-import ITagService from "./ITagService";
-import ITagRepository from "../../DataAccess/Sql/Repositories/Tag/ITagRepository";
-import Tag from "../../Domain/Models/Tag/Tag";
-import TYPES from "../../Helpers/DI/Types";
+import { injectable, inject } from 'inversify';
+
+import Tag from '@models/Tag/Tag';
+import TYPES from '@helpers/DI/Types';
+import ITagRepository from '@repos/Tag/ITagRepository';
+import ITagService from './ITagService';
 
 @injectable()
 class TagService implements ITagService {

@@ -1,4 +1,4 @@
-import Tag from "../../Domain/Models/Tag/Tag";
+import Tag from '@models/Tag/Tag';
 
 interface ITagService {
   getTags(): Promise<Tag[]>;

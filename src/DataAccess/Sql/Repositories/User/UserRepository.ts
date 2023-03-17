@@ -1,12 +1,13 @@
 import * as mysql from 'mysql';
-import IUserRepository from './IUserRepository';
-import User from '../../../../Domain/Models/User/User';
-import RegisterUserDTO from '../../../../Domain/Dtos/User/RegisterUserDTO';
-import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { injectable, inject } from 'inversify';
-import TYPES from '../../../../Helpers/DI/Types';
-import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
-import BcryptService from '../../../../Helpers/Bcryptjs/BcryptService';
+
+import User from '@models/User/User';
+import RegisterUserDTO from '@dtos/User/RegisterUserDTO';
+import { QueryResponse } from '@dtos/QueryResponse';
+import TYPES from '@helpers/DI/Types';
+import BcryptService from '@helpers/Bcryptjs/BcryptService';
+import IUserRepository from './IUserRepository';
+import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 
 @injectable()
 class UserRepository implements IUserRepository {

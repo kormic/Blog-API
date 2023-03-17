@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
-import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
-import MailOptions from '../../../Domain/Dtos/MailOptionsDTO';
-import IUserService from '../../../Application.Services/User/IUserService';
-import User from '../../../Domain/Models/User/User';
+
+import INodeMailerWrapper from '@helpers/NodeMailer/INodeMailerWrapper';
+import MailOptions from '@dtos/MailOptionsDTO';
+import IUserService from '@services/User/IUserService';
+import User from '@models/User/User';
 
 export const getResetMailOptions: (
   email: string,

@@ -1,8 +1,8 @@
 import { Response } from 'express';
 import multer from 'multer';
 
-import IUserService from '../../../Application.Services/User/IUserService';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
+import IUserService from '@services/User/IUserService';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 
 export async function handleUploadProfileImageRequest(
   req: AuthenticatedRequest,

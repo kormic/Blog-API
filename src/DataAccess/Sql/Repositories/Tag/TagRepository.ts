@@ -1,16 +1,16 @@
-import * as mysql from "mysql";
-import { inject, injectable } from "inversify";
-import ITagRepository from "./ITagRepository";
-import TYPES from "../../../../Helpers/DI/Types";
-import IUnitOfWork from "../../../../UnitOfWork/IUnitOfWork";
-import Tag from "../../../../Domain/Models/Tag/Tag";
+import { inject, injectable } from 'inversify';
+
+import TYPES from '@helpers/DI/Types';
+import Tag from '@models/Tag/Tag';
+import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
+import ITagRepository from './ITagRepository';
 
 @injectable()
 class TagRepository implements ITagRepository {
   constructor(@inject(TYPES.IUnitOfWork) private uow: IUnitOfWork) {}
 
   async getTags(): Promise<Tag[]> {
-    let sql = "SELECT * from tags";
+    const sql = 'SELECT * from tags';
 
     const results: Tag[] = await this.uow.query(sql);
 

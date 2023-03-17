@@ -1,8 +1,8 @@
-import MailOptions from "../../Domain/Dtos/MailOptionsDTO";
+import MailOptions from '@dtos/MailOptionsDTO';
 
 interface INodeMailerWrapper {
-    getTransporter(): any;
-    sendEmail(mailOptions: MailOptions);
+  getTransporter(): any;
+  sendEmail(mailOptions: MailOptions);
 }
 
-export default INodeMailerWrapper
+export default INodeMailerWrapper;

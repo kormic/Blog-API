@@ -2,8 +2,8 @@ import { injectable, inject } from 'inversify';
 import * as mysql from 'promise-mysql';
 import { Query, QueryOptions } from 'mysql';
 
+import TYPES from '@helpers/DI/Types';
 import IUnitOfWork from './IUnitOfWork';
-import TYPES from '../Helpers/DI/Types';
 
 type ConnectionProvider = () => Promise<mysql.Pool>;
 

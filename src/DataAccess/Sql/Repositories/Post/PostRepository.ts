@@ -1,12 +1,13 @@
 import * as mysql from 'mysql';
-import IPostRepository from './IPostRepository';
-import Post from '../../../../Domain/Models/Post/Post';
-import AddPostDTO from '../../../../Domain/Dtos/Post/AddPostDTO';
-import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { inject, injectable } from 'inversify';
-import TYPES from '../../../../Helpers/DI/Types';
-import { QueryResponse } from '../../../../Domain/Dtos/QueryResponse';
-import EditPostDTO from '../../../../Domain/Dtos/Post/EditPostDTO';
+
+import Post from '@models/Post/Post';
+import TYPES from '@helpers/DI/Types';
+import AddPostDTO from '@dtos/Post/AddPostDTO';
+import { QueryResponse } from '@dtos/QueryResponse';
+import EditPostDTO from '@dtos/Post/EditPostDTO';
+import IPostRepository from './IPostRepository';
+import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 
 @injectable()
 class PostRepository implements IPostRepository {

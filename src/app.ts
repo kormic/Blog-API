@@ -8,8 +8,9 @@ import expressSession from 'express-session';
 import { urlencoded, json } from 'body-parser';
 import cors from 'cors';
 import passport from 'passport';
-import { passportFactory } from './Helpers/Passport/passport';
 import swaggerUI from 'swagger-ui-express';
+
+import { passportFactory } from '@helpers/Passport/passport';
 import { apiV1, apiV2 } from './swagger';
 
 import './WebApi/Routes';

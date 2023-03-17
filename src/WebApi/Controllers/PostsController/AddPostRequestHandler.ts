@@ -1,7 +1,7 @@
-import AddPostDTO from '../../../Domain/Dtos/Post/AddPostDTO';
-import IPostService from '../../../Application.Services/Post/IPostService';
-import IAuthorizationService from '../../../Application.Services/Authorization/IAuthorizationService';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
+import AddPostDTO from '@dtos/Post/AddPostDTO';
+import IPostService from '@services/Post/IPostService';
+import IAuthorizationService from '@services/Authorization/IAuthorizationService';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 
 export async function handleAddPost(
   req: AuthenticatedRequest,

@@ -7,13 +7,13 @@ import {
   handleAddCategory,
   handleSetPostCategory,
   handleGetPostCategories
-} from '../../Controllers/CategoryController/index';
-import TYPES from '../../../Helpers/DI/Types';
-import ICategoryService from '../../../Application.Services/Category/ICategoryService';
-import IPostService from '../../../Application.Services/Post/IPostService';
+} from '@controllers/CategoryController/index';
+import ICategoryService from '@services/Category/ICategoryService';
+import IPostService from '@services/Post/IPostService';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import TYPES from '@helpers/DI/Types';
+import { ROUTES } from '@constants';
 import { handleError } from './utils';
-import { ROUTES } from '../../../constants';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 @controller(`/${ROUTES.API_VERSION.V1}/categories`)
 export class CategoryRoute {

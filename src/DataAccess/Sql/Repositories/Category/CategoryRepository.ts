@@ -1,10 +1,11 @@
 import * as mysql from 'mysql';
-import ICategoryRepository from './ICategoryRepository';
-import AddCategoryDTO from '../../../../Domain/Dtos/Category/AddCategoryDTO';
-import Category from '../../../../Domain/Models/Category/Category';
-import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 import { injectable, inject } from 'inversify';
-import TYPES from '../../../../Helpers/DI/Types';
+
+import ICategoryRepository from './ICategoryRepository';
+import AddCategoryDTO from '@dtos/Category/AddCategoryDTO';
+import Category from '@models/Category/Category';
+import TYPES from '@helpers/DI/Types';
+import IUnitOfWork from '../../../../UnitOfWork/IUnitOfWork';
 
 @injectable()
 class CategoryRepository implements ICategoryRepository {

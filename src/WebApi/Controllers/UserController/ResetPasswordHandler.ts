@@ -1,6 +1,7 @@
 import { Response } from 'express';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
-import IUserService from '../../../Application.Services/User/IUserService';
+
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import IUserService from '@services/User/IUserService';
 
 export async function handleResetPasswordRequest(
   req: AuthenticatedRequest,

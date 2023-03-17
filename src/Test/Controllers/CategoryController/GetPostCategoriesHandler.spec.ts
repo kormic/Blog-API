@@ -8,7 +8,7 @@ import { handleGetPostCategories } from '../../../WebApi/Controllers/CategoryCon
 import ICategoryService from '../../../Application.Services/Category/ICategoryService';
 import { CategoryServiceMOCK } from '../../Mocks/CategoryServiceMock';
 import Category from '../../../Domain/Models/Category/Category';
-import { AuthenticatedRequest } from 'src/Domain/Models/User/AuthenticatedRequest';
+import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
 
 describe('GetPostsCategoriesHandler', () => {
   let request: Partial<AuthenticatedRequest>;

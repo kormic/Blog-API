@@ -1,11 +1,11 @@
 import { Response } from 'express';
 
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
-import ProfileUserResponseDTO from '../../../Domain/Dtos/User/ProfileUserResponseDTO';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import ProfileUserResponseDTO from '@dtos/User/ProfileUserResponseDTO';
 
 export function handleProfileRequest(
   req: AuthenticatedRequest,
-  res: Response
+  _: Response
 ): { user: ProfileUserResponseDTO } {
   return {
     user: {

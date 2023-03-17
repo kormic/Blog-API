@@ -1,12 +1,13 @@
-import User from "../../../Domain/Models/User/User";
-import IUserService from "../../../Application.Services/User/IUserService";
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
+
+import User from '@models/User/User';
+import IUserService from '@services/User/IUserService';
 
 export async function handleAuthenticateRequest(
   req: Request,
-  res: Response,
+  _: Response,
   userService: IUserService,
-  jwt
+  jwt: any
 ): Promise<{ success: boolean; msg?: string; token?: string }> {
   const username = req.body.username;
   const password = req.body.password;
@@ -18,7 +19,7 @@ export async function handleAuthenticateRequest(
   }
 
   if (user && !user.confirmed) {
-    throw { message: "Please confirm your email" };
+    throw { message: 'Please confirm your email' };
   }
 
   const isMatch = await userService.comparePassword(password, user.password);
@@ -26,18 +27,19 @@ export async function handleAuthenticateRequest(
   if (isMatch) {
     const token = jwt.sign(
       {
-        Id: user.id,
+        Id: user.id
       },
       process.env.secret,
       {
-        expiresIn: 604800, //1 week
+        expiresIn: 604800 //1 week
       }
     );
+
     return {
       success: true,
-      token: token,
+      token: token
     };
   } else {
-    throw { message: "Wrong Credentials" };
+    throw { message: 'Wrong Credentials' };
   }
 }

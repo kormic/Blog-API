@@ -1,8 +1,8 @@
 import { injectable } from 'inversify';
 
-import Role from '../../Domain/Models/Role/Role';
+import Role from '@models/Role/Role';
+import User from '@models/User/User';
 import IAuthorizationService from './IAuthorizationService';
-import User from '../../Domain/Models/User/User';
 
 @injectable()
 export class AuthorizationService implements IAuthorizationService {

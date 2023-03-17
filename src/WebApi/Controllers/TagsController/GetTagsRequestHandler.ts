@@ -1,6 +1,7 @@
-import ITagService from "../../../Application.Services/Tag/ITagService";
-import { Request, Response } from "express";
-import Tag from "../../../Domain/Models/Tag/Tag";
+import { Request, Response } from 'express';
+
+import ITagService from '@services/Tag/ITagService';
+import Tag from '@models/Tag/Tag';
 
 export async function handleGetTags(
   _: Request,

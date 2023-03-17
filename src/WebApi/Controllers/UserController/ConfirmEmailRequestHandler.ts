@@ -1,9 +1,10 @@
-import IUserService from "../../../Application.Services/User/IUserService";
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
+
+import IUserService from '@services/User/IUserService';
 
 export async function handleConfirmEmailRequest(
   req: Request,
-  res: Response,
+  _: Response,
   userService: IUserService,
   jwt: any
 ): Promise<string> {

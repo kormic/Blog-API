@@ -1,9 +1,10 @@
 import { Response } from 'express';
 import { controller, httpGet } from 'inversify-express-utils';
-import { ROUTES } from '../../../../constants';
-import Role from '../../../../Domain/Models/Role/Role';
-import ProfileUserResponseDTO from '../../../../Domain/Dtos/User/ProfileUserResponseDTO';
-import { AuthenticatedRequest } from '../../../../Domain/Models/User/AuthenticatedRequest';
+
+import ProfileUserResponseDTO from '@dtos/User/ProfileUserResponseDTO';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
+import Role from '@models/Role/Role';
+import { ROUTES } from '@constants';
 
 @controller(`/${ROUTES.API_VERSION.V2}/users`)
 export class UserRouteV2 {

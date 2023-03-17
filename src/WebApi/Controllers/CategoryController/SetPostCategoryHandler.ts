@@ -1,10 +1,10 @@
 import { Response } from 'express';
 
-import SetCategoryDTO from '../../../Domain/Dtos/Category/SetCategoryDTO';
-import ICategoryService from '../../../Application.Services/Category/ICategoryService';
-import IPostService from '../../../Application.Services/Post/IPostService';
-import Role from '../../../Domain/Models/Role/Role';
-import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
+import SetCategoryDTO from '@dtos/Category/SetCategoryDTO';
+import ICategoryService from '@services/Category/ICategoryService';
+import IPostService from '@services/Post/IPostService';
+import Role from '@models/Role/Role';
+import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 
 export async function handleSetPostCategory(
   req: AuthenticatedRequest,

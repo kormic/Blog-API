@@ -6,7 +6,12 @@ process.env.TS_NODE_LOG_ERROR = true;
 module.exports = {
   extension: ['ts'],
   spec: '**/*.spec.ts',
-  require: ['reflect-metadata/Reflect', 'ts-node/register', 'dotenv/config'],
+  require: [
+    'reflect-metadata/Reflect',
+    'ts-node/register',
+    'tsconfig-paths/register',
+    'dotenv/config'
+  ],
   watch: true,
   'watch-files': ['**.ts'],
   recursive: true

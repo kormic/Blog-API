@@ -5,8 +5,9 @@ import {
   StrategyOptions
 } from 'passport-jwt';
 import { PassportStatic } from 'passport';
-import User from '../../Domain/Models/User/User';
-import IUserRepository from '../../DataAccess/Sql/Repositories/User/IUserRepository';
+
+import User from '@models/User/User';
+import IUserRepository from '@repos/User/IUserRepository';
 
 export const passportFactory =
   (userRepository: IUserRepository) => (passport: PassportStatic) => {

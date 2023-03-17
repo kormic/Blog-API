@@ -2,7 +2,7 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": ".",
-    "baseUrl": ".",
+    "baseUrl": "src",
     "target": "es6",
     "module": "commonjs",
     "allowJs": true,
@@ -17,7 +17,18 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "useUnknownInCatchVariables": false
+    "useUnknownInCatchVariables": false,
+    "paths": {
+      "@routes/*": ["WebApi/Routes/*"],
+      "@models/*": ["Domain/Models/*"],
+      "@dtos/*": ["Domain/Dtos/*"],
+      "@controllers/*": ["WebApi/Controllers/*"],
+      "@services/*": ["Application.Services/*"],
+      "@repos/*": ["DataAccess/Sql/Repositories/*"],
+      "@helpers/*": ["Helpers/*"],
+      "@constants": ["constants"]
+    }
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/Test/**/*"]
 }

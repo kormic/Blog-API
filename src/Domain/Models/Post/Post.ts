@@ -1,4 +1,4 @@
-import PostResponseDTO from '../../Dtos/Post/PostResponseDTO';
+import PostResponseDTO from '@dtos/Post/PostResponseDTO';
 import Tag from '../Tag/Tag';
 
 class Post {
