@@ -5,7 +5,7 @@ import chai from 'chai';
 const expect = chai.expect;
 
 import TYPES from '../../Helpers/DI/Types';
-import { CategoryRoute } from '../../WebApi/Routes/v1/CategoryRoutes';
+import { CategoryRoutesV1 } from '../../WebApi/Routes/v1/Category';
 import * as ErrorHandler from '../../WebApi/Routes/v1/utils';
 import ICategoryService from '../../Application.Services/Category/ICategoryService';
 import IPostService from '../../Application.Services/Post/IPostService';
@@ -31,7 +31,7 @@ class CategoryServiceMOCK implements ICategoryService {
 describe('Category routes', () => {
   let categoryService: ICategoryService;
   let postService: IPostService;
-  let categoryRoute: CategoryRoute;
+  let categoryRoute: CategoryRoutesV1;
   let container: Container;
   const request: Partial<AuthenticatedRequest> = {};
   let response: Partial<Response>;
@@ -53,7 +53,7 @@ describe('Category routes', () => {
     container.bind<IPostService>(TYPES.IPostService).to(PostServiceMOCK);
     categoryService = container.get(TYPES.ICategoryService);
     postService = container.get(TYPES.IPostService);
-    categoryRoute = new CategoryRoute(categoryService, postService);
+    categoryRoute = new CategoryRoutesV1(categoryService, postService);
     done();
   });
 

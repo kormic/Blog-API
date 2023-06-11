@@ -7,6 +7,10 @@ import {
   UsersComponents as UsersComponentsV2,
   UsersPaths as UsersPathsV2
 } from './WebApi/Routes/v2/User/UserRoutes.docs';
+import {
+  CategoryComponents as CategoryComponentsV1,
+  CategoryPaths as CategoryPathsV1
+} from './WebApi/Routes/v1/Category';
 
 const swaggerDocument = {
   openapi: '3.0.1',
@@ -61,11 +65,13 @@ const apiV1 = {
   ...swaggerDocument,
   servers: getServers(ROUTES.API_VERSION.V1),
   paths: {
-    ...UsersPathsV1
+    ...UsersPathsV1,
+    ...CategoryPathsV1
   },
   components: {
     ...swaggerDocument.components,
-    ...UsersComponentsV1
+    ...UsersComponentsV1,
+    ...CategoryComponentsV1
   }
 };
 

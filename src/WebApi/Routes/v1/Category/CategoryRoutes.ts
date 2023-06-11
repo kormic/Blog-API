@@ -13,10 +13,10 @@ import IPostService from '@services/Post/IPostService';
 import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 import TYPES from '@helpers/DI/Types';
 import { ROUTES } from '@constants';
-import { handleError } from './utils';
+import { handleError } from '../utils';
 
 @controller(`/${ROUTES.API_VERSION.V1}/categories`)
-export class CategoryRoute {
+export class CategoryRoutesV1 {
   constructor(
     @inject(TYPES.ICategoryService) private categoryService: ICategoryService,
     @inject(TYPES.IPostService) private postService: IPostService
