@@ -18,7 +18,7 @@ import './WebApi/Routes';
 const port = process.env.PORT || 3001;
 const rootPath = `/api`;
 
-const isDev = process.env.NODE_ENV === 'dev';
+const isDev = process.env.NODE_ENV === 'development';
 class App {
   public server: InversifyExpressServer;
 

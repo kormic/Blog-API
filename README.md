@@ -8,17 +8,20 @@
 
 ## TABLE OF CONTENTS :mag_right:
 
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Prerequisities](#prerequisities)
-- [Local Setup](#local-setup-gear)
-- [Testing](#testing-fingers_crossed)
-- [Build for production](#build-for-production-rocket)
-- [DOCKER](#docker-whale)
-- [Contributing](#contributing-raised_hands)
-- [Support](#support-shaking_hands)
-- [Thanks](#thanks-pray)
-- [License](#license-memo)
+- [BLOG-API :ledger:](#blog-api-ledger)
+  - [MOTIVATION :muscle:](#motivation-muscle)
+  - [TABLE OF CONTENTS :mag\_right:](#table-of-contents-mag_right)
+  - [FEATURES](#features)
+  - [TECHNOLOGY STACK](#technology-stack)
+  - [PREREQUISITIES](#prerequisities)
+  - [LOCAL SETUP :gear:](#local-setup-gear)
+  - [TESTING :fingers\_crossed:](#testing-fingers_crossed)
+  - [BUILD FOR PRODUCTION :rocket:](#build-for-production-rocket)
+  - [DOCKER :whale:](#docker-whale)
+  - [CONTRIBUTING :raised\_hands:](#contributing-raised_hands)
+  - [SUPPORT :shaking\_hands:](#support-shaking_hands)
+  - [THANKS :pray:](#thanks-pray)
+  - [License :memo:](#license-memo)
 
 ## FEATURES
 
@@ -36,7 +39,7 @@ Features will be documented soon
 
 ## PREREQUISITIES
 
-- NodeJS must me [installed](https://nodejs.org/en/download/)
+- NodeJS (minimum version 18) must me [installed](https://nodejs.org/en/download/)
 - MariaDB. Check out [this guide](https://github.com/mariadb-developers/mariadb-getting-started) to get started
 
 ## LOCAL SETUP :gear:
