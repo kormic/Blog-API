@@ -114,6 +114,11 @@ The api should be running on `http://localhost:3000` (if you haven't define a po
 ## DOCKER :whale:
 
 - You can build a docker image of the api using the `Dockerfile`
+- Make sure you have docker installed
+- Make sure to setup you env vars in `.env`
+- From the root of the project run `docker build . -t blog-api` to create the image with the tag `blog-api`
+- Run a container using that image by running `docker run --rm -p 81:3001 --name blogapi -t blog-api`
+- Visit `localhost:81`
 
 ## CONTRIBUTING :raised_hands:
 

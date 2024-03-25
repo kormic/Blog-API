@@ -1,4 +1,4 @@
-FROM node:14.1-alpine
+FROM node:20.11-alpine
 
 RUN apk add --no-cache yarn
 
