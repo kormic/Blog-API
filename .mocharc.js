@@ -5,7 +5,7 @@ process.env.TS_NODE_LOG_ERROR = true;
 
 module.exports = {
   extension: ['ts'],
-  spec: '**/*.spec.ts',
+  spec: './src/Test/**/*.spec.ts',
   require: [
     'reflect-metadata/Reflect',
     'ts-node/register',
