@@ -52,7 +52,7 @@ export class UserRouteV1 {
 
   @httpGet('/profile', passport.authenticate('jwt', { session: false }))
   getUserProfile(req: AuthenticatedRequest, res: Response) {
-    const response = handleProfileRequest(req, res);
+    const response = handleProfileRequest(req);
 
     res.send(response);
   }

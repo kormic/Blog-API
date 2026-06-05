@@ -649,12 +649,8 @@ describe('User Routes', () => {
 
       stubHandler.restore();
       spySend.restore();
-      expect(
-        stubHandler.calledOnceWith(
-          request as AuthenticatedRequest,
-          response as Response
-        )
-      ).to.be.true;
+      expect(stubHandler.calledOnceWith(request as AuthenticatedRequest)).to.be
+        .true;
       expect(spySend.calledOnceWith({ user: testUser })).to.be.true;
     });
   });

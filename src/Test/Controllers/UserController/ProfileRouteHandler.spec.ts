@@ -1,4 +1,3 @@
-import { Response } from 'express';
 import chai from 'chai';
 const expect = chai.expect;
 
@@ -28,7 +27,6 @@ function createTestUserWithId(id: number): User {
 
 describe('ProfileRouteRequestHandler', () => {
   let request: Partial<AuthenticatedRequest>;
-  let response: Partial<Response>;
 
   beforeEach(() => {
     request = {
@@ -38,15 +36,14 @@ describe('ProfileRouteRequestHandler', () => {
 
   it('should return an object with a user property and a value of the profile user response', () => {
     const profileResponse = handleProfileRequest(
-      request as AuthenticatedRequest,
-      response as Response
+      request as AuthenticatedRequest
     );
 
     expect(profileResponse).to.deep.equal({
-      user: <ProfileUserResponseDTO>{
+      user: {
         ...request.user,
         registration_date: request.user!.registration_date.toString()
-      }
+      } as ProfileUserResponseDTO
     });
   });
 });

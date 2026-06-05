@@ -12,7 +12,6 @@ module.exports = {
     'tsconfig-paths/register',
     'dotenv/config'
   ],
-  watch: true,
-  'watch-files': ['**.ts'],
+  'watch-files': ['src/**/*.ts'],
   recursive: true
 };

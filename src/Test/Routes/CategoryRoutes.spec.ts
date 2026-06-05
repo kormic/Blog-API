@@ -15,6 +15,7 @@ import * as AddCategoryHandler from '../../WebApi/Controllers/CategoryController
 import * as GetPostCategoriesHandler from '../../WebApi/Controllers/CategoryController/GetPostCategoriesHandler';
 import * as SetPostCategoryHandler from '../../WebApi/Controllers/CategoryController/SetPostCategoryHandler';
 import { AuthenticatedRequest } from '../../Domain/Models/User/AuthenticatedRequest';
+
 @injectable()
 class CategoryServiceMOCK implements ICategoryService {
   addCategory(): Promise<unknown> {

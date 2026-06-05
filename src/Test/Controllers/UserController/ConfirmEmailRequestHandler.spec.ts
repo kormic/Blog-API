@@ -35,8 +35,9 @@ describe('ConfirmEmailRequestHandler', () => {
   });
 
   it(
-    'should return a promise with a value of ' + process.env.APPLICATION_URL ??
-      '' + ', if the email is successfuly confirmed',
+    'should return a promise with a value of ' +
+      process.env.APPLICATION_URL! +
+      ', if the email is successfuly confirmed',
     async () => {
       const stubConfirmEmail = sinon
         .stub(userService, 'setConfirmedEmail')
@@ -61,8 +62,8 @@ describe('ConfirmEmailRequestHandler', () => {
   );
   it(
     'should return a promise with a value of ' +
-      process.env.APPLICATION_ERROR_PAGE ??
-      '' + ', if the email is not confirmed',
+      process.env.APPLICATION_ERROR_PAGE! +
+      ', if the email is not confirmed',
     async () => {
       const stubConfirmEmail = sinon
         .stub(userService, 'setConfirmedEmail')
