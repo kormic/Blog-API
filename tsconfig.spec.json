@@ -12,20 +12,8 @@
     "allowJs": false,
     "sourceMap": false,
     "strict": false,
-    "types": [
-      "node",
-      "reflect-metadata",
-      "mocha",
-      "chai",
-      "sinon"
-    ]
+    "types": ["node", "reflect-metadata", "vitest/globals"]
   },
-  "include": [
-    "./src/Test/**/*.ts",
-    "./src/**/*.d.ts",
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+  "include": ["./src/**/*.ts", "./src/**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
 }

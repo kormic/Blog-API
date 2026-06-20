@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleEditPost } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -32,9 +29,9 @@ describe('EditPostRequestHandler', () => {
     };
     request.body = editPosttDTO;
     request.params!.postId = '1';
-    const stubEditPost = sinon
-      .stub(postService, 'editPost')
-      .callsFake(() => Promise.resolve({ id: 1 }));
+    const stubEditPost = vitest
+      .spyOn(postService, 'editPost')
+      .mockImplementation(() => Promise.resolve({ id: 1 }));
 
     const handler = handleEditPost(
       request as AuthenticatedRequest,
@@ -44,7 +41,6 @@ describe('EditPostRequestHandler', () => {
     const id = await handler;
 
     expect(id).equal(+request.params!.postId);
-    stubEditPost.restore();
   });
   it('should return an object with id property set to the edited post id, when post is updated successfuly', async () => {
     const editPosttDTO: EditPostDTO = {
@@ -56,17 +52,17 @@ describe('EditPostRequestHandler', () => {
     };
     request.params!.postId = '1';
     request.body = editPosttDTO;
-    const stubEditPost = sinon.spy(postService, 'editPost');
+    const stubEditPost = vitest.spyOn(postService, 'editPost');
     const handler = handleEditPost(
       request as AuthenticatedRequest,
       response as Response,
       postService
     );
     const id = await handler;
-
-    stubEditPost.restore();
-    expect(stubEditPost.calledOnceWith(+request.params!.postId, editPosttDTO))
-      .to.be.true;
+    expect(stubEditPost).toHaveBeenCalledExactlyOnceWith(
+      +request.params!.postId,
+      editPosttDTO
+    );
     expect(handler).to.be.instanceOf(Promise);
     expect(id).equal(+request.params!.postId);
   });
@@ -80,9 +76,11 @@ describe('EditPostRequestHandler', () => {
     };
     request.params!.postId = '1';
     request.body = editPosttDTO;
-    const stubEditPost = sinon
-      .stub(postService, 'editPost')
-      .callsFake(() => Promise.reject(new Error('Failed to update post')));
+    const stubEditPost = vitest
+      .spyOn(postService, 'editPost')
+      .mockImplementation(() =>
+        Promise.reject(new Error('Failed to update post'))
+      );
     const handler = handleEditPost(
       request as AuthenticatedRequest,
       response as Response,
@@ -96,11 +94,12 @@ describe('EditPostRequestHandler', () => {
         "Promise should reject with message 'Failed to update post'"
       );
     } catch (error) {
-      expect(stubEditPost.calledOnceWith(+request.params!.postId, editPosttDTO))
-        .to.be.true;
+      expect(stubEditPost).toHaveBeenCalledExactlyOnceWith(
+        +request.params!.postId,
+        editPosttDTO
+      );
       expect(error.message).to.equal('Failed to update post');
     }
-    stubEditPost.restore();
   });
   it('should return an object with property errorMessage and value "Required fields are missing", if fields are missing', async () => {
     const editPosttDTO: EditPostDTO = {
@@ -110,7 +109,7 @@ describe('EditPostRequestHandler', () => {
       categoryId: 1
     } as EditPostDTO;
     request.body = editPosttDTO;
-    const stubEditPost = sinon.stub(postService, 'editPost');
+    const stubEditPost = vitest.spyOn(postService, 'editPost');
     const handler = handleEditPost(
       request as AuthenticatedRequest,
       response as Response,
@@ -124,16 +123,17 @@ describe('EditPostRequestHandler', () => {
         "Promise should reject with message 'Required fields are missing'"
       );
     } catch (error) {
-      expect(stubEditPost.called).to.be.false;
+      expect(stubEditPost).not.toHaveBeenCalled();
       expect(error.message).to.equal('Required fields are missing');
     }
-    stubEditPost.restore();
   });
   it(`should return an object with property errorMessage and value "Post doesn't exist'", if post doesn't exist`, async () => {
     request.params!.postID = '-1';
-    const stubGetPostById = sinon
-      .stub(postService, 'getPostByPostId')
-      .callsFake(() => Promise.reject(new Error("Post doesn't exist")));
+    const stubGetPostById = vitest
+      .spyOn(postService, 'getPostByPostId')
+      .mockImplementation(() =>
+        Promise.reject(new Error("Post doesn't exist"))
+      );
     const handler = handleEditPost(
       request as AuthenticatedRequest,
       response as Response,
@@ -147,17 +147,17 @@ describe('EditPostRequestHandler', () => {
         "Promise should reject with message 'Post doesn't exist'"
       );
     } catch (error) {
-      expect(stubGetPostById.calledOnceWith(+request.params!.postId)).to.be
-        .true;
+      expect(stubGetPostById).toHaveBeenCalledExactlyOnceWith(
+        +request.params!.postId
+      );
       expect(error.message).to.equal("Post doesn't exist");
     }
-    stubGetPostById.restore();
   });
   it('should return an object with property errorMessage and value "You are not authorized to edit this post", if the user doesn\'t own the post', async () => {
     request.params!.postID = '1';
-    const stubGetPostById = sinon
-      .stub(postService, 'getPostByPostId')
-      .callsFake(() =>
+    const stubGetPostById = vitest
+      .spyOn(postService, 'getPostByPostId')
+      .mockImplementation(() =>
         Promise.reject(new Error('You are not authorized to edit this post'))
       );
     const handler = handleEditPost(
@@ -173,12 +173,12 @@ describe('EditPostRequestHandler', () => {
         "Promise should reject with message 'You are not authorized to edit this post'"
       );
     } catch (error) {
-      expect(stubGetPostById.calledOnceWith(+request.params!.postId)).to.be
-        .true;
+      expect(stubGetPostById).toHaveBeenCalledExactlyOnceWith(
+        +request.params!.postId
+      );
       expect(error.message).to.equal(
         'You are not authorized to edit this post'
       );
     }
-    stubGetPostById.restore();
   });
 });

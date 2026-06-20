@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetPostByPostId } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -24,9 +21,9 @@ describe('GetPostByPostIdRequestHandler', () => {
 
   it('should return an object with a post property and as value the post response', async () => {
     const dummyPost = createTestPost();
-    const stubGetPostByPostId = sinon
-      .stub(postService, 'getPostByPostId')
-      .callsFake((postId: number) => Promise.resolve(dummyPost));
+    const stubGetPostByPostId = vitest
+      .spyOn(postService, 'getPostByPostId')
+      .mockImplementation((postId: number) => Promise.resolve(dummyPost));
     request.params!.postId = String(dummyPost.id);
     const handler = handleGetPostByPostId(
       request as AuthenticatedRequest,
@@ -34,9 +31,7 @@ describe('GetPostByPostIdRequestHandler', () => {
       postService
     );
     const result = await handler;
-
-    stubGetPostByPostId.restore();
-    expect(stubGetPostByPostId.calledOnceWith(dummyPost.id)).to.be.true;
+    expect(stubGetPostByPostId).toHaveBeenCalledExactlyOnceWith(dummyPost.id);
     expect(result.post).deep.equal(Post.toPostResponse(dummyPost));
   });
 });

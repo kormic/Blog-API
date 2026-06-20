@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetPostsByUserId } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -29,9 +26,9 @@ describe('GetPostsByUserIdRequestHandler', () => {
   it('should return an object with a posts property and as value the posts array response when requesting the posts of a user by his/her id', async () => {
     const dummyPosts = [createTestPost(), createTestPost(2, 2, [], 1)];
     const userId = String(dummyPosts[0].user_id);
-    const stubGetPostsByUserId = sinon
-      .stub(postService, 'getPostsByUserId')
-      .callsFake((userId: number) => Promise.resolve(dummyPosts));
+    const stubGetPostsByUserId = vitest
+      .spyOn(postService, 'getPostsByUserId')
+      .mockImplementation((userId: number) => Promise.resolve(dummyPosts));
     request.params!.userId = userId;
     const handler = handleGetPostsByUserId(
       request as AuthenticatedRequest,
@@ -39,10 +36,11 @@ describe('GetPostsByUserIdRequestHandler', () => {
       postService
     );
     const result = await handler;
-
-    stubGetPostsByUserId.restore();
-    expect(stubGetPostsByUserId.calledOnceWith(dummyPosts[0].user_id)).to.be
-      .true;
+    expect(stubGetPostsByUserId).toHaveBeenCalledExactlyOnceWith(
+      dummyPosts[0].user_id,
+      0,
+      5
+    );
     expect(handler).to.be.instanceOf(Promise);
     expect(result).deep.equal({ posts: Post.toPostArrayResponse(dummyPosts) });
   });

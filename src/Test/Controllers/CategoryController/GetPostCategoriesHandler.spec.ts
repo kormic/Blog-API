@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetPostCategories } from '../../../WebApi/Controllers/CategoryController/index';
 
@@ -31,17 +28,15 @@ describe('GetPostsCategoriesHandler', () => {
       new Category(1, 'test category 1', 'desc 1'),
       new Category(2, 'test category 2', 'desc 2')
     ];
-    const stubGetPostCategories = sinon
-      .stub(categoryService, 'getPostCategories')
-      .callsFake(() => Promise.resolve(dummyCategories));
+    vitest
+      .spyOn(categoryService, 'getPostCategories')
+      .mockImplementation(() => Promise.resolve(dummyCategories));
     const handler = handleGetPostCategories(
       request as AuthenticatedRequest,
       response,
       categoryService
     );
     const categoriesResponse = await handler;
-
-    stubGetPostCategories.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(categoriesResponse).to.have.property('success').and.equal(true);
     expect(categoriesResponse)

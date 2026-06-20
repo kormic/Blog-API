@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetUserById } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -43,17 +40,17 @@ describe('GetUserByIdRequestHandler', () => {
 
   it('should return a promise with an array with all the user profiles response object', async () => {
     const testUser1 = createTestUserWithId(1);
-    const stubGetById = sinon
-      .stub(userService, 'getById')
-      .callsFake(() => Promise.resolve(testUser1));
+    vitest
+      .spyOn(userService, 'getById')
+      .mockImplementation(() => Promise.resolve(testUser1));
     const handler = handleGetUserById(
       request as AuthenticatedRequest,
       response,
       userService
     );
+
     const user = await handler;
 
-    stubGetById.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(user).to.deep.equal(User.toProfileResponse(testUser1));
   });

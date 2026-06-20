@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleAuthenticateRequest } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -57,14 +54,14 @@ describe('AuthenticateRouteHandler', () => {
 
   describe('success cases', () => {
     it('should return an object with success property true and a token property with the jwt token', async () => {
-      const stubGetByUsername = sinon
-        .stub(userService, 'getByUsername')
-        .callsFake(() => {
+      const stubGetByUsername = vitest
+        .spyOn(userService, 'getByUsername')
+        .mockImplementation(() => {
           return Promise.resolve(testUser);
         });
-      const stubComparePassword = sinon
-        .stub(userService, 'comparePassword')
-        .callsFake(() => {
+      const stubComparePassword = vitest
+        .spyOn(userService, 'comparePassword')
+        .mockImplementation(() => {
           return Promise.resolve(true);
         });
 
@@ -79,25 +76,22 @@ describe('AuthenticateRouteHandler', () => {
       );
       const user = await handler;
 
-      stubGetByUsername.restore();
-      stubComparePassword.restore();
-
       expect(handler).to.be.instanceOf(Promise);
-      expect(stubGetByUsername.calledOnceWith(testUser.username)).to.be.true;
-      expect(
-        stubComparePassword.calledOnceWith(
-          request.body.password,
-          testUser.password
-        )
-      ).to.be.true;
+      expect(stubGetByUsername).toHaveBeenCalledExactlyOnceWith(
+        testUser.username
+      );
+      expect(stubComparePassword).toHaveBeenCalledExactlyOnceWith(
+        request.body.password,
+        testUser.password
+      );
       expect(user).to.deep.equal(success);
     });
   });
   describe('error cases', () => {
     it("should throw an error with the message 'User doesn't exist' if the user is not found by the username", async () => {
-      const stubGetByUsername = sinon
-        .stub(userService, 'getByUsername')
-        .callsFake(() => {
+      const stubGetByUsername = vitest
+        .spyOn(userService, 'getByUsername')
+        .mockImplementation(() => {
           return Promise.resolve(null);
         });
 
@@ -111,21 +105,21 @@ describe('AuthenticateRouteHandler', () => {
         expect.fail("Expected to throw Error (User doesn't exist");
       } catch (error) {
         expect(error).to.deep.equal({ message: "User doesn't exist" });
-        expect(stubGetByUsername.calledOnceWith(testUser.username)).to.be.true;
+        expect(stubGetByUsername).toHaveBeenCalledExactlyOnceWith(
+          testUser.username
+        );
       }
-
-      stubGetByUsername.restore();
     });
 
     it("should throw an error with the message 'Wrong Credentials', if password don't match with the hash", async () => {
-      const stubGetByUsername = sinon
-        .stub(userService, 'getByUsername')
-        .callsFake(() => {
+      const stubGetByUsername = vitest
+        .spyOn(userService, 'getByUsername')
+        .mockImplementation(() => {
           return Promise.resolve(testUser);
         });
-      const stubComparePassword = sinon
-        .stub(userService, 'comparePassword')
-        .callsFake(() => {
+      const stubComparePassword = vitest
+        .spyOn(userService, 'comparePassword')
+        .mockImplementation(() => {
           return Promise.resolve(false);
         });
 
@@ -139,23 +133,20 @@ describe('AuthenticateRouteHandler', () => {
         expect.fail('Expected to throw Error (Wrong Credentials)');
       } catch (error) {
         expect(error).to.deep.equal({ message: 'Wrong Credentials' });
-        expect(stubGetByUsername.calledOnceWith(testUser.username)).to.be.true;
-        expect(
-          stubComparePassword.calledOnceWith(
-            request.body.password,
-            testUser.password
-          )
-        ).to.be.true;
+        expect(stubGetByUsername).toHaveBeenCalledExactlyOnceWith(
+          testUser.username
+        );
+        expect(stubComparePassword).toHaveBeenCalledExactlyOnceWith(
+          request.body.password,
+          testUser.password
+        );
       }
-
-      stubGetByUsername.restore();
-      stubComparePassword.restore();
     });
 
     it("should throw an error with the message 'Please confirm your email' if user exists but the email is not confirmed", async () => {
-      const stubGetByUsername = sinon
-        .stub(userService, 'getByUsername')
-        .callsFake(() => {
+      const stubGetByUsername = vitest
+        .spyOn(userService, 'getByUsername')
+        .mockImplementation(() => {
           return Promise.resolve(testUser);
         });
       testUser.confirmed = false;
@@ -170,10 +161,10 @@ describe('AuthenticateRouteHandler', () => {
         expect.fail('Expected to throw Error (Please confirm your email)');
       } catch (error) {
         expect(error).to.deep.equal({ message: 'Please confirm your email' });
-        expect(stubGetByUsername.calledOnceWith(testUser.username)).to.be.true;
+        expect(stubGetByUsername).toHaveBeenCalledExactlyOnceWith(
+          testUser.username
+        );
       }
-
-      stubGetByUsername.restore();
     });
   });
 });

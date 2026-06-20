@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetAllPosts } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -24,13 +21,13 @@ describe('GetAllPostsRequestHandler', () => {
       createTestPost(1, 1, [], 1),
       createTestPost(2, 1, [], 2)
     ];
-    const stubGetAllPosts = sinon
-      .stub(postService, 'getAllPosts')
-      .callsFake(() => Promise.resolve(dummyPosts));
+    vitest
+      .spyOn(postService, 'getAllPosts')
+      .mockImplementation(() => Promise.resolve(dummyPosts));
     const handler = handleGetAllPosts(request, response, postService);
+
     const result = await handler;
 
-    stubGetAllPosts.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(result.posts.length).equal(2);
     expect(result.posts).deep.equal(Post.toPostArrayResponse(dummyPosts));

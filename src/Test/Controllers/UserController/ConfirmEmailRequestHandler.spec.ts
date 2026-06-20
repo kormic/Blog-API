@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleConfirmEmailRequest } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -39,10 +36,10 @@ describe('ConfirmEmailRequestHandler', () => {
       process.env.APPLICATION_URL! +
       ', if the email is successfuly confirmed',
     async () => {
-      const stubConfirmEmail = sinon
-        .stub(userService, 'setConfirmedEmail')
-        .callsFake(() => Promise.resolve(true));
-      const spyVerify = sinon.spy(jwt, 'verify');
+      const stubConfirmEmail = vitest
+        .spyOn(userService, 'setConfirmedEmail')
+        .mockImplementation(() => Promise.resolve(true));
+      const spyVerify = vitest.spyOn(jwt, 'verify');
       const handler = handleConfirmEmailRequest(
         request as AuthenticatedRequest,
         response as Response,
@@ -50,13 +47,12 @@ describe('ConfirmEmailRequestHandler', () => {
         jwt
       );
       const url = await handler;
-
-      stubConfirmEmail.restore();
-      spyVerify.restore();
       expect(handler).to.be.instanceOf(Promise);
-      expect(stubConfirmEmail.calledOnceWith(jwt.verify()['Id'])).to.be.true;
-      expect(spyVerify.calledOnceWith(token, process.env.confirmEmailSecret)).to
-        .be.true;
+      expect(stubConfirmEmail).toHaveBeenCalledExactlyOnceWith(1, true);
+      expect(spyVerify).toHaveBeenCalledExactlyOnceWith(
+        token,
+        process.env.confirmEmailSecret
+      );
       expect(url).to.equal(process.env.APPLICATION_URL);
     }
   );
@@ -65,10 +61,10 @@ describe('ConfirmEmailRequestHandler', () => {
       process.env.APPLICATION_ERROR_PAGE! +
       ', if the email is not confirmed',
     async () => {
-      const stubConfirmEmail = sinon
-        .stub(userService, 'setConfirmedEmail')
-        .callsFake(() => Promise.resolve(false));
-      const spyVerify = sinon.spy(jwt, 'verify');
+      const stubConfirmEmail = vitest
+        .spyOn(userService, 'setConfirmedEmail')
+        .mockImplementation(() => Promise.resolve(false));
+      const spyVerify = vitest.spyOn(jwt, 'verify');
       const handler = handleConfirmEmailRequest(
         request as AuthenticatedRequest,
         response as Response,
@@ -76,13 +72,12 @@ describe('ConfirmEmailRequestHandler', () => {
         jwt
       );
       const url = await handler;
-
-      stubConfirmEmail.restore();
-      spyVerify.restore();
       expect(handler).to.be.instanceOf(Promise);
-      expect(stubConfirmEmail.calledOnceWith(jwt.verify()['Id'])).to.be.true;
-      expect(spyVerify.calledOnceWith(token, process.env.confirmEmailSecret)).to
-        .be.true;
+      expect(stubConfirmEmail).toHaveBeenCalledExactlyOnceWith(1, true);
+      expect(spyVerify).toHaveBeenCalledExactlyOnceWith(
+        token,
+        process.env.confirmEmailSecret
+      );
       expect(url).to.equal(process.env.APPLICATION_ERROR_PAGE);
     }
   );

@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetAllUsersRequest } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -32,6 +29,7 @@ describe('GetAllUsersRequestHandler', () => {
   let request: AuthenticatedRequest;
   let response: Response;
   let userService: IUserService;
+
   beforeEach(() => {
     userService = new UserServiceMOCK();
   });
@@ -40,13 +38,13 @@ describe('GetAllUsersRequestHandler', () => {
     const testUser1 = createTestUserWithId(1);
     const testUser2 = createTestUserWithId(2);
     const testUsers = [testUser1, testUser2];
-    const stubGetAll = sinon
-      .stub(userService, 'getAll')
-      .callsFake(() => Promise.resolve(testUsers));
+    vitest
+      .spyOn(userService, 'getAll')
+      .mockImplementation(() => Promise.resolve(testUsers));
     const handler = handleGetAllUsersRequest(request, response, userService);
+
     const users = await handler;
 
-    stubGetAll.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(users).to.deep.equal(User.toProfileResponseArray(testUsers));
   });

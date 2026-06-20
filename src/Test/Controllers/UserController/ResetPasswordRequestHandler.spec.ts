@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import IUserService from '../../../Application.Services/User/IUserService';
 import { UserServiceMOCK } from '../../Mocks/UserServiceMock';
@@ -44,9 +41,9 @@ describe('ResetPasswordRequestHandler', () => {
   describe('success cases', () => {
     it('should return an object with success property set to true', async () => {
       request.body.newPassword = 'newPassword';
-      const stubUservice = sinon
-        .stub(userService, 'updatePassword')
-        .returns(Promise.resolve(true));
+      const stubUservice = vitest
+        .spyOn(userService, 'updatePassword')
+        .mockReturnValue(Promise.resolve(true));
       const handler = handleResetPasswordRequest(
         request as AuthenticatedRequest,
         response,
@@ -54,20 +51,20 @@ describe('ResetPasswordRequestHandler', () => {
       );
       const resetResponse = await handler;
 
-      stubUservice.restore();
-
       expect(resetResponse).to.deep.equal({ success: true });
-      expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword))
-        .to.be.true;
+      expect(stubUservice).toHaveBeenCalledExactlyOnceWith(
+        testUser.id,
+        request.body.newPassword
+      );
     });
   });
 
   describe('error cases', () => {
     it('should return an object with success property set to false if the user service returns false', async () => {
       request.body.newPassword = 'newPassword';
-      const stubUservice = sinon
-        .stub(userService, 'updatePassword')
-        .returns(Promise.resolve(false));
+      const stubUservice = vitest
+        .spyOn(userService, 'updatePassword')
+        .mockReturnValue(Promise.resolve(false));
       const handler = handleResetPasswordRequest(
         request as AuthenticatedRequest,
         response,
@@ -75,17 +72,17 @@ describe('ResetPasswordRequestHandler', () => {
       );
       const resetResponse = await handler;
 
-      stubUservice.restore();
-
       expect(resetResponse).to.deep.equal({ success: false });
-      expect(stubUservice.calledOnceWith(testUser.id, request.body.newPassword))
-        .to.be.true;
+      expect(stubUservice).toHaveBeenCalledExactlyOnceWith(
+        testUser.id,
+        request.body.newPassword
+      );
     });
     it('should return an object with success property set to false if the new password is less than 8 characters', async () => {
       request.body.newPassword = 'new';
-      const stubUservice = sinon
-        .stub(userService, 'updatePassword')
-        .returns(Promise.resolve(false));
+      const stubUservice = vitest
+        .spyOn(userService, 'updatePassword')
+        .mockReturnValue(Promise.resolve(false));
       const handler = handleResetPasswordRequest(
         request as AuthenticatedRequest,
         response,
@@ -95,15 +92,11 @@ describe('ResetPasswordRequestHandler', () => {
       try {
         await handler;
       } catch (error) {
-        stubUservice.restore();
-
         expect(error).to.be.instanceOf(Error);
         expect(error.message).to.equal(
           'A password must have at least 8 characters'
         );
-        expect(
-          stubUservice.calledOnceWith(testUser.id, request.body.newPassword)
-        ).to.be.false;
+        expect(stubUservice).not.toHaveBeenCalled();
       }
     });
   });

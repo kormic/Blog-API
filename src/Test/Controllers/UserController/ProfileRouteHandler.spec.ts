@@ -1,6 +1,3 @@
-import chai from 'chai';
-const expect = chai.expect;
-
 import { handleProfileRequest } from '../../../WebApi/Controllers/UserController/index';
 
 import User from '../../../Domain/Models/User/User';

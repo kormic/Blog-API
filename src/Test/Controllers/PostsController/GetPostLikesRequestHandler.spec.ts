@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetPostLikesRequest } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -23,9 +20,9 @@ describe('GetPostLikesRequestHandler', () => {
   it('should return an object with a likes property and as value the post likes', async () => {
     const postId = '1';
     const noOfLikes = 5;
-    const stubGetNumberOfPostLikes = sinon
-      .stub(postService, 'getNumberOfPostLikes')
-      .callsFake((postId: number) => Promise.resolve(noOfLikes));
+    const stubGetNumberOfPostLikes = vitest
+      .spyOn(postService, 'getNumberOfPostLikes')
+      .mockImplementation((postId: number) => Promise.resolve(noOfLikes));
     request.params!.postId = postId;
     const handler = handleGetPostLikesRequest(
       request as AuthenticatedRequest,
@@ -33,9 +30,7 @@ describe('GetPostLikesRequestHandler', () => {
       postService
     );
     const result = await handler;
-
-    stubGetNumberOfPostLikes.restore();
-    expect(stubGetNumberOfPostLikes.calledOnceWith(+postId)).to.be.true;
+    expect(stubGetNumberOfPostLikes).toHaveBeenCalledExactlyOnceWith(+postId);
     expect(handler).to.be.instanceOf(Promise);
     expect(result).deep.equal({ likes: noOfLikes });
   });
