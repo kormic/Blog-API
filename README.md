@@ -33,13 +33,13 @@ Features will be documented soon
 - [InversifyJS](https://inversify.io/)
 - [Swagger](https://swagger.io/)
 - [JWT](https://jwt.io/)
-- [Mocha](https://mochajs.org/)
-- [Sinon](https://sinonjs.org/)
+- [Vitest](https://vitest.dev/)
 - [Webpack](https://webpack.js.org/)
 
 ## PREREQUISITIES
 
-- NodeJS (minimum version 18) must me [installed](https://nodejs.org/en/download/)
+- [Node.js 20](https://nodejs.org/en/download/) must be installed
+- [Corepack](https://nodejs.org/api/corepack.html) must be enabled with `corepack enable` so the project can use its pinned Yarn version
 - MariaDB. Check out [this guide](https://github.com/mariadb-developers/mariadb-getting-started) to get started
 
 ## LOCAL SETUP :gear:
@@ -91,24 +91,24 @@ Features will be documented soon
     PORT={the_port_where_the_api_will_run}
 ```
 
-- Run `npm install` or `yarn` to install the dependencies
-- Run `npm run db-up` or `yarn run db-up` to run the migrations for the database
-- Run `npm run dev` or `yarn dev`
+- Run `yarn install` to install the dependencies
+- Run `yarn db-up` to run the database migrations
+- Run `yarn dev`
 
 The api should be running on `http://localhost:3000` (if you haven't define a port in .env). You will be redirected to `http://localhost:3000/api-docs/v1`. You can also check the `v2` by changing the url to `http://localhost:3001/api-docs/v2`. **_Version 2 is not being developed. It exists as a PoC_**
 
 ## TESTING :fingers_crossed:
 
-- Run `npm test` or `yarn test`
+- Run `yarn test`
 
 <em>Even though I have tried to built this api using TDD unfortunately this is not the case for the repositories. Hopefully tests will be added eventually</em> :disappointed:
 
 ## BUILD FOR PRODUCTION :rocket:
 
-- Run `npm build` or `yarn build`
+- Run `yarn build`
 - Set the same environmental variables with the appropriate values in your server
 - Deploy / copy the `build` folder in your server
-- Install the dependencies with `npm install` or `yarn`
+- Install the dependencies with `yarn install`
 - Start the app with `node app.js`
 
 ## DOCKER :whale:
