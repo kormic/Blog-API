@@ -457,7 +457,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/body-parser@npm:*, @types/body-parser@npm:^1.19.0":
+"@types/body-parser@npm:*":
   version: 1.19.5
   resolution: "@types/body-parser@npm:1.19.5"
   dependencies:
@@ -1442,7 +1442,6 @@ __metadata:
   resolution: "blog-api@workspace:."
   dependencies:
     "@types/bcryptjs": "npm:^3.0.0"
-    "@types/body-parser": "npm:^1.19.0"
     "@types/cors": "npm:^2.8.7"
     "@types/express": "npm:4.17.21"
     "@types/express-serve-static-core": "npm:4.17.43"
@@ -1456,7 +1455,6 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:^5.20.0"
     "@typescript-eslint/parser": "npm:^5.20.0"
     bcryptjs: "npm:^3.0.3"
-    body-parser: "npm:^1.18.3"
     clean-webpack-plugin: "npm:^4.0.0"
     copy-webpack-plugin: "npm:~6.4.0"
     cors: "npm:2.8.4"
@@ -1503,7 +1501,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"body-parser@npm:1.20.2, body-parser@npm:^1.18.3":
+"body-parser@npm:1.20.2":
   version: 1.20.2
   resolution: "body-parser@npm:1.20.2"
   dependencies:

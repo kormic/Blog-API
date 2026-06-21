@@ -5,7 +5,6 @@ import { CreateContainer } from './Helpers/DI/DI';
 import TYPES from './Helpers/DI/Types';
 import express, { Application } from 'express';
 import expressSession from 'express-session';
-import { urlencoded, json } from 'body-parser';
 import cors from 'cors';
 import passport from 'passport';
 import swaggerUI from 'swagger-ui-express';
@@ -61,8 +60,8 @@ class App {
     };
 
     app.use(cors(options));
-    app.use(urlencoded({ extended: true }));
-    app.use(json({ limit: '1.5mb' }), (err, req, res, next) => {
+    app.use(express.urlencoded({ extended: true }));
+    app.use(express.json({ limit: '1.5mb' }), (err, req, res, next) => {
       if (err)
         return res
           .status(err.status)
