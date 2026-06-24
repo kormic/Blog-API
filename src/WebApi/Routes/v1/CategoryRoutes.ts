@@ -1,6 +1,12 @@
-import passport from 'passport';
-import { httpPost, httpGet, controller } from 'inversify-express-utils';
 import { Response } from 'express';
+import {
+  ApplyMiddleware,
+  Controller,
+  Get,
+  Post,
+  Request as HttpRequest,
+  Response as HttpResponse
+} from '@inversifyjs/http-core';
 import { inject } from 'inversify';
 
 import {
@@ -14,16 +20,20 @@ import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 import TYPES from '@helpers/DI/Types';
 import { ROUTES } from '@constants';
 import { handleError } from './utils';
+import { JwtAuthMiddleware } from '../../Middleware/JwtAuthMiddleware';
 
-@controller(`/${ROUTES.API_VERSION.V1}/categories`)
+@Controller(`${ROUTES.API_ROOT}/${ROUTES.API_VERSION.V1}/categories`)
 export class CategoryRoute {
   constructor(
     @inject(TYPES.ICategoryService) private categoryService: ICategoryService,
     @inject(TYPES.IPostService) private postService: IPostService
   ) {}
 
-  @httpGet('/')
-  async getPostCategories(req: AuthenticatedRequest, res: Response) {
+  @Get('/')
+  async getPostCategories(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetPostCategories(
         req,
@@ -37,8 +47,12 @@ export class CategoryRoute {
     }
   }
 
-  @httpPost('/add', passport.authenticate('jwt', { session: false }))
-  async addCategory(req: AuthenticatedRequest, res: Response) {
+  @Post('/add')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async addCategory(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleAddCategory(req, res, this.categoryService);
 
@@ -48,8 +62,12 @@ export class CategoryRoute {
     }
   }
 
-  @httpPost('/setToPost', passport.authenticate('jwt', { session: false }))
-  async setCategoryToPost(req: AuthenticatedRequest, res: Response) {
+  @Post('/setToPost')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async setCategoryToPost(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleSetPostCategory(
         req,

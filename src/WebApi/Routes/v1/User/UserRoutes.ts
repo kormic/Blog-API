@@ -1,6 +1,12 @@
-import passport from 'passport';
 import { Response } from 'express';
-import { controller, httpPost, httpGet } from 'inversify-express-utils';
+import {
+  ApplyMiddleware,
+  Controller,
+  Get,
+  Post,
+  Request as HttpRequest,
+  Response as HttpResponse
+} from '@inversifyjs/http-core';
 import { inject } from 'inversify';
 
 import {
@@ -22,8 +28,9 @@ import INodeMailerWrapper from '../../../../Helpers/NodeMailer/INodeMailerWrappe
 import { handleError } from '../utils';
 import { ROUTES } from '../../../../constants';
 import { AuthenticatedRequest } from '../../../../Domain/Models/User/AuthenticatedRequest';
+import { JwtAuthMiddleware } from '../../../Middleware/JwtAuthMiddleware';
 
-@controller(`/${ROUTES.API_VERSION.V1}/users`)
+@Controller(`${ROUTES.API_ROOT}/${ROUTES.API_VERSION.V1}/users`)
 export class UserRouteV1 {
   constructor(
     @inject(TYPES.IUserService) private userService: IUserService,
@@ -35,8 +42,12 @@ export class UserRouteV1 {
     @inject(TYPES.PromisifyMulter) private promisifyMulter
   ) {}
 
-  @httpGet('/', passport.authenticate('jwt', { session: false }))
-  async getAllUsers(req: AuthenticatedRequest, res: Response) {
+  @Get('/')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async getAllUsers(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetAllUsersRequest(
         req,
@@ -50,15 +61,22 @@ export class UserRouteV1 {
     }
   }
 
-  @httpGet('/profile', passport.authenticate('jwt', { session: false }))
-  getUserProfile(req: AuthenticatedRequest, res: Response) {
+  @Get('/profile')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  getUserProfile(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     const response = handleProfileRequest(req);
 
     res.send(response);
   }
 
-  @httpGet('/confirmEmail/:token')
-  async confirmEmail(req: AuthenticatedRequest, res: Response) {
+  @Get('/confirmEmail/:token')
+  async confirmEmail(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleConfirmEmailRequest(
         req,
@@ -68,13 +86,16 @@ export class UserRouteV1 {
       );
 
       res.redirect(response);
-    } catch (err) {
+    } catch {
       return res.status(400).send('<h1>Confirmation failed...</h1>');
     }
   }
 
-  @httpGet('/byPostId/:postId')
-  async getUserByPostId(req: AuthenticatedRequest, res: Response) {
+  @Get('/byPostId/:postId')
+  async getUserByPostId(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handelGetUserByPostId(req, res, this.userService);
 
@@ -84,8 +105,12 @@ export class UserRouteV1 {
     }
   }
 
-  @httpGet('/:id', passport.authenticate('jwt', { session: false }))
-  async getUserById(req: AuthenticatedRequest, res: Response) {
+  @Get('/:id')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async getUserById(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetUserById(req, res, this.userService);
 
@@ -95,8 +120,11 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost('/register')
-  async registerUser(req: AuthenticatedRequest, res: Response) {
+  @Post('/register')
+  async registerUser(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleRegisterRequest(
         req,
@@ -112,8 +140,11 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost('/authenticate')
-  async authenticateUser(req: AuthenticatedRequest, res: Response) {
+  @Post('/authenticate')
+  async authenticateUser(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleAuthenticateRequest(
         req,
@@ -128,11 +159,12 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost(
-    '/uploadProfileImageUrl',
-    passport.authenticate('jwt', { session: false })
-  )
-  async uploadProfileImageUrl(req: AuthenticatedRequest, res: Response) {
+  @Post('/uploadProfileImageUrl')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async uploadProfileImageUrl(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleUploadProfileImageUrlRequest(
         req,
@@ -146,8 +178,12 @@ export class UserRouteV1 {
     }
   }
 
-  @httpPost('/uploadImage', passport.authenticate('jwt', { session: false }))
-  async uploadImage(req: AuthenticatedRequest, res: Response) {
+  @Post('/uploadImage')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async uploadImage(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleUploadProfileImageRequest(
         req,
@@ -166,8 +202,11 @@ export class UserRouteV1 {
 
   // TODO: This endpoint should be renamed to something more specific.
   // It sends the email to reset the user's password
-  @httpPost('/sendEmail')
-  async sendEmail(req: AuthenticatedRequest, res: Response) {
+  @Post('/sendEmail')
+  async sendEmail(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleSendEmailRequest(
         req,
@@ -184,8 +223,12 @@ export class UserRouteV1 {
   }
 
   // TODO: This endpoint should probably be a PUT request
-  @httpPost('/resetPassword', passport.authenticate('jwt', { session: false }))
-  async resetPassword(req: AuthenticatedRequest, res: Response) {
+  @Post('/resetPassword')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async resetPassword(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleResetPasswordRequest(
         req,

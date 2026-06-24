@@ -1,9 +1,5 @@
-interface MailOptions {
-    from: string;
-    to: string;
-    subject: string;
-    text: string;
-    html: string;
-}
+import type { SendMailOptions } from 'nodemailer';
+
+type MailOptions = SendMailOptions;
 
 export default MailOptions;

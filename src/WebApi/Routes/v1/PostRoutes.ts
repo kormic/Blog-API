@@ -1,12 +1,14 @@
-import passport from 'passport';
 import { Response } from 'express';
 import {
-  controller,
-  httpPost,
-  httpGet,
-  httpDelete,
-  httpPut
-} from 'inversify-express-utils';
+  ApplyMiddleware,
+  Controller,
+  Delete,
+  Get,
+  Post,
+  Put,
+  Request as HttpRequest,
+  Response as HttpResponse
+} from '@inversifyjs/http-core';
 import { inject } from 'inversify';
 
 import {
@@ -29,8 +31,9 @@ import { ROUTES } from '@constants';
 import IAuthorizationService from '@services/Authorization/IAuthorizationService';
 import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 import { handleError } from './utils';
+import { JwtAuthMiddleware } from '../../Middleware/JwtAuthMiddleware';
 
-@controller(`/${ROUTES.API_VERSION.V1}/posts`)
+@Controller(`${ROUTES.API_ROOT}/${ROUTES.API_VERSION.V1}/posts`)
 export class PostRoute {
   constructor(
     @inject(TYPES.IPostService) private postService: IPostService,
@@ -50,8 +53,11 @@ export class PostRoute {
   //     }
   // }
 
-  @httpGet('')
-  async getPostByCategoryId(req: AuthenticatedRequest, res: Response) {
+  @Get('')
+  async getPostByCategoryId(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetPostsByCategoryId(
         req,
@@ -65,19 +71,25 @@ export class PostRoute {
     }
   }
 
-  @httpGet('/tags')
-  async getTags(req: AuthenticatedRequest, res: Response) {
+  @Get('/tags')
+  async getTags(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetTags(req, res, this.tagService);
 
       res.send({ tags: response });
-    } catch (err) {
+    } catch {
       res.send({ errorMessage: 'Something went wrong when retrieving tags' });
     }
   }
 
-  @httpGet('/like/:postId')
-  async getPostLikeStatus(req: AuthenticatedRequest, res: Response) {
+  @Get('/like/:postId')
+  async getPostLikeStatus(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetPostLikeStatusRequest(
         req,
@@ -91,8 +103,11 @@ export class PostRoute {
     }
   }
 
-  @httpGet('/likes/:postId')
-  async getPostLikes(req: AuthenticatedRequest, res: Response) {
+  @Get('/likes/:postId')
+  async getPostLikes(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetPostLikesRequest(
         req,
@@ -106,8 +121,12 @@ export class PostRoute {
     }
   }
 
-  @httpGet('/user/:userId', passport.authenticate('jwt', { session: false }))
-  async getPostsByUserId(req: AuthenticatedRequest, res: Response) {
+  @Get('/user/:userId')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async getPostsByUserId(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetPostsByUserId(req, res, this.postService);
 
@@ -117,8 +136,11 @@ export class PostRoute {
     }
   }
 
-  @httpGet('/:postId')
-  async getPostById(req: AuthenticatedRequest, res: Response) {
+  @Get('/:postId')
+  async getPostById(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleGetPostByPostId(req, res, this.postService);
 
@@ -128,8 +150,12 @@ export class PostRoute {
     }
   }
 
-  @httpPost('/like', passport.authenticate('jwt', { session: false }))
-  async likePost(req: AuthenticatedRequest, res: Response) {
+  @Post('/like')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async likePost(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleSetLikeRequest(req, res, this.postService);
 
@@ -139,11 +165,12 @@ export class PostRoute {
     }
   }
 
-  @httpPost(
-    '/user/favourites',
-    passport.authenticate('jwt', { session: false })
-  )
-  async setPostAsUserFavourite(req: AuthenticatedRequest, res: Response) {
+  @Post('/user/favourites')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async setPostAsUserFavourite(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleSetPostAsUserFavourite(
         +req.body.postId,
@@ -157,8 +184,12 @@ export class PostRoute {
     }
   }
 
-  @httpPut('/:postId', passport.authenticate('jwt', { session: false }))
-  async editPostWithId(req: AuthenticatedRequest, res: Response) {
+  @Put('/:postId')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async editPostWithId(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const postId = await handleEditPost(req, res, this.postService);
 
@@ -168,8 +199,12 @@ export class PostRoute {
     }
   }
 
-  @httpPost('/add', passport.authenticate('jwt', { session: false }))
-  async addPost(req: AuthenticatedRequest, res: Response) {
+  @Post('/add')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async addPost(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleAddPost(
         req,
@@ -183,8 +218,12 @@ export class PostRoute {
     }
   }
 
-  @httpDelete('/:postId', passport.authenticate('jwt', { session: false }))
-  async deletePostById(req: AuthenticatedRequest, res: Response) {
+  @Delete('/:postId')
+  @ApplyMiddleware(JwtAuthMiddleware)
+  async deletePostById(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     try {
       const response = await handleDeletePostRequest(
         req,
