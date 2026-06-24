@@ -1,24 +1,19 @@
 {
-  "extends": "./tsconfig.json",
+  "extends": "./tsconfig.base.json",
   "ts-node": {
     "files": true
   },
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ],
   "compilerOptions": {
-    "rootDir": ".",
-    "baseUrl": "src",
     "allowJs": false,
     "sourceMap": false,
-    "useUnknownInCatchVariables": false,
-    "paths": {
-      "@routes/*": ["WebApi/Routes/*"],
-      "@models/*": ["Domain/Models/*"],
-      "@dtos/*": ["Domain/Dtos/*"],
-      "@controllers/*": ["WebApi/Controllers/*"],
-      "@services/*": ["Application.Services/*"],
-      "@repos/*": ["DataAccess/Sql/Repositories/*"],
-      "@helpers/*": ["Helpers/*"],
-      "@constants": ["constants"]
-    }
+    "strict": false,
+    "types": ["node", "reflect-metadata", "vitest/globals"]
   },
-  "include": ["**/*.spec.ts"]
+  "include": ["./src/**/*.ts", "./src/**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
 }

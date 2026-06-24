@@ -1,8 +1,5 @@
 import { Response } from 'express';
 import { Container, injectable } from 'inversify';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import TYPES from '../../Helpers/DI/Types';
 import { UserRouteV1 } from '../../WebApi/Routes/v1/User/UserRoutes';
@@ -98,10 +95,8 @@ describe('User Routes', () => {
       // just to avoid the warning
     }
   };
-  let sandbox: sinon.SinonSandbox;
 
   beforeEach(() => {
-    sandbox = sinon.createSandbox();
     container = new Container();
     container.bind<IUserService>(TYPES.IUserService).to(UserServiceMOCK);
     container.bind<unknown>(TYPES.JWT).toConstantValue({
@@ -122,89 +117,80 @@ describe('User Routes', () => {
     );
   });
 
-  afterEach(() => {
-    sandbox.restore();
-  });
-
   describe('/route', () => {
     it("should return a response with an array with each user's profile response", async () => {
       const user1 = createTestUser();
       const testUsers = [user1];
 
-      const stubHandler = sandbox
-        .stub(GetAllUserHandler, 'handleGetAllUsersRequest')
-        .callsFake(() =>
+      const stubHandler = vitest
+        .spyOn(GetAllUserHandler, 'handleGetAllUsersRequest')
+        .mockImplementation(() =>
           Promise.resolve(User.toProfileResponseArray(testUsers))
         );
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.getAllUsers(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-        .true;
-      expect(spySend.calledOnceWith(User.toProfileResponseArray(testUsers))).to
-        .be.true;
+      expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+        request,
+        response,
+        userService
+      );
+      expect(spySend).toHaveBeenCalledExactlyOnceWith(
+        User.toProfileResponseArray(testUsers)
+      );
     });
   });
 
   describe('/:id route', () => {
     it("should return a response with the matching user's profile response", async () => {
       const testUser1 = createTestUser();
-      const stubHandler = sandbox
-        .stub(GetUserByIdHandler, 'handleGetUserById')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(GetUserByIdHandler, 'handleGetUserById')
+        .mockImplementation(() => {
           return Promise.resolve(User.toProfileResponse(testUser1));
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.getUserById(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(
-        stubHandler.calledOnceWith(
-          request as AuthenticatedRequest,
-          response as Response,
-          userService
-        )
-      ).to.be.true;
-      expect(spySend.calledOnceWith(User.toProfileResponse(testUser1))).to.be
-        .true;
+      expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+        request as AuthenticatedRequest,
+        response as Response,
+        userService
+      );
+      expect(spySend).toHaveBeenCalledExactlyOnceWith(
+        User.toProfileResponse(testUser1)
+      );
     });
   });
 
   describe('/byPostId route', () => {
     it("should return a response with success property true and user property with the user's profile if a user has been found by the handler", async () => {
       const user = createTestUser();
-      sandbox
-        .stub(GetUserByPostIdHandler, 'handelGetUserByPostId')
-        .callsFake(() => {
+      vitest
+        .spyOn(GetUserByPostIdHandler, 'handelGetUserByPostId')
+        .mockImplementation(() => {
           return Promise.resolve({
             success: true,
             user: User.toProfileResponse(user)
           });
         });
-      const stubSend = sandbox.stub(response, 'send');
+      const stubSend = vitest.spyOn(response, 'send');
 
       await userRoute.getUserByPostId(
         request as AuthenticatedRequest,
         response as Response
       );
 
-      expect(
-        stubSend.calledOnceWith({
-          success: true,
-          user: User.toProfileResponse(user)
-        })
-      ).to.be.true;
+      expect(stubSend).toHaveBeenCalledExactlyOnceWith({
+        success: true,
+        user: User.toProfileResponse(user)
+      });
     });
   });
 
@@ -215,51 +201,58 @@ describe('User Routes', () => {
           errorMessage: 'error',
           stack: 'errorStack'
         };
-        sandbox
-          .stub(RegisterRouteHandler, 'handleRegisterRequest')
-          .throws(error);
-        const stubHandleError = sandbox.stub(ErrorHandler, 'handleError');
+        vitest
+          .spyOn(RegisterRouteHandler, 'handleRegisterRequest')
+          .mockImplementation(() => {
+            throw error;
+          });
+        const stubHandleError = vitest.spyOn(ErrorHandler, 'handleError');
 
         await userRoute.registerUser(
           request as AuthenticatedRequest,
           response as Response
         );
 
-        expect(stubHandleError.calledOnceWith(error, response)).to.be.true;
+        expect(stubHandleError).toHaveBeenCalledExactlyOnceWith(
+          error,
+          response
+        );
       });
     });
     describe('success cases', () => {
-      it('should return a response with success property true and msg "User registered" and the insertId as userId, when the registration is succeeded', async () => {
-        sandbox
-          .stub(RegisterRouteHandler, 'handleRegisterRequest')
-          .resolves({ success: true, msg: 'User registered', insertId: 1 });
-        const spySend = sandbox.spy(response, 'send');
+      it('should return a response with success property true and the registered user id', async () => {
+        vitest
+          .spyOn(RegisterRouteHandler, 'handleRegisterRequest')
+          .mockResolvedValue({
+            success: true,
+            msg: 'User registered',
+            userId: 1
+          });
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.registerUser(
           request as AuthenticatedRequest,
           response as Response
         );
 
-        expect(
-          spySend.calledOnceWith({
-            success: true,
-            msg: 'User registered',
-            insertId: 1
-          })
-        ).to.be.true;
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: true,
+          msg: 'User registered',
+          userId: 1
+        });
       });
       // it('should send a confirmation email after a succesful registration', () => {
       // let registerUserDTO = createRegisterUserDTO();
       // let result = {
       //     insertId: 1
       // }
-      // let stubUsername = sinon.stub(mockUserService, "getByUsername").callsFake(() => {
+      // let stubUsername = vitest.spyOn(mockUserService, "getByUsername").mockImplementation(() => {
       //     return Promise.resolve(null);
       // });
-      // let stubEmail = sinon.stub(mockUserService, "getByEmail").callsFake(() => {
+      // let stubEmail = vitest.spyOn(mockUserService, "getByEmail").mockImplementation(() => {
       //     return Promise.resolve(null);
       // });
-      // let stubInsertUserId = sinon.stub(mockUserService, "insertUser").callsFake(() => {
+      // let stubInsertUserId = vitest.spyOn(mockUserService, "insertUser").mockImplementation(() => {
       //     return Promise.resolve(result);
       // });
       // let mailOptions:MailOptions = {
@@ -269,7 +262,7 @@ describe('User Routes', () => {
       //     text: "",
       //     html: ""
       // }
-      // let stubNodeMailerWrapperSendMail = sinon.stub(mockNodeMailerWrapper, 'sendEmail').callsFake((mailOptions) => {
+      // let stubNodeMailerWrapperSendMail = vitest.spyOn(mockNodeMailerWrapper, 'sendEmail').mockImplementation((mailOptions) => {
       //     return;
       // })
 
@@ -296,66 +289,62 @@ describe('User Routes', () => {
   describe('/uploadProfileImageUrl route', () => {
     describe('success cases', () => {
       it('should return the response with success property true and and msg "Profile Image Url added successfully", when setting the img url successfuly', async () => {
-        const stubHandler = sandbox
-          .stub(
+        const stubHandler = vitest
+          .spyOn(
             UploadProfileImageUrlHandler,
             'handleUploadProfileImageUrlRequest'
           )
-          .callsFake(() => {
+          .mockImplementation(() => {
             return Promise.resolve({
               success: true,
               msg: 'Profile Image Url added succesfully'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.uploadProfileImageUrl(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-          .true;
-        expect(
-          spySend.calledOnceWith({
-            success: true,
-            msg: 'Profile Image Url added succesfully'
-          })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: true,
+          msg: 'Profile Image Url added succesfully'
+        });
       });
     });
     describe('error cases', () => {
       it('should return the response with success property false and and msg "profile image url is not set", if the user\'s profile image url is not set', async () => {
-        const stubHandler = sandbox
-          .stub(
+        const stubHandler = vitest
+          .spyOn(
             UploadProfileImageUrlHandler,
             'handleUploadProfileImageUrlRequest'
           )
-          .callsFake(() => {
+          .mockImplementation(() => {
             return Promise.resolve({
               success: false,
               msg: 'profile image url is not set'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.uploadProfileImageUrl(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-          .true;
-        expect(
-          spySend.calledOnceWith({
-            success: false,
-            msg: 'profile image url is not set'
-          })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: false,
+          msg: 'profile image url is not set'
+        });
       });
     });
   });
@@ -363,82 +352,68 @@ describe('User Routes', () => {
   describe('/uploadImage route', () => {
     describe('success cases', () => {
       it('should return the response with success property true and and msg "Profile Image added succesfully", if the user\'s profile image and the path to the db are set succesfully', async () => {
-        const stubHandler = sandbox
-          .stub(
+        const stubHandler = vitest
+          .spyOn(
             UploadProfileImageRouteHandler,
             'handleUploadProfileImageRequest'
           )
-          .callsFake(() => {
+          .mockImplementation(() => {
             return Promise.resolve({
               success: true,
               msg: 'Profile Image added succesfully'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.uploadImage(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(
-          stubHandler.calledOnceWithExactly(
-            request,
-            response,
-            userService,
-            {},
-            {},
-            {}
-          )
-        ).to.be.true;
-        expect(
-          spySend.calledOnceWith({
-            success: true,
-            msg: 'Profile Image added succesfully'
-          })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService,
+          {},
+          {},
+          {}
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: true,
+          msg: 'Profile Image added succesfully'
+        });
       });
     });
     describe('error cases', () => {
       it("should return the response with the errrorMessage property and the errorStackTace, if the user's image url uploads fails", async () => {
-        const stubHandler = sandbox
-          .stub(
+        const stubHandler = vitest
+          .spyOn(
             UploadProfileImageRouteHandler,
             'handleUploadProfileImageRequest'
           )
-          .callsFake(() => {
+          .mockImplementation(() => {
             return Promise.resolve({
               errorMessage: 'ErrorMessage',
               errorStackTrace: 'ErrorStackTrace'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.uploadImage(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(
-          stubHandler.calledOnceWithExactly(
-            request,
-            response,
-            userService,
-            {},
-            {},
-            {}
-          )
-        ).to.be.true;
-        expect(
-          spySend.calledOnceWith({
-            errorMessage: 'ErrorMessage',
-            errorStackTrace: 'ErrorStackTrace'
-          })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService,
+          {},
+          {},
+          {}
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          errorMessage: 'ErrorMessage',
+          errorStackTrace: 'ErrorStackTrace'
+        });
       });
     });
   });
@@ -446,345 +421,314 @@ describe('User Routes', () => {
   describe('/authenticate user route', () => {
     describe('error cases', () => {
       it('it should return a response with success property false and msg "User doesn\'t exist" if the username is wrong', async () => {
-        const stubHandler = sandbox
-          .stub(AuthenticateRouteHandler, 'handleAuthenticateRequest')
-          .callsFake(() => {
+        const stubHandler = vitest
+          .spyOn(AuthenticateRouteHandler, 'handleAuthenticateRequest')
+          .mockImplementation(() => {
             return Promise.resolve({
               success: false,
               msg: "User doesn't exist"
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.authenticateUser(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-          .true;
-        expect(
-          spySend.calledOnceWith({ success: false, msg: "User doesn't exist" })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService,
+          jwt
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: false,
+          msg: "User doesn't exist"
+        });
       });
       it('it should return a response with success property false and msg Wrong Credentials if the email is confirmed and the password is wrong', async () => {
-        const stubHandler = sandbox
-          .stub(AuthenticateRouteHandler, 'handleAuthenticateRequest')
-          .callsFake(() => {
+        const stubHandler = vitest
+          .spyOn(AuthenticateRouteHandler, 'handleAuthenticateRequest')
+          .mockImplementation(() => {
             return Promise.resolve({
               success: false,
               msg: 'Wrong Credentials'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.authenticateUser(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-          .true;
-        expect(
-          spySend.calledOnceWith({ success: false, msg: 'Wrong Credentials' })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService,
+          jwt
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: false,
+          msg: 'Wrong Credentials'
+        });
       });
       it('should return a response with success property false and msg please "confirm your email", if the user hasn\'t confirmed his email', async () => {
-        const stubHandler = sandbox
-          .stub(AuthenticateRouteHandler, 'handleAuthenticateRequest')
-          .callsFake(() => {
+        const stubHandler = vitest
+          .spyOn(AuthenticateRouteHandler, 'handleAuthenticateRequest')
+          .mockImplementation(() => {
             return Promise.resolve({
               success: false,
               msg: 'please confirm your email'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.authenticateUser(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-          .true;
-        expect(
-          spySend.calledOnceWith({
-            success: false,
-            msg: 'please confirm your email'
-          })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService,
+          jwt
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: false,
+          msg: 'please confirm your email'
+        });
       });
     });
     describe('success cases', () => {
       it('it should return a response with success property true and a token property with the token, if the user has confirmed his/her email', async () => {
-        const stubHandler = sandbox
-          .stub(AuthenticateRouteHandler, 'handleAuthenticateRequest')
-          .callsFake(() => {
+        const stubHandler = vitest
+          .spyOn(AuthenticateRouteHandler, 'handleAuthenticateRequest')
+          .mockImplementation(() => {
             return Promise.resolve({
               success: true,
               token: 'JWT ' + 'sampleToken'
             });
           });
-        const spySend = sandbox.spy(response, 'send');
+        const spySend = vitest.spyOn(response, 'send');
 
         await userRoute.authenticateUser(
           request as AuthenticatedRequest,
           response as Response
         );
-
-        stubHandler.restore();
-        spySend.restore();
-        expect(stubHandler.calledOnceWith(request, response, userService)).to.be
-          .true;
-        expect(
-          spySend.calledOnceWith({
-            success: true,
-            token: 'JWT ' + 'sampleToken'
-          })
-        ).to.be.true;
+        expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+          request,
+          response,
+          userService,
+          jwt
+        );
+        expect(spySend).toHaveBeenCalledExactlyOnceWith({
+          success: true,
+          token: 'JWT ' + 'sampleToken'
+        });
       });
     });
   });
 
   describe('/confirmEmail user route', () => {
     it('it should redirect the user if the confirmation is succeeded', async () => {
-      const stubHandler = sandbox
-        .stub(ConfirmEmailRequestHandler, 'handleConfirmEmailRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(ConfirmEmailRequestHandler, 'handleConfirmEmailRequest')
+        .mockImplementation(() => {
           return Promise.resolve(process.env.APPLICATION_URL);
         });
-      const spyRedirect = sandbox.spy(response, 'redirect');
+      const spyRedirect = vitest.spyOn(response, 'redirect');
 
       await userRoute.confirmEmail(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spyRedirect.restore();
-      expect(
-        stubHandler.calledOnceWith(
-          request as AuthenticatedRequest,
-          response as Response,
-          userService,
-          jwt
-        )
-      ).to.be.true;
-      expect(spyRedirect.calledOnceWith(process.env.APPLICATION_URL)).to.be
-        .true;
+      expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+        request as AuthenticatedRequest,
+        response as Response,
+        userService,
+        jwt
+      );
+      expect(spyRedirect).toHaveBeenCalledExactlyOnceWith(
+        process.env.APPLICATION_URL
+      );
     });
     it("it should send to the user a message 'Confirm update failed' if the confirmation update fails", async () => {
-      const stubHandler = sandbox
-        .stub(ConfirmEmailRequestHandler, 'handleConfirmEmailRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(ConfirmEmailRequestHandler, 'handleConfirmEmailRequest')
+        .mockImplementation(() => {
           return Promise.resolve(process.env.APPLICATION_URL);
         });
-      const spyRedirect = sandbox.spy(response, 'redirect');
+      const spyRedirect = vitest.spyOn(response, 'redirect');
 
       await userRoute.confirmEmail(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spyRedirect.restore();
-      expect(
-        stubHandler.calledOnceWith(
-          request as AuthenticatedRequest,
-          response as Response,
-          userService,
-          jwt
-        )
-      ).to.be.true;
-      expect(spyRedirect.calledOnceWith(process.env.APPLICATION_URL)).to.be
-        .true;
+      expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+        request as AuthenticatedRequest,
+        response as Response,
+        userService,
+        jwt
+      );
+      expect(spyRedirect).toHaveBeenCalledExactlyOnceWith(
+        process.env.APPLICATION_URL
+      );
     });
     it("it should send to the user a h1 tag with 'Confirmation Failed...' body if the confirmation fails", async () => {
-      const stubHandler = sandbox
-        .stub(ConfirmEmailRequestHandler, 'handleConfirmEmailRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(ConfirmEmailRequestHandler, 'handleConfirmEmailRequest')
+        .mockImplementation(() => {
           return Promise.reject();
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.confirmEmail(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(
-        stubHandler.calledOnceWith(
-          request as AuthenticatedRequest,
-          response as Response,
-          userService,
-          jwt
-        )
-      ).to.be.true;
-      expect(spySend.calledOnceWith('<h1>Confirmation failed...</h1>')).to.be
-        .true;
+      expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+        request as AuthenticatedRequest,
+        response as Response,
+        userService,
+        jwt
+      );
+      expect(spySend).toHaveBeenCalledExactlyOnceWith(
+        '<h1>Confirmation failed...</h1>'
+      );
     });
   });
 
   describe('/profile user route', () => {
     it("it should return a response with a property user and a value the user's profile", () => {
       const testUser = createTestProfileUserResponseDTO();
-      const stubHandler = sandbox
-        .stub(ProfileRouteHandler, 'handleProfileRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(ProfileRouteHandler, 'handleProfileRequest')
+        .mockImplementation(() => {
           return { user: testUser };
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
       userRoute.getUserProfile(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(
-        stubHandler.calledOnceWith(
-          request as AuthenticatedRequest,
-          response as Response
-        )
-      ).to.be.true;
-      expect(spySend.calledOnceWith({ user: testUser })).to.be.true;
+      expect(stubHandler).toHaveBeenCalledExactlyOnceWith(
+        request as AuthenticatedRequest
+      );
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({ user: testUser });
     });
   });
 
   describe('/sendEmail user route', () => {
     it('should send the response with a property success set to true if the handler returns true', async () => {
-      const stubHandler = sandbox
-        .stub(SendEmailRequestHandler, 'handleSendEmailRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(SendEmailRequestHandler, 'handleSendEmailRequest')
+        .mockImplementation(() => {
           return Promise.resolve(true);
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.sendEmail(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnce).to.be.true;
-      expect(spySend.calledOnceWith({ success: true })).to.be.true;
+      expect(stubHandler).toHaveBeenCalledOnce();
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({ success: true });
     });
 
     it('should send the response with a property success set to false if the handler returns false', async () => {
-      const stubHandler = sandbox
-        .stub(SendEmailRequestHandler, 'handleSendEmailRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(SendEmailRequestHandler, 'handleSendEmailRequest')
+        .mockImplementation(() => {
           return Promise.resolve(false);
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.sendEmail(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnce).to.be.true;
-      expect(spySend.calledOnceWith({ success: false })).to.be.true;
+      expect(stubHandler).toHaveBeenCalledOnce();
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({ success: false });
     });
 
     it('should send a response with status 500 if sending the email failed', async () => {
-      const stubHandler = sandbox
-        .stub(SendEmailRequestHandler, 'handleSendEmailRequest')
-        .throws({ message: 'ErrorMessage', stack: 'ErrorStackTrace' });
-      const spySend = sandbox.spy(response, 'send');
-      const stubStatus = sandbox.stub(response, 'status').returns(response);
+      const stubHandler = vitest
+        .spyOn(SendEmailRequestHandler, 'handleSendEmailRequest')
+        .mockImplementation(() => {
+          throw { message: 'ErrorMessage', stack: 'ErrorStackTrace' };
+        });
+      const spySend = vitest.spyOn(response, 'send');
+      const stubStatus = vitest
+        .spyOn(response, 'status')
+        .mockReturnValue(response as Response);
 
       await userRoute.sendEmail(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      stubStatus.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnce).to.be.true;
-      expect(stubStatus.calledOnceWith(500)).to.be.true;
-      expect(
-        spySend.calledOnceWith({
-          message: 'ErrorMessage',
-          stack: 'ErrorStackTrace'
-        })
-      ).to.be.true;
+      expect(stubHandler).toHaveBeenCalledOnce();
+      expect(stubStatus).toHaveBeenCalledExactlyOnceWith(500);
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({
+        message: 'ErrorMessage',
+        stack: 'ErrorStackTrace'
+      });
     });
   });
 
   describe('/resetPassword user route', () => {
     it('should return a response with a property success set to true if the handler returns true', async () => {
-      const stubHandler = sandbox
-        .stub(ResetPasswordHandler, 'handleResetPasswordRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(ResetPasswordHandler, 'handleResetPasswordRequest')
+        .mockImplementation(() => {
           return Promise.resolve({ success: true });
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.resetPassword(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnce).to.be.true;
-      expect(spySend.calledOnceWith({ success: true })).to.be.true;
+      expect(stubHandler).toHaveBeenCalledOnce();
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({ success: true });
     });
 
     it('should return a response with a property success set to false if the handler returns false', async () => {
-      const stubHandler = sandbox
-        .stub(ResetPasswordHandler, 'handleResetPasswordRequest')
-        .callsFake(() => {
+      const stubHandler = vitest
+        .spyOn(ResetPasswordHandler, 'handleResetPasswordRequest')
+        .mockImplementation(() => {
           return Promise.resolve({ success: false });
         });
-      const spySend = sandbox.spy(response, 'send');
+      const spySend = vitest.spyOn(response, 'send');
 
       await userRoute.resetPassword(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnce).to.be.true;
-      expect(spySend.calledOnceWith({ success: false })).to.be.true;
+      expect(stubHandler).toHaveBeenCalledOnce();
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({ success: false });
     });
 
     it('should send a response with status 500 if resetting the password failed', async () => {
-      const stubHandler = sandbox
-        .stub(ResetPasswordHandler, 'handleResetPasswordRequest')
-        .throws({ message: 'ErrorMessage', stack: 'ErrorStackTrace' });
-      const spySend = sandbox.spy(response, 'send');
-      const stubStatus = sandbox.stub(response, 'status').returns(response);
+      const stubHandler = vitest
+        .spyOn(ResetPasswordHandler, 'handleResetPasswordRequest')
+        .mockImplementation(() => {
+          throw { message: 'ErrorMessage', stack: 'ErrorStackTrace' };
+        });
+      const spySend = vitest.spyOn(response, 'send');
+      const stubStatus = vitest
+        .spyOn(response, 'status')
+        .mockReturnValue(response as Response);
 
       await userRoute.resetPassword(
         request as AuthenticatedRequest,
         response as Response
       );
-
-      stubHandler.restore();
-      spySend.restore();
-      expect(stubHandler.calledOnce).to.be.true;
-      expect(stubStatus.calledOnceWith(500)).to.be.true;
-      expect(
-        spySend.calledOnceWith({
-          message: 'ErrorMessage',
-          stack: 'ErrorStackTrace'
-        })
-      ).to.be.true;
+      expect(stubHandler).toHaveBeenCalledOnce();
+      expect(stubStatus).toHaveBeenCalledExactlyOnceWith(500);
+      expect(spySend).toHaveBeenCalledExactlyOnceWith({
+        message: 'ErrorMessage',
+        stack: 'ErrorStackTrace'
+      });
     });
   });
 });

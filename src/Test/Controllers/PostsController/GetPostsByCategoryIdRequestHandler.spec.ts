@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetPostsByCategoryId } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -25,9 +22,9 @@ describe('GetPostsByCategoryIdRequestHandler', () => {
   it('should return an object with a post property and as value the post response', async () => {
     const dummyPosts = [createTestPost(), createTestPost(2, 1, [], 1)];
     const categoryId = String(dummyPosts[0].category_id);
-    const stubGetPostsByCategoryId = sinon
-      .stub(postService, 'getPostsByCategoryId')
-      .callsFake((categoryId: number) => Promise.resolve(dummyPosts));
+    const stubGetPostsByCategoryId = vitest
+      .spyOn(postService, 'getPostsByCategoryId')
+      .mockImplementation((categoryId: number) => Promise.resolve(dummyPosts));
     request.query!.categoryId = categoryId;
     request.query!.offset = '0';
     request.query!.limit = '5';
@@ -37,9 +34,11 @@ describe('GetPostsByCategoryIdRequestHandler', () => {
       postService
     );
     const result = await handler;
-
-    stubGetPostsByCategoryId.restore();
-    expect(stubGetPostsByCategoryId.calledOnceWith(+categoryId)).to.be.true;
+    expect(stubGetPostsByCategoryId).toHaveBeenCalledExactlyOnceWith(
+      +categoryId,
+      0,
+      5
+    );
     expect(handler).to.be.instanceOf(Promise);
     expect(result).deep.equal({ posts: Post.toPostArrayResponse(dummyPosts) });
   });

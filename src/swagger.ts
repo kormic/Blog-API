@@ -38,7 +38,7 @@ const swaggerDocument = {
 
 const getServers = (apiVersion: string) => [
   {
-    url: '{protocol}://{host}:{port}/api/{version}',
+    url: `{protocol}://{host}:{port}${ROUTES.API_ROOT}/{version}`,
     variables: {
       host: {
         default: 'localhost'

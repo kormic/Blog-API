@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import * as sinon from 'sinon';
-import * as chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetTags } from '../../../WebApi/Controllers/TagsController';
 import ITagService from '../../../Application.Services/Tag/ITagService';
@@ -22,17 +19,17 @@ describe('GetTagsRequestHandler', () => {
       { id: 1, name: 'tag1' },
       { id: 2, name: 'tag2' }
     ];
-    const stubGetTags = sinon
-      .stub(tagService, 'getTags')
-      .callsFake(() => Promise.resolve(mockedTags));
+    vitest
+      .spyOn(tagService, 'getTags')
+      .mockImplementation(() => Promise.resolve(mockedTags));
     const handler = handleGetTags(
       request as AuthenticatedRequest,
       response as Response,
       tagService
     );
+
     const result = await handler;
 
-    stubGetTags.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).equal(mockedTags);
   });

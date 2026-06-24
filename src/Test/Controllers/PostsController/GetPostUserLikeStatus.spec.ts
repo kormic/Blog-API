@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleGetPostLikeStatusRequest } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
@@ -29,21 +26,22 @@ describe('GetPostUserLikeStatus', () => {
     const dummyPost = createTestPost();
     request.user!.id = dummyPost.user_id;
     request.params!.postId = String(dummyPost.id);
-    const stubAGetPostUserLikeStatus = sinon
-      .stub(postService, 'getIfUserLikesPostByPostId')
-      .callsFake((userId: number, postId: number) => Promise.resolve(true));
+    const stubAGetPostUserLikeStatus = vitest
+      .spyOn(postService, 'getIfUserLikesPostByPostId')
+      .mockImplementation((userId: number, postId: number) =>
+        Promise.resolve(true)
+      );
     const handler = handleGetPostLikeStatusRequest(
       request as AuthenticatedRequest,
       response as Response,
       postService
     );
     const result = await handler;
-
-    stubAGetPostUserLikeStatus.restore();
     expect(handler).to.be.instanceOf(Promise);
-    expect(
-      stubAGetPostUserLikeStatus.calledOnceWith(dummyPost.user_id, dummyPost.id)
-    ).to.be.true;
+    expect(stubAGetPostUserLikeStatus).toHaveBeenCalledExactlyOnceWith(
+      dummyPost.user_id,
+      dummyPost.id
+    );
     expect(result).deep.equal({ like: true });
   });
 });

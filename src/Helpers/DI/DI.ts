@@ -31,6 +31,11 @@ import TagRepository from '@repos/Tag/TagRepository';
 import { promisifyMulter } from '@helpers/Multer/PromisifyMulter';
 import { getMailOptions } from '../mailOptions';
 import UnitOfWorkFactory from '../../UnitOfWork/UnitOfWorkFactory';
+import { CategoryRoute } from '../../WebApi/Routes/v1/CategoryRoutes';
+import { PostRoute } from '../../WebApi/Routes/v1/PostRoutes';
+import { UserRouteV1 } from '../../WebApi/Routes/v1/User/UserRoutes';
+import { UserRouteV2 } from '../../WebApi/Routes/v2/User/UserRoutes';
+import { JwtAuthMiddleware } from '../../WebApi/Middleware/JwtAuthMiddleware';
 
 // pool.on('acquire', function (connection) {
 //     console.log('Connection %d acquired', connection.threadId);
@@ -48,8 +53,8 @@ export function CreateContainer(): Container {
   const container = new Container();
 
   container
-    .bind<Promise<mysql.Pool>>(TYPES.Pool)
-    .toProvider(() => async () => await UnitOfWorkFactory.createPool());
+    .bind<() => Promise<mysql.Pool>>(TYPES.Pool)
+    .toConstantValue(() => UnitOfWorkFactory.createPool());
   container.bind<IUnitOfWork>(TYPES.IUnitOfWork).to(UnitOfWork);
   container.bind<ICategoryService>(TYPES.ICategoryService).to(CategoryService);
   container
@@ -67,14 +72,25 @@ export function CreateContainer(): Container {
   container
     .bind<INodeMailerWrapper>(TYPES.INodeMailerWrapper)
     .toConstantValue(new NodeMailerWrapper(getMailOptions()));
-  // TODO: Fix this types
-  container.bind<any>(TYPES.JWT).toConstantValue(jwt);
-  container.bind<any>(TYPES.MulterFactory).toConstantValue(multerFactory);
-  container.bind<any>(TYPES.StorageOptions).toConstantValue(storageOptions);
-  container.bind<any>(TYPES.PromisifyMulter).toConstantValue(promisifyMulter);
+  container.bind<typeof jwt>(TYPES.JWT).toConstantValue(jwt);
+  container
+    .bind<typeof multerFactory>(TYPES.MulterFactory)
+    .toConstantValue(multerFactory);
+  container
+    .bind<typeof storageOptions>(TYPES.StorageOptions)
+    .toConstantValue(storageOptions);
+  container
+    .bind<typeof promisifyMulter>(TYPES.PromisifyMulter)
+    .toConstantValue(promisifyMulter);
   container
     .bind<BcryptService>(TYPES.BcryptService)
     .toConstantValue(BcryptService);
+  container.bind(JwtAuthMiddleware).toSelf();
+
+  container.bind(CategoryRoute).toSelf();
+  container.bind(PostRoute).toSelf();
+  container.bind(UserRouteV1).toSelf();
+  container.bind(UserRouteV2).toSelf();
 
   return container;
 }

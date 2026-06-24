@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleSetPostCategory } from '../../../WebApi/Controllers/CategoryController/index';
 
@@ -39,12 +36,14 @@ describe('SetPostCategoryHandler', () => {
     };
     const dummyPost = createTestPost();
     const postService = new PostServiceMOCK();
-    const stubSetPostCategory = sinon
-      .stub(categoryService, 'setPostCategory')
-      .callsFake((postId: number, categoryId: number) => Promise.resolve(true));
-    const stubGetPostByPostId = sinon
-      .stub(postService, 'getPostByPostId')
-      .callsFake((postId: number) => Promise.resolve(dummyPost));
+    const stubSetPostCategory = vitest
+      .spyOn(categoryService, 'setPostCategory')
+      .mockImplementation((postId: number, categoryId: number) =>
+        Promise.resolve(true)
+      );
+    const stubGetPostByPostId = vitest
+      .spyOn(postService, 'getPostByPostId')
+      .mockImplementation((postId: number) => Promise.resolve(dummyPost));
     request.body = setCategoryDTO;
     request.user!.id = dummyPost.id;
     const handler = handleSetPostCategory(
@@ -54,17 +53,13 @@ describe('SetPostCategoryHandler', () => {
       postService
     );
     const setCategory = await handler;
-
-    stubSetPostCategory.restore();
-    stubGetPostByPostId.restore();
-    expect(
-      stubSetPostCategory.calledOnceWith(
-        setCategoryDTO.Post_id,
-        setCategoryDTO.Category_id
-      )
-    ).to.be.true;
-    expect(stubGetPostByPostId.calledOnceWith(setCategoryDTO.Post_id)).to.be
-      .true;
+    expect(stubSetPostCategory).toHaveBeenCalledExactlyOnceWith(
+      setCategoryDTO.Post_id,
+      setCategoryDTO.Category_id
+    );
+    expect(stubGetPostByPostId).toHaveBeenCalledExactlyOnceWith(
+      setCategoryDTO.Post_id
+    );
     expect(handler).to.be.instanceOf(Promise);
     expect(setCategory.success).to.equal(true);
     expect(setCategory.msg).to.deep.equal('Post Category Set');
@@ -78,12 +73,14 @@ describe('SetPostCategoryHandler', () => {
     const dummyPost = createTestPost();
     const anotherUserId = 2;
     const postService = new PostServiceMOCK();
-    const stubSetPostCategory = sinon
-      .stub(categoryService, 'setPostCategory')
-      .callsFake((postId: number, categoryId: number) => Promise.resolve(true));
-    const stubGetPostByPostId = sinon
-      .stub(postService, 'getPostByPostId')
-      .callsFake((postId: number) => Promise.resolve(dummyPost));
+    const stubSetPostCategory = vitest
+      .spyOn(categoryService, 'setPostCategory')
+      .mockImplementation((postId: number, categoryId: number) =>
+        Promise.resolve(true)
+      );
+    const stubGetPostByPostId = vitest
+      .spyOn(postService, 'getPostByPostId')
+      .mockImplementation((postId: number) => Promise.resolve(dummyPost));
     request.body = setCategoryDTO;
     request.user!.id = anotherUserId;
 
@@ -99,18 +96,11 @@ describe('SetPostCategoryHandler', () => {
       expect(error).to.deep.equal({
         message: "You are not allowed to set this post's category"
       });
-      expect(
-        stubSetPostCategory.calledOnceWith(
-          setCategoryDTO.Post_id,
-          setCategoryDTO.Category_id
-        )
-      ).to.be.false;
-      expect(stubGetPostByPostId.calledOnceWith(setCategoryDTO.Post_id)).to.be
-        .true;
+      expect(stubSetPostCategory).not.toHaveBeenCalled();
+      expect(stubGetPostByPostId).toHaveBeenCalledExactlyOnceWith(
+        setCategoryDTO.Post_id
+      );
     }
-
-    stubSetPostCategory.restore();
-    stubGetPostByPostId.restore();
   });
 
   it('should throw an error with the message "You are not authorized for this action", when a user with the role Human tries to set a category', async () => {
@@ -125,9 +115,9 @@ describe('SetPostCategoryHandler', () => {
       setCategoryDTO.Category_id
     );
     const postService = new PostServiceMOCK();
-    const stubGetPostByPostId = sinon
-      .stub(postService, 'getPostByPostId')
-      .resolves(dummyPost);
+    const stubGetPostByPostId = vitest
+      .spyOn(postService, 'getPostByPostId')
+      .mockResolvedValue(dummyPost);
     request.body = setCategoryDTO;
     request.user!.id = dummyPost.user_id;
     request.user!.role = Role.Human;
@@ -144,10 +134,9 @@ describe('SetPostCategoryHandler', () => {
       expect(error).to.deep.equal({
         message: 'You are not authorized for this action'
       });
-      expect(stubGetPostByPostId.calledOnceWith(setCategoryDTO.Post_id)).to.be
-        .true;
+      expect(stubGetPostByPostId).toHaveBeenCalledExactlyOnceWith(
+        setCategoryDTO.Post_id
+      );
     }
-
-    stubGetPostByPostId.restore();
   });
 });

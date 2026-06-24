@@ -1,13 +1,10 @@
-import { stub, spy } from 'sinon';
-import chai from 'chai';
-const { expect } = chai;
-
 import { handleAddPost } from '../../../WebApi/Controllers/PostsController/index';
 import IPostService from '../../../Application.Services/Post/IPostService';
 import { PostServiceMOCK } from '../../Mocks/PostServiceMock';
 import AddPostDTO from '../../../Domain/Dtos/Post/AddPostDTO';
 import { AuthorizationServiceMOCK } from '../../Mocks/AuthorizationService';
 import { AuthenticatedRequest } from '../../../Domain/Models/User/AuthenticatedRequest';
+import { QueryResponse } from '../../../Domain/Dtos/QueryResponse';
 
 describe('AddPostRequestHandler', () => {
   const request: Partial<AuthenticatedRequest> = {};
@@ -28,11 +25,10 @@ describe('AddPostRequestHandler', () => {
       imageUrl: 'path_to_image_url',
       categoryId: 1
     };
-    const stubAddPost = stub(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => false);
+    const stubAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => false);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
@@ -43,15 +39,12 @@ describe('AddPostRequestHandler', () => {
       await handler;
       expect.fail();
     } catch (error) {
-      expect(stubAddPost.called).to.be.false;
+      expect(stubAddPost).not.toHaveBeenCalled();
       expect(error).to.deep.equal({
         stack: null,
         message: 'You are not allowed to add a post'
       });
     }
-
-    stubAddPost.restore();
-    stubGetCanAddPost.restore();
   });
 
   it('should return an object with success property set to true msg property set to "Post added" and postId property set to the inserted post id', async () => {
@@ -65,23 +58,22 @@ describe('AddPostRequestHandler', () => {
       categoryId: 1
     };
     request.body = addPostDTO;
-    const stubAddPost = stub(postService, 'addPost').callsFake(() =>
-      Promise.resolve({ insertId: 1 })
-    );
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
-
+    vitest
+      .spyOn(postService, 'addPost')
+      .mockImplementation(() =>
+        Promise.resolve({ insertId: 1 } as QueryResponse)
+      );
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    stubAddPost.restore();
-    stubGetCanAddPost.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(result.postID).equal(1);
     expect(result.success).equal(true);
@@ -98,21 +90,19 @@ describe('AddPostRequestHandler', () => {
       categoryId: 1
     } as AddPostDTO;
     request.body = addPostDTO;
-    const spyAddPost = spy(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
+    const spyAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    spyAddPost.restore();
-    stubGetCanAddPost.restore();
-    expect(spyAddPost.calledOnce).to.be.false;
+    expect(spyAddPost).not.toHaveBeenCalled();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).to.deep.equal({
       success: false,
@@ -130,21 +120,19 @@ describe('AddPostRequestHandler', () => {
       categoryId: 1
     } as AddPostDTO;
     request.body = addPostDTO;
-    const spyAddPost = spy(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
+    const spyAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    spyAddPost.restore();
-    stubGetCanAddPost.restore();
-    expect(spyAddPost.calledOnce).to.be.false;
+    expect(spyAddPost).not.toHaveBeenCalled();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).to.deep.equal({
       success: false,
@@ -162,21 +150,19 @@ describe('AddPostRequestHandler', () => {
       categoryId: 1
     } as AddPostDTO;
     request.body = addPostDTO;
-    const spyAddPost = spy(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
+    const spyAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    spyAddPost.restore();
-    stubGetCanAddPost.restore();
-    expect(spyAddPost.calledOnce).to.be.false;
+    expect(spyAddPost).not.toHaveBeenCalled();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).to.deep.equal({
       success: false,
@@ -194,21 +180,19 @@ describe('AddPostRequestHandler', () => {
       categoryId: 1
     } as AddPostDTO;
     request.body = addPostDTO;
-    const spyAddPost = spy(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
+    const spyAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    spyAddPost.restore();
-    stubGetCanAddPost.restore();
-    expect(spyAddPost.calledOnce).to.be.false;
+    expect(spyAddPost).not.toHaveBeenCalled();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).to.deep.equal({
       success: false,
@@ -226,21 +210,19 @@ describe('AddPostRequestHandler', () => {
       imageUrl: 'path_to_image_url'
     } as AddPostDTO;
     request.body = addPostDTO;
-    const spyAddPost = spy(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
+    const spyAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    spyAddPost.restore();
-    stubGetCanAddPost.restore();
-    expect(spyAddPost.calledOnce).to.be.false;
+    expect(spyAddPost).not.toHaveBeenCalled();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).to.deep.equal({
       success: false,
@@ -259,21 +241,19 @@ describe('AddPostRequestHandler', () => {
       categoryId: 1
     } as AddPostDTO;
     request.body = addPostDTO;
-    const spyAddPost = spy(postService, 'addPost');
-    const stubGetCanAddPost = stub(
-      authorizationService,
-      'getCanAddPost'
-    ).callsFake(() => true);
+    const spyAddPost = vitest.spyOn(postService, 'addPost');
+    vitest
+      .spyOn(authorizationService, 'getCanAddPost')
+      .mockImplementation(() => true);
     const handler = handleAddPost(
       request as AuthenticatedRequest,
       postService,
       authorizationService
     );
+
     const result = await handler;
 
-    spyAddPost.restore();
-    stubGetCanAddPost.restore();
-    expect(spyAddPost.calledOnce).to.be.false;
+    expect(spyAddPost).not.toHaveBeenCalled();
     expect(handler).to.be.instanceOf(Promise);
     expect(result).to.deep.equal({
       success: false,

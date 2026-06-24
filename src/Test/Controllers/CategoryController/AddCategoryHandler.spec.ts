@@ -1,10 +1,6 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleAddCategory } from '../../../WebApi/Controllers/CategoryController/index';
-import AddCategoryDTO from '../../../Domain/Dtos/Category/AddCategoryDTO';
 import ICategoryService from '../../../Application.Services/Category/ICategoryService';
 import { CategoryServiceMOCK } from '../../Mocks/CategoryServiceMock';
 import User from '../../../Domain/Models/User/User';
@@ -39,13 +35,9 @@ describe('AddCategoryHandler', () => {
   });
 
   it('should return a promise with an object with property success set to true and msg "Category added" if the user has the appropriate role', async () => {
-    const categoryToAdd: AddCategoryDTO = {
-      Name: 'Test category',
-      Description: 'Test description'
-    };
-    const stubAddCategory = sinon
-      .stub(categoryService, 'addCategory')
-      .callsFake(() => Promise.resolve());
+    vitest
+      .spyOn(categoryService, 'addCategory')
+      .mockImplementation(() => Promise.resolve());
     const handler = handleAddCategory(
       request as AuthenticatedRequest,
       response,
@@ -53,20 +45,12 @@ describe('AddCategoryHandler', () => {
     );
     const added = await handler;
 
-    stubAddCategory.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(added).to.deep.equal({ success: true, msg: 'Category added' });
   });
 
   it('should throw an error with the message "You are not authorized for this action" when the user has the role of human', async () => {
-    const categoryToAdd: AddCategoryDTO = {
-      Name: 'Test category',
-      Description: 'Test description'
-    };
     request.user!.role = Role.Human;
-    const stubAddCategory = sinon
-      .stub(categoryService, 'addCategory')
-      .callsFake(() => Promise.resolve());
 
     try {
       await handleAddCategory(
@@ -82,7 +66,5 @@ describe('AddCategoryHandler', () => {
         message: 'You are not authorized for this action'
       });
     }
-
-    stubAddCategory.restore();
   });
 });

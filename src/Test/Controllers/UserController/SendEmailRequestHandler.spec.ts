@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleSendEmailRequest } from '../../../WebApi/Controllers/UserController/index';
 import INodeMailerWrapper from '../../../Helpers/NodeMailer/INodeMailerWrapper';
@@ -60,13 +57,13 @@ describe('SendEmailRequestHandler', () => {
     const testUser = createTestUser();
     request.body.email = testUser.email;
 
-    const stubGetByEmail = sinon
-      .stub(userServiceDouble, 'getByEmail')
-      .callsFake(() => Promise.resolve(testUser));
-    const stubSendEmail = sinon
-      .stub(nodeMailerWrapperDouble, 'sendEmail')
-      .callsFake(() => ({}));
-    const spyJWT = sinon.spy(jwt, 'sign');
+    const stubGetByEmail = vitest
+      .spyOn(userServiceDouble, 'getByEmail')
+      .mockImplementation(() => Promise.resolve(testUser));
+    const stubSendEmail = vitest
+      .spyOn(nodeMailerWrapperDouble, 'sendEmail')
+      .mockImplementation(() => ({}));
+    const spyJWT = vitest.spyOn(jwt, 'sign');
 
     const handler = handleSendEmailRequest(
       request as AuthenticatedRequest,
@@ -77,28 +74,26 @@ describe('SendEmailRequestHandler', () => {
     );
     const sendEmailResponse = await handler;
 
-    stubGetByEmail.restore();
-    stubSendEmail.restore();
-    spyJWT.restore();
-
     expect(sendEmailResponse).to.equal(true);
-    expect(stubGetByEmail.calledOnceWith(testUser.email)).to.be.true;
-    expect(spyJWT.calledAfter(stubGetByEmail)).to.be.true;
-    expect(spyJWT.calledBefore(stubSendEmail)).to.be.true;
-    expect(spyJWT.calledOnce).to.be.true;
-    expect(stubSendEmail.calledAfter(stubGetByEmail)).to.be.true;
-    expect(
-      stubSendEmail.calledOnceWith(getResetMailOptions(testUser.email, token))
-    ).to.be.true;
+    expect(stubGetByEmail).toHaveBeenCalledExactlyOnceWith(testUser.email);
+    expect(spyJWT).toHaveBeenCalledAfter(stubGetByEmail);
+    expect(spyJWT).toHaveBeenCalledBefore(stubSendEmail);
+    expect(spyJWT).toHaveBeenCalledOnce();
+    expect(stubSendEmail).toHaveBeenCalledAfter(stubGetByEmail);
+    expect(stubSendEmail).toHaveBeenCalledExactlyOnceWith(
+      getResetMailOptions(testUser.email, token)
+    );
   });
   it('should throw an error if the user service throws an error', async () => {
     request.body.email = 'arandom@email.com';
 
-    const stubGetByEmail = sinon
-      .stub(userServiceDouble, 'getByEmail')
-      .throws({ message: 'ErrorMessage', stack: 'ErrorStack' });
-    const spySendEmail = sinon.spy(nodeMailerWrapperDouble, 'sendEmail');
-    const spyJWT = sinon.spy(jwt, 'sign');
+    const stubGetByEmail = vitest
+      .spyOn(userServiceDouble, 'getByEmail')
+      .mockImplementation(() => {
+        throw { message: 'ErrorMessage', stack: 'ErrorStack' };
+      });
+    const spySendEmail = vitest.spyOn(nodeMailerWrapperDouble, 'sendEmail');
+    const spyJWT = vitest.spyOn(jwt, 'sign');
 
     const handler = handleSendEmailRequest(
       request as AuthenticatedRequest,
@@ -115,22 +110,22 @@ describe('SendEmailRequestHandler', () => {
         message: 'ErrorMessage',
         stack: 'ErrorStack'
       });
-      stubGetByEmail.restore();
-      spyJWT.restore();
 
-      expect(stubGetByEmail.calledOnceWith('arandom@email.com')).to.be.true;
-      expect(spyJWT.calledOnce).to.be.false;
-      expect(spySendEmail.called).to.be.false;
+      expect(stubGetByEmail).toHaveBeenCalledExactlyOnceWith(
+        'arandom@email.com'
+      );
+      expect(spyJWT).not.toHaveBeenCalled();
+      expect(spySendEmail).not.toHaveBeenCalled();
     }
   });
   it('should return false if the mail does not belong to a user', async () => {
     request.body.email = 'arandom@email.com';
 
-    const stubGetByEmail = sinon
-      .stub(userServiceDouble, 'getByEmail')
-      .callsFake(() => Promise.resolve(null));
-    const spySendEmail = sinon.spy(nodeMailerWrapperDouble, 'sendEmail');
-    const spyJWT = sinon.spy(jwt, 'sign');
+    const stubGetByEmail = vitest
+      .spyOn(userServiceDouble, 'getByEmail')
+      .mockImplementation(() => Promise.resolve(null));
+    const spySendEmail = vitest.spyOn(nodeMailerWrapperDouble, 'sendEmail');
+    const spyJWT = vitest.spyOn(jwt, 'sign');
 
     const handler = handleSendEmailRequest(
       request as AuthenticatedRequest,
@@ -142,11 +137,9 @@ describe('SendEmailRequestHandler', () => {
 
     const sendEmailResponse = await handler;
 
-    stubGetByEmail.restore();
-
     expect(sendEmailResponse).to.equal(false);
-    expect(stubGetByEmail.calledOnceWith('arandom@email.com')).to.be.true;
-    expect(spyJWT.calledOnce).to.be.false;
-    expect(spySendEmail.called).to.be.false;
+    expect(stubGetByEmail).toHaveBeenCalledExactlyOnceWith('arandom@email.com');
+    expect(spyJWT).not.toHaveBeenCalled();
+    expect(spySendEmail).not.toHaveBeenCalled();
   });
 });

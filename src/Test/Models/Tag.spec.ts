@@ -1,6 +1,3 @@
-import * as chai from 'chai';
-const expect = chai.expect;
-
 import Tag from '../../Domain/Models/Tag/Tag';
 
 const createTag = () => new Tag(1, 'tagname');

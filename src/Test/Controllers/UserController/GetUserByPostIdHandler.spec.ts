@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handelGetUserByPostId } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -45,17 +42,17 @@ describe('GetUserByPostIdRequestHandler', () => {
   it('should return an object with success property set to true and user property set to the user profile', async () => {
     const testUser = createTestUser();
     const userProfileResponse1 = User.toProfileResponse(testUser);
-    const stubGetByPostId = sinon
-      .stub(userService, 'getUserByPostId')
-      .callsFake(() => Promise.resolve(testUser));
+    vitest
+      .spyOn(userService, 'getUserByPostId')
+      .mockImplementation(() => Promise.resolve(testUser));
     const handler = handelGetUserByPostId(
       request as AuthenticatedRequest,
       response as Response,
       userService
     );
+
     const userProfileResponse = await handler;
 
-    stubGetByPostId.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(userProfileResponse).to.deep.equal({
       success: true,

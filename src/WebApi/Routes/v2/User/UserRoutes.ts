@@ -1,19 +1,27 @@
 import { Response } from 'express';
-import { controller, httpGet } from 'inversify-express-utils';
+import {
+  Controller,
+  Get,
+  Request as HttpRequest,
+  Response as HttpResponse
+} from '@inversifyjs/http-core';
 
 import ProfileUserResponseDTO from '@dtos/User/ProfileUserResponseDTO';
 import { AuthenticatedRequest } from '@models/User/AuthenticatedRequest';
 import Role from '@models/Role/Role';
 import { ROUTES } from '@constants';
 
-@controller(`/${ROUTES.API_VERSION.V2}/users`)
+@Controller(`${ROUTES.API_ROOT}/${ROUTES.API_VERSION.V2}/users`)
 export class UserRouteV2 {
   constructor() {
     return;
   }
 
-  @httpGet('/')
-  async getAllUsers(req: AuthenticatedRequest, res: Response) {
+  @Get('/')
+  async getAllUsers(
+    @HttpRequest() req: AuthenticatedRequest,
+    @HttpResponse() res: Response
+  ) {
     const dummyUser: ProfileUserResponseDTO[] = [
       {
         id: 1,

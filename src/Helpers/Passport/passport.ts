@@ -2,7 +2,7 @@ import { Request } from 'express';
 import {
   ExtractJwt,
   Strategy as JwtStrategy,
-  StrategyOptions
+  StrategyOptionsWithRequest
 } from 'passport-jwt';
 import { PassportStatic } from 'passport';
 
@@ -12,9 +12,15 @@ import IUserRepository from '@repos/User/IUserRepository';
 export const passportFactory =
   (userRepository: IUserRepository) => (passport: PassportStatic) => {
     const extractJwt = ExtractJwt;
-    const options: StrategyOptions = {
+    const secret = process.env.secret;
+
+    if (!secret) {
+      throw new Error('The secret environment variable is required');
+    }
+
+    const options: StrategyOptionsWithRequest = {
       jwtFromRequest: extractJwt.fromAuthHeaderWithScheme('jwt'),
-      secretOrKey: process.env.secret,
+      secretOrKey: secret,
       passReqToCallback: true
     };
 

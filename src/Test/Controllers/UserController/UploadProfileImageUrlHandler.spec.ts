@@ -1,7 +1,4 @@
 import { Response } from 'express';
-import sinon from 'sinon';
-import chai from 'chai';
-const expect = chai.expect;
 
 import { handleUploadProfileImageUrlRequest } from '../../../WebApi/Controllers/UserController/index';
 import IUserService from '../../../Application.Services/User/IUserService';
@@ -29,9 +26,9 @@ describe('UploadProfileImageUrlHandler', () => {
   });
 
   it('should return an object with success property true and msg "Profile Image Url added succesfully"', async () => {
-    const stubSetProfileImageUrl = sinon
-      .stub(userServiceMock, 'setProfileImageUrl')
-      .callsFake(() => Promise.resolve(true));
+    const stubSetProfileImageUrl = vitest
+      .spyOn(userServiceMock, 'setProfileImageUrl')
+      .mockImplementation(() => Promise.resolve(true));
 
     const handler = handleUploadProfileImageUrlRequest(
       request as AuthenticatedRequest,
@@ -39,8 +36,6 @@ describe('UploadProfileImageUrlHandler', () => {
       userServiceMock
     );
     const updated = await handler;
-
-    stubSetProfileImageUrl.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(updated).to.deep.equal({
       success: true,
@@ -49,9 +44,9 @@ describe('UploadProfileImageUrlHandler', () => {
   });
 
   it('should return an object with success property fale and msg "Profile Image Url added succesfully"', async () => {
-    const stubSetProfileImageUrl = sinon
-      .stub(userServiceMock, 'setProfileImageUrl')
-      .callsFake(() => Promise.resolve(false));
+    const stubSetProfileImageUrl = vitest
+      .spyOn(userServiceMock, 'setProfileImageUrl')
+      .mockImplementation(() => Promise.resolve(false));
 
     const handler = handleUploadProfileImageUrlRequest(
       request as AuthenticatedRequest,
@@ -59,8 +54,6 @@ describe('UploadProfileImageUrlHandler', () => {
       userServiceMock
     );
     const updated = await handler;
-
-    stubSetProfileImageUrl.restore();
     expect(handler).to.be.instanceOf(Promise);
     expect(updated).to.deep.equal({
       success: false,

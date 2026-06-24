@@ -1,5 +1,3 @@
-import { expect } from 'chai';
-
 import Role from '@models/Role/Role';
 import { createUser } from '../../Test/Helpers/user';
 import { AuthorizationService } from './AuthorizationService';

@@ -1,43 +1,49 @@
 import 'reflect-metadata';
-import { InversifyExpressServer } from 'inversify-express-utils';
+import { InversifyExpressHttpAdapter } from '@inversifyjs/http-express';
 import { Container } from 'inversify';
 import { CreateContainer } from './Helpers/DI/DI';
 import TYPES from './Helpers/DI/Types';
 import express, { Application } from 'express';
 import expressSession from 'express-session';
-import { urlencoded, json } from 'body-parser';
 import cors from 'cors';
 import passport from 'passport';
 import swaggerUI from 'swagger-ui-express';
 
 import { passportFactory } from '@helpers/Passport/passport';
 import { apiV1, apiV2 } from './swagger';
+import { ROUTES } from './constants';
 
 import './WebApi/Routes';
 
 const port = process.env.PORT || 3001;
-const rootPath = `/api`;
 
 const isDev = process.env.NODE_ENV === 'development';
 class App {
-  public server: InversifyExpressServer;
+  public server: InversifyExpressHttpAdapter;
 
   constructor() {
     const container = CreateContainer();
-    this.server = new InversifyExpressServer(container, null, {
-      rootPath: rootPath
-    });
-    this.server.setConfig((app: Application) => {
-      this.coreMiddleware(app);
-      this.passportMiddleware(app, container);
-      if (isDev) {
-        app.use('/api-docs/v1', swaggerUI.serve, swaggerUI.setup(apiV1));
-        app.use('/api-docs/v2', swaggerUI.serve, swaggerUI.setup(apiV2));
-      }
-      this.setRoutes(app);
-    });
+    const app = express();
 
-    const serverInstance = this.server.build();
+    this.coreMiddleware(app);
+    this.passportMiddleware(app, container);
+    if (isDev) {
+      app.use('/api-docs/v1', swaggerUI.serve, swaggerUI.setup(apiV1));
+      app.use('/api-docs/v2', swaggerUI.serve, swaggerUI.setup(apiV2));
+    }
+    this.setRoutes(app);
+
+    this.server = new InversifyExpressHttpAdapter(
+      container,
+      { logger: false, useJson: false, useUrlEncoded: false },
+      app
+    );
+
+    void this.start();
+  }
+
+  private async start(): Promise<void> {
+    const serverInstance = await this.server.build();
 
     serverInstance.listen(port, () => {
       console.log(`Blog api v1.0.0 running on port: ${port}`);
@@ -61,15 +67,15 @@ class App {
     };
 
     app.use(cors(options));
-    app.use(urlencoded({ extended: true }));
-    app.use(json({ limit: '1.5mb' }), (err, req, res, next) => {
+    app.use(express.urlencoded({ extended: true }));
+    app.use(express.json({ limit: '1.5mb' }), (err, req, res, next) => {
       if (err)
         return res
           .status(err.status)
           .json({ errorMessage: err.message, errorStackTrace: err.code });
       next(); // if it's not a 413, let the default error handling do it.
     });
-    app.use(rootPath, express.static('uploads'));
+    app.use(ROUTES.API_ROOT, express.static('uploads'));
     app.use('/images', express.static(__dirname + '/src/Assets/Images'));
   }
 

@@ -1,6 +1,4 @@
-import * as chai from 'chai';
 import PostResponseDTO from '../../Domain/Dtos/Post/PostResponseDTO';
-const expect = chai.expect;
 
 import Post from '../../Domain/Models/Post/Post';
 import Tag from '../../Domain/Models/Tag/Tag';
