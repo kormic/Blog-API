@@ -13,7 +13,7 @@
   - [TABLE OF CONTENTS :mag\_right:](#table-of-contents-mag_right)
   - [FEATURES](#features)
   - [TECHNOLOGY STACK](#technology-stack)
-  - [PREREQUISITIES](#prerequisities)
+  - [PREREQUISITES](#prerequisites)
   - [LOCAL SETUP :gear:](#local-setup-gear)
   - [TESTING :fingers\_crossed:](#testing-fingers_crossed)
   - [BUILD FOR PRODUCTION :rocket:](#build-for-production-rocket)
@@ -36,16 +36,16 @@ Features will be documented soon
 - [Vitest](https://vitest.dev/)
 - [Webpack](https://webpack.js.org/)
 
-## PREREQUISITIES
+## PREREQUISITES
 
-- [Node.js 20](https://nodejs.org/en/download/) must be installed
+- [Node.js 20.19](https://nodejs.org/en/download/) or later must be installed
 - [Corepack](https://nodejs.org/api/corepack.html) must be enabled with `corepack enable` so the project can use its pinned Yarn version
 - MariaDB. Check out [this guide](https://github.com/mariadb-developers/mariadb-getting-started) to get started
 
 ## LOCAL SETUP :gear:
 
 - Clone this repo
-- Create a `.env` file at the root of the project and copy the following with your own values(remember to remove also the brackets)
+- Create a `.env` file at the root of the project and copy the following with your own values (remember to remove the brackets)
 
 ```
     # DB CONFIGURATION
@@ -91,11 +91,12 @@ Features will be documented soon
     PORT={the_port_where_the_api_will_run}
 ```
 
+- Run `corepack enable`
 - Run `yarn install` to install the dependencies
 - Run `yarn db-up` to run the database migrations
 - Run `yarn dev`
 
-The api should be running on `http://localhost:3000` (if you haven't define a port in .env). You will be redirected to `http://localhost:3000/api-docs/v1`. You can also check the `v2` by changing the url to `http://localhost:3001/api-docs/v2`. **_Version 2 is not being developed. It exists as a PoC_**
+The api should be running on `http://localhost:3001` if you have not defined a `PORT` in `.env`. In development, visiting `http://localhost:3001` redirects to `http://localhost:3001/api-docs/v1`. You can also check the v2 docs at `http://localhost:3001/api-docs/v2`. **_Version 2 is not being developed. It exists as a PoC_**
 
 ## TESTING :fingers_crossed:
 
@@ -107,17 +108,19 @@ The api should be running on `http://localhost:3000` (if you haven't define a po
 
 - Run `yarn build`
 - Set the same environmental variables with the appropriate values in your server
-- Deploy / copy the `build` folder in your server
-- Install the dependencies with `yarn install`
+- Deploy / copy the `build` folder to your server. The build output includes `app.js`, `package.json`, and `yarn.lock`.
+- From inside the `build` folder, run `corepack enable` so Node can use the pinned Yarn version from `package.json`
+- If `corepack` is not available on the server, install it first with `npm install -g corepack`
+- From inside the `build` folder, install only the production dependencies with `yarn workspaces focus --production`
 - Start the app with `node app.js`
 
 ## DOCKER :whale:
 
 - You can build a docker image of the api using the `Dockerfile`
 - Make sure you have docker installed
-- Make sure to setup you env vars in `.env`
+- Make sure to set up your env vars in `.env`
 - From the root of the project run `docker build . -t blog-api` to create the image with the tag `blog-api`
-- Run a container using that image by running `docker run --rm -p 81:3001 --name blogapi -t blog-api`
+- Run a container using that image by running `docker run --rm -p 81:3001 --env-file .env --name blogapi -t blog-api`
 - Visit `localhost:81`
 
 ## CONTRIBUTING :raised_hands:
@@ -126,7 +129,7 @@ Contributions will be accepted very soon. Thank you for your interest! :heart:
 
 ## SUPPORT :shaking_hands:
 
-- I will be more than happy to help you. You can report an issue using the (issues page)[https://gitlab.com/kormic/komicGR/-/issues]. Please be polite and try to be as descriptive as you can
+- I will be more than happy to help you. You can report an issue using the [issues page](https://gitlab.com/kormic/komicGR/-/issues). Please be polite and try to be as descriptive as you can
 
 ## THANKS :pray:
 
